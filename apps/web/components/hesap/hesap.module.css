@@ -1,0 +1,43 @@
+.stack { display: grid; gap: var(--s-5); min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s-5); }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.choice { display: grid; gap: var(--s-3); padding: var(--s-5); text-align: left; text-decoration: none; color: inherit; min-height: 44px; }
+.choice:hover { border-color: var(--gece); }
+.welcome { display: grid; grid-template-columns: 1fr auto; gap: var(--s-5); align-items: center; }
+.welcome img { width: 120px; height: 120px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; padding-block: var(--s-3); }
+.row + .row { border-top: 1px solid var(--gok-2); }
+.row > div { min-width: 0; }
+.actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.suggest { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; padding: var(--s-4); }
+.net { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+.marketList { display: grid; gap: var(--s-3); max-height: 360px; overflow: auto; padding: 2px; }
+.marketItem { display: flex; gap: var(--s-3); align-items: center; padding: var(--s-4); border: 1.5px solid var(--gok-2); border-radius: var(--r-md); background: var(--bulut); cursor: pointer; min-height: 44px; }
+.marketItem:has(input:checked) { border-color: var(--gece); background: var(--gok-3); }
+.marketItem:focus-within { outline: 3px solid var(--gok); outline-offset: 2px; }
+.marketItem input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.marketItem > div { min-width: 0; flex: 1; }
+.steps { display: flex; gap: var(--s-2); flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.step { padding: var(--s-1) var(--s-3); border-radius: var(--r-pill); background: var(--gok-3); font: 600 13px var(--font-mono); color: var(--soluk); }
+.step[aria-current='step'] { background: var(--gece); color: var(--bulut); }
+.formRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-4); }
+.radioGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s-3); border: 0; padding: 0; margin: 0; min-width: 0; }
+.radioGrid legend { padding: 0; margin-bottom: var(--s-2); }
+.radioItem { display: grid; gap: var(--s-1); align-content: start; }
+.certWrap { display: grid; gap: var(--s-5); max-width: 760px; margin-inline: auto; width: 100%; }
+.certFacts { display: grid; gap: var(--s-3); margin: var(--s-4) 0 0; }
+.certFacts div { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.certFacts dt { color: var(--soluk); min-width: 120px; }
+.certFacts dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.addr { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .two, .choices, .welcome { grid-template-columns: minmax(0, 1fr); }
+  .welcome img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .choice, .marketItem { transition: none; } }
+.addLink { text-decoration: none; color: inherit; display: grid; gap: var(--s-2); justify-items: center; text-align: center; min-height: 44px; }
+.addLink:hover { border-color: var(--gece); }
+.plain { text-transform: none; letter-spacing: 0; }
+/* Lacivert kart üstünde AA: soluk metinler --gok-2 (gece üstünde yüksek kontrast) */
+.butce :global(.muted), .butce :global(.small) { color: var(--gok-2); }
