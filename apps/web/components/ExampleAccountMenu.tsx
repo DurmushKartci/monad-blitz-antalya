@@ -18,12 +18,12 @@ export function ExampleAccountMenu() {
     router.refresh();
   }
   return (
-    <div className="example-menu">
+    <div className="example-pill"><div className="example-menu">
       <label className="label-mono" htmlFor="ornek-hesap">Örnek hesap</label>
       <select className="select" id="ornek-hesap" value={current} onChange={(e) => onChange(e.target.value)}>
         <option value="">{session && !current ? session.user.name : 'Misafir (girişsiz)'}</option>
         {EXAMPLE_ACCOUNTS.map((a) => <option key={a.id} value={a.id}>{a.name} · {a.desc}</option>)}
       </select>
-    </div>
+    </div></div>
   );
 }

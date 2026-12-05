@@ -1,0 +1,33 @@
+'use client';
+import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { useSession } from '@/lib/session';
+import { DashboardShell } from './DashboardShell';
+import { ExampleAccountMenu } from './ExampleAccountMenu';
+import { Footer } from './Footer';
+import { Header } from './Header';
+
+/**
+ * Sayfa çerçevesi. Girişli uygulama sayfaları (/hesabim, /panel, /baglanti; girişliyken /pazar ve /pazarlar)
+ * dashboard kabuğunu paylaşır; diğerleri landing hâlli cam header + footer ile çizilir (landing'de header hero içindedir).
+ */
+export function Frame({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const { user, ready } = useSession();
+  const appOnly = /^\/(hesabim|panel|baglanti)(\/|$)/.test(pathname);
+  const appIfUser = /^\/pazar(lar)?(\/|$)/.test(pathname);
+  const dash = appOnly || (appIfUser && ready && !!user);
+  const landing = pathname === '/';
+  return (
+    <>
+      {dash ? <DashboardShell>{children}</DashboardShell> : (
+        <div className="app-shell">
+          {!landing && <div className="pub-top"><div className="container"><Header /></div></div>}
+          <main id="icerik" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>{children}</main>
+          <Footer />
+        </div>
+      )}
+      <ExampleAccountMenu />
+    </>
+  );
+}

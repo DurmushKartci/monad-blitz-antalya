@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { HesapView } from '@/components/hesap/HesapView';
+import { GenelBakis } from '@/components/hesap/HesapView';
 
-export const metadata: Metadata = { title: 'Hesabım' };
+export const metadata: Metadata = { title: 'Genel bakış' };
 
 export default function Page() {
-  return <HesapView />;
+  return <GenelBakis />;
 }

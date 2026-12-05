@@ -1,5 +1,6 @@
 @import '../styles/gunes-payi.css';
 @import '../styles/sayfalar.css';
+@import '../styles/yogunluk.css';
 
 /* next/font değişkenlerini tasarım belirteçlerine bağla (gunes-payi.css :root'tan sonra gelir). */
 :root {

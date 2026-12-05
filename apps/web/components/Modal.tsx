@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Diyalog. open=false iken çizilmez. Esc ve arka plan tıklaması onClose çağırır; odak diyalog içinde kalır
@@ -29,7 +30,7 @@ export function Modal({ open, onClose, title, children, actions, tone = 'default
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; prev?.focus(); };
   }, [open, onClose]);
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={ref} tabIndex={-1}
         style={tone === 'danger' ? { border: '1px solid var(--hata)' } : undefined}>
@@ -37,7 +38,8 @@ export function Modal({ open, onClose, title, children, actions, tone = 'default
         {children}
         {actions && <div className="modal__actions">{actions}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

@@ -167,6 +167,7 @@ export function PazarSayfasi({ id }: { id: string }) {
   const sellWh = parseKwhToWh(sellText);
   const sellError = sellText && (!sellWh ? 'Geçerli bir miktar yaz.' : sellWh > walletWh ? `Cüzdanında ${kwhNum(walletWh)} kWh var.` : '');
   const last = data.recentTrades[0];
+  const chg = points.length > 1 && points[0].price.mon > 0 ? ((points[points.length - 1].price.mon - points[0].price.mon) / points[0].price.mon) * 100 : null;
 
   return (
     <div className="page-wrap">
@@ -196,9 +197,9 @@ export function PazarSayfasi({ id }: { id: string }) {
           <div className="small">Referans arz {kwhNum(m.refSupplyWh)} kWh · arz azaldıkça fiyat yükselir</div>
         </Card>
         <Card as="article" className="kpi">
-          <div className="label-mono">Son işlem</div>
-          {last ? (<><div className="kpi__value">{kwhNum(last.wh)}<span className="unit">kWh</span></div><span className="small muted">{last.buyer.name} · {formatMon4(last.total)} · {formatTime(last.at)}</span></>)
-            : (<><div className="kpi__value muted">–</div><span className="small muted">Henüz işlem yok.</span></>)}
+          <div className="label-mono">24 saat değişim</div>
+          {chg === null ? (<><div className="kpi__value muted">–</div><span className="small muted">Geçmiş yükleniyor.</span></>)
+            : (<><div className="kpi__value">{chg > 0 ? '+' : chg < 0 ? '−' : ''}%{new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(Math.abs(chg))}</div><span className="small muted">{last ? `Son işlem: ${kwhNum(last.wh)} kWh · ${formatTime(last.at)}` : 'Henüz işlem yok.'}</span></>)}
         </Card>
       </section>
 

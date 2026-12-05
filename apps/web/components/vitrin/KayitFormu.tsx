@@ -98,7 +98,7 @@ export function KayitFormu() {
             </div>
           )}
         </Card>
-        <Card variant="data" as="aside" className="kayit-side" aria-labelledby="sonra">
+        <Card as="aside" className="kayit-side sky-panel" aria-labelledby="sonra">
           <span className="label-mono">Kayıttan sonra</span>
           <h2 className="h2" id="sonra">Dört adımda payına ulaşırsın.</h2>
           <ol className="steps">

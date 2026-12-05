@@ -1,260 +1,202 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import type { UserResponse } from '@gunes-payi/shared';
+import { useMemo, useState, type ReactNode } from 'react';
+import type { Market, UserResponse } from '@gunes-payi/shared';
 import { Banner } from '../Banner';
+import { Badge, LiveDot } from '../Badge';
 import { Button, buttonClass } from '../Button';
 import { Card } from '../Card';
-import { EmptyState } from '../EmptyState';
 import { Icon } from '../Icon';
+import { Segment } from '../Segment';
 import { Skeleton } from '../Skeleton';
-import { StatCard } from '../StatCard';
-import { TabPanel, Tabs } from '../Tabs';
-import { formatKwh2, formatMon4, kwhNum, shortAddr } from '@/lib/format';
+import { TxRow } from '../TxRow';
+import { formatKwh2, formatMon4, formatPrice, kwhNum, formatTime, tlHint } from '@/lib/format';
 import { Cuzdan } from './Cuzdan';
-import { BaglantiKarti, IslemListesi, PanelKarti, SertifikaKarti } from './Kartlar';
+import { SlotChart } from './SlotChart';
+import { buyModeLabel } from './AlimKurali';
+import { sellRuleSummary } from './SatisKurali';
 import { dayLabel, slotSeries } from './util';
-import { useAccount } from './useAccount';
-import s from './hesap.module.css';
+import { useHesap } from './HesapContext';
 
-type Role = 'new' | 'producer' | 'consumer' | 'both';
-const roleOf = (d: UserResponse): Role => (d.panels.length && d.connections.length ? 'both' : d.panels.length ? 'producer' : d.connections.length ? 'consumer' : 'new');
+export type Role = 'new' | 'producer' | 'consumer' | 'both';
+export const roleOf = (d: UserResponse): Role => (d.panels.length && d.connections.length ? 'both' : d.panels.length ? 'producer' : d.connections.length ? 'consumer' : 'new');
 
-export function HesapView() {
-  const acc = useAccount();
-  const { user, data, setData, marketName, error, loading, reload } = acc;
-  const [tab, setTab] = useState('paneller');
-  const patch = (fn: (d: UserResponse) => UserResponse) => setData((d) => (d ? fn(d) : d));
-
-  if (loading && !data) {
+/** Yükleme / hata kapısı: alt sayfalar yalnız hazır veriyle çizilir. */
+export function HesapKapi({ children, title }: { title: string; children: (c: ReturnType<typeof useHesap> & { data: UserResponse }) => ReactNode }) {
+  const c = useHesap();
+  if (c.loading && !c.data) {
     return (
-      <div className="container page-main" aria-busy="true">
-        <Skeleton variant="title" style={{ width: 240 }} />
-        <div className="kpi-grid">{[0, 1, 2, 3].map((i) => <StatCard key={i} label="" value="" loading />)}</div>
-        <Skeleton style={{ width: '100%', height: 180 }} />
+      <div aria-busy="true" style={{ display: 'grid', gap: 'var(--s-4)' }}>
+        <Skeleton variant="title" style={{ width: 220 }} />
+        <div className="kpi-grid">{[0, 1, 2, 3].map((i) => <Skeleton key={i} style={{ height: 96, width: '100%' }} />)}</div>
+        <Skeleton style={{ width: '100%', height: 200 }} />
       </div>
     );
   }
-  if (error || !data || !user) {
+  if (c.error || !c.data || !c.user) {
     return (
-      <div className="container page-main">
-        <h1 className="h1">Hesabım</h1>
-        <Banner tone="hata" title="Hesabın yüklenemedi">{error ?? 'Giriş yapmalısın.'}</Banner>
-        <div><Button onClick={() => void reload()}>Tekrar dene</Button></div>
-      </div>
+      <>
+        <h1 className="h1">{title}</h1>
+        <Banner tone="hata" title="Hesabın yüklenemedi">{c.error ?? 'Giriş yapmalısın.'}</Banner>
+        <div><Button onClick={() => void c.reload()}>Tekrar dene</Button></div>
+      </>
     );
   }
+  return <>{children({ ...c, data: c.data })}</>;
+}
 
-  const role = roleOf(data);
+export function useSummary(d: UserResponse) {
+  return useMemo(() => {
+    const prod = slotSeries(d.readings, 'production', d.panels.map((p) => p.id));
+    const cons = slotSeries(d.readings, 'consumption', d.connections.map((c) => c.id));
+    return {
+      prod, cons,
+      income: d.poolShares.reduce((a, p) => a + p.claimableIncome.mon, 0),
+      walletWh: d.balances.reduce((a, b) => a + b.wh, 0),
+      budget: d.connections.reduce((a, c) => a + c.rule.deposit.mon, 0),
+    };
+  }, [d]);
+}
+const mon2 = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+
+export function SayfaBasi({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
   return (
-    <div className="container page-main">
-      <div className="page-head">
-        <div><span className="label-mono">Hesabım · {shortAddr(user.walletAddress)}</span><h1 className="h1">Merhaba {user.name.split(' ')[0]}</h1></div>
-        <nav className={s.actions} aria-label="Hızlı eylemler">
-          {role !== 'new' && <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/panel/yeni">Panel ekle</Link>}
-          {role !== 'new' && <Link className={buttonClass({ variant: 'secondary', size: 'sm' })} href="/baglanti/yeni">Bağlantı ekle</Link>}
-          <Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href="/pazarlar">Pazarlara göz at</Link>
-        </nav>
-      </div>
-      {role === 'new' && <Yeni />}
-      {role === 'producer' && <Uretici data={data} marketName={marketName} patch={patch} />}
-      {role === 'consumer' && <Tuketici data={data} marketName={marketName} patch={patch} />}
-      {role === 'both' && <Ikisi data={data} marketName={marketName} patch={patch} tab={tab} setTab={setTab} />}
+    <div className="page-head">
+      <div><span className="label-mono">{label}</span><h1 className="h1">{title}</h1></div>
+      {children && <div className="row">{children}</div>}
     </div>
+  );
+}
+
+/* --------------------------------- Genel bakış -------------------------------- */
+export function GenelBakis() {
+  return <HesapKapi title="Genel bakış">{(c) => <Genel {...c} />}</HesapKapi>;
+}
+
+function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof useHesap> & { data: UserResponse }) {
+  const role = roleOf(data);
+  const m = useSummary(data);
+  const [seri, setSeri] = useState<'uretim' | 'tuketim'>(role === 'consumer' ? 'tuketim' : 'uretim');
+  const patch = (fn: (d: UserResponse) => UserResponse) => setData((d) => (d ? fn(d) : d));
+  const first = user!.name.split(' ')[0];
+  const day = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }).format(new Date());
+  const mk: Market | undefined = markets.find((x) => x.id === (data.panels[0]?.marketId ?? data.connections[0]?.marketId ?? data.balances[0]?.marketId));
+  const activeSeries = seri === 'uretim' ? m.prod : m.cons;
+  const prodTxt = m.prod.day ? kwhNum(m.prod.totalWh) : '–';
+  const consTxt = m.cons.day ? kwhNum(m.cons.totalWh) : '–';
+  const gunluk = role === 'consumer' ? ['Bugün tüketilen', consTxt] : role === 'both' ? ['Üretim / tüketim', `${prodTxt} / ${consTxt}`] : ['Bugün üretilen', prodTxt];
+  const rules = [
+    ...data.panels.map((p) => ({ id: p.id, name: `${p.name} · otomatik sat`, sub: sellRuleSummary(p.rule), href: `/panel/${p.id}` })),
+    ...data.connections.map((c) => ({ id: c.id, name: `${c.name} · ${buyModeLabel(c.rule.mode).toLocaleLowerCase('tr-TR')}`, sub: `Tavan ${formatPrice(c.rule.maxPrice)} · günlük ${formatMon4(c.rule.dailyBudget)}`, href: `/baglanti/${c.id}` })),
+  ];
+  return (
+    <>
+      <div className="page-head">
+        <div><span className="label-mono">{day}{mk ? ` · ${mk.name}` : ''}</span><h1 className="h1">Merhaba {first}</h1></div>
+        <div className="row">
+          {role !== 'new' && role !== 'consumer' && <Link className={buttonClass({ variant: 'ghost' })} href="/panel/yeni">Panel ekle</Link>}
+          {role !== 'new' && role !== 'producer' && <Link className={buttonClass({ variant: 'ghost' })} href="/baglanti/yeni">Bağlantı ekle</Link>}
+          {mk && <Link className={buttonClass({})} href={`/pazar/${mk.id}`}><Icon name="store" />Pazarı aç</Link>}
+        </div>
+      </div>
+
+      <section aria-label="Özet" className="kpi-grid">
+        <article className="card card--data kpi"><div className="kpi__top"><span className="label-mono">Bakiye</span><Icon name="bolt" /></div><div className="balance">{kwhNum(m.walletWh)}<span className="unit">kWh</span></div><span className="small">{data.balances.length ? `${data.balances.length} pazarda cüzdanında` : 'Henüz enerji yok'}</span></article>
+        <article className="card kpi"><div className="kpi__top"><span className="label-mono">{gunluk[0]}</span><span className="badge badge--uretim">{m.prod.isToday || m.cons.isToday ? 'Bugün' : 'Son okuma'}</span></div><div className="kpi__value">{gunluk[1]}<span className="unit">kWh</span></div><span className="small muted">{role === 'both' ? 'Net: ' + ((m.prod.totalWh - m.cons.totalWh) / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' kWh' : m.prod.day || m.cons.day ? 'Sayaç okumalarından' : 'Henüz okuma yok'}</span></article>
+        <article className="card kpi"><div className="kpi__top"><span className="label-mono">Çekilebilir gelir</span><Icon name="wallet" /></div><div className="kpi__value">{mon2(m.income)}<span className="unit">MON</span></div><span className="small muted">≈ ₺{(m.income * 2.5).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · temsili</span></article>
+        <article className="card kpi"><div className="kpi__top"><span className="label-mono">Yeşil sertifika</span><span className="badge badge--sertifika">{data.certificates.length ? 'Yakıldı' : 'Yok'}</span></div><div className="kpi__value">{data.certificates.length}<span className="unit">adet</span></div><span className="small muted">{data.certificates.length ? 'Zincirde doğrulanabilir' : 'Henüz kWh yakmadın'}</span></article>
+      </section>
+
+      {role === 'new' && <Yeni />}
+
+      <div className="dash-grid">
+        <div className="dash-col">
+          {role !== 'new' && (
+            <section className="card" aria-labelledby="gunluk">
+              <div className="card__head card__head--stack">
+                <div><h2 className="h3" id="gunluk">{seri === 'uretim' ? 'Üretim' : 'Tüketim'} · 15 dakikalık dilimler</h2><p className="small muted">kWh · İstanbul saati{activeSeries.day && !activeSeries.isToday ? ` · son okuma günü ${dayLabel(activeSeries.day)}` : ''}</p></div>
+                {role === 'both' ? <Segment label="Seri" value={seri} onChange={setSeri} options={[{ value: 'uretim', label: 'Üretim' }, { value: 'tuketim', label: 'Tüketim' }]} /> : <LiveDot />}
+              </div>
+              <SlotChart series={activeSeries} title={seri === 'uretim' ? 'Üretim' : 'Tüketim'} soft={seri === 'tuketim'} />
+            </section>
+          )}
+          <div className="pair">
+            <section className="card" aria-labelledby="pn-o">
+              <div className="card__head"><h2 className="h3" id="pn-o">Panellerim</h2><Link className="link" href="/hesabim/paneller">Tümünü gör</Link></div>
+              {data.panels.length ? (
+                <ul className="mini-list">{data.panels.slice(0, 3).map((p) => (
+                  <li key={p.id}><span className="icon-tile icon-tile--gunes"><Icon name="panel" /></span>
+                    <div className="mini-list__main"><Link className="body-strong" href={`/panel/${p.id}`}>{p.name}</Link><span className="small muted">{p.capacityKwp.toLocaleString('tr-TR')} kWp · {marketName(p.marketId)}</span></div>
+                    <Badge tone={p.approved ? 'basari' : 'uyari'}>{p.approved ? 'Onaylı' : 'Bekliyor'}</Badge></li>))}</ul>
+              ) : <p className="small muted">Henüz panelin yok. <Link className="link" href="/panel/yeni">Panel ekle</Link></p>}
+            </section>
+            <section className="card" aria-labelledby="bg-o">
+              <div className="card__head"><h2 className="h3" id="bg-o">Bağlantı noktalarım</h2><Link className="link" href="/hesabim/baglantilar">Tümünü gör</Link></div>
+              {data.connections.length ? (
+                <ul className="mini-list">{data.connections.slice(0, 3).map((c) => (
+                  <li key={c.id}><span className="icon-tile icon-tile--gece"><Icon name={c.kind === 'home' ? 'home' : c.kind === 'shop' ? 'building' : 'factory'} /></span>
+                    <div className="mini-list__main"><Link className="body-strong" href={`/baglanti/${c.id}`}>{c.name}</Link><span className="small muted">{buyModeLabel(c.rule.mode)} · {marketName(c.marketId)}</span></div>
+                    <Badge tone={c.approved ? 'basari' : 'uyari'}>{c.approved ? 'Onaylı' : 'Bekliyor'}</Badge></li>))}</ul>
+              ) : <p className="small muted">Henüz bağlantı noktan yok. <Link className="link" href="/baglanti/yeni">Bağlantı ekle</Link></p>}
+            </section>
+          </div>
+          <section className="card" id="otomasyon" aria-labelledby="oto-b">
+            <div className="card__head"><h2 className="h3" id="oto-b">Otomasyon kuralları</h2><div className="row"><Badge tone="bilgi">{rules.length} kural</Badge><Link className="link" href="/hesabim/otomasyon">Tümünü gör</Link></div></div>
+            {rules.length ? (
+              <ul className="rule-list">{rules.slice(0, 3).map((r) => (
+                <li key={r.id}><Link href={r.href} style={{ textDecoration: 'none', color: 'inherit' }}><span className="body-strong">{r.name}</span><br /><span className="small muted">{r.sub}</span></Link></li>))}</ul>
+            ) : <p className="small muted">Kural, panel ya da bağlantı eklediğinde oluşur.</p>}
+          </section>
+        </div>
+
+        <div className="dash-col">
+          <Cuzdan data={data} marketName={marketName} patch={patch} showIncome={role !== 'consumer'} showWallet />
+          <section className="card" aria-labelledby="islemler">
+            <div className="card__head"><div><h2 className="h3" id="islemler">Son işlemler</h2></div><Link className="link" href="/hesabim/pazar">Tümünü gör</Link></div>
+            {data.recentTrades.length ? (
+              <ul className="feed">{data.recentTrades.slice(0, 5).map((t) => (
+                <TxRow key={t.id} icon="down" tile="yaprak" title={`Alım · ${kwhNum(t.wh)} kWh`} time={`${formatTime(t.at)} · ${marketName(t.marketId)}${t.isAuto ? ' · otomatik' : ''}`} amount={formatMon4(t.total)} hash={t.tx.hash} explorerUrl={t.tx.explorerUrl} />))}</ul>
+            ) : <p className="small muted">Henüz işlemin yok. Bir pazardan enerji aldığında ya da otomatik alım çalıştığında burada görünür.</p>}
+          </section>
+          <section id="sertifikalar" className="card cert" aria-labelledby="sert-b">
+            <div>
+              <span className="badge badge--sertifika">Yeşil sertifika</span>
+              <h2 className="h3 cert-title" id="sert-b">{data.certificates.length ? `${data.certificates.length} sertifikan var` : 'Henüz sertifikan yok'}</h2>
+              <p className="small">{data.certificates.length ? `Son: ${data.certificates[0].no} · ${formatKwh2(data.certificates[0].wh)}` : `${kwhNum(m.walletWh)} kWh bakiyeni yaktığında zincirde bir kez kullanılan sertifika alırsın.`}</p>
+              <Link className="link cert-link" href="/hesabim/sertifikalar">Sertifikalarıma git</Link>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="cert__mascot" src="/assets/maskot/gunes-yaprak.svg" alt="" width={96} height={96} />
+          </section>
+        </div>
+      </div>
+    </>
   );
 }
 
 /* ------------------------------ yeni kullanıcı ----------------------------- */
 function Yeni() {
   return (
-    <div className={s.stack}>
-      <Card variant="soft" className={s.welcome} as="section" aria-labelledby="hos-b">
+    <>
+      <section className="card card--soft" aria-labelledby="hos-b" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--s-4)', alignItems: 'center' }}>
         <div>
           <h2 className="h2" id="hos-b">Cüzdanın hazır, ilk adımını seç</h2>
           <p className="muted">Panel eklersen üretici, bağlantı noktası eklersen tüketici olursun; ikisini de ekleyebilirsin.</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/maskot/gunes.svg" alt="" width={120} height={120} />
-      </Card>
-      <div className={s.choices}>
-        <Link href="/panel/yeni" className={`card ${s.choice}`}>
+        <img src="/assets/maskot/gunes.svg" alt="" width={72} height={72} />
+      </section>
+      <div className="grid grid--2">
+        <Link href="/panel/yeni" className="card" style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: 'var(--s-2)' }}>
           <span className="icon-tile icon-tile--gunes"><Icon name="panel" /></span>
-          <span className="h3">Güneş panelim var</span><span className="small muted">Panel ekle, üretimini komşularına sat.</span>
-          <span className="link">Panel ekle</span>
+          <span className="h3">Güneş panelim var</span><span className="small muted">Panel ekle, üretimini komşularına sat.</span><span className="link">Panel ekle</span>
         </Link>
-        <Link href="/baglanti/yeni" className={`card ${s.choice}`}>
+        <Link href="/baglanti/yeni" className="card" style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: 'var(--s-2)' }}>
           <span className="icon-tile icon-tile--gece"><Icon name="plug" /></span>
-          <span className="h3">Elektrik kullanıyorum</span><span className="small muted">Bağlantı noktası ekle, güneş enerjisini otomatik al.</span>
-          <span className="link">Bağlantı noktası ekle</span>
+          <span className="h3">Elektrik kullanıyorum</span><span className="small muted">Bağlantı noktası ekle, güneş enerjisini otomatik al.</span><span className="link">Bağlantı noktası ekle</span>
         </Link>
       </div>
-      <div><Button href="/pazarlar" variant="ghost" iconAfter="arrow">Pazarlara göz at</Button></div>
-    </div>
+    </>
   );
 }
-
-/* --------------------------------- özetler -------------------------------- */
-function useSummary(d: UserResponse) {
-  return useMemo(() => {
-    const prod = slotSeries(d.readings, 'production', d.panels.map((p) => p.id));
-    const cons = slotSeries(d.readings, 'consumption', d.connections.map((c) => c.id));
-    // Havuza giden: satış kuralına göre tahmin (sunucu bu değeri henüz vermiyor).
-    let poolWh = 0;
-    if (prod.day) {
-      for (const r of d.readings) {
-        const p = d.panels.find((x) => x.id === r.sourceId);
-        if (r.kind === 'production' && p && p.rule.mode === 'auto' && slotSeries([r], 'production').day === prod.day) poolWh += (r.wh * p.rule.sellPercent) / 100;
-      }
-    }
-    const bought = d.recentTrades.reduce((a, t) => a + t.wh, 0);
-    const spent = d.recentTrades.reduce((a, t) => a + t.total.mon, 0);
-    return {
-      prod, cons, poolWh,
-      income: d.poolShares.reduce((a, p) => a + p.claimableIncome.mon, 0),
-      walletWh: d.balances.reduce((a, b) => a + b.wh, 0),
-      bought, spent,
-      budget: d.connections.reduce((a, c) => a + c.rule.deposit.mon, 0),
-    };
-  }, [d]);
-}
-const daySub = (sr: { day: string | null; isToday: boolean }) => (sr.day && !sr.isToday ? `Son okuma günü: ${dayLabel(sr.day)}` : sr.day ? 'Bugün' : 'Henüz okuma yok');
-
-function UretimOzet({ d, two }: { d: UserResponse; two?: boolean }) {
-  const m = useSummary(d);
-  return (
-    <section className={two ? s.stack : undefined} aria-label="Üretim özeti">
-      {two && <h2 className="h3">Üretim</h2>}
-      <div className={two ? 'grid grid--2' : 'kpi-grid'}>
-        <StatCard label="Bugün üretilen" value={kwhNum(m.prod.totalWh)} unit="kWh" sub={daySub(m.prod)} empty={!m.prod.day} aside={<Icon name="sun" />} />
-        <StatCard label="Havuza giden" value={kwhNum(m.poolWh)} unit="kWh" sub="Satış kuralına göre tahmin" empty={!m.prod.day} aside={<Icon name="swap" />} />
-        {!two && <StatCard label="Çekilebilir gelir" value={m.income.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} unit="MON" sub="Aşağıda pazar başına çekilir" aside={<Icon name="wallet" />} />}
-        {!two && <StatCard tone="data" label="Cüzdandaki enerji" value={kwhNum(m.walletWh)} unit="kWh" sub="Elden satabilirsin" aside={<Icon name="bolt" />} />}
-      </div>
-    </section>
-  );
-}
-
-function TuketimOzet({ d, two }: { d: UserResponse; two?: boolean }) {
-  const m = useSummary(d);
-  const one = d.connections.length === 1 ? d.connections[0] : null;
-  return (
-    <section className={two ? s.stack : undefined} aria-label="Tüketim özeti">
-      {two && <h2 className="h3">Tüketim</h2>}
-      <div className={two ? 'grid grid--2' : 'kpi-grid'}>
-        <StatCard label="Bugün tüketilen" value={kwhNum(m.cons.totalWh)} unit="kWh" sub={daySub(m.cons)} empty={!m.cons.day} aside={<Icon name="plug" />} />
-        <StatCard label="Satın alınan" value={kwhNum(m.bought)} unit="kWh" sub="Son işlemlerinden" empty={!d.recentTrades.length} aside={<Icon name="down" />} />
-        {!two && <StatCard label="Harcanan" value={m.spent.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} unit="MON" sub="Son işlemlerinden" empty={!d.recentTrades.length} aside={<Icon name="wallet" />} />}
-        {!two && (
-          <StatCard tone="data" label="Otomasyon bütçesi" value={m.budget.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} unit="MON"
-            sub={<Link className="link on-dark" href={one ? `/baglanti/${one.id}` : '#baglantilar'}>{one ? 'Bütçe yatır' : 'Bağlantıda bütçe yatır'}</Link>} aside={<Icon name="lock" />} />
-        )}
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------- bölümler -------------------------------- */
-type Common = { data: UserResponse; marketName: (id: string) => string; patch: (fn: (d: UserResponse) => UserResponse) => void };
-
-function Paneller({ data, marketName }: Common) {
-  return (
-    <section aria-labelledby="pn-b" className={s.stack}>
-      <h2 className="h2" id="pn-b">Panellerim</h2>
-      <div className={s.cards}>
-        {data.panels.map((p) => <PanelKarti key={p.id} panel={p} marketName={marketName(p.marketId)} />)}
-        <Link href="/panel/yeni" className={`card empty add-card ${s.addLink}`}><span className="icon-tile"><Icon name="plus" /></span><span className="h3">Yeni panel ekle</span><span className="small muted">Başka bir çatı ya da pazar için.</span></Link>
-      </div>
-    </section>
-  );
-}
-function Baglantilar({ data, marketName }: Common) {
-  return (
-    <section aria-labelledby="bg-b" id="baglantilar" className={s.stack}>
-      <h2 className="h2" id="bg-b">Bağlantı noktalarım</h2>
-      <div className={s.cards}>
-        {data.connections.map((c) => <BaglantiKarti key={c.id} c={c} marketName={marketName(c.marketId)} />)}
-        <Link href="/baglanti/yeni" className={`card empty add-card ${s.addLink}`}><span className="icon-tile"><Icon name="plus" /></span><span className="h3">Bağlantı ekle</span><span className="small muted">Ev, dükkân ya da tesis.</span></Link>
-      </div>
-    </section>
-  );
-}
-function Islemler({ data, marketName }: Common) {
-  return (
-    <section aria-labelledby="is-b" className={s.stack}>
-      <h2 className="h2" id="is-b">İşlemler</h2>
-      {data.recentTrades.length ? <Card><IslemListesi trades={data.recentTrades} marketName={marketName} /></Card>
-        : <EmptyState title="Henüz işlemin yok">Bir pazardan enerji aldığında ya da otomatik alım çalıştığında burada görünür.</EmptyState>}
-    </section>
-  );
-}
-function Sertifikalar({ data, marketName }: Common) {
-  return (
-    <section aria-labelledby="sr-b" className={s.stack}>
-      <h2 className="h2" id="sr-b">Sertifikalarım</h2>
-      {data.certificates.length ? <div className={s.cards}>{data.certificates.map((c) => <SertifikaKarti key={c.no} c={c} marketName={marketName(c.marketId)} />)}</div>
-        : <EmptyState title="Henüz sertifikan yok" image="/assets/maskot/gunes-yaprak.svg">Cüzdandaki enerjiyi yaktığında zincirde bir kez kullanılan sertifika alırsın.</EmptyState>}
-    </section>
-  );
-}
-function Oneri({ title, text, href, label }: { title: string; text: string; href: string; label: string }) {
-  return (
-    <Card variant="soft" className={s.suggest}>
-      <div><h2 className="h3">{title}</h2><p className="small muted">{text}</p></div>
-      <Button href={href} variant="secondary" size="sm">{label}</Button>
-    </Card>
-  );
-}
-
-function Uretici(p: Common) {
-  return (
-    <div className={s.stack}>
-      <UretimOzet d={p.data} />
-      <Cuzdan data={p.data} marketName={p.marketName} patch={p.patch} showIncome showWallet />
-      <Paneller {...p} />
-      <Oneri title="Kendi tüketimini de bağla" text="Evini ya da dükkânını ekle; ürettiğin enerjiyi kendin de kullan, sertifikanı al." href="/baglanti/yeni" label="Bağlantı noktası ekle" />
-      <Islemler {...p} />
-    </div>
-  );
-}
-function Tuketici(p: Common) {
-  return (
-    <div className={s.stack}>
-      <TuketimOzet d={p.data} />
-      <Baglantilar {...p} />
-      <Cuzdan data={p.data} marketName={p.marketName} patch={p.patch} showIncome={false} showWallet />
-      <Sertifikalar {...p} />
-      <Oneri title="Panelin varsa ekle, üret ve sat" text="Çatındaki panelin üretimini havuza sat, gelir elde et." href="/panel/yeni" label="Panel ekle" />
-      <Islemler {...p} />
-    </div>
-  );
-}
-function Ikisi(p: Common & { tab: string; setTab: (t: string) => void }) {
-  const m = useSummary(p.data);
-  const net = m.prod.totalWh - m.cons.totalWh;
-  const base = 'hesap-sekme';
-  return (
-    <div className={s.stack}>
-      <div className={s.two}><UretimOzet d={p.data} two /><TuketimOzet d={p.data} two /></div>
-      <Card variant="soft" aria-label="Net denge">
-        <div className={s.net}>
-          <span className="label-mono">Net denge (üretilen − tüketilen)</span>
-          {m.prod.day || m.cons.day
-            ? <><span className="balance">{net > 0 ? '+' : ''}{kwhNum(net)}<span className="unit">kWh</span></span>
-              <span className="small muted">{net >= 0 ? 'Ürettiğin, tükettiğinden fazla.' : 'Tükettiğin, ürettiğinden fazla.'}</span></>
-            : <><span className="balance">–</span><span className="small muted">Veri yok: henüz üretim ya da tüketim okuması gelmedi.</span></>}
-        </div>
-      </Card>
-      <Cuzdan data={p.data} marketName={p.marketName} patch={p.patch} showIncome showWallet />
-      <Tabs label="Hesap bölümleri" idBase={base} value={p.tab} onChange={p.setTab} items={[
-        { id: 'paneller', label: 'Panellerim', count: p.data.panels.length },
-        { id: 'baglantilar', label: 'Bağlantılarım', count: p.data.connections.length },
-        { id: 'islemler', label: 'İşlemler', count: p.data.recentTrades.length },
-        { id: 'sertifikalar', label: 'Sertifikalar', count: p.data.certificates.length },
-      ]} />
-      <TabPanel idBase={base} id="paneller" value={p.tab}><Paneller {...p} /></TabPanel>
-      <TabPanel idBase={base} id="baglantilar" value={p.tab}><Baglantilar {...p} /></TabPanel>
-      <TabPanel idBase={base} id="islemler" value={p.tab}><Islemler {...p} /></TabPanel>
-      <TabPanel idBase={base} id="sertifikalar" value={p.tab}><Sertifikalar {...p} /></TabPanel>
-    </div>
-  );
-}
+export { tlHint };
