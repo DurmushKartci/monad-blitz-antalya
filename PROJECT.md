@@ -4,7 +4,9 @@ Tür: mixed
 
 ## Amaç
 
-Monad Blitz Antalya hackathonu (5 Aralık 2026) için Durmuş ve Zeynep'in ortak projesi: Monad testnet üzerinde çalışan, salonda canlı gösterilebilen bir prototip ve onu anlatan 90 saniyelik tanıtım filmi. Konsept [sorular panosunda](orchestration/protocols/communication.md#proje-sahibine-soru) seçilir; seçildiğinde bu bölüme ve bir karar kaydına yazılır.
+Monad Blitz Antalya hackathonu (5 Aralık 2026) için Durmuş ve Zeynep'in ortak projesi: Monad testnet üzerinde çalışan, salonda canlı gösterilebilen bir prototip ve onu anlatan 90 saniyelik tanıtım filmi.
+
+**Konsept: Güneş Payı** (çalışma adı, [S-07](decisions/S-07-konsept-gunes-payi.md)). Bir sitenin ortak çatı güneş santralinin her ölçüm dilimindeki üretimi kontrat tarafından kilovatsaat birimi olarak basılır ve dairelere payları oranında dağıtılır. Daireler birimlerini komşuya devreder ya da satar. Yeşil sertifika kullanıldığında yakılır; aynı üretim iki kez satılamaz ve iki kez iddia edilemez. Blockchain çözümün kendisidir: belge aynı anda tek cüzdanda durur, yakılan belge bir daha sayılamaz ([S-04](decisions/S-04-blockchain-temelli-ve-surdurulebilir.md)).
 
 ## Takvim
 
@@ -37,6 +39,6 @@ Görseller Claude SVG ve Codex image_gen ile, sesler Magnific ile üretilir ([S-
 - 90 saniyelik film 16:00'da hazır ve oynatılmış.
 - Repo push edilmiş. README ne yapıldığını, nasıl çalıştırıldığını ve neden Monad kullanıldığını anlatır.
 
-Kapsam dışı: mainnet, gerçek para, üretim güvenliği denetimi.
+Kapsam dışı: mainnet, gerçek para, üretim güvenliği denetimi, fiziksel elektrik ticareti (Türkiye'de komşuya doğrudan satış bugün serbest değil), gerçek sayaç donanımı (demoda sayaç simüle edilir).
 
 [Durum](STATUS.md) · [Backlog](BACKLOG.md) · [Proje haritası](README.md)
