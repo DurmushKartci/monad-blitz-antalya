@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-160925-a1a4",
+  "purpose": "GPD22 proje araç testleri (kapı)",
+  "command": "python3 -m unittest discover -s tests/tunel",
+  "cwd": ".",
+  "startedAt": "2026-12-05T16:09:25+03:00",
+  "durationSec": 13.17,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "..............\n----------------------------------------------------------------------\nRan 14 tests in 11.941s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpd22",
+  "task": "GPD22",
+  "contributor": "durmus",
+  "branch": "lane/gpd22",
+  "commit": "46aee13",
+  "dirty": false,
+  "gate": true,
+  "productTree": "072be8dc3bba83c2c5d4"
+}
