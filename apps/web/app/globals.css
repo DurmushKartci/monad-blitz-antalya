@@ -32,3 +32,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; background: var
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Match the existing contextual chart line color in its projection legend. */
+.card--data { --chart-price: var(--gunes); }
+.live-roof { --chart-price: var(--gok-koyu); }

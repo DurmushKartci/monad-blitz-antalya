@@ -101,7 +101,7 @@ export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz' }: { poi
 
   return (
     <div>
-      <p className="small chart-readout" aria-hidden="true">{formatTime(hp.demoTime ?? hp.at)} · {hasProjection ? (hp.projected ? 'Öngörülen fiyat' : 'Zincir fiyatı') : ''} <b>{priceNum(hp.price.mon)} MON/kWh</b> · arz {kwhNum(hp.supplyWh)} kWh</p>
+      <p className="small chart-readout" aria-hidden="true">{formatTime(hp.demoTime ?? hp.at)} · {hasProjection ? `${hp.projected ? 'Öngörülen fiyat' : 'Zincir fiyatı'} ` : ''}<b>{priceNum(hp.price.mon)} MON/kWh</b> · arz {kwhNum(hp.supplyWh)} kWh</p>
       <div className="chart-wrap">
         <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={move} onPointerLeave={() => setHover(null)} style={{ touchAction: 'pan-y' }}>
           <title id={`${uid}-t`}>{alt}</title>
@@ -120,7 +120,7 @@ export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz' }: { poi
 
       </div>
       <div className="legend"><span><i className="k-gok" />{hasProjection ? 'Zincir fiyatı (MON/kWh)' : 'Fiyat (MON/kWh)'}</span><span><i />Havuzdaki arz (kWh)</span></div>
-      {hasProjection && <div className="legend"><span><i className="k-gok" style={{ height: 0, borderRadius: 0, borderTop: '1.5px dashed var(--gok-koyu)', background: 'none' }} />Öngörülen fiyat (MON/kWh)</span></div>}
+      {hasProjection && <div className="legend"><span><i className="k-gok" style={{ height: 0, borderRadius: 0, borderTop: '1.5px dashed var(--chart-price, var(--gok-koyu))', background: 'none' }} />Öngörülen fiyat (MON/kWh)</span></div>}
     </div>
   );
 }

@@ -67,15 +67,17 @@ function Genel({ user, data, marketName, markets }: { user: UserResponse['user']
         <div><span className="label-mono">{day}{mk ? ` · ${mk.name}` : ''}</span><h1 className="h1">Merhaba {first}</h1></div>
         <div className="row">
           {role !== 'new' && role !== 'consumer' && <Link className={buttonClass({ variant: 'ghost' })} href="/panel/yeni">Panel ekle</Link>}
-          {role !== 'new' && role !== 'producer' && <Link className={buttonClass({ variant: 'ghost' })} href="/baglanti/yeni">Bağlantı ekle</Link>}
+          {role !== 'new' && role !== 'producer' && <Link className={buttonClass({ variant: 'ghost' })} href="/baglanti/yeni">Tüketim noktası ekle</Link>}
           {mk && <Link className={buttonClass({})} href={`/pazar/${mk.id}`}><Icon name="store" />Pazarı aç</Link>}
         </div>
       </div>
 
+      <p className="small muted">Panel → Havuz → Tüketim noktası</p>
+
       <section aria-label="Özet" className="kpi-grid">
         <article className="card card--data kpi"><div className="kpi__top"><span className="label-mono">Bakiye</span><Icon name="bolt" /></div><div className="balance">{kwhNum(m.walletWh)}<span className="unit">kWh</span></div><span className="small">{data.balances.length ? `${data.balances.length} pazarda cüzdanında` : 'Henüz enerji yok'}</span></article>
         <article className="card kpi"><div className="kpi__top"><span className="label-mono">{gunluk[0]}</span><span className="badge badge--uretim">{m.prod.isToday || m.cons.isToday ? 'Bugün' : 'Son okuma'}</span></div><div className="kpi__value">{gunluk[1]}{gunluk[1] !== '–' && <span className="unit">kWh</span>}</div><span className="small muted">{role === 'both' && (m.prod.day || m.cons.day) ? 'Net: ' + ((m.prod.totalWh - m.cons.totalWh) / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' kWh' : m.prod.day || m.cons.day ? 'Sayaç okumalarından' : 'Henüz okuma yok'}</span></article>
-        <article className="card kpi"><div className="kpi__top"><span className="label-mono">Çekilebilir gelir</span><Icon name="wallet" /></div><div className="kpi__value">{mon2(m.income)}<span className="unit">MON</span></div><span className="small muted">≈ ₺{(m.income * 2.5).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · temsili</span></article>
+        <article className="card kpi"><div className="kpi__top"><span className="label-mono">Çekilebilir gelir</span><Icon name="wallet" /></div><div className="kpi__value">{mon2(m.income)}<span className="unit">MON</span></div><span className="small muted">Monad testnet</span></article>
         <article className="card kpi"><div className="kpi__top"><span className="label-mono">Yeşil sertifika</span><span className="badge badge--sertifika">{data.certificates.length ? 'Yakıldı' : 'Yok'}</span></div><div className="kpi__value">{data.certificates.length}<span className="unit">adet</span></div><span className="small muted">{data.certificates.length ? 'Zincirde doğrulanabilir' : 'Henüz kWh yakmadın'}</span></article>
       </section>
 
@@ -100,13 +102,13 @@ function Genel({ user, data, marketName, markets }: { user: UserResponse['user']
               ) : <p className="small muted">Henüz panelin yok. <Link className="link" href="/panel/yeni">Panel ekle</Link></p>}
             </section>
             <section className="card" aria-labelledby="bg-o">
-              <div className="card__head"><h2 className="h3" id="bg-o">Bağlantı noktalarım</h2><Link className="link" href="/hesabim/baglantilar">Tümünü gör</Link></div>
+              <div className="card__head"><h2 className="h3" id="bg-o">Tüketim noktalarım</h2><Link className="link" href="/hesabim/baglantilar">Tümünü gör</Link></div>
               {data.connections.length ? (
                 <ul className="mini-list">{data.connections.slice(0, 3).map((c) => (
                   <li key={c.id}><span className="icon-tile icon-tile--gece"><Icon name={c.kind === 'home' ? 'home' : c.kind === 'shop' ? 'building' : 'factory'} /></span>
                     <div className="mini-list__main"><Link className="body-strong" href={`/baglanti/${c.id}`}>{c.name}</Link><span className="small muted">{buyModeLabel(c.rule.mode)} · {marketName(c.marketId)}</span></div>
                     <Badge tone={c.approved ? 'basari' : 'uyari'}>{c.approved ? 'Onaylı' : 'Bekliyor'}</Badge></li>))}</ul>
-              ) : <p className="small muted">Henüz bağlantı noktan yok. <Link className="link" href="/baglanti/yeni">Bağlantı ekle</Link></p>}
+              ) : <p className="small muted">Henüz tüketim noktan yok. <Link className="link" href="/baglanti/yeni">Tüketim noktası ekle</Link></p>}
             </section>
           </div>
           <section className="card" id="otomasyon" aria-labelledby="oto-b">
@@ -114,7 +116,7 @@ function Genel({ user, data, marketName, markets }: { user: UserResponse['user']
             {rules.length ? (
               <ul className="rule-list rule-list--kompakt">{rules.slice(0, 2).map((r) => (
                 <li key={r.id}><Link href={r.href} style={{ textDecoration: 'none', color: 'inherit' }}><span className="body-strong">{r.name}</span><span className="small muted">{r.sub}</span></Link></li>))}</ul>
-            ) : <p className="small muted">Kural, panel ya da bağlantı eklediğinde oluşur.</p>}
+            ) : <p className="small muted">Kural, panel ya da tüketim noktası eklediğinde oluşur.</p>}
           </section>
         </div>
 
@@ -150,7 +152,7 @@ function Yeni() {
       <section className="card card--soft" aria-labelledby="hos-b" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--s-4)', alignItems: 'center' }}>
         <div>
           <h2 className="h2" id="hos-b">Cüzdanın hazır, ilk adımını seç</h2>
-          <p className="muted">Panel eklersen üretici, bağlantı noktası eklersen tüketici olursun; ikisini de ekleyebilirsin.</p>
+          <p className="muted">Panel eklersen üretici, tüketim noktası eklersen tüketici olursun; ikisini de ekleyebilirsin.</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/maskot/gunes.svg" alt="" width={72} height={72} />
@@ -162,7 +164,7 @@ function Yeni() {
         </Link>
         <Link href="/baglanti/yeni" className="card" style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: 'var(--s-2)' }}>
           <span className="icon-tile icon-tile--gece"><Icon name="plug" /></span>
-          <span className="h3">Elektrik kullanıyorum</span><span className="small muted">Bağlantı noktası ekle, güneş enerjisini otomatik al.</span><span className="link">Bağlantı noktası ekle</span>
+          <span className="h3">Elektrik kullanıyorum</span><span className="small muted">Tüketim noktası ekle, güneş enerjisini otomatik al.</span><span className="link">Tüketim noktası ekle</span>
         </Link>
       </div>
     </>

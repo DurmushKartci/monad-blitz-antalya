@@ -95,7 +95,7 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
         <div><span className="label-mono">{day}{mk ? ` · ${mk.name}` : ''}</span><h1 className="h1">Merhaba {first}</h1></div>
         <div className="row">
           {role !== 'new' && role !== 'consumer' && <Link className={buttonClass({ variant: 'ghost' })} href="/panel/yeni">Panel ekle</Link>}
-          {role !== 'new' && role !== 'producer' && <Link className={buttonClass({ variant: 'ghost' })} href="/baglanti/yeni">Bağlantı ekle</Link>}
+          {role !== 'new' && role !== 'producer' && <Link className={buttonClass({ variant: 'ghost' })} href="/baglanti/yeni">Tüketim noktası ekle</Link>}
           {mk && <Link className={buttonClass({})} href={`/pazar/${mk.id}`}><Icon name="store" />Pazarı aç</Link>}
         </div>
       </div>
@@ -133,13 +133,13 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
               ) : <p className="small muted">Henüz panelin yok. <Link className="link" href="/panel/yeni">Panel ekle</Link></p>}
             </section>
             <section className="card" aria-labelledby="bg-o">
-              <div className="card__head"><h2 className="h3" id="bg-o">Bağlantı noktalarım</h2><Link className="link" href="/hesabim/baglantilar">Tümünü gör</Link></div>
+              <div className="card__head"><h2 className="h3" id="bg-o">Tüketim noktalarım</h2><Link className="link" href="/hesabim/baglantilar">Tümünü gör</Link></div>
               {data.connections.length ? (
                 <ul className="mini-list">{data.connections.slice(0, 3).map((c) => (
                   <li key={c.id}><span className="icon-tile icon-tile--gece"><Icon name={c.kind === 'home' ? 'home' : c.kind === 'shop' ? 'building' : 'factory'} /></span>
                     <div className="mini-list__main"><Link className="body-strong" href={`/baglanti/${c.id}`}>{c.name}</Link><span className="small muted">{buyModeLabel(c.rule.mode)} · {marketName(c.marketId)}</span></div>
                     <Badge tone={c.approved ? 'basari' : 'uyari'}>{c.approved ? 'Onaylı' : 'Bekliyor'}</Badge></li>))}</ul>
-              ) : <p className="small muted">Henüz bağlantı noktan yok. <Link className="link" href="/baglanti/yeni">Bağlantı ekle</Link></p>}
+              ) : <p className="small muted">Henüz tüketim noktan yok. <Link className="link" href="/baglanti/yeni">Tüketim noktası ekle</Link></p>}
             </section>
           </div>
           <section className="card" id="otomasyon" aria-labelledby="oto-b">
@@ -147,12 +147,12 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
             {rules.length ? (
               <ul className="rule-list rule-list--kompakt">{rules.slice(0, 2).map((r) => (
                 <li key={r.id}><Link href={r.href} style={{ textDecoration: 'none', color: 'inherit' }}><span className="body-strong">{r.name}</span><span className="small muted">{r.sub}</span></Link></li>))}</ul>
-            ) : <p className="small muted">Kural, panel ya da bağlantı eklediğinde oluşur.</p>}
+            ) : <p className="small muted">Kural, panel ya da tüketim noktası eklediğinde oluşur.</p>}
           </section>
         </div>
 
         <div className="dash-col">
-          <Cuzdan data={data} marketName={marketName} patch={patch} showIncome={role !== 'consumer'} showWallet />
+          <Cuzdan marketSupply={id => markets.find(m => m.id === id)?.supplyWh} data={data} marketName={marketName} patch={patch} showIncome={role !== 'consumer'} showWallet />
           <section className="card" aria-labelledby="islemler">
             <div className="card__head"><div><h2 className="h3" id="islemler">Son işlemler</h2></div><Link className="link" href="/hesabim/pazar">Tümünü gör</Link></div>
             {data.recentTrades.length ? (
@@ -183,7 +183,7 @@ function Yeni() {
       <section className="card card--soft" aria-labelledby="hos-b" style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 'var(--s-4)', alignItems: 'center' }}>
         <div>
           <h2 className="h2" id="hos-b">Cüzdanın hazır, ilk adımını seç</h2>
-          <p className="muted">Panel eklersen üretici, bağlantı noktası eklersen tüketici olursun; ikisini de ekleyebilirsin.</p>
+          <p className="muted">Panel eklersen üretici, tüketim noktası eklersen tüketici olursun; ikisini de ekleyebilirsin.</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/maskot/gunes.svg" alt="" width={72} height={72} />
@@ -195,7 +195,7 @@ function Yeni() {
         </Link>
         <Link href="/baglanti/yeni" className="card" style={{ textDecoration: 'none', color: 'inherit', display: 'grid', gap: 'var(--s-2)' }}>
           <span className="icon-tile icon-tile--gece"><Icon name="plug" /></span>
-          <span className="h3">Elektrik kullanıyorum</span><span className="small muted">Bağlantı noktası ekle, güneş enerjisini otomatik al.</span><span className="link">Bağlantı noktası ekle</span>
+          <span className="h3">Elektrik kullanıyorum</span><span className="small muted">Tüketim noktası ekle, güneş enerjisini otomatik al.</span><span className="link">Tüketim noktası ekle</span>
         </Link>
       </div>
     </>

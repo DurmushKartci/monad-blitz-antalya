@@ -12,7 +12,7 @@ export function WalletActions({ initial, markets }: { initial: UserResponse; mar
   const [data, setData] = useState(initial);
   const router = useRouter();
   useEffect(() => setData(initial), [initial]);
-  return <Cuzdan data={data} marketName={id => markets.find(m => m.id === id)?.name ?? id} showIncome={!!data.panels.length} showWallet patch={fn => { setData(fn); router.refresh(); }} />;
+  return <Cuzdan marketSupply={id => markets.find(m => m.id === id)?.supplyWh} data={data} marketName={id => markets.find(m => m.id === id)?.name ?? id} showIncome={!!data.panels.length} showWallet patch={fn => { setData(fn); router.refresh(); }} />;
 }
 export function RuleEditor({ panel, connection, market }: { panel?: Panel; connection?: Connection; market?: Market }) {
   const toast = useToast(); const router = useRouter(); const [busy, setBusy] = useState(false);

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144626-7721",
+  "purpose": "GPD14 grafik hesaplama regresyonu",
+  "command": "apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/price-chart.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:46:26+03:00",
+  "durationSec": 1.01,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS PriceChart: precision, coalescing, series isolation, demo/real ticks, step/projected paths\n",
+  "role": "worker",
+  "lane": "lane-gpd14",
+  "task": "GPD14",
+  "contributor": "durmus",
+  "branch": "lane/gpd14",
+  "commit": "24dc5b3",
+  "dirty": true
+}

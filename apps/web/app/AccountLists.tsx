@@ -9,7 +9,7 @@ import { Card } from '@/components/Card';
 import { CopyButton } from '@/components/CopyButton';
 import { EmptyState } from '@/components/EmptyState';
 import { Icon } from '@/components/Icon';
-import { formatKwh2, formatMon4, formatPrice, kwhNum, priceNum, shortAddr, tlHint, formatTime } from '@/lib/format';
+import { formatPoolShare, formatKwh2, formatMon4, formatPrice, kwhNum, priceNum, shortAddr, tlHint, formatTime } from '@/lib/format';
 import { buyModeLabel } from '@/lib/rule-labels';
 import { SayfaBasi, roleOf } from './AccountData';
 import { BaglantiKarti, PanelKarti, SertifikaKarti } from './AccountCards';
@@ -27,6 +27,7 @@ export async function PanellerSayfasi() {
     <>
       <>
         <SayfaBasi label={`${data.panels.length} panel`} title="Panellerim"><Link className={buttonClass({})} href="/panel/yeni"><Icon name="plus" />Panel ekle</Link></SayfaBasi>
+        <p className="small muted">Panelin üretir ve satar; tüketim noktan kullanır ve alır.</p>
         {data.panels.length === 0 && roleOf(data) !== 'producer' && roleOf(data) !== 'both' ? (
           <Card><EmptyState title="Henüz panelin yok" action={<Link className={buttonClass({})} href="/panel/yeni">Panel ekle</Link>}>
             {data.connections.length ? 'Yalnız tüketici hesabısın. Çatında panel varsa ekleyip üretimini satabilirsin.' : 'Panelini ve sayaç adresini tanımla; pazar yöneticisi onaylar.'}</EmptyState></Card>
@@ -47,14 +48,15 @@ export async function BaglantilarSayfasi() {
   return (
     <>
       <>
-        <SayfaBasi label={`${data.connections.length} bağlantı noktası`} title="Bağlantı noktalarım"><Link className={buttonClass({})} href="/baglanti/yeni"><Icon name="plus" />Bağlantı ekle</Link></SayfaBasi>
+        <SayfaBasi label={`${data.connections.length} tüketim noktası`} title="Tüketim noktalarım"><Link className={buttonClass({})} href="/baglanti/yeni"><Icon name="plus" />Tüketim noktası ekle</Link></SayfaBasi>
+        <p className="small muted">Panelin üretir ve satar; tüketim noktan kullanır ve alır.</p>
         {data.connections.length === 0 ? (
-          <Card><EmptyState title="Henüz bağlantı noktan yok" action={<Link className={buttonClass({})} href="/baglanti/yeni">Bağlantı ekle</Link>}>
+          <Card><EmptyState title="Henüz tüketim noktan yok" action={<Link className={buttonClass({})} href="/baglanti/yeni">Tüketim noktası ekle</Link>}>
             Ev, dükkân ya da tesis ekleyip otomatik alım kuralı kur.</EmptyState></Card>
         ) : (
           <div className="cards-2">
             {data.connections.map((c) => <BaglantiKarti key={c.id} c={c} marketName={marketName(c.marketId)} />)}
-            <EkleKart href="/baglanti/yeni" title="Bağlantı ekle" text="Ev, dükkân ya da tesis." label="Bağlantı ekle" />
+            <EkleKart href="/baglanti/yeni" title="Tüketim noktası ekle" text="Ev, dükkân ya da tesis." label="Tüketim noktası ekle" />
           </div>
         )}
       </>
@@ -71,7 +73,7 @@ export async function PazarSayfasiHesap() {
         <>
           <SayfaBasi label={`${mine.length} pazar`} title="Pazarım"><Link className={buttonClass({ variant: 'ghost' })} href="/pazarlar">Tüm pazarlar</Link></SayfaBasi>
           {mine.length === 0 ? (
-            <Card><EmptyState title="Henüz bir pazara bağlı değilsin" action={<Link className={buttonClass({})} href="/pazarlar">Pazarlara göz at</Link>}>Panel ya da bağlantı noktası eklediğinde pazarın burada görünür.</EmptyState></Card>
+            <Card><EmptyState title="Henüz bir pazara bağlı değilsin" action={<Link className={buttonClass({})} href="/pazarlar">Pazarlara göz at</Link>}>Panel ya da tüketim noktası eklediğinde pazarın burada görünür.</EmptyState></Card>
           ) : (
             <div className="dash-grid">
               <div className="dash-col">
@@ -81,7 +83,7 @@ export async function PazarSayfasiHesap() {
                   return (
                     <section key={m.id} className="card" aria-label={m.name}>
                       <div className="card__head"><div><h2 className="h3">{m.name}</h2><p className="small muted">Havuzda {kwhNum(m.supplyWh)} kWh · taban {formatPrice(m.floor)} · tavan {formatPrice(m.cap)}</p></div><Link className={buttonClass({ size: 'sm' })} href={`/pazar/${m.id}`}>Pazarı aç</Link></div>
-                      {share && <div className="fee-line"><span>Havuz payın</span><b>{Number(share.shares).toLocaleString('tr-TR')} / {Number(share.totalShares).toLocaleString('tr-TR')}</b></div>}
+                      <div className="fee-line"><span>{formatPoolShare(share?.shares ?? '0', share?.totalShares ?? '0', m.supplyWh)}</span></div>
                       {trades.length > 0 ? <ul className="feed">{trades.map((t) => <TxRow key={t.id} icon="down" tile="yaprak" title={`Alım · ${kwhNum(t.wh)} kWh`} time={formatTime(t.at)} amount={formatMon4(t.total)} hash={t.tx.hash} explorerUrl={t.tx.explorerUrl} />)}</ul> : <p className="small muted">Bu pazarda henüz işlemin yok.</p>}
                     </section>
                   );
@@ -92,7 +94,7 @@ export async function PazarSayfasiHesap() {
                   <section key={m.id} className="card card--data" aria-label={`${m.name} fiyat`}>
                     <div className="card__head"><div><h2 className="h3">Zincir fiyatı</h2><p className="small">{m.name}</p></div><LiveBadge /></div>
                     <div className="balance">{priceNum(m.currentPrice.mon)}<span className="unit">MON/kWh</span></div>
-                    <div className="small">{tlHint(m.currentPrice)} · temsili</div>
+                    <div className="small">Fiyat MON cinsindendir.</div>
                     <p style={{ marginTop: 'var(--s-3)' }}><Link className="link link--cta" href={`/pazar/${m.id}`}>Al, sat, grafiği gör</Link></p>
                   </section>
                 ))}
@@ -135,13 +137,13 @@ export async function OtomasyonSayfasi() {
               <section className="card" aria-labelledby="ak"><div className="card__head"><h2 className="h3" id="ak">Alım kuralları</h2><Badge tone="bilgi">{data.connections.length}</Badge></div>
                 {data.connections.length ? <ul className="rule-list">{data.connections.map((c) => (
                   <li key={c.id}><div className="row row--between"><div><span className="body-strong">{c.name} · {buyModeLabel(c.rule.mode)}</span><br /><span className="small muted">Tavan {formatPrice(c.rule.maxPrice)} · günlük {formatMon4(c.rule.dailyBudget)} · bütçe {formatMon4(c.rule.deposit)}</span></div><Link className={buttonClass({ variant: 'ghost', size: 'sm' })} href={`/baglanti/${c.id}`}>Düzenle</Link></div></li>))}</ul>
-                  : <p className="small muted">Bağlantı noktan yok. Alım kuralı bağlantı eklediğinde oluşur. <Link className="link" href="/baglanti/yeni">Bağlantı ekle</Link></p>}
+                  : <p className="small muted">Tüketim noktan yok. Alım kuralı tüketim noktası eklediğinde oluşur. <Link className="link" href="/baglanti/yeni">Tüketim noktası ekle</Link></p>}
               </section>
             </div>
             <div className="dash-col">
               <section className="card card--data" aria-labelledby="bt"><div className="card__head"><h2 className="h3" id="bt">Otomasyon bütçesi</h2><Icon name="lock" /></div>
                 <div className="balance">{budget.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}<span className="unit">MON</span></div>
-                <div className="small">{data.connections.length ? 'Bütçe bağlantı sayfasından yatırılır ya da çekilir.' : 'Bütçe bağlantı noktası eklediğinde başlar.'}</div></section>
+                <div className="small">{data.connections.length ? 'Bütçe tüketim noktası sayfasından yatırılır ya da çekilir.' : 'Bütçe tüketim noktası eklediğinde başlar.'}</div></section>
             </div>
           </div>
         </>

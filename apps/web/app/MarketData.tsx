@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useMemo, useState, useRef } from 'react'
 import type { ClockResponse, MarketResponse, PoolSnapshot, ServerEvent, TxRef, UserResponse } from '@gunes-payi/shared';
 import { api, errorMessage, ApiException } from '@/lib/api';
 import { subscribeEvents } from '@/lib/events';
-import { BUY_MODE_LABEL, CONNECTION_LABEL, KIND_ICON, KIND_LABEL, formatMon4, formatTime, kwhNum, monNum, parseKwhToWh, priceNum, tlHint } from '@/lib/format';
+import { BUY_MODE_LABEL, CONNECTION_LABEL, KIND_ICON, KIND_LABEL, formatMon4, formatTime, formatPoolShare, kwhNum, monNum, parseKwhToWh, priceNum, tlHint } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { Badge, LiveDot } from '@/components/Badge';
 import { Banner } from '@/components/Banner';
@@ -25,10 +25,6 @@ import { TxRow, type TxRowProps } from '@/components/TxRow';
 type FeedItem = TxRowProps & { key: string };
 
 const toWei = (mon: number) => (BigInt(Math.round(mon * 1e9)) * 10n ** 9n).toString();
-
-function sharePercent(shares: string, total: string): number {
-  try { const t = BigInt(total); return t === 0n ? 0 : Number((BigInt(shares) * 10000n) / t) / 100; } catch { return 0; }
-}
 
 /** /pazar/[id]: herkese açık vitrin (GPZ-Q15). Anlık fiyat, 24 s grafik, Hemen al, canlı akış, havuz payım. */
 export function PazarSayfasi({ id, initial, history, initialAccount, initialClock }: { id: string; initial: MarketResponse; history: PoolSnapshot[]; initialAccount: UserResponse | null; initialClock: ClockResponse }) {
@@ -105,7 +101,7 @@ export function PazarSayfasi({ id, initial, history, initialAccount, initialCloc
   }), [id, loadAccount]);
 
   const panelName = useCallback((pid: string) => data?.panels.find((p) => p.id === pid)?.name ?? 'Bir panel', [data]);
-  const connName = useCallback((cid: string) => data?.connections.find((c) => c.id === cid)?.name ?? 'Bir bağlantı noktası', [data]);
+  const connName = useCallback((cid: string) => data?.connections.find((c) => c.id === cid)?.name ?? 'Bir tüketim noktası', [data]);
 
   const feed: FeedItem[] = useMemo(() => events.map((e): FeedItem | null => {
     const base = { key: e.id, time: formatTime(e.at), hash: undefined as string | undefined, isNew: e.id === fresh };
@@ -195,7 +191,7 @@ export function PazarSayfasi({ id, initial, history, initialAccount, initialCloc
         <Card variant="data" as="article" className="price-big">
           <div className="row row--between"><span className="label-mono">Öngörülen fiyat</span><Badge tone={empty ? 'uyari' : 'uretim'}>{empty ? 'Havuz boş' : 'Havuz açık'}</Badge></div>
           <div className="balance price-big__num" aria-live="polite">{priceNum(price)}<span className="unit">MON/kWh</span></div>
-          <div className="small">Zincir fiyatı: {priceNum((m.chainPrice ?? m.currentPrice).mon)} MON/kWh · {tlHint(price)} · temsili
+          <div className="small">Zincir fiyatı: {priceNum((m.chainPrice ?? m.currentPrice).mon)} MON/kWh
             {Math.abs(diff) > 1e-9 && <> · <span className={`price-delta ${diff > 0 ? 'price-delta--up' : 'price-delta--down'}`}><Icon name={diff > 0 ? 'up' : 'down'} size="sm" />{diff > 0 ? '+' : '−'}{priceNum(Math.abs(diff))}</span></>}
           </div>
         </Card>
@@ -232,7 +228,7 @@ export function PazarSayfasi({ id, initial, history, initialAccount, initialCloc
               <div className="fee-line"><span>Toplam</span><b>{wh && !amountError ? formatMon4(tradePrice * kwhVal) : '–'}</b></div>
               <div className="fee-line"><span>En çok</span><b>{wh && !amountError ? formatMon4(maxUnit * kwhVal) : '–'}</b></div>
             </div>
-            {wh && !amountError && <p className="small muted">{tlHint(tradePrice * kwhVal)} · temsili</p>}
+            {wh && !amountError && <p className="small muted">Toplam: {monNum(tradePrice * kwhVal)} MON</p>}
             {user || !ready
               ? <Button block disabled={!!amountError || empty || !ready} onClick={() => setBuyOpen(true)}>Hemen al</Button>
               : <Link className={buttonClass({ block: true })} href={loginHref}>Giriş yap ve al</Link>}
@@ -249,27 +245,23 @@ export function PazarSayfasi({ id, initial, history, initialAccount, initialCloc
         </Card>
 
         <div className="stack">
-          {user && share && (
+          {user && account && (
             <Card variant="data" as="section" aria-labelledby="pay-b">
               <div className="card__head"><h2 className="h3" id="pay-b">Havuz payım</h2><span className="label-mono">{user.name}</span></div>
               <div className="balance-card__row">
-                <div><span className="label-mono">Payım</span><p className="balance-card__sub">%{new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(sharePercent(share.shares, share.totalShares))}</p></div>
-                <div><span className="label-mono">Çekilebilir gelir</span><p className="balance-card__sub">{monNum(share.claimableIncome)}<span className="unit">MON</span></p></div>
+                <div><span className="label-mono">Payım</span><p className="balance-card__sub">{formatPoolShare(share?.shares ?? '0', share?.totalShares ?? '0', m.supplyWh)}</p></div>
+                <div><span className="label-mono">Çekilebilir gelir</span><p className="balance-card__sub">{monNum(share?.claimableIncome ?? 0)}<span className="unit">MON</span></p></div>
               </div>
-              <div className="small">Cüzdandaki enerji: <b>{kwhNum(walletWh)} kWh</b> · {tlHint(share.claimableIncome)} gelir</div>
+              <div className="small">Cüzdandaki enerji: <b>{kwhNum(walletWh)} kWh</b></div>
               <div className="stack-actions" style={{ marginTop: 'var(--s-4)' }}>
-                <Button size="sm" loading={claiming} disabled={share.claimableIncome.mon <= 0} onClick={claim}>Gelirimi çek</Button>
+                <Button size="sm" loading={claiming} disabled={!share || share.claimableIncome.mon <= 0} onClick={claim}>Gelirimi çek</Button>
                 <Button size="sm" variant="ghost" disabled={walletWh <= 0} onClick={() => { setSellText(kwhNum(walletWh)); setSellOpen(true); }}>Elden sat</Button>
               </div>
             </Card>
           )}
-          {user && !share && account && walletWh > 0 && (
-            <Card as="section"><h2 className="h3">Cüzdanındaki enerji</h2><p><b>{kwhNum(walletWh)} kWh</b> bu pazarda duruyor.</p>
-              <Button size="sm" variant="ghost" onClick={() => { setSellText(kwhNum(walletWh)); setSellOpen(true); }}>Elden sat</Button></Card>
-          )}
           <Card as="section" aria-labelledby="liste">
-            <h2 className="h3" id="liste">Paneller ve bağlantı noktaları</h2>
-            <Tabs idBase={tabBase} label="Liste türü" value={tab} onChange={setTab} items={[{ id: 'paneller', label: 'Paneller', count: data.panels.length }, { id: 'baglantilar', label: 'Bağlantı noktaları', count: data.connections.length }]} />
+            <h2 className="h3" id="liste">Paneller ve tüketim noktaları</h2>
+            <Tabs idBase={tabBase} label="Liste türü" value={tab} onChange={setTab} items={[{ id: 'paneller', label: 'Paneller', count: data.panels.length }, { id: 'baglantilar', label: 'Tüketim noktaları', count: data.connections.length }]} />
             <TabPanel idBase={tabBase} id="paneller" value={tab}>
               {data.panels.length ? (
                 <div className="table-wrap"><table className="table"><thead><tr><th scope="col">Panel</th><th scope="col" className="num-cell">Kapasite</th><th scope="col">Satış kuralı</th></tr></thead><tbody>
@@ -280,11 +272,11 @@ export function PazarSayfasi({ id, initial, history, initialAccount, initialCloc
             </TabPanel>
             <TabPanel idBase={tabBase} id="baglantilar" value={tab}>
               {data.connections.length ? (
-                <div className="table-wrap"><table className="table"><thead><tr><th scope="col">Bağlantı</th><th scope="col">Tür</th><th scope="col">Alım kuralı</th></tr></thead><tbody>
+                <div className="table-wrap"><table className="table"><thead><tr><th scope="col">Tüketim noktası</th><th scope="col">Tür</th><th scope="col">Alım kuralı</th></tr></thead><tbody>
                   {data.connections.map((c) => (
                     <tr key={c.id}><td>{c.name}</td><td>{CONNECTION_LABEL[c.kind]}</td><td><Badge tone={c.rule.mode === 'off' ? 'nötr' : 'bilgi'}>{BUY_MODE_LABEL[c.rule.mode]}</Badge></td></tr>
                   ))}</tbody></table></div>
-              ) : <p className="small muted">Bu pazarda henüz bağlantı noktası yok.</p>}
+              ) : <p className="small muted">Bu pazarda henüz tüketim noktası yok.</p>}
             </TabPanel>
           </Card>
         </div>

@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { isMockServer } from '@/lib/server-api';
 import { Banner } from '@/components/Banner';
 import { Badge } from '@/components/Badge';
 import { buttonClass } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Header } from '@/components/Header';
 import { Reveal } from '@/components/Reveal';
-import { HesapVeCanli, HeroKartlari, IstatistikSeridi } from '@/components/vitrin/LandingCanli';
+import { HesapVeCanli, HeroKartlari, IstatistikSeridi } from './LandingLive';
 import { HeroKoreografi, HERO_ILK_STIL } from '@/components/vitrin/HeroKoreografi';
 import '@/styles/vitrin.css';
 
@@ -31,6 +32,7 @@ const SSS = [
 ] as const;
 
 export default function Home() {
+  const mock = isMockServer();
   return (
     <div className="landing">
       <Header />
@@ -78,17 +80,17 @@ export default function Home() {
             <Reveal as="article" className="card feat-card">
               <div className="feat-top"><span className="icon-tile icon-tile--gece"><Icon name="copy" /></span><Icon name="arrow" size="sm" /></div>
               <h3 className="h3">Çift sayım yok</h3><p className="small muted">Her kWh tek bir kayıttır; yakıldığında bir daha sayılamaz.</p>
-              <div className="feat-vis"><div className="row row--between"><span>Üretilen</span><b>12,0 kWh</b></div><div className="meter"><span style={{ ['--p' as string]: '100%' }} /></div><div className="row row--between"><span>Yakılan</span><b>4,5 kWh</b></div><div className="meter meter--yaprak"><span style={{ ['--p' as string]: '38%' }} /></div></div>
+              {mock && <div className="feat-vis"><div className="row row--between"><span>Üretilen</span><b>12,0 kWh</b></div><div className="meter"><span style={{ ['--p' as string]: '100%' }} /></div><div className="row row--between"><span>Yakılan</span><b>4,5 kWh</b></div><div className="meter meter--yaprak"><span style={{ ['--p' as string]: '38%' }} /></div></div>}
             </Reveal>
             <Reveal as="article" className="card feat-card" delay={80}>
               <div className="feat-top"><span className="icon-tile icon-tile--gunes"><Icon name="shield" /></span><Icon name="arrow" size="sm" /></div>
               <h3 className="h3">Kural kontratta</h3><p className="small muted">Satış ve alım kuralların zincire yazılır; yönetici değiştiremez.</p>
-              <div className="feat-vis"><div className="chips"><span className="badge badge--uretim">Sat %70</span><span className="badge">En az 0,40 MON</span><span className="badge badge--basari">Onaylı</span></div><span className="small muted">Kuralı sen değiştirirsin, işlem zincirde görünür.</span></div>
+              {mock && <div className="feat-vis"><div className="chips"><span className="badge badge--uretim">Sat %70</span><span className="badge">En az 0,40 MON</span><span className="badge badge--basari">Onaylı</span></div><span className="small muted">Kuralı sen değiştirirsin, işlem zincirde görünür.</span></div>}
             </Reveal>
             <Reveal as="article" className="card feat-card" delay={160}>
               <div className="feat-top"><span className="icon-tile icon-tile--yaprak"><Icon name="leaf" /></span><Icon name="arrow" size="sm" /></div>
               <h3 className="h3">Yeşil sertifika</h3><p className="small muted">Yaktığın her kWh herkesin doğrulayabildiği bir sertifikaya dönüşür.</p>
-              <div className="feat-vis"><div className="row row--between"><span className="badge badge--sertifika">Yeşil sertifika</span><span className="mono">GP-2026-0001</span></div><span className="small muted">Köken pazar, paneller ve yakma kaydı zincirden okunur.</span></div>
+              {mock && <div className="feat-vis"><div className="row row--between"><span className="badge badge--sertifika">Yeşil sertifika</span><span className="mono">GP-2026-0001</span></div><span className="small muted">Köken pazar, paneller ve yakma kaydı zincirden okunur.</span></div>}
             </Reveal>
           </div>
         </div>
@@ -104,10 +106,10 @@ export default function Home() {
                 <p>Sayaçtan zincire, havuzdan cüzdana: sen yalnız kuralını koyarsın, gerisini sistem yürütür.</p>
                 <Link className={buttonClass({})} href="/kayit">Payımı gör</Link>
               </div>
-              <div className="how-app" aria-hidden="true">
+              {mock && <div className="how-app" aria-hidden="true">
                 <div><span className="label-mono">Üretim · bugün</span><div className="balance balance--sm">4,2<span className="unit">kWh</span></div><div className="minibar">{[8, 20, 38, 58, 80, 100, 92, 70, 44, 22, 8].map((v, i) => <i key={i} style={{ height: `${v}%` }} className={i === 5 ? 'is-now' : undefined} />)}</div></div>
                 <div><span className="label-mono">Çekilebilir gelir</span><div className="balance balance--sm">3,00<span className="unit">MON</span></div><p className="small">≈ ₺7,50 · temsili</p><span className="badge badge--sertifika">Sertifika hazır</span></div>
-              </div>
+              </div>}
             </div>
             <ol className="how-steps how-list">
               {ADIMLAR.map(([b, m, t], i) => <li key={b} className="how__step"><div className="row row--between"><span className="how__no">{i + 1}</span><span className="label-mono" style={{ color: 'var(--gok-2)' }}>{t}</span></div><h3 className="h3">{b}</h3><p>{m}</p></li>)}
