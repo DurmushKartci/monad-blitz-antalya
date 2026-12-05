@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-125011-4f68",
+  "purpose": "GPZ5 aşama 1 build geçiyor",
+  "command": "npm --prefix apps/web run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:50:11+03:00",
+  "durationSec": 6.13,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n   ▲ Next.js 15.5.29\n   - Experiments (use with caution):\n     ✓ externalDir\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 938ms\n   Linting and checking validity of types ...\n   Collecting page data ...\n   Generating static pages (0/11) ...\n   Generating static pages (2/11) \r\n   Generating static pages (5/11) \r\n   Generating static pages (8/11) \r\n ✓ Generating static pages (11/11)\n   Finalizing page optimization ...\n   Collecting build traces ...\n\nRoute (app)                                 Size  First Load JS\n┌ ○ /                                      149 B         103 kB\n├ ○ /_not-found                            993 B         104 kB\n├ ƒ /baglanti/[id]                         149 B         103 kB\n├ ○ /baglanti/yeni                         149 B         103 kB\n├ ○ /giris                                 149 B         103 kB\n├ ○ /hesabim                               149 B         103 kB\n├ ○ /icon.svg                                0 B            0 B\n├ ○ /kayit                                 149 B         103 kB\n├ ƒ /panel/[id]                            149 B         103 kB\n├ ○ /panel/yeni                            149 B         103 kB\n├ ƒ /pazar/[id]                            149 B         103 kB\n├ ○ /pazarlar                              149 B         103 kB\n└ ƒ /sertifika/[no]                        149 B         103 kB\n+ First Load JS shared by all             103 kB\n  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB\n  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB\n  └ other shared chunks (total)          1.92 kB\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n",
+  "role": "worker",
+  "lane": "lane-gpz5",
+  "task": "GPZ5",
+  "contributor": "zeynep",
+  "branch": "lane/gpz5",
+  "commit": "ff8e1bc",
+  "dirty": true
+}
