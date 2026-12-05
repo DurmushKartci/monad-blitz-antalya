@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState } from 'react';
 import type { PoolSnapshot } from '@gunes-payi/shared';
+import { monotonePath } from './vitrin/landingCurve';
 import { formatTime, kwhNum, priceNum } from '@/lib/format';
 
 const axisNum = (v: number) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
@@ -60,11 +61,11 @@ const W = 640, H = 300, L = 52, R = 596, T = 20, B = 262;
  * 24 saatlik fiyat (çizgi, sol eksen MON/kWh) ve arz (alan, sağ eksen kWh) grafiği; elle SVG.
  * points: PoolSnapshot[] (priceHistory.points). Üzerine gelince/dokununca değer ipucu gösterir.
  */
-export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz' }: { points: ChartPoint[]; title?: string }) {
+export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz', smooth = false, readoutPoint }: { points: ChartPoint[]; title?: string; smooth?: boolean; readoutPoint?: PoolSnapshot }) {
   const uid = useId();
   const [hover, setHover] = useState<number | null>(null);
-  const chain = coalescePoints(points.filter((p) => !p.projected));
-  const projected = coalescePoints(points.filter((p) => p.projected));
+  const chain = smooth ? points : coalescePoints(points.filter((p) => !p.projected));
+  const projected = smooth ? [] : coalescePoints(points.filter((p) => p.projected));
   points = [...chain, ...projected].sort((a, b) => chartTime(a) - chartTime(b));
   if (points.length < 2) return null;
   const prices = points.map((p) => p.price.mon);
@@ -79,10 +80,10 @@ export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz' }: { poi
   const yP = (v: number) => B - ((v - lo) / (hi - lo || 1)) * (B - T);
   const yS = (v: number) => B - (v / sMax) * (B - T);
   const hasProjection = projected.length > 0;
-  const line = pricePath(chain, (p) => xTime(chartTime(p)), yP, hasProjection);
+  const line = smooth ? monotonePath(chain.map((p) => [xTime(chartTime(p)), yP(p.price.mon)])) : pricePath(chain, (p) => xTime(chartTime(p)), yP, hasProjection);
   const projectionLine = pricePath(projected, (p) => xTime(chartTime(p)), yP, false);
   const supplyPoints = chain.length ? chain : projected;
-  const area = `${supplyPoints.map((p, i) => `${i ? 'L' : 'M'}${xTime(chartTime(p)).toFixed(1)} ${yS(p.supplyWh / 1000).toFixed(1)}`).join(' ')} L${xTime(chartTime(supplyPoints[supplyPoints.length - 1]))} ${B} L${xTime(chartTime(supplyPoints[0]))} ${B} Z`;
+  const area = `${smooth ? monotonePath(supplyPoints.map((p) => [xTime(chartTime(p)), yS(p.supplyWh / 1000)])) : supplyPoints.map((p, i) => `${i ? 'L' : 'M'}${xTime(chartTime(p)).toFixed(1)} ${yS(p.supplyWh / 1000).toFixed(1)}`).join(' ')} L${xTime(chartTime(supplyPoints[supplyPoints.length - 1]))} ${B} L${xTime(chartTime(supplyPoints[0]))} ${B} Z`;
   const yTicks = [0, 1, 2, 3].map((k) => lo + ((hi - lo) * k) / 3);
   const priceAxis = priceAxisFormatter(yTicks);
   const xTicks = timeTicks(start, finish);
@@ -98,10 +99,11 @@ export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz' }: { poi
   }
   const h = Math.min(hover ?? last, last);
   const hp = points[h];
+  const readout = readoutPoint ?? hp;
 
   return (
     <div>
-      <p className="small chart-readout" aria-hidden="true">{formatTime(hp.demoTime ?? hp.at)} · {hasProjection ? `${hp.projected ? 'Öngörülen fiyat' : 'Zincir fiyatı'} ` : ''}<b>{priceNum(hp.price.mon)} MON/kWh</b> · arz {kwhNum(hp.supplyWh)} kWh</p>
+      <p className="small chart-readout" aria-hidden="true">{formatTime(readout.demoTime ?? readout.at)} · {hasProjection ? `${hp.projected ? 'Öngörülen fiyat' : 'Zincir fiyatı'} ` : ''}<b>{priceNum(readout.price.mon)} MON/kWh</b> · arz {kwhNum(readout.supplyWh)} kWh</p>
       <div className="chart-wrap">
         <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={move} onPointerLeave={() => setHover(null)} style={{ touchAction: 'pan-y' }}>
           <title id={`${uid}-t`}>{alt}</title>
