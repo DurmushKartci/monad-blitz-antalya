@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "20261205-153616-d1b8",
+  "purpose": "GPD17 API testleri (kapı)",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:36:16+03:00",
+  "durationSec": 25.69,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 52,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 52
+  },
+  "failures": [
+    "Console"
+  ],
+  "tail": "    console.log\n      [account.db fixture: 5760 readings/30 days] certificates: 22.3ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 2)\n\n    console.log\n      [account.db fixture: 5760 readings/30 days] dailySummaries: 92.2ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 3)\n\n    console.log\n      [account.db fixture: 5760 readings/30 days] trades: 128.2ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 1)\n\n    console.log\n      [account.db fixture: 5760 readings/30 days] readings: 487.4ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 0)\n\nPASS test/unit/onboarding.spec.ts\nPASS test/unit/account-latency.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 12 passed, 12 total\nTests:       52 passed, 52 total\nSnapshots:   0 total\nTime:        22.771 s, estimated 27 s\nRan all test suites.\n",
+  "role": "yönetici",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "cb94304",
+  "dirty": false,
+  "gate": true,
+  "productTree": "e573f42756185aa58936"
+}
