@@ -22,3 +22,4 @@ Yönetici görev başına inceleme, kabul, SHA ve arşiv etiketini bir kayıtta 
 | [GPZ5](GPZ5.md) | integration | GPZ5 |
 | [GPD5](GPD5.md) | integration | GPD5 |
 | [GPD6](GPD6.md) | integration | GPD6 |
+| [GPD7](GPD7.md) | integration | GPD7 |
