@@ -6,6 +6,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  output: 'standalone',
   // packages/shared uygulamanın dışında; göreli kaynak olarak derlenir.
   experimental: { externalDir: true },
   outputFileTracingRoot: path.join(dir, '../..'),

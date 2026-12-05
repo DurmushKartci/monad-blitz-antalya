@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143733-00ee",
+  "purpose": "Yayın dosyaları geçerli",
+  "command": "bash deploy/check.sh",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:37:33+03:00",
+  "durationSec": 1.25,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: Compose şeması ve değişken çözümlemesi (sentetik parola); imaj/runtime/deploy doğrulanmadı.\n",
+  "role": "worker",
+  "lane": "lane-gpd11",
+  "task": "GPD11",
+  "contributor": "durmus",
+  "branch": "lane/gpd11",
+  "commit": "ae94e2f",
+  "dirty": true
+}
