@@ -66,8 +66,8 @@
   <p>Kurgu şablonu: her bölüm için süre, anlatılacak mesaj, ekranda görünecekler ve seslendirme metni. Bugün hazır olan parçalara dayanıyor; <b>"doldurulacak"</b> işaretli yerler ürün çalışınca gerçek ekran kaydıyla değişir. Film çalışmayan bir özelliği çalışıyor gibi göstermez (S-03).</p>
   <div class="ozet">
     <span class="hap">Toplam <b>90 sn</b></span>
-    <span class="hap">8 bölüm</span>
-    <span class="hap">Seslendirme ≈ <b>177 kelime</b> (≈ 2,2 kelime/sn)</span>
+    <span class="hap">9 sahne (7 → 7a + 7b)</span>
+    <span class="hap">Seslendirme ≈ <b>178 kelime</b> (≈ 2,0 kelime/sn)</span>
     <span class="hap">Ses: Magnific (seslendirme, müzik, efekt)</span>
     <span class="hap">Görsel: Claude SVG + Codex raster + gerçek ekranlar</span>
   </div>
@@ -77,13 +77,14 @@
   <div class="serit" aria-label="Zaman çizelgesi">
     <nav class="zaman">
       <a href="#s1" style="flex:8;background:var(--gok2)"><b>0–8</b><span>Kanca</span></a>
-      <a href="#s2" style="flex:12;background:#FBE7E6"><b>8–20</b><span>Sorun</span></a>
-      <a href="#s3" style="flex:8;background:var(--gunes)"><b>20–28</b><span>Güneş Payı</span></a>
-      <a href="#s4" style="flex:14;background:#FFE7A8"><b>28–42</b><span>Nasıl çalışır</span></a>
-      <a href="#s5" style="flex:16;background:#D6E4FF"><b>42–58</b><span>Canlı pazar demo</span></a>
-      <a href="#s6" style="flex:10;background:#D6E4FF"><b>58–68</b><span>Otomatik kural</span></a>
-      <a href="#s7" style="flex:12;background:#CFEFDF"><b>68–80</b><span>Sertifika + Monad</span></a>
-      <a href="#s8" style="flex:10;background:var(--gece);color:#fff"><b>80–90</b><span>Kapanış</span></a>
+      <a href="#s2" style="flex:10;background:#FBE7E6"><b>8–18</b><span>Sorun</span></a>
+      <a href="#s3" style="flex:7;background:var(--gunes)"><b>18–25</b><span>Güneş Payı</span></a>
+      <a href="#s4" style="flex:16;background:#FFE7A8"><b>25–41</b><span>Nasıl çalışır</span></a>
+      <a href="#s5" style="flex:15;background:#D6E4FF"><b>41–56</b><span>Canlı pazar demo</span></a>
+      <a href="#s6" style="flex:8;background:#D6E4FF"><b>56–64</b><span>Otomatik kural</span></a>
+      <a href="#s7a" style="flex:6;background:#CFEFDF"><b>64–70</b><span>Sertifika</span></a>
+      <a href="#s7b" style="flex:13;background:#CFEFDF"><b>70–83</b><span>Neden Monad</span></a>
+      <a href="#s8" style="flex:7;background:var(--gece);color:#fff"><b>83–90</b><span>Kapanış</span></a>
     </nav>
     <div class="lejant"><span><i style="background:#E3F4EC"></i>Hazır</span><span><i style="background:#FFF3D6"></i>Kısmen hazır</span><span><i style="background:#FBE7E6"></i>Doldurulacak (ürün çalışınca)</span></div>
   </div>
@@ -93,7 +94,7 @@
     <div><div class="kod">BÖLÜM 1</div><div class="sure">0:00–0:08</div><h2>Kanca</h2><span class="durum hazir">Hazır</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>uyanik</b> · hikâye: Ayşe, Elif, Mehmet ve Can mini kartları sitenin üstünde belirir; maskot sağ üstten çatılara ışık topu bırakır. Ekran karesi: gerçek landing hero (örnek veri). <a href="maskot-sahneleri.html#s1">Sahne 1 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>uyanik</b> · hikâye: Ayşe, Elif, Mehmet ve Can mini kartları sitenin üstünde belirir; maskot sağ üstten çatılara ışık topu bırakır. Ekran karesi: yeni landing ilk ekranı (örnek veri). <a href="maskot-sahneleri.html#s1">Sahne önizlemesi</a></p>
       <div class="gorsel"><img src="../../design/mockups/sayfalar/sahne/hero-binalar.png" alt="Konut sitesi çatısında güneş panelleri"><img src="../../design/assets/maskot/gunes.svg" alt="" style="position:absolute;width:64px;right:22%;top:10%"><span class="etiket">Hibrit hero sahnesi</span></div>
       <ul><li>Gökyüzünden yavaş iniş; Antalya'daki siteye zoom (hibrit sahne).</li><li>Güneş maskotu belirir, ışık topları çatılara düşer.</li><li>Alt yazı: <b>"Bu çatının güneşi kimin?"</b></li></ul>
       <div class="kaynak">Kaynak: <a href="../../design/mockups/sayfalar/landing.html">landing hero</a> · design/assets/maskot/gunes.svg</div>
@@ -107,117 +108,134 @@
 
   <!-- 2 -->
   <section class="sahne" id="s2">
-    <div><div class="kod">BÖLÜM 2</div><div class="sure">0:08–0:20</div><h2>Sorun</h2><span class="durum hazir">Hazır</span></div>
+    <div><div class="kod">BÖLÜM 2</div><div class="sure">0:08–0:18</div><h2>Sorun</h2><span class="durum hazir">Hazır</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>endiseli</b> · hikâye: Sol altta küçük tanık; “kim ne kadar üretti?” için Ayşe ve Elif kartları, ardından “aynı kWh, iki sertifika”. Arka plan: bulanık gerçek /pazarlar. <a href="maskot-sahneleri.html#s2">Sahne 2 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>endiseli</b> · hikâye: Sol altta küçük tanık; “kim ne kadar üretti?” için Ayşe ve Elif kartları, ardından “aynı kWh, iki sertifika”. Arka plan: bulanık gerçek /pazarlar + vektörel şehir silueti. <a href="maskot-sahneleri.html#s2">Sahne önizlemesi</a></p>
       <div class="gorsel koyu"><div class="kinetik">Aynı kWh<br><span style="color:var(--gunes)">iki kez</span> satılır.</div><span class="etiket">Kinetik tipografi</span></div>
       <ul><li>Lacivert zemin, büyük sıkı başlıklar (Bricolage).</li><li>Üç vuruş: "Kim ne kadar üretti? Belirsiz." → "Fazlası komşuya satılamıyor." → "Yeşil sertifika iki kez sayılıyor."</li><li>Son karede kırmızı çarpı ve "çift sayım" etiketi.</li></ul>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Ortak çatıda kim ne kadar üretti, belli değil. Fazla enerji komşuya satılamıyor. Ve yeşil enerji belgeleri çoğu zaman iki kez sayılıyor: aynı üretim, iki farklı iddia.<small>27 kelime · ≈ 12 sn</small></div>
+      <div class="metin">Ortak çatıda kim ne kadar üretti, belli değil. Fazla enerji komşuya satılamıyor. Yeşil belgeler çoğu zaman iki kez sayılıyor.<small>19 kelime · ≈ 10 sn (kısaltıldı: ikinci cümle birleştirildi)</small></div>
       <div class="ses"><b>Müzik:</b> ritim düşer, gerilim. <b>Efekt:</b> her vuruşta kısa "tık".</div>
     </div>
   </section>
 
   <!-- 3 -->
   <section class="sahne" id="s3">
-    <div><div class="kod">BÖLÜM 3</div><div class="sure">0:20–0:28</div><h2>Güneş Payı</h2><span class="durum hazir">Hazır</span></div>
+    <div><div class="kod">BÖLÜM 3</div><div class="sure">0:18–0:25</div><h2>Güneş Payı</h2><span class="durum hazir">Hazır</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>nese</b> · hikâye: Ortada büyür, logoya dönüşür (gm-logoya); altında dört komşu avatarı: “aynı çatı, aynı defter”. <a href="maskot-sahneleri.html#s3">Sahne 3 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>nese</b> · hikâye: Ortada büyür, logoya dönüşür (gm-logoya); vektörel bulutlar; altında dört komşu avatarı. <a href="maskot-sahneleri.html#s3">Sahne önizlemesi</a></p>
       <div class="gorsel" style="background:#fff;border:1px solid #E3E8F2"><img src="../../design/assets/logo/gunes-payi-logo.svg" alt="Güneş Payı logosu" style="width:70%"><span class="etiket">Logo açılışı</span></div>
       <ul><li>Ekran gökyüzüne açılır; güneş maskotu logoya dönüşür.</li><li>Slogan: <b>"Çatının güneşi, herkesin payı."</b></li><li>Altında küçük: "Monad üzerinde çalışır".</li></ul>
       <div class="kaynak">Kaynak: design/assets/logo/gunes-payi-logo.svg</div>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Güneş Payı ile çatının ürettiği her kilovatsaat, Monad üzerinde sayılır ve herkese payı kadar düşer.<small>17 kelime · ≈ 8 sn</small></div>
+      <div class="metin">Güneş Payı ile çatının ürettiği her kilovatsaat, Monad üzerinde sayılır ve herkese payı kadar düşer.<small>17 kelime · ≈ 7 sn</small></div>
       <div class="ses"><b>Müzik:</b> ana tema açılır. <b>Efekt:</b> parlama "ding".</div>
     </div>
   </section>
 
   <!-- 4 -->
   <section class="sahne" id="s4">
-    <div><div class="kod">BÖLÜM 4</div><div class="sure">0:28–0:42</div><h2>Nasıl çalışır</h2><span class="durum kismen">Kısmen hazır</span></div>
+    <div><div class="kod">BÖLÜM 4</div><div class="sure">0:25–0:41</div><h2>Nasıl çalışır</h2><span class="durum kismen">Kısmen hazır</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>anlatici</b> · hikâye: Akış örnekle anlatılır: Ayşe’nin çatısı → zincir → havuz → fiyat → Elif alır; maskot adımların altında ışınıyla işaret eder. Arka plan: gerçek “Nasıl çalışır”. <a href="maskot-sahneleri.html#s4">Sahne 4 önizlemesi</a></p>
-      <div class="gorsel" style="background:#fff;border:1px solid #E3E8F2"><div class="kinetik" style="font-size:20px;color:var(--gece)">Üret → Zincire yaz → Havuza düş<br>→ Fiyat oluşur → Otomatik al</div><span class="etiket">Akış animasyonu (SVG)</span></div>
-      <ul><li>Landing'deki "Nasıl çalışır" adımları sırayla yanar.</li><li>Işık topları panelden havuza akar; fiyat eğrisi canlanır: arz artınca fiyat düşer.</li><li>Ekran üstü etiket: "her 15 dakika · her panel · bir işlem".</li></ul>
+      <p class="mnot">Maskot: <b>anlatici</b> · hikâye: Yeni senaryo, 2D vektörel explainer: güneş (maskot) → foton → Ayşe’nin binasındaki panel → zincir yolu → sağdaki telefonda gerçek uygulama (üretim çubuğu, “Zincire yazıldı”) → havuz → Elif. <a href="maskot-sahneleri.html#s4">Sahne önizlemesi</a></p>
+      <div class="gorsel" style="background:linear-gradient(180deg,var(--gok),var(--gok2))"><div class="kinetik" style="font-size:19px;color:var(--gece)">Güneş → foton → Ayşe’nin çatısındaki panel<br>→ zincir yolu → telefonda üretim ve “Zincire yazıldı”<br>→ havuz → Elif</div><span class="etiket">2D vektörel explainer</span></div>
+      <ul><li>(a) Güneşten sarı ışık topu (foton) kopar, yay çizerek Ayşe’nin çatısındaki panele iner; panel parlar, “+0,31 kWh”.</li><li>(b) Panelden telefona kesikli zincir yolu çizilir (blok halkaları); ışık topu bu yoldan akar.</li><li>(c) Sağdaki telefon çerçevesinde gerçek uygulama (Ayşe): üretim grafiğine yeni çubuk, “Zincire yazıldı · Gezginde gör”.</li><li>(d) Işık topu havuza, oradan Elif’e (Bölüm 5’e köprü). Alt yazılar: “Güneşten panele” → “Panelden zincire” → “Uygulamada görünür”.</li></ul>
       <div class="kaynak">Kaynak: <a href="../../design/mockups/sayfalar/landing.html">landing "Nasıl çalışır"</a>, <a href="../../design/mockups/bilesenler.html">galeri: fiyat/arz grafiği</a> · <b>Yapılacak:</b> kod tabanlı hareketli sahne</div>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Paneller her on beş dakikada ürettiklerini zincire yazar. Satılık enerji ortak havuza düşer. Fiyatı kimse belirlemez: güneş çokken ucuzlar, akşam pahalanır.<small>24 kelime · ≈ 12–14 sn</small></div>
-      <div class="ses"><b>Müzik:</b> tempolu. <b>Efekt:</b> akış sırasında yumuşak "whoosh".</div>
+      <div class="metin">Ayşe’nin çatısında güneşten gelen ışık panele düşer. Panel ürettiğini zincire yazar ve uygulamada anında görünür. Fazlası havuza girer, Elif oradan alabilir; fiyatı kimse belirlemez: güneş çokken ucuzlar, akşam pahalanır.<small>31 kelime · ≈ 14 sn (yeni senaryo; görsel 16 sn)</small></div>
+      <div class="ses"><b>Müzik:</b> tempolu. <b>Efekt:</b> foton kopuşu “bling”, zincir yolunda yumuşak “whoosh”, kayıtta “tık”.</div>
     </div>
   </section>
 
   <!-- 5 -->
   <section class="sahne" id="s5">
-    <div><div class="kod">BÖLÜM 5</div><div class="sure">0:42–0:58</div><h2>Canlı pazar demo</h2><span class="durum bekliyor">Doldurulacak</span></div>
+    <div><div class="kod">BÖLÜM 5</div><div class="sure">0:41–0:56</div><h2>Canlı pazar demo</h2><span class="durum bekliyor">Doldurulacak</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>heyecan</b> · hikâye: Bölünmüş ekran: solda Ayşe (yer tutucu /hesabim: üretim, havuza giden, “satışa koydu”), ortada havuz, sağda Elif’in gerçek /pazar/gunesli telefonu (Hemen al → onay → “Zincire yazıldı”, 5 kWh); ışık topu çatıdan havuza, havuzdan Elif’e akar. <a href="maskot-sahneleri.html#s5">Sahne 5 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>anlatici → heyecan</b> · hikâye: Bölünmüş ekran: solda Ayşe’nin gerçek /hesabim ekranı (Elden sat), ortada havuz, sağda Elif’in gerçek /pazar/gunesli telefonu (Hemen al → onay → “Zincire yazıldı”, 5 kWh); ışık topu çatıdan havuza, havuzdan Elif’e akar. <a href="maskot-sahneleri.html#s5">Sahne önizlemesi</a></p>
       <div class="gorsel bos">GERÇEK EKRAN KAYDI<br>/pazar/gunesli · telefonda<br><small>şimdilik mockup: pazar.html</small></div>
       <ul><li>Telefonda pazar sayfası: anlık fiyat, 24 saatlik fiyat ve arz grafiği.</li><li>"Hemen al": 5 kWh → onay → bildirim "İşlem gönderildi" → <b>"Zincire yazıldı · Gezginde gör"</b>.</li><li>Gezgin (Monad testnet) sekmesinde işlemin kendisi, 1–2 sn.</li></ul>
       <div class="kaynak">Geçici: <a href="../../design/mockups/sayfalar/pazar.html">pazar mockup'ı</a> · Gerçek: apps/web /pazar/[id] (GPZ5) + gerçek backend</div>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Ayşe öğlen güneşinde fazlasını satıyor, Elif tek dokunuşla alıyor. İşlem saniyeler içinde Monad'a yazılıyor; herkes gezginde görebilir.<small>21 kelime · ≈ 10 sn (kalan süre ekran sesi/müzik)</small></div>
+      <div class="metin">Ayşe öğlen güneşinde fazlasını satıyor, Elif tek dokunuşla alıyor. İşlem saniyeler içinde Monad’a yazılıyor; herkes gezginde görebilir.<small>21 kelime · ≈ 9 sn (kalan süre ekran sesi/müzik)</small></div>
       <div class="ses"><b>Müzik:</b> sürüyor, alçak. <b>Efekt:</b> dokunma "tap", onayda "ding".</div>
     </div>
   </section>
 
   <!-- 6 -->
   <section class="sahne" id="s6">
-    <div><div class="kod">BÖLÜM 6</div><div class="sure">0:58–1:08</div><h2>Otomatik kural</h2><span class="durum bekliyor">Doldurulacak</span></div>
+    <div><div class="kod">BÖLÜM 6</div><div class="sure">0:56–1:04</div><h2>Otomatik kural</h2><span class="durum bekliyor">Doldurulacak</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>kararli</b> · hikâye: Mehmet’in kuralı: “Mehmet kuralını kurdu, fiyat düşünce sistem onun yerine aldı.” Form ve grafik yer tutucu (gerçek /baglanti/[id] hazır olunca değişir). <a href="maskot-sahneleri.html#s6">Sahne 6 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>kararli</b> · hikâye: Mehmet’in gerçek /baglanti/ev-mehmet ekranı (alım kuralı); “Mehmet kuralını kurdu, fiyat düşünce sistem onun yerine aldı.” <a href="maskot-sahneleri.html#s6">Sahne önizlemesi</a></p>
       <div class="gorsel bos">GERÇEK EKRAN KAYDI<br>/baglanti/[id] · alım kuralı<br><small>şimdilik mockup: galeri "Alım kuralı" kartı</small></div>
       <ul><li>Alım kuralı: "Tüketimimi karşıla", tavan fiyat, günlük bütçe → Kaydet.</li><li>Vurgu metni ekranda: <b>"Bu kuralı sunucu bile aşamaz."</b></li><li>Canlı akışta "otomatik alım" satırı belirir.</li></ul>
       <div class="kaynak">Geçici: <a href="../../design/mockups/bilesenler.html">galeri: form kartları</a> · Gerçek: apps/web /baglanti/[id] (GPZ6)</div>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Kimse ekran başında beklemez. Kuralını bir kez kurarsın; fiyat uygunken sistem senin yerine alır. Bu kural kontrattadır, sunucu bile aşamaz.<small>23 kelime · ≈ 10 sn</small></div>
+      <div class="metin">Kuralını bir kez kurarsın; fiyat uygunken sistem senin yerine alır. Bu kural kontrattadır, sunucu bile aşamaz.<small>16 kelime · ≈ 8 sn (kısaltıldı)</small></div>
       <div class="ses"><b>Efekt:</b> kilit "klik" (kural kaydında).</div>
     </div>
   </section>
 
   <!-- 7 -->
-  <section class="sahne" id="s7">
-    <div><div class="kod">BÖLÜM 7</div><div class="sure">1:08–1:20</div><h2>Sertifika + neden Monad</h2><span class="durum kismen">Kısmen hazır</span></div>
+  <section class="sahne" id="s7a">
+    <div><div class="kod">BÖLÜM 7a</div><div class="sure">1:04–1:10</div><h2>Sertifika</h2><span class="durum kismen">Kısmen hazır</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>gurur</b> · hikâye: Elif’in tüketimi yakılır, sertifika olur; sonra “her panel × her 15 dk” Monad sayacı. Sertifika kartı yer tutucu. <a href="maskot-sahneleri.html#s7">Sahne 7 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>gurur</b> · hikâye: Mehmet’in tüketimi (0,50 kWh) yakılır; gerçek sertifika ekranı (GP-2026-0001) gelir. <a href="maskot-sahneleri.html#s7a">Sahne önizlemesi</a></p>
       <div class="gorsel" style="background:#fff;border:1px solid #E3E8F2"><img src="../../design/assets/maskot/gunes-yaprak.svg" alt="Yaprak takmış güneş" style="height:70%"><span class="etiket">Sertifika durumu (maskot)</span></div>
-      <ul><li>Tüketilen enerji yakılır → yeşil sertifika kartı; güneş yaprak takar.</li><li>Sertifika sayfası: "Bu enerji bir kez kullanıldı ve tekrar sayılamaz."</li><li>Sayaç animasyonu: "her panel × her 15 dk = binlerce işlem · düşük ücret · anında onay" → <b>Monad</b>.</li></ul>
+      <ul><li>Tüketilen enerji (Mehmet, 0,50 kWh) yakılır → gerçek sertifika ekranı; güneş yaprak takar.</li><li>Sertifika sayfası: "Bu enerji bir kez kullanıldı ve tekrar sayılamaz."</li></ul>
       <div class="kaynak">Kaynak: design/assets/maskot/gunes-yaprak.svg · Gerçek: /sertifika/[no] (GPZ6)</div>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Kullandığın enerji yakılır ve yeşil sertifikaya dönüşür; bir daha sayılamaz. Her panelin her çeyrek saatte işlem yazabilmesi için hızlı ve ucuz bir zincir gerekiyor: Monad.<small>28 kelime · ≈ 12 sn</small></div>
+      <div class="metin">Kullandığın enerji yakılır ve yeşil sertifikaya dönüşür; bir daha sayılamaz.<small>10 kelime · ≈ 5 sn</small></div>
       <div class="ses"><b>Efekt:</b> yanma/yaprak "swish". <b>Müzik:</b> doruk.</div>
+    </div>
+  </section>
+
+  <!-- 7b -->
+  <section class="sahne" id="s7b">
+    <div><div class="kod">BÖLÜM 7b</div><div class="sure">1:10–1:23</div><h2>Neden Monad</h2><span class="durum kismen">Kısmen hazır</span></div>
+    <div>
+      <h3>Görsel</h3>
+      <p class="mnot">Maskot: <b>anlatici</b> · hikâye: Vektörel Monad infografiği: 100 panel × her 30 sn = 200 kayıt/dk; EVM uyumlu; paralel yürütme; ~1 sn kesinlik; düşük ücret. <a href="maskot-sahneleri.html#s7b">Sahne önizlemesi</a></p>
+      <div class="gorsel" style="background:var(--gok3)"><div class="kinetik" style="font-size:19px;color:var(--gece)">100 panel × her 30 sn = 200 kayıt/dk<br>EVM uyumlu · paralel yürütme · ~1 sn kesinlik · düşük ücret</div><span class="etiket">Vektörel infografik</span></div>
+      <ul><li>Sayaç: panel sayısı × kayıt sıklığı (demo ayarı: zincire her 30 sn’de panel başına toplu kayıt, S-16) = dakikada kayıt; alımlar ayrıca anında.</li><li>EVM rozeti: Solidity kontratı olduğu gibi çalışır. Paralel yürütme şeritleri: hedef ~10.000 işlem/sn. Hızlı bloklar: blok &lt; 1 sn, kesinlik ~1 sn. Ücret: nitel karşılaştırma (“düşük”, kesin rakam yok).</li><li>“Monad” yalnız metin olarak yazılır; marka logosu kullanılmaz. Rakamlar genel kamuya açık bilgiler ve hedeflerdir, yayın öncesi kaynağıyla doğrulanır.</li></ul>
+      
+    </div>
+    <div>
+      <h3>Seslendirme</h3>
+      <div class="metin">Neden Monad? Her panel sürekli kayıt üretiyor, her alım anında gerçekleşiyor. Monad EVM uyumlu; paralel yürütmeyle saniyede on bin işlem hedefliyor ve bir saniye civarında kesinleşiyor. Ücret düşük kaldığı için bu model ancak burada ayakta kalır.<small>35 kelime · ≈ 13 sn (hız sınırda; gerekirse “Neden Monad?” atılır)</small></div>
+      <div class="ses"><b>Müzik:</b> doruk. <b>Efekt:</b> kart belirirken hafif “tık”.</div>
     </div>
   </section>
 
   <!-- 8 -->
   <section class="sahne" id="s8">
-    <div><div class="kod">BÖLÜM 8</div><div class="sure">1:20–1:30</div><h2>Kapanış</h2><span class="durum kismen">Kısmen hazır</span></div>
+    <div><div class="kod">BÖLÜM 8</div><div class="sure">1:23–1:30</div><h2>Kapanış</h2><span class="durum kismen">Kısmen hazır</span></div>
     <div>
       <h3>Görsel</h3>
-      <p class="mnot">Maskot: <b>veda</b> · hikâye: Logonun solunda el sallar; slogan, sınır notu, QR yer tutucu; dört komşu avatar satırı. <a href="maskot-sahneleri.html#s8">Sahne 8 önizlemesi</a></p>
+      <p class="mnot">Maskot: <b>veda</b> · hikâye: Logonun solunda el sallar; slogan, sınır notu, QR yer tutucu; dört komşu avatar satırı. <a href="maskot-sahneleri.html#s8">Sahne önizlemesi</a></p>
       <div class="gorsel"><img src="../../design/assets/logo/gunes-payi-logo.svg" alt="Güneş Payı" style="width:60%"><span class="etiket">Logo + sınır notu + QR</span></div>
       <ul><li>Gökyüzü sahnesi, logo ortada, slogan.</li><li>Küçük dürüst not: "İlk sürüm: pay ve yeşil sertifika muhasebesi · Monad testnet".</li><li>QR / adres (yayın adresi gelince) — <b>doldurulacak</b>.</li></ul>
     </div>
     <div>
       <h3>Seslendirme</h3>
-      <div class="metin">Güneş Payı: çift sayım yok, aracı yok. Bugün yeşil sertifika ve pay muhasebesiyle başlıyoruz. Çatının güneşi, herkesin payı.<small>19 kelime · ≈ 9 sn</small></div>
+      <div class="metin">Güneş Payı: çift sayım yok, aracı yok. Çatının güneşi, herkesin payı.<small>11 kelime · ≈ 5 sn (“bugün yeşil sertifika ve pay muhasebesiyle başlıyoruz” ekran notuna taşındı)</small></div>
       <div class="ses"><b>Müzik:</b> tema kapanışı, son akor. <b>Efekt:</b> yok.</div>
     </div>
   </section>
@@ -229,8 +247,8 @@
       <tbody>
         <tr><td>Seslendirme metni (toplam ≈ 177 kelime)</td><td>Taslak hazır; okunup süre ölçülecek</td><td>Şimdi → Magnific seslendirme</td></tr>
         <tr><td>Bölüm 1–3 görselleri (hero, kinetik metin, logo)</td><td>Hazır parçalar mevcut; kurguya alınacak</td><td>Şimdi</td></tr>
-        <tr><td>Bölüm 4 akış animasyonu</td><td>Kod tabanlı SVG sahne yazılacak</td><td>Film lane'inde</td></tr>
-        <tr><td>Bölüm 5–6 gerçek ekran kayıtları (pazar, alım kuralı, gezgin)</td><td>Pazar kareleri mock veriyle alındı (kareler/); /baglanti, /hesabim, /sertifika gerçek ekranı GPZ6 ve backend bekliyor</td><td>15:00 sonrası</td></tr>
+        <tr><td>Bölüm 4 foton → panel → zincir explainer</td><td>Hazır (maskot-sahneleri.html, vektörel)</td><td>Şimdi</td></tr><tr><td>Bölüm 7b Monad infografiği</td><td>Hazır (vektörel); rakamlar yayın öncesi kaynağıyla doğrulanacak</td><td>Şimdi</td></tr>
+        <tr><td>Bölüm 5–6 gerçek ekran kayıtları (pazar, alım kuralı, gezgin)</td><td>Kareler yeni tasarımla ve mock veriyle alındı (kareler/); gerçek backend ekranlarıyla değişecek</td><td>15:00 sonrası</td></tr>
         <tr><td>Bölüm 7 sertifika ekranı + Monad sayaç animasyonu</td><td>Maskot hazır; ekran GPZ6</td><td>15:00 sonrası</td></tr>
         <tr><td>Bölüm 8 QR / yayın adresi</td><td>Yayın adresi Durmuş'tan</td><td>15:30</td></tr>
         <tr><td>Müzik ve efektler</td><td>Magnific ses (yalnız paket kotası)</td><td>Seslendirmeyle birlikte</td></tr>
