@@ -29,3 +29,4 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-15-tunelden-vazgecildi](S-15-tunelden-vazgecildi.md) | decision | — |
 | [S-16-hibrit-demo-saati](S-16-hibrit-demo-saati.md) | decision | — |
 | [S-17-web-api-entegrasyonu-sirasi](S-17-web-api-entegrasyonu-sirasi.md) | decision | — |
+| [S-18-fiyat-dinamigi-hizli-yol](S-18-fiyat-dinamigi-hizli-yol.md) | decision | — |

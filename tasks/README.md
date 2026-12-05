@@ -10,6 +10,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](GPD4.md) | normal | BACKLOG | 85 | durmus |
 | GPD5 | [Hibrit demo saati: hızlı akış, toplu zincir kaydı, demo modu, harcama sınırı](GPD5.md) | normal | BACKLOG | 95 | durmus |
 | GPD6 | [Next.js'i gerçek backend'e bağlama: API istemcisi, giriş/oturum, SSE (S-17)](GPD6.md) | normal | BACKLOG | 95 | durmus |
+| GPD7 | [Fiyat dinamiği: otomatik alım, demo pazarları, tüketim dengesi (S-18)](GPD7.md) | normal | BACKLOG | 95 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](GPZ3.md) | normal | COMPLETED | 84 | zeynep |
