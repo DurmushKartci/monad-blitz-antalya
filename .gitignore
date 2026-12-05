@@ -18,3 +18,10 @@ meetings/gelen/*
 
 # Tünel sertifikası sunucu IP adresini içerir; herkese açık repoya girmez (S-10)
 scripts/tunel/roku-vds.crt
+
+# GPD3 Foundry: generated output and local transaction/signer caches
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+# Pinned upstream dependency, installed with the command in contracts/README.md
+contracts/lib/openzeppelin-contracts/
