@@ -15,3 +15,4 @@ Yönetici iş başlamadan kapsam, kabul ve güvenlik sınırlarını burada yaza
 | [GPZ1](GPZ1.md) | brief | GPZ1 |
 | [GPZ2](GPZ2.md) | brief | GPZ2 |
 | [GPD2](GPD2.md) | brief | GPD2 |
+| [GPZ3](GPZ3.md) | brief | GPZ3 |

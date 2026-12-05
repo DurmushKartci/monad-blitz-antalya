@@ -8,5 +8,6 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPD2 | [Veri sözleşmesi: paylaşılan tipler ve örnek JSON (packages/shared)](tasks/GPD2.md) | normal | BACKLOG | 95 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](tasks/GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](tasks/GPZ2.md) | normal | IN_PROGRESS | 85 | zeynep |
+| GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](tasks/GPZ3.md) | normal | BACKLOG | 84 | zeynep |
 
 [Proje](README.md) · [Görevler](tasks/README.md) · [Contributor'lar](contributions/README.md)
