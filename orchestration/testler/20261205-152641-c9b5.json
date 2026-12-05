@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-152641-c9b5",
+  "purpose": "Kayıt e2e yeni sözleşme",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:26:41+03:00",
+  "durationSec": 29.75,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 50,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 50
+  },
+  "failures": [
+    "Console"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (18.214 s)\n  ● Console\n\n    console.warn\n      Onboarding failed for user 5b648ebe-f725-487d-861b-df57f5e55b98\n\n      30 |             void this.provision(user, market).catch(() => {\n      31 |                 this.states.set(user.id, 'failed');\n    > 32 |                 console.warn(`Onboarding failed for user ${user.id}`);\n         |                         ^\n      33 |             });\n      34 |         } catch (error) {\n      35 |             this.states.set(user.id, 'failed');\n\n      at src/modules/onboarding/application/register-demo-user.usecase.ts:32:25\n\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 11 passed, 11 total\nTests:       50 passed, 50 total\nSnapshots:   0 total\nTime:        23.616 s, estimated 66 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "97433f2",
+  "dirty": true
+}

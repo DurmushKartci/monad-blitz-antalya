@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "20261205-152524-4fc5",
+  "purpose": "Kayıt e2e yeni sözleşme",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:25:24+03:00",
+  "durationSec": 69.71,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 48,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "total": 50
+  },
+  "failures": [
+    "test/e2e/auth.spec.ts (35.545 s)",
+    "PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets",
+    "test/e2e/onboarding-history.spec.ts (11.912 s)",
+    "GPD10 history persistence (local test DB) › inserts a full month atomically under 2 seconds and keeps reruns idempotent"
+  ],
+  "tail": "  ● PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets\n\n    Response timeout of 2000ms exceeded\n\n      at Test.Object.<anonymous>.RequestBase._timeoutError (node_modules/superagent/src/request-base.js:793:17)\n      at Timeout._timeoutError (node_modules/superagent/src/request-base.js:816:12)\n\nFAIL test/e2e/onboarding-history.spec.ts (11.912 s)\n  ● GPD10 history persistence (local test DB) › inserts a full month atomically under 2 seconds and keeps reruns idempotent\n\n    expect(received).toBeLessThan(expected)\n\n    Expected: < 2000\n    Received:   3699\n\n      29 |         const store = new TypeOrmHistoryStore(db), h = buildHistory(user, panel, conn, market, new Date('2026-12-05'));\n      30 |         const start = Date.now(); await store.save(user.id, h);\n    > 31 |         expect(Date.now() - start).toBeLessThan(2000);\n         |                                    ^\n      32 |         await store.save(user.id, h);\n      33 |         await store.save(user.id, buildHistory(user, panel, conn, market, new Date('2026-12-07')));\n      34 |         expect(await db.getRepository(ReadingEntity).countBy({ sourceId: panel.id })).toBe(2880);\n\n      at Object.<anonymous> (test/e2e/onboarding-history.spec.ts:31:36)\n\nPASS test/unit/onboarding.spec.ts (9.598 s)\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 2 failed, 9 passed, 11 total\nTests:       2 failed, 48 passed, 50 total\nSnapshots:   0 total\nTime:        66.377 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "97433f2",
+  "dirty": true
+}
