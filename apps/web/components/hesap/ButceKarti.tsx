@@ -9,7 +9,7 @@ import { Card, CardHead } from '../Card';
 import { Input } from '../Field';
 import { Modal } from '../Modal';
 import { useToast } from '../Toast';
-import { parseDecimal, toMon } from './util';
+import { NUM_ERR, parseDecimal, toMon } from './util';
 
 /** Otomasyon bütçesi kartı: kalan MON, Yatır, Çek. Başarıda güncel bağlantıyı onChange ile verir. */
 export function ButceKarti({ connection, onChange }: { connection: Connection; onChange: (c: Connection) => void }) {
@@ -22,7 +22,8 @@ export function ButceKarti({ connection, onChange }: { connection: Connection; o
 
   async function go() {
     const n = parseDecimal(val);
-    if (n === null || n <= 0) { setErr('0\'dan büyük bir MON tutarı yaz.'); return; }
+    if (n === null) { setErr(NUM_ERR); return; }
+    if (n <= 0) { setErr('0\'dan büyük bir MON tutarı yaz.'); return; }
     if (op === 'withdraw' && n > left.mon) { setErr(`En fazla ${formatMon4(left)} çekebilirsin.`); return; }
     setErr(undefined); setBusy(true);
     const req = { connectionId: connection.id, amount: toMon(n) };

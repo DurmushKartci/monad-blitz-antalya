@@ -5,7 +5,7 @@ import { Button } from '../Button';
 import { Field, Input } from '../Field';
 import { Segment } from '../Segment';
 import { monNum, priceNum, formatMon4 } from '@/lib/format';
-import { parseDecimal, toMon } from './util';
+import { NUM_ERR, parseDecimal, toMon } from './util';
 
 /** Satış kuralı formu (Tam otomatik / Elle, yüzde, en düşük fiyat). Kaydet çağrısını üst bileşen yapar. */
 export function SatisKurali({ initial, market, submitLabel = 'Kaydet', busy, onSubmit }: {
@@ -20,7 +20,7 @@ export function SatisKurali({ initial, market, submitLabel = 'Kaydet', busy, onS
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (minVal === null) { setErr('En düşük fiyatı sayı olarak yaz (örn. 0,40).'); return; }
+    if (minVal === null) { setErr(NUM_ERR); return; }
     setErr(undefined);
     void onSubmit({ mode, sellPercent: manual ? initial.sellPercent : pct, minPrice: toMon(minVal) });
   }

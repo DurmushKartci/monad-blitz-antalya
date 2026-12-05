@@ -4,7 +4,7 @@ import type { BuyRule, Market } from '@gunes-payi/shared';
 import { Button } from '../Button';
 import { Input } from '../Field';
 import { monNum, parseKwhToWh, priceNum, kwhNum } from '@/lib/format';
-import { BUY_MODE_HELP, parseDecimal, toMon } from './util';
+import { BUY_MODE_HELP, NUM_ERR, parseDecimal, toMon } from './util';
 import s from './hesap.module.css';
 
 const MODES = [
@@ -29,8 +29,8 @@ export function AlimKurali({ initial, market, submitLabel = 'Kaydet', busy, onSu
     const m = parseDecimal(max), b = parseDecimal(budget);
     const t = mode === 'daily_target' ? parseKwhToWh(target) : initial.dailyTargetWh;
     const next = {
-      max: m === null ? 'Tavan fiyatı sayı olarak yaz (örn. 2,00).' : undefined,
-      budget: b === null ? 'Günlük bütçeyi sayı olarak yaz (örn. 10).' : undefined,
+      max: m === null ? NUM_ERR : undefined,
+      budget: b === null ? NUM_ERR : undefined,
       target: t === null ? 'Günlük hedefi 0\'dan büyük bir kWh değeri olarak yaz.' : undefined,
     };
     setErrs(next);

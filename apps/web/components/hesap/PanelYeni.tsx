@@ -10,7 +10,7 @@ import { Skeleton } from '../Skeleton';
 import { useToast } from '../Toast';
 import { PazarSec } from './PazarSec';
 import { SatisKurali } from './SatisKurali';
-import { parseDecimal, stashCreated } from './util';
+import { NUM_ERR, parseDecimal, stashCreated } from './util';
 import { useMarkets } from './useMarkets';
 import s from './hesap.module.css';
 
@@ -29,7 +29,7 @@ export function PanelYeni() {
   function next(e: FormEvent) {
     e.preventDefault();
     const k = parseDecimal(kwp);
-    const ne = { market: marketId ? undefined : 'Bir pazar seç.', name: name.trim() ? undefined : 'Panele bir ad ver (örn. Güney çatı).', kwp: k && k > 0 ? undefined : 'Kapasiteyi kWp olarak yaz (örn. 6).' };
+    const ne = { market: marketId ? undefined : 'Bir pazar seç.', name: name.trim() ? undefined : 'Panele bir ad ver (örn. Güney çatı).', kwp: k === null ? NUM_ERR : k > 0 ? undefined : 'Kapasite 0\'dan büyük olmalı.' };
     setErrs(ne);
     if (!ne.market && !ne.name && !ne.kwp) setStep(2);
   }

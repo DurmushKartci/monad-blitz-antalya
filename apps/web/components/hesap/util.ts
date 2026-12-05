@@ -2,14 +2,20 @@ import type { ConnectionKind, Connection, Market, MonAmount, Panel, Reading, Wh 
 
 /** MON/kWh ya da MON sayısından MonAmount (wei 6 ondalıkla yuvarlanır, 10^18 tabanında). */
 export function toMon(mon: number): MonAmount {
+  if (!Number.isFinite(mon) || mon < 0) return { wei: '0', mon: 0 }; // BigInt(NaN/Infinity) fırlatır; çağıranlar zaten doğrular
   const micro = Math.round(mon * 1e6);
   return { wei: (BigInt(micro) * 10n ** 12n).toString(), mon: micro / 1e6 };
 }
 
-/** "0,4" ya da "0.4" → sayı; geçersiz/negatifse null. */
+export const NUM_ERR = 'Geçerli bir sayı yaz.';
+const MAX_DECIMAL = 1e9;
+
+/** "0,4" ya da "0.4" → sayı. Yalnız rakam ve tek ondalık ayracı kabul edilir; boş, 1e3, 0x10, negatif ve 1e9 üstü null. */
 export function parseDecimal(input: string): number | null {
-  const v = Number(input.trim().replace(',', '.'));
-  return Number.isFinite(v) && v >= 0 ? v : null;
+  const t = input.trim();
+  if (!/^\d+([.,]\d+)?$/.test(t)) return null;
+  const v = Number(t.replace(',', '.'));
+  return Number.isFinite(v) && v <= MAX_DECIMAL ? v : null;
 }
 
 const TZ = 'Europe/Istanbul';
