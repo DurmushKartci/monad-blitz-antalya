@@ -5,6 +5,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | Kod | Görev | Boyut | Durum | Öncelik | Yöneten |
 |---|---|---|---|---|---|
 | GPD1 | [roku-vds mesaj tüneli ve push bildirimi (L0)](GPD1.md) | normal | BACKLOG | 90 | durmus |
+| GPD10 | [Demo hesap zenginleştirme ve fiyat dinamiği ölçekleme (S-21, S-18)](GPD10.md) | normal | BACKLOG | 95 | durmus |
 | GPD2 | [Veri sözleşmesi: paylaşılan tipler ve örnek JSON (packages/shared)](GPD2.md) | normal | BACKLOG | 95 | durmus |
 | GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](GPD3.md) | normal | BACKLOG | 90 | durmus |
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](GPD4.md) | normal | BACKLOG | 85 | durmus |
