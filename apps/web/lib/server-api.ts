@@ -31,7 +31,7 @@ async function fetchBackend<T>(url: string, method: string, body: unknown, token
     response = await fetch(url, { method, cache: 'no-store', headers: {
       Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000) });
+    }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(method === 'GET' ? 20000 : 75000) });
   } catch { throw new ApiException(503, 'NETWORK', 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.'); }
   const data = await response.json();
   if (!response.ok) throw new ApiException(response.status, data.error?.code ?? 'ERROR', data.error?.message ?? 'İşlem tamamlanamadı.');
