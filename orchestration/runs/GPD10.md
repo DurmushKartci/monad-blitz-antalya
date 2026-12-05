@@ -16,4 +16,5 @@ Bu tur 0.4706948 MON; kalan 0.0293052 MON yeni dört pencereye yetmez, tekrar ha
 Kanıt çıktısındaki ilk cwd yolu hatasından sonra ledger/receiptler salt okunur geri toplandı; durum PASS'e çevrilmedi. Araçta yol düzeltildi, önce kanıt/baseline yazımı ve tekrar koşma koruması eklendi.
 Temizlik: demo durdu; açılan API/scheduler/context süreçleri kapandı; 4104 boş. Push yok; tek düzeltme commit'i.
 Repo validate: mevcut 18 yetim/ulaşılamayan Markdown nedeniyle FAIL; kırık bağlantı 0, coreDrift yok.
+Düzeltme 2 (istenen gpt-6.1-sol/medium): PENDING_MAX_WINDOWS=2; eski pending/batch expired, StartDemo önce temizler; fiyat marketId=3 mevcut collect filtresinden. 49/49 test ve API build PASS (kayıtlı); canlı zincir işlemi ve push yok.
 [Görev](../../tasks/GPD10.md) · [API ayrıntısı](../../apps/api/README.md)

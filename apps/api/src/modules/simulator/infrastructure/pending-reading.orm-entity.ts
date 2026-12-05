@@ -9,5 +9,5 @@ export class PendingReadingEntity implements PendingReading {
     @Column('text') userId!: string;
     @Column('bigint') window!: number;
     @Column('double precision') wh!: number;
-    @Column('text') state!: 'pending' | 'batch' | 'done';
+    @Column('text') state!: 'pending' | 'batch' | 'done' | 'expired';
 }

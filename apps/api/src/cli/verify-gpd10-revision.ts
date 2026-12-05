@@ -65,7 +65,7 @@ async function main() {
             raw.push(...receipt.logs.map(log => chain.decode(log)).filter((e): e is NonNullable<typeof e> => !!e));
         }
         evidence.prices = raw.filter(e => e.eventName === 'PriceChanged' && String(e.args.marketId) === '3')
-            .map(e => ({ wei: String(e.args.pricePerKwh), hash: e.transactionHash }));
+            .map(e => ({ marketId: String(e.args.marketId), wei: String(e.args.pricePerKwh), hash: e.transactionHash }));
         evidence.autoBuys = raw.filter(e => e.eventName === 'Bought' && e.args.isAuto)
             .map(e => ({ marketId: String(e.args.marketId), wh: String(e.args.wh), hash: e.transactionHash }));
         const prices = [BigInt(evidence.before.currentPrice.wei), ...evidence.prices.map((p: any) => BigInt(p.wei))];
@@ -98,7 +98,7 @@ async function collect() {
             events.push(...receipt.logs.map(log => chain.decode(log)).filter((e): e is NonNullable<typeof e> => !!e));
         }
         const prices = events.filter(e => e.eventName === 'PriceChanged' && String(e.args.marketId)==='3')
-            .map(e => ({wei:String(e.args.pricePerKwh),hash:e.transactionHash}));
+            .map(e => ({marketId:String(e.args.marketId),wei:String(e.args.pricePerKwh),hash:e.transactionHash}));
         const sequence = [3000000000000000n,...prices.map(p => BigInt(p.wei))];
         const autoBuys = events.filter(e => e.eventName === 'Bought' && e.args.isAuto)
             .map(e => ({marketId:String(e.args.marketId),wh:String(e.args.wh),hash:e.transactionHash}));

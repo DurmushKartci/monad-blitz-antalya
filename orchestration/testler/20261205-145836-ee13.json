@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-145836-ee13",
+  "purpose": "GPD10 birikim sınırı",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:58:36+03:00",
+  "durationSec": 40.12,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 49,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 49
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/unit/pending-retention.spec.ts (8.97 s)\nPASS test/e2e/onboarding-history.spec.ts (8.186 s)\nPASS test/e2e/auth.spec.ts (12.803 s)\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 11 passed, 11 total\nTests:       49 passed, 49 total\nSnapshots:   0 total\nTime:        35.791 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "98c6e7b",
+  "dirty": true
+}

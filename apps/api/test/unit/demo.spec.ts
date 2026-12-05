@@ -24,7 +24,7 @@ describe('S-16 clock and settlement', () => {
         let now = 300000;
         const clock = new DemoClock(1, 30, () => now); clock.start();
         let rows: PendingReading[] = [ { id: 'batch:production:1:10', kind: 'production', sourceId: '1', marketId: '1', userId: 'new-user', window: 10, wh: 100, state: 'batch' } ];
-        const pending = { append: jest.fn(async (added: PendingReading[]) => { rows.push(...added); }), list: async () => rows.filter(r => r.state !== 'done'),
+        const pending = { expireBefore: jest.fn(async () => {}), append: jest.fn(async (added: PendingReading[]) => { rows.push(...added); }), list: async () => rows.filter(r => r.state !== 'done'),
             batches: jest.fn(async () => rows.filter(r => r.state === 'batch')), complete: jest.fn(async (id: string) => { rows.find(r => r.id === id)!.state = 'done'; }), project: jest.fn(async () => {}) };
         const writer = writerOverride || { sent: 0, gasWei: 0n, send: jest.fn(async () => ({} as any)) };
         const automation = { execute: jest.fn(async () => {}) };

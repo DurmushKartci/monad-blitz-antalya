@@ -1,9 +1,18 @@
-import { DataSource, In } from 'typeorm';
+import { DataSource, In, LessThan } from 'typeorm';
 import { MarketEntity, SnapshotEntity } from '../../../shared/persistence/entities';
 import { PendingReading, PendingReadings } from '../domain/pending-readings.port';
 import { PendingReadingEntity } from './pending-reading.orm-entity';
 export class TypeOrmPendingReadings implements PendingReadings {
-    constructor(private readonly db: DataSource) {}
+    constructor(private readonly db: DataSource, private readonly maxWindows = 2) {
+        if (!Number.isSafeInteger(maxWindows) || maxWindows < 1) throw new Error('PENDING_MAX_WINDOWS pozitif tam sayı olmalı.');
+    }
+    async expireBefore(window: number) {
+        await this.db.transaction(async manager => {
+            await manager.query('SELECT pg_advisory_xact_lock(716053)');
+            await manager.getRepository(PendingReadingEntity).update(
+                { state: In(['pending', 'batch']), window: LessThan(window) }, { state: 'expired' });
+        });
+    }
     async append(rows: PendingReading[]) {
         await this.db.transaction(async manager => {
             for (const row of rows) await manager.createQueryBuilder().insert().into(PendingReadingEntity).values(row)
@@ -15,7 +24,9 @@ export class TypeOrmPendingReadings implements PendingReadings {
         return this.db.transaction(async manager => {
             await manager.query('SELECT pg_advisory_xact_lock(716053)');
             const repo = manager.getRepository(PendingReadingEntity);
-            const rows = await repo.createQueryBuilder('p').where('p.state = :state AND p.window < :window', { state: 'pending', window }).getMany();
+            const oldestWindow = window - this.maxWindows;
+            await repo.update({ state: In(['pending', 'batch']), window: LessThan(oldestWindow) }, { state: 'expired' });
+            const rows = await repo.createQueryBuilder('p').where('p.state = :state AND p.window < :window AND p.window >= :oldestWindow', { state: 'pending', window, oldestWindow }).getMany();
             const groups = new Map<string, PendingReading>();
             for (const row of rows) {
                 const id = `batch:${row.kind}:${row.sourceId}:${window}`;
