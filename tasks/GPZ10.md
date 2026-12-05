@@ -1,7 +1,7 @@
-<!-- roku-task {"schemaVersion": 2, "id": "8479df4c-3631-426d-9e39-0c8664cd76ab", "code": "GPZ10", "title": "GPZ10 Landing hero iki sütun, Pazar canlı arz rengi, mobil hero ve menü düzeltmeleri", "status": "BACKLOG", "priority": 96, "managedBy": ["zeynep"], "revision": 1, "size": "kucuk", "descriptionHash": "52ea8e6e8c7067104a07654689876d99b588139b34a37c738594d77e5a52feb5"} -->
+<!-- roku-task {"schemaVersion": 2, "id": "8479df4c-3631-426d-9e39-0c8664cd76ab", "code": "GPZ10", "title": "GPZ10 Landing hero iki sütun, Pazar canlı arz rengi, mobil hero ve menü düzeltmeleri", "status": "BACKLOG", "priority": 96, "managedBy": ["zeynep"], "revision": 2, "size": "normal", "descriptionHash": "52ea8e6e8c7067104a07654689876d99b588139b34a37c738594d77e5a52feb5"} -->
 # GPZ10 — GPZ10 Landing hero iki sütun, Pazar canlı arz rengi, mobil hero ve menü düzeltmeleri
 
-Yöneten: zeynep · Revizyon: 1 · Durum: BACKLOG · Boyut: küçük
+Yöneten: zeynep · Revizyon: 2 · Durum: BACKLOG · Boyut: normal
 
 <!-- rokuos:start -->
 ## Amaç
