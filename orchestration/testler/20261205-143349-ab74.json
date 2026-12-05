@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143349-ab74",
+  "purpose": "GPD10 mevcut kullanıcı CLI geçmişi: zincire yazmadan idempotent backfill",
+  "command": "npm --prefix apps/api run backfill-demo -- --email gpd10-1796470042974@example.invalid",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:33:49+03:00",
+  "durationSec": 2.67,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 backfill-demo\n> ts-node src/cli/backfill-demo.ts --email gpd10-1796470042974@example.invalid\n\n{\"status\":\"success\",\"elapsedMs\":21,\"chainWrites\":0}\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

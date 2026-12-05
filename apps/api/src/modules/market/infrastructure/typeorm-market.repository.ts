@@ -1,5 +1,5 @@
 import { demoMarketIds } from '../../../shared/config/demo-markets';
-import { DataSource, MoreThanOrEqual, In } from 'typeorm';
+import { DataSource, MoreThanOrEqual, In, Between } from 'typeorm';
 import { MarketRepository } from '../domain/market.repository.port';
 import { MarketEntity } from './market.orm-entity.ts';
 import { SnapshotEntity } from './snapshot.orm-entity.ts';
@@ -20,13 +20,13 @@ export class TypeOrmMarketRepository implements MarketRepository {
             id
         }).then(m => m ? ({ ...m, chainPrice: m.currentPrice }) : null);
     }
-    history(marketId: string, since: string) {
+    history(marketId: string, since: string, demoRange?: { since: string; until: string }) {
         return this.db.getRepository(SnapshotEntity).find({
             where: {
-                marketId, at: MoreThanOrEqual(since)
+                marketId, ...(demoRange ? { demoTime: Between(demoRange.since, demoRange.until) } : { at: MoreThanOrEqual(since) })
             }, order: {
-                at: 'ASC'
+                at: 'DESC'
             }, take: 2000
-        });
+        }).then(rows => rows.reverse());
     }
 }

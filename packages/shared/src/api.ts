@@ -4,10 +4,10 @@ export interface ApiError { error: { code: string; message: string } }
 export type ApiResult<T> = T | ApiError;
 export type EmptyRequest = Record<string, never>;
 export interface IdRequest { id: Id }
-export interface RegisterRequest { email: string; password: string; name: string }
+export interface RegisterRequest { email: string; password: string; name: string; marketId?: Id }
 export interface LoginRequest { email: string; password: string }
 export interface LoginResponse { accessToken: string; tokenType: 'Bearer'; expiresIn: number; user: User }
-export interface RegisterResponse extends LoginResponse { tx: TxRef; gasFunding: MonAmount }
+export interface RegisterResponse extends LoginResponse { tx: TxRef; gasFunding: MonAmount; onboarding?: { status: 'success' | 'failed' | 'skipped'; panelId?: Id; connectionId?: Id } }
 export type MeRequest = EmptyRequest;
 export interface MeResponse { user: User }
 export type MarketsRequest = EmptyRequest;
@@ -17,8 +17,8 @@ export interface MarketResponse {
   market: Market; panels: Panel[]; connections: Connection[];
   priceHistory: PoolSnapshot[]; recentTrades: Trade[];
 }
-export interface PriceHistoryRequest extends IdRequest { range: '24h' }
-export interface PriceHistoryResponse { marketId: Id; range: '24h'; points: PoolSnapshot[] }
+export interface PriceHistoryRequest extends IdRequest { range: '24h' | 'demoDay' }
+export interface PriceHistoryResponse { marketId: Id; range: '24h' | 'demoDay'; points: PoolSnapshot[] }
 /** /users/:id yalnız JWT sahibine açıktır; diğer kullanıcı için 403. */
 export type UserRequest = IdRequest;
 export interface ClockResponse { demoTime: string; slot: number; dayIndex: number; secondsPerSlot: number; running: boolean; nextSettlementInSec: number }

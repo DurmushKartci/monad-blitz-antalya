@@ -8,16 +8,18 @@ import { autoBuyQuantity } from '../domain/auto-buy-policy';
 export class RunAutoBuy {
     constructor(private readonly chain: ChainGateway, private readonly clock: Clock, private readonly users: UserDirectory, private readonly assets: AssetReader, private readonly markets: MarketReader, private readonly writer: SystemWriter) {
     }
-    async execute(onFailure: (name: string, error: unknown) => void = () => undefined) {
+    async execute(onFailure: (name: string, error: unknown) => void = () => undefined, onlyMarketId?: string) {
         const block = await this.chain.getBlockNumber();
         const day = (await this.chain.getBlockTimestamp(block)) / 86400n;
         const active = new Set((await this.markets.list()).map(m => m.id));
         for (const connection of await this.assets.connections({
             approved: true
         })) {
-            if (!active.has(connection.marketId))
+            if (!active.has(connection.marketId) || (onlyMarketId !== undefined && connection.marketId !== onlyMarketId))
                 continue;
-            const user = await this.users.get(connection.userId);
+            // Rebuilt projections can precede local identity records; their owner ID is the chain address.
+            const user = /^0x[a-fA-F0-9]{40}$/.test(connection.userId)
+                ? { wallet: connection.userId } : await this.users.get(connection.userId);
             const market = await this.markets.get(connection.marketId);
             if (!user || !market)
                 continue;

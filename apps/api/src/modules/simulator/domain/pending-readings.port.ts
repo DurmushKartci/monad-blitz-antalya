@@ -5,5 +5,5 @@ export interface PendingReadings {
     list(): Promise<PendingReading[]>;
     batches(window: number): Promise<PendingReading[]>;
     complete(id: string): Promise<void>;
-    project(markets: { id: string; supplyWh: number; price: { wei: string; mon: number }; at: string }[]): Promise<void>;
+    project(markets: { id: string; supplyWh: number; demoTime?: string; price: { wei: string; mon: number }; at: string }[]): Promise<void>;
 }

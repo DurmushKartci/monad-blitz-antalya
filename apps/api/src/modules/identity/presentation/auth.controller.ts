@@ -1,11 +1,11 @@
 import { Body, Controller, Post, Req, HttpException } from '@nestjs/common';
 import { LoginDto, RegisterDto } from '../../../shared/http/dto';
 import { LoginUser } from '../application/login-user.usecase.ts';
-import { RegisterUser } from '../application/register-user.usecase.ts';
+import { RegisterDemoUser } from '../../onboarding/application/register-demo-user.usecase';
 @Controller()
 export class AuthController {
     private readonly attempts = new Map<string, { start: number; count: number }>();
-    constructor(private readonly registerUser: RegisterUser, private readonly loginUser: LoginUser) {
+    constructor(private readonly registerUser: RegisterDemoUser, private readonly loginUser: LoginUser) {
     }
     @Post('auth/register')
     register(

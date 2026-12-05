@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-143534-3a29",
+  "purpose": "GPD10 backfill aktif pazarı seçer ve zincire yazmaz",
+  "command": "npm --prefix apps/api test -- --runInBand test/unit/onboarding.spec.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:35:34+03:00",
+  "durationSec": 3.37,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 6
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand test/unit/onboarding.spec.ts\n\nPASS test/unit/onboarding.spec.ts\n  GPD10 demo onboarding\n    ✓ generates a deterministic, coherent month with zero night production and one certificate per day (818 ms)\n    ✓ creates real assets and rules before history, and registration survives chain failure (11 ms)\n    ✓ skips unfunded accounts and backfills without chain calls (12 ms)\n  GPD10 demo clock history and load\n    ✓ queries calendar demo days and keeps legacy unknown demo time null (1 ms)\n    ✓ covers a market shortfall before starting the next market settlement (1 ms)\n    ✓ automatically increases consumption when a panel is added and persists demo time (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       6 passed, 6 total\nSnapshots:   0 total\nTime:        2.718 s, estimated 4 s\nRan all test suites matching /test\\/unit\\/onboarding.spec.ts/i.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143236-c327",
+  "purpose": "GPD10 kalan bütçeyle tek otomatik alım doğrulaması (toplam en çok 0,4 MON)",
+  "command": "npm --prefix apps/api run verify:onboarding -- --auto-only",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:32:36+03:00",
+  "durationSec": 32.17,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:onboarding\n> ts-node src/cli/verify-onboarding.ts --auto-only\n\n[Nest] 53884  - 12/05/2026, 2:33:04 PM    WARN [SpendGuard] SPEND_LIMIT: demo durduruldu.\nChain autoBuy: DomainError HTTP_400\n{\"startedAt\":\"2026-12-05T11:32:44.014Z\",\"purpose\":\"One bounded autoBuy follow-up; does not pass the failed two-minute acceptance\",\"status\":\"AUTO_BUY_CONFIRMED\",\"beforeWei\":\"353228500000000000\",\"failures\":[{\"name\":\"autoBuy\",\"code\":\"SPEND_LIMIT\"},{\"name\":\"autoBuy\",\"code\":\"UNKNOWN\"},{\"name\":\"autoBuy\",\"code\":\"UNKNOWN\"}],\"transactions\":[{\"hash\":\"0x5aa4358731200a2759be206bc150792668e3615d5bc08898b1ea18f53cada61d\",\"kind\":\"autoBuy\",\"gasWei\":\"22600400000000000\",\"valueWei\":\"0\"}],\"clock\":{\"demoTime\":\"2026-12-05T12:00:00.000Z\",\"slot\":20,\"dayIndex\":0,\"secondsPerSlot\":1,\"running\":false,\"nextSettlementInSec\":0},\"totalWei\":\"375828900000000000\",\"endedAt\":\"2026-12-05T11:33:09.015Z\",\"serverClosed\":true}\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

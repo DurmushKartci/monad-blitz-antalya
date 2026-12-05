@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-142902-9024",
+  "purpose": "GPD10 shared fixture sözleşmesi korunuyor",
+  "command": "npm --prefix packages/shared test",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:29:02+03:00",
+  "durationSec": 0.92,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/shared@0.1.0 test\n> node test/check.mjs\n\nPASS: 20 uç, 26 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

@@ -1,0 +1,972 @@
+{
+  "startedAt": "2026-12-05T11:22:23.960Z",
+  "port": 4104,
+  "status": "BLOCKED",
+  "taskCapWei": "400000000000000000",
+  "initialSpend": {
+    "lastHourWei": "0",
+    "totalWei": "0"
+  },
+  "registration": {
+    "userId": "887e5277-8448-42e3-8b4e-b35a9a5eeff0",
+    "wallet": "0x1661bee741c822dcbf47c51038c42d138d69373a",
+    "gasTopup": {
+      "status": "success"
+    },
+    "onboarding": {
+      "status": "success",
+      "panelId": "10",
+      "connectionId": "11"
+    }
+  },
+  "account": {
+    "panels": 1,
+    "connections": 1,
+    "readings": 5760,
+    "simulatedReadings": 5760,
+    "certificates": 30,
+    "trades": 1641,
+    "nullTx": true
+  },
+  "startBlock": "85510276",
+  "before": {
+    "id": "3",
+    "chainId": "3",
+    "name": "Güneşli Konut Sitesi",
+    "kind": "site",
+    "manager": {
+      "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+      "name": "Zincir kullanıcısı",
+      "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+    },
+    "refPrice": {
+      "mon": 0.001,
+      "wei": "1000000000000000"
+    },
+    "refSupplyWh": 34368,
+    "floor": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    },
+    "cap": {
+      "mon": 0.003,
+      "wei": "3000000000000000"
+    },
+    "supplyWh": 251713,
+    "currentPrice": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    },
+    "projectedPrice": null,
+    "projectedSupplyWh": null,
+    "updatedAt": "2026-12-05T11:09:12.000Z",
+    "chainPrice": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    }
+  },
+  "clock": {
+    "demoTime": "2026-12-06T13:00:00.000Z",
+    "slot": 120,
+    "dayIndex": 1,
+    "secondsPerSlot": 1,
+    "running": false,
+    "nextSettlementInSec": 0
+  },
+  "spend": {
+    "lastHourWei": "353228500000000000",
+    "totalWei": "353228500000000000"
+  },
+  "after": {
+    "id": "3",
+    "chainId": "3",
+    "name": "Güneşli Konut Sitesi",
+    "kind": "site",
+    "manager": {
+      "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+      "name": "Zincir kullanıcısı",
+      "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+    },
+    "refPrice": {
+      "mon": 0.001,
+      "wei": "1000000000000000"
+    },
+    "refSupplyWh": 34368,
+    "floor": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    },
+    "cap": {
+      "mon": 0.003,
+      "wei": "3000000000000000"
+    },
+    "supplyWh": 478965,
+    "currentPrice": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    },
+    "projectedPrice": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    },
+    "projectedSupplyWh": 590451,
+    "updatedAt": "2026-12-05T11:29:41.000Z",
+    "chainPrice": {
+      "mon": 0.0003,
+      "wei": "300000000000000"
+    }
+  },
+  "demoHistory": [
+    {
+      "demoTime": "2026-12-06T00:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:11.000Z",
+      "supplyWh": 331215,
+      "projected": false,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T00:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:12.488Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T00:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:13.486Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T00:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:14.515Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T00:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:15.556Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T01:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:16.483Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T02:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:17.000Z",
+      "supplyWh": 356631,
+      "projected": false,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T01:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:17.485Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T01:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:18.485Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T01:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:19.493Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T02:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:20.490Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T02:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:21.499Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T02:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:22.515Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T02:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:23.528Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T03:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:24.493Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T03:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:25.492Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T03:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:26.496Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T03:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:27.495Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T04:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:28.498Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T05:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:29.000Z",
+      "supplyWh": 467841,
+      "projected": false,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T04:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:29.507Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T04:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:30.492Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T04:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:31.496Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T05:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:32.517Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T05:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:33.496Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T05:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:34.497Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T06:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:35.000Z",
+      "supplyWh": 473403,
+      "projected": false,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T05:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:35.499Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T06:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:36.511Z",
+      "supplyWh": 478965,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T06:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:37.511Z",
+      "supplyWh": 479326,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T06:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:38.501Z",
+      "supplyWh": 480044,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T06:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:39.503Z",
+      "supplyWh": 481124,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T07:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:40.504Z",
+      "supplyWh": 482555,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T08:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:41.000Z",
+      "supplyWh": 478965,
+      "projected": false,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T07:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:41.562Z",
+      "supplyWh": 484335,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T07:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:42.517Z",
+      "supplyWh": 486463,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T07:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:43.511Z",
+      "supplyWh": 488925,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T08:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:44.513Z",
+      "supplyWh": 491716,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T08:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:45.525Z",
+      "supplyWh": 494830,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T08:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:46.517Z",
+      "supplyWh": 498255,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T08:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:47.519Z",
+      "supplyWh": 501980,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T09:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:48.540Z",
+      "supplyWh": 505994,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T09:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:49.560Z",
+      "supplyWh": 510284,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T09:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:50.529Z",
+      "supplyWh": 514836,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T09:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:51.531Z",
+      "supplyWh": 519635,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T10:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:52.528Z",
+      "supplyWh": 524667,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T10:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:53.550Z",
+      "supplyWh": 529918,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T10:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:54.695Z",
+      "supplyWh": 535369,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T10:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:55.523Z",
+      "supplyWh": 541003,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T11:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:56.524Z",
+      "supplyWh": 546803,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T11:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:57.524Z",
+      "supplyWh": 552748,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T11:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:58.523Z",
+      "supplyWh": 558824,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T11:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:29:59.526Z",
+      "supplyWh": 565008,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T12:00:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:30:00.528Z",
+      "supplyWh": 571282,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T12:15:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:30:01.528Z",
+      "supplyWh": 577629,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T12:30:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:30:02.528Z",
+      "supplyWh": 584023,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "demoTime": "2026-12-06T12:45:00.000Z",
+      "marketId": "3",
+      "at": "2026-12-05T11:30:03.530Z",
+      "supplyWh": 590451,
+      "projected": true,
+      "price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    }
+  ],
+  "prices": [
+    {
+      "wei": "300000000000000",
+      "hash": "0xeed94eadea843683503a140d7a1da34adfa11a017e1ad071abcad730b91b2349"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0xd4ba57ce1710a736584f92b53c9144848426db44fc5d3acdfdd9a20c75dac5a3"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0x74304d80a49a9c2e883b369886d557c38402622562365a67441724c625697b71"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0xedac1ba3a01860b108e6eb385c2a78cb2400cc90566d7d7b13c81d0d8b63e60a"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0xdb3b2502323fde680d35a23f08bc1579f026c745ca7400b8a071e2cc95cb30e3"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0x924a1cbf91155d0f9a573d5586aa861e70f793fd1c1334c6084154644ef20707"
+    }
+  ],
+  "autoBuys": [],
+  "rise": false,
+  "fall": false,
+  "failure": "ERR_ASSERTION",
+  "transactions": [
+    {
+      "hash": "0x8204bd15f836e800a2b74a2f312580c355bd0cebc719b02bfc1691e0d085fe3c",
+      "kind": "gasFunding",
+      "gasWei": "2116500000000000",
+      "valueWei": "80000000000000000"
+    },
+    {
+      "hash": "0x2e4c0059f3572244c90b342cf48c85dcd5b8efa29e2527bc54461ade41e5530a",
+      "kind": "registerPanel",
+      "gasWei": "9875900000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x3942067a0fb0bacacc655806a63d7798b5cc85aff367b901185525f3d0e6e373",
+      "kind": "setSellRule",
+      "gasWei": "9575500000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x5f807d0f529bbde9d5789e06873367016420f4c9bc0282102ad9521923e9e839",
+      "kind": "registerConnection",
+      "gasWei": "8204300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x61355d640d52c4b78a419b748edad276723f8bde38c935f4f282e26ebbc719e0",
+      "kind": "setBuyRule",
+      "gasWei": "9665700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xbd00b6b57d54bbae1463164ffc7e0ac3bdd2d355300cb7e0476698e301776abc",
+      "kind": "deposit",
+      "gasWei": "6452700000000000",
+      "valueWei": "20000000000000000"
+    },
+    {
+      "hash": "0xeed94eadea843683503a140d7a1da34adfa11a017e1ad071abcad730b91b2349",
+      "kind": "recordProduction",
+      "gasWei": "23444900000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xd4ba57ce1710a736584f92b53c9144848426db44fc5d3acdfdd9a20c75dac5a3",
+      "kind": "recordProduction",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x74304d80a49a9c2e883b369886d557c38402622562365a67441724c625697b71",
+      "kind": "recordProduction",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x3c7ca1452060b7d0dc26eaa5d69dfb0baa342d7c28883a1052a20eeb7e624107",
+      "kind": "recordProduction",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xedac1ba3a01860b108e6eb385c2a78cb2400cc90566d7d7b13c81d0d8b63e60a",
+      "kind": "recordProduction",
+      "gasWei": "18305600000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xdb3b2502323fde680d35a23f08bc1579f026c745ca7400b8a071e2cc95cb30e3",
+      "kind": "recordProduction",
+      "gasWei": "23444900000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x924a1cbf91155d0f9a573d5586aa861e70f793fd1c1334c6084154644ef20707",
+      "kind": "recordProduction",
+      "gasWei": "23444900000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xe3b539d3a5f3150564e47b8e019503aac91fd16f3d8c8fb164299e2ed89c7f0f",
+      "kind": "recordConsumption",
+      "gasWei": "21237700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x357bfa131e10fec7ba7510ff3207bb64558059f74aec7b4d40e6188749cc730f",
+      "kind": "recordConsumption",
+      "gasWei": "21237700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x2c3450db7c3ed7eb5b620fc1ba989911c972acb17c848c4a900c04f8b9c4db3a",
+      "kind": "recordConsumption",
+      "gasWei": "10654500000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xd19d963a3b148a46337205590fe247914923192006bd186506aba781a1efc6bb",
+      "kind": "recordConsumption",
+      "gasWei": "10654500000000000",
+      "valueWei": "0"
+    }
+  ],
+  "taskLedger": [
+    {
+      "category": "gasFunding",
+      "wei": "82116500000000000",
+      "hash": "0x8204bd15f836e800a2b74a2f312580c355bd0cebc719b02bfc1691e0d085fe3c"
+    },
+    {
+      "category": "registerPanel",
+      "wei": "9875900000000000",
+      "hash": "0x2e4c0059f3572244c90b342cf48c85dcd5b8efa29e2527bc54461ade41e5530a"
+    },
+    {
+      "category": "setSellRule",
+      "wei": "9575500000000000",
+      "hash": "0x3942067a0fb0bacacc655806a63d7798b5cc85aff367b901185525f3d0e6e373"
+    },
+    {
+      "category": "registerConnection",
+      "wei": "8204300000000000",
+      "hash": "0x5f807d0f529bbde9d5789e06873367016420f4c9bc0282102ad9521923e9e839"
+    },
+    {
+      "category": "setBuyRule",
+      "wei": "9665700000000000",
+      "hash": "0x61355d640d52c4b78a419b748edad276723f8bde38c935f4f282e26ebbc719e0"
+    },
+    {
+      "category": "deposit",
+      "wei": "26452700000000000",
+      "hash": "0xbd00b6b57d54bbae1463164ffc7e0ac3bdd2d355300cb7e0476698e301776abc"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "23444900000000000",
+      "hash": "0xeed94eadea843683503a140d7a1da34adfa11a017e1ad071abcad730b91b2349"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0xd4ba57ce1710a736584f92b53c9144848426db44fc5d3acdfdd9a20c75dac5a3"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0x74304d80a49a9c2e883b369886d557c38402622562365a67441724c625697b71"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0x3c7ca1452060b7d0dc26eaa5d69dfb0baa342d7c28883a1052a20eeb7e624107"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "18305600000000000",
+      "hash": "0xedac1ba3a01860b108e6eb385c2a78cb2400cc90566d7d7b13c81d0d8b63e60a"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "23444900000000000",
+      "hash": "0xdb3b2502323fde680d35a23f08bc1579f026c745ca7400b8a071e2cc95cb30e3"
+    },
+    {
+      "category": "recordProduction",
+      "wei": "23444900000000000",
+      "hash": "0x924a1cbf91155d0f9a573d5586aa861e70f793fd1c1334c6084154644ef20707"
+    },
+    {
+      "category": "recordConsumption",
+      "wei": "21237700000000000",
+      "hash": "0xe3b539d3a5f3150564e47b8e019503aac91fd16f3d8c8fb164299e2ed89c7f0f"
+    },
+    {
+      "category": "recordConsumption",
+      "wei": "21237700000000000",
+      "hash": "0x357bfa131e10fec7ba7510ff3207bb64558059f74aec7b4d40e6188749cc730f"
+    },
+    {
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x2c3450db7c3ed7eb5b620fc1ba989911c972acb17c848c4a900c04f8b9c4db3a"
+    },
+    {
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0xd19d963a3b148a46337205590fe247914923192006bd186506aba781a1efc6bb"
+    }
+  ],
+  "totalWei": "353228500000000000",
+  "endedAt": "2026-12-05T11:30:11.422Z",
+  "serverClosed": true
+}

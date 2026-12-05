@@ -32,11 +32,11 @@ export class TypeOrmPendingReadings implements PendingReadings {
         });
     }
     async complete(id: string) { await this.db.getRepository(PendingReadingEntity).update({ id }, { state: 'done' }); }
-    async project(markets: { id: string; supplyWh: number; price: { wei: string; mon: number }; at: string }[]) {
+    async project(markets: { id: string; supplyWh: number; demoTime?: string; price: { wei: string; mon: number }; at: string }[]) {
         await this.db.transaction(async manager => {
             for (const market of markets) {
                 await manager.getRepository(MarketEntity).update({ id: market.id }, { projectedPrice: market.price, projectedSupplyWh: market.supplyWh });
-                await manager.getRepository(SnapshotEntity).save({ id: `projected:${market.id}:${market.at}`, marketId: market.id, at: market.at, supplyWh: market.supplyWh, price: market.price, projected: true });
+                await manager.getRepository(SnapshotEntity).save({ id: `projected:${market.id}:${market.at}`, marketId: market.id, at: market.at, supplyWh: market.supplyWh, price: market.price, demoTime: market.demoTime, projected: true });
             }
         });
     }

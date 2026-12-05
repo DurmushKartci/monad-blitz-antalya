@@ -1,5 +1,6 @@
 import type { MonAmount, PublicUser, TxRef, UnitPrice } from '../../../../../../packages/shared/src/types';
 export class Trade {
+    simulated?: boolean;
     id!: string;
     marketId!: string;
     buyer!: PublicUser;
@@ -8,6 +9,6 @@ export class Trade {
     total!: MonAmount;
     isAuto!: boolean;
     at!: string;
-    tx!: TxRef;
+    tx!: TxRef | null;
     connectionId!: string | null;
 }

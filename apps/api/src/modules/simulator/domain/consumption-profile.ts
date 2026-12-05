@@ -6,10 +6,10 @@ const dailyShape = Array.from({ length: 96 }, (_, i) => demandShape(i / 4)).redu
 export function dailyProductionWh(capacityKwp: number): number {
     return Array.from({ length: 96 }, (_, i) => productionWh(capacityKwp, i / 4, 0.25, 0.9)).reduce((a, b) => a + b, 0);
 }
-/** Per-market demand is 120% of generation, distributed by connection load and time. */
+/** Per-market demand is 115% of generation, distributed by connection load and time. */
 export function balancedConsumptionWh(kind: string, hour: number, dailyProduction: number, totalWeight: number): number {
     if (totalWeight <= 0 || dailyProduction <= 0) return 0;
-    return Math.round(1.2 * dailyProduction * demandWeight(kind) / totalWeight * demandShape(hour) / dailyShape);
+    return Math.round(1.15 * dailyProduction * demandWeight(kind) / totalWeight * demandShape(hour) / dailyShape);
 }
 export function consumptionWh(kind: string, hour: number, slotHours: number): number {
     const watts = kind === 'facility' ? 8000 : kind === 'shop' ? 1800 : 350;

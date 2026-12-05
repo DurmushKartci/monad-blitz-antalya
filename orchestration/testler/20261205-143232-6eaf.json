@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143232-6eaf",
+  "purpose": "GPD10 teslim build",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:32:32+03:00",
+  "durationSec": 5.0,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\nsrc/cli/verify-onboarding.ts(100,14): error TS2339: Property 'start' does not exist on type 'DemoControl'.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

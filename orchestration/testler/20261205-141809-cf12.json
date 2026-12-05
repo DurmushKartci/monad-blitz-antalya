@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "20261205-141809-cf12",
+  "purpose": "GPD10 onboarding ve fiyat dinamiği ilk test",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:18:09+03:00",
+  "durationSec": 19.55,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 34,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 34
+  },
+  "failures": [
+    "test/unit/onboarding.spec.ts",
+    "Test suite failed to run"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (13.435 s)\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nFAIL test/unit/onboarding.spec.ts\n  ● Test suite failed to run\n\n    test/unit/onboarding.spec.ts:43:47 - error TS2493: Tuple type '[]' of length '0' has no element at index '1'.\n\n    43         expect(s.panels.execute.mock.calls[0][1]).toMatchObject({ marketId: '3', rule: { sellPercent: 70 } });\n                                                     ~\n    test/unit/onboarding.spec.ts:44:52 - error TS2493: Tuple type '[]' of length '0' has no element at index '1'.\n\n    44         expect(s.connections.execute.mock.calls[0][1]).toMatchObject({ name: 'Ev', kind: 'home', rule: { dailyBudget: { wei: '50000000000000000' } } });\n                                                          ~\n    test/unit/onboarding.spec.ts:79:16 - error TS2532: Object is possibly 'undefined'.\n\n    79         expect(project.mock.calls[0][0][0].demoTime).toBe('2026-12-05T13:00:00.000Z');\n                      ~~~~~~~~~~~~~~~~~~~~~~~~\n    test/unit/onboarding.spec.ts:79:38 - error TS2493: Tuple type '[]' of length '0' has no element at index '0'.\n\n    79         expect(project.mock.calls[0][0][0].demoTime).toBe('2026-12-05T13:00:00.000Z');\n                                            ~\n\nPASS test/unit/usecases.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 1 failed, 8 passed, 9 total\nTests:       34 passed, 34 total\nSnapshots:   0 total\nTime:        17.413 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true,
+  "diagnostic": true
+}

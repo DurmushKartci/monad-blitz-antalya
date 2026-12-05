@@ -1,6 +1,10 @@
 import { Type } from 'class-transformer';
 import { IsDefined, IsEmail, IsIn, IsInt, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
 export class RegisterDto {
+    @IsOptional()
+    @IsString()
+    @Matches(/^[1-9]\d*$/)
+    marketId?: string;
     @IsEmail()
     @MaxLength(254)
     email!: string;

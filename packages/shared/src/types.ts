@@ -32,20 +32,23 @@ export interface Connection {
   kind: ConnectionKind; approved: boolean; rule: BuyRule;
 }
 export interface Reading {
+  simulated?: boolean;
   id: Id; kind: 'production' | 'consumption'; sourceId: Id; marketId: Id;
-  slot: ISODate; wh: Wh; tx: TxRef; blockNumber: string;
+  slot: ISODate; wh: Wh; tx: TxRef | null; blockNumber: string | null;
 }
 export interface Trade {
+  simulated?: boolean;
   id: Id; marketId: Id; buyer: PublicUser; wh: Wh; unitPrice: UnitPrice;
-  total: MonAmount; isAuto: boolean; at: ISODate; tx: TxRef;
+  total: MonAmount; isAuto: boolean; at: ISODate; tx: TxRef | null;
 }
-export interface PoolSnapshot { projected?: boolean; marketId: Id; at: ISODate; supplyWh: Wh; price: UnitPrice }
+export interface PoolSnapshot { demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; supplyWh: Wh; price: UnitPrice }
 export interface PoolShare {
   userId: Id; marketId: Id; shares: string; totalShares: string;
   claimableIncome: MonAmount;
 }
 export interface Certificate {
+  simulated?: boolean;
   no: string; owner: PublicUser; marketId: Id; connectionId: Id | null;
-  wh: Wh; issuedAt: ISODate; tx: TxRef; originReadings: Reading[];
+  wh: Wh; issuedAt: ISODate; tx: TxRef | null; originReadings: Reading[];
 }
 export interface MarketBalance { marketId: Id; wh: Wh }

@@ -2,6 +2,9 @@ import { Column, Entity, Index, PrimaryColumn } from 'typeorm';
 import type { UnitPrice } from '../../../../../../packages/shared/src/types';
 @Entity('pool_snapshots')
 export class SnapshotEntity {
+    @Index()
+    @Column('text', { name: 'demo_time', nullable: true })
+    demoTime?: string | null;
     @PrimaryColumn('text')
     id!: string;
     @Index()

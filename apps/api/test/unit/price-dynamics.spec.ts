@@ -11,16 +11,29 @@ describe('GPD7 price dynamics', () => {
   expect(autoBuyQuantity({...input,spent:2999999999999999n})).toBe(0n);
   expect(autoBuyQuantity({...input,price:4000000000000000n})).toBe(0n);
  });
- it('normalizes each market to 120% of production and keeps morning/evening peaks', () => {
+ it('normalizes each market to 115% of production and keeps morning/evening peaks', () => {
   for(const capacity of [6,10,16]) {
    const production=dailyProductionWh(capacity);
    const demand=Array.from({length:96},(_,i)=>balancedConsumptionWh('home',i/4,production,1)).reduce((a,b)=>a+b,0);
-   expect(demand/production).toBeCloseTo(1.2,2);
+   expect(demand/production).toBeCloseTo(1.15,2);
+   expect(balancedConsumptionWh('home',2,production,1)).toBeGreaterThan(0);
+   expect(balancedConsumptionWh('home',13,production,1)).toBeLessThan(Math.round(capacity*1000*0.25*0.9));
    expect(balancedConsumptionWh('home',8,production,1)).toBeGreaterThan(balancedConsumptionWh('home',2,production,1));
    expect(balancedConsumptionWh('home',19,production,1)).toBeGreaterThan(balancedConsumptionWh('home',13,production,1));
   }
   const p=dailyProductionWh(10);
   expect(balancedConsumptionWh('shop',8,p,4)).toBeCloseTo(3*balancedConsumptionWh('home',8,p,4),-1);
+ });
+ it('automates valid chain-address owners when rebuilding without local identity records', async () => {
+  const wallet='0x'+'1'.repeat(40), get=jest.fn(async()=>null), send=jest.fn(async()=>({}));
+  const values: Record<string,any>={buyRules:[1n,3000000000000000n,50000000000000000n,0n],price:1000000000000000n,outstandingShortfall:2000n,pools:[3000n],deposits:20000000000000000n,dailySpent:0n};
+  const chain={getBlockNumber:async()=>1n,getBlockTimestamp:async()=>86400n,read:async(name:string)=>values[name]} as any;
+  const run=new RunAutoBuy(chain,{now:()=>new Date(0)}, {get} as any,
+   {connections:async()=>[{chainId:'5',marketId:'3',userId:wallet}]} as any,
+   {list:async()=>[{id:'3'}],get:async()=>({chainId:'3'})} as any,{send} as any);
+  await run.execute();
+  expect(get).not.toHaveBeenCalled();
+  expect(send).toHaveBeenCalledWith('AUTOMATION','autoBuy',[wallet,5n,2000n]);
  });
  it('uses explicit DEMO_MARKET_IDS or deployment demo defaults, never legacy markets', () => {
   expect(demoMarketIds('7,8,7', [{id:3}])).toEqual(['7','8']);

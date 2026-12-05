@@ -39,3 +39,4 @@ Worker her teslimde testleri, hataları ve doğrulanmayan katmanları burada kay
 | [GPZ14](GPZ14.md) | run | GPZ14 |
 | [GPZ15](GPZ15.md) | run | GPZ15 |
 | [GPD15](GPD15.md) | run | GPD15 |
+| [GPD10](GPD10.md) | run | GPD10 |

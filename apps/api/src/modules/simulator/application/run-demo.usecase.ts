@@ -10,7 +10,7 @@ import { balancedConsumptionWh, dailyProductionWh, demandWeight } from '../domai
 import { PendingReadings, PendingReading } from '../domain/pending-readings.port';
 import { SystemWriterPort } from './simulator.port';
 import { DemoRunner } from './pending.port';
-export interface AutomationPort { execute(onFailure?: (name: string, error: unknown) => void): Promise<void>; }
+export interface AutomationPort { execute(onFailure?: (name: string, error: unknown) => void, marketId?: string): Promise<void>; }
 export class RunDemo implements DemoRunner {
     private lastSlot = -1;
     private settling = false;
@@ -33,9 +33,13 @@ export class RunDemo implements DemoRunner {
         const hour = new Date(clock.demoTime).getUTCHours() + new Date(clock.demoTime).getUTCMinutes() / 60;
         const row = (kind: PendingReading['kind'], source: typeof panels[number] | typeof connections[number], wh: number): PendingReading =>
             ({ id: `pending:${kind}:${source.id}:${window}`, kind, sourceId: source.id, marketId: source.marketId, userId: source.userId, window, wh, state: 'pending' });
+        const totals = new Map<string, { production: number; weight: number }>();
+        for (const market of visibleMarkets) totals.set(market.id, { production: 0, weight: 0 });
+        for (const panel of panels) totals.get(panel.marketId)!.production += dailyProductionWh(panel.capacityKwp);
+        for (const conn of connections) totals.get(conn.marketId)!.weight += demandWeight(conn.kind);
         await this.pending.append([
             ...panels.map(panel => row('production', panel, productionWh(panel.capacityKwp, hour, 0.25, 0.9))),
-            ...connections.map(conn => row('consumption', conn, balancedConsumptionWh(conn.kind, hour, panels.filter(p => p.marketId === conn.marketId).reduce((sum, p) => sum + dailyProductionWh(p.capacityKwp), 0), connections.filter(c => c.marketId === conn.marketId).reduce((sum, c) => sum + demandWeight(c.kind), 0))))
+            ...connections.map(conn => row('consumption', conn, balancedConsumptionWh(conn.kind, hour, totals.get(conn.marketId)!.production, totals.get(conn.marketId)!.weight)))
         ].filter(r => r.wh > 0));
         this.lastSlot = clock.slot;
         const pending = await this.pending.list();
@@ -49,7 +53,7 @@ export class RunDemo implements DemoRunner {
             return { id: market.id, chainPrice: market.currentPrice, projectedPrice: amount(BigInt(Math.round(priceAt(projectedSupplyWh, market) * 1e18))), chainSupplyWh: market.supplyWh, projectedSupplyWh };
         });
         const at = new Date(this.now()).toISOString();
-        await this.pending.project(markets.map(m => ({ id: m.id, supplyWh: m.projectedSupplyWh, price: m.projectedPrice, at })));
+        await this.pending.project(markets.map(m => ({ id: m.id, supplyWh: m.projectedSupplyWh, price: m.projectedPrice, at, demoTime: clock.demoTime })));
         this.bus.publish({ id: `tick:${this.now()}:${clock.slot}`, type: 'tick', at, marketId: '', data: { clock, markets } });
     }
     async settle() {
@@ -61,17 +65,22 @@ export class RunDemo implements DemoRunner {
             this.lastWindow = window;
             const batches = await this.pending.batches(window);
             const active = new Set((await this.markets.list()).map(m => m.id));
-            for (const batch of batches.filter(b => active.has(b.marketId))) {
-                if (!this.clock.running) break;
-                try {
-                    await this.writer.send('METER', batch.kind === 'production' ? 'recordProduction' : 'recordConsumption', [BigInt(batch.sourceId), BigInt(batch.window), BigInt(batch.wh)]);
-                    await this.pending.complete(batch.id);
-                } catch (error) {
-                    if (error instanceof DomainError && error.code === 'DUPLICATE_SLOT') await this.pending.complete(batch.id);
-                    else this.failure(batch.kind, error);
+            // Finish one market and cover its shortfall before writing the next market's meters.
+            // Slow RPCs must not postpone all autoBuys behind every market's complete batch.
+            for (const marketId of active) {
+                const marketBatches = batches.filter(b => b.marketId === marketId);
+                for (const batch of marketBatches) {
+                    if (!this.clock.running) break;
+                    try {
+                        await this.writer.send('METER', batch.kind === 'production' ? 'recordProduction' : 'recordConsumption', [BigInt(batch.sourceId), BigInt(batch.window), BigInt(batch.wh)]);
+                        await this.pending.complete(batch.id);
+                    } catch (error) {
+                        if (error instanceof DomainError && error.code === 'DUPLICATE_SLOT') await this.pending.complete(batch.id);
+                        else this.failure(batch.kind, error);
+                    }
                 }
+                if (this.clock.running && marketBatches.length > 0) await this.automation.execute(this.failure, marketId);
             }
-            if (this.clock.running && batches.length > 0) await this.automation.execute(this.failure);
         } finally { this.settling = false; }
     }
 }

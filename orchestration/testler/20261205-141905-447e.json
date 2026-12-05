@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-141905-447e",
+  "purpose": "GPD10 canlı kabul ilk koşu (0,4 MON üst sınırı)",
+  "command": "npm --prefix apps/api run verify:onboarding",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:19:05+03:00",
+  "durationSec": 195.19,
+  "exitCode": -15,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:onboarding\n> ts-node src/cli/verify-onboarding.ts\n\nIndexing existing testnet state (read only).\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true,
+  "diagnostic": true
+}

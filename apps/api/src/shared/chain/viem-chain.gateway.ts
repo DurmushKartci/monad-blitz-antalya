@@ -159,7 +159,7 @@ export class ViemChainGateway implements ChainGateway {
             if (process.env.GAS_TOPUP_ENABLED === 'false') return { tx: txRef(''), gasFunding: amount(0n), gasTopup: { status: 'failed' as const } };
             const account = privateKeyToAccount(required('FUNDER_PRIVATE_KEY') as Hex);
             return await this.nonceManager.sequential(account.address, async () => {
-                const value = valueWei ?? parseEther(process.env.GAS_TOPUP_MON || '0.05');
+                const value = valueWei ?? parseEther(process.env.GAS_TOPUP_MON || '0.08');
                 const wallet = createWalletClient({
                     account, chain: this.chain, transport: this.transport
                 });
