@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-140809-dc18",
+  "purpose": "MCP yerel backend 4102: pazarlar ve demo saati",
+  "command": "npm --prefix apps/mcp run test:live",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:08:09+03:00",
+  "durationSec": 1.5,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 test:live\n> tsx --test live.test.ts\n\n✔ yerel backend 4102: pazarlari_listele (35.682833ms)\n✔ yerel backend 4102: demo_saati (3.664708ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 765.649375\n",
+  "role": "worker",
+  "lane": "lane-gpd9",
+  "task": "GPD9",
+  "contributor": "durmus",
+  "branch": "lane/gpd9",
+  "commit": "77a2cc4",
+  "dirty": false
+}

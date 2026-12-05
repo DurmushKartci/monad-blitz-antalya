@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-140759-1e17",
+  "purpose": "MCP TypeScript ve stdio build",
+  "command": "npm --prefix apps/mcp run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:07:59+03:00",
+  "durationSec": 2.22,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 build\n> tsc --noEmit && esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.js\n\n\n  dist/index.js  13.9kb\n\n⚡ Done in 17ms\n",
+  "role": "worker",
+  "lane": "lane-gpd9",
+  "task": "GPD9",
+  "contributor": "durmus",
+  "branch": "lane/gpd9",
+  "commit": "77a2cc4",
+  "dirty": false
+}

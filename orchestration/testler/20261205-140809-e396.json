@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "20261205-140809-e396",
+  "purpose": "MCP araçları",
+  "command": "npm --prefix apps/mcp test",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:08:09+03:00",
+  "durationSec": 1.62,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "node",
+  "counts": {
+    "total": 11,
+    "passed": 6,
+    "failed": 5,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [
+    "pazar_ozeti gerçek geçmişi, extrema ve gezgin bağlantısını gösterir",
+    "kurallari_acikla panel, bağlantı ve bulunamayan sahipliği kontrol eder",
+    "sertifika_dogrula mevcut ve 404 sertifikaları ayırır",
+    "ne_zaman_alayim öngörüleri zincirden ayırır ve saat uydurmaz",
+    "HTTP sahtesiyle yedi araç, yetki, birimler, hatalar ve sır koruması",
+    "failing tests:"
+  ],
+  "tail": "  + true\n  - undefined\n  \n      at data (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd9/apps/mcp/test.ts:20:10)\n      at TestContext.<anonymous> (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd9/apps/mcp/test.ts:112:20)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async TestContext.<anonymous> (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd9/apps/mcp/test.ts:110:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: undefined,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test.ts:117:13\n✖ ne_zaman_alayim öngörüleri zincirden ayırır ve saat uydurmaz (0.598792ms)\n  AssertionError [ERR_ASSERTION]: [{\"type\":\"text\",\"text\":\"MCP error -32602: Input validation error: Invalid arguments for tool ne_zaman_alayim: Pozitif pazar/varlık numarası girin. at pazar_no\"}]\n  + actual - expected\n  \n  + true\n  - undefined\n  \n      at data (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd9/apps/mcp/test.ts:20:10)\n      at TestContext.<anonymous> (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd9/apps/mcp/test.ts:119:20)\n      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async TestContext.<anonymous> (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd9/apps/mcp/test.ts:117:5)\n      at async Test.run (node:internal/test_runner/test:1404:7)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: true,\n    expected: undefined,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+  "role": "worker",
+  "lane": "lane-gpd9",
+  "task": "GPD9",
+  "contributor": "durmus",
+  "branch": "lane/gpd9",
+  "commit": "77a2cc4",
+  "dirty": false
+}

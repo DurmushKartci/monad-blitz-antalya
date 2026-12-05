@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-140749-0f24",
+  "purpose": "MCP TypeScript ve stdio build",
+  "command": "npm --prefix apps/mcp run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:07:49+03:00",
+  "durationSec": 3.52,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 build\n> tsc --noEmit && esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.js\n\nlive.test.ts(17,85): error TS2339: Property 'pazarlar' does not exist on type '{}'.\nlive.test.ts(18,54): error TS2339: Property 'running' does not exist on type '{}'.\nlive.test.ts(18,132): error TS2339: Property 'demoTime' does not exist on type '{}'.\n",
+  "role": "worker",
+  "lane": "lane-gpd9",
+  "task": "GPD9",
+  "contributor": "durmus",
+  "branch": "lane/gpd9",
+  "commit": "77a2cc4",
+  "dirty": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-140827-457d",
+  "purpose": "MCP araçları",
+  "command": "npm --prefix apps/mcp test",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:08:27+03:00",
+  "durationSec": 1.63,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 test\n> tsx --test test.ts\n\n▶ HTTP sahtesiyle yedi araç, yetki, birimler, hatalar ve sır koruması\n  ✔ pazarlari_listele fiyatları ayırır ve Wh yerine kWh verir (19.454291ms)\n  ✔ pazar_ozeti gerçek geçmişi, extrema ve gezgin bağlantısını gösterir (10.383125ms)\n  ✔ demo_saati çalışıyor ve durmuş durumunu korur (8.964375ms)\n  ✔ hesabim tek login kullanır, eksik pending sıfır diye uydurulmaz (12.047458ms)\n  ✔ kurallari_acikla panel, bağlantı ve bulunamayan sahipliği kontrol eder (12.571792ms)\n  ✔ sertifika_dogrula mevcut ve 404 sertifikaları ayırır (7.696375ms)\n  ✔ ne_zaman_alayim öngörüleri zincirden ayırır ve saat uydurmaz (16.395333ms)\n  ✔ girişsiz özel araç reddedilir, açık araç çalışır (4.95325ms)\n  ✔ süresi dolan oturum temizlenir, login hatası sır yansıtmaz (4.630375ms)\n✔ HTTP sahtesiyle yedi araç, yetki, birimler, hatalar ve sır koruması (133.968792ms)\n✔ stdio build başlar, protokol üzerinden araçları listeler ve kapanır (217.9375ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 997.187458\n",
+  "role": "worker",
+  "lane": "lane-gpd9",
+  "task": "GPD9",
+  "contributor": "durmus",
+  "branch": "lane/gpd9",
+  "commit": "77a2cc4",
+  "dirty": false
+}
