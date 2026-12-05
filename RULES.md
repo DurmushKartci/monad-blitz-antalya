@@ -1,0 +1,21 @@
+# Proje kuralları
+
+Bu projeye özel çalışma talimatları buraya yazılır. [Agent sözleşmesi](AGENTS.md) ve [protokoller](orchestration/protocols/README.md) her projede aynı kalan varsayılanlardır ve projede düzenlenmez; bu dosyadaki bir kural onlarla çelişirse **bu dosya geçerlidir**. [Güvenlik protokolü](orchestration/protocols/safety.md) gevşetilmez.
+
+Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak). **Ne yapılacağına** dair seçimler (kapsam, teknoloji, tasarım yönü) karardır ve [kararlara](decisions/README.md) gider. Her kural tek satırdır ve tarih ile sözün sahibini taşır; geçerliliği biten kural silinir. Yönetici bu dosyayı kendisi yazar. İlk kural eklenirken "Henüz … yok" satırı silinir.
+
+Örnek: `- 16 Kasım 2026, Ayşe: Commit mesajları İngilizce yazılır.`
+
+## Kurallar
+
+- 5 Aralık 2026, Durmuş: Görseller yalnız Claude SVG çizimi ve Codex image_gen ile üretilir; Magnific yalnız ses (seslendirme, müzik, efekt) için kullanılır.
+- 5 Aralık 2026, Durmuş: Ürün ve 90 saniyelik tanıtım filmi 16:00'da bitmiş ve push edilmiş olur; 16:00–16:30 yalnız demo provası ve teslim içindir.
+- 5 Aralık 2026, Durmuş: Push eden taraf roku-vds mesaj tüneliyle karşı tarafa "pushladım" bildirimi gönderir.
+
+## Modeller
+
+Hangi rolün hangi modelle çalıştığı [models.json](orchestration/policies/models.json) içindedir ve bu projenindir. Varsayılandan sapma (ör. bir sağlayıcının kullanılmaması, yönetici modeli) buraya bir satır olarak yazılır ve yönetici `models.json` dosyasını buna göre günceller; hangi alanların değişeceği [model politikasındadır](orchestration/policies/MODELS.md#kurallar). Yerine hangi modelin geçeceğini proje sahibi söyler; agent kendisi seçmez.
+
+Henüz sapma yok; varsayılan geçerli.
+
+[Proje haritası](README.md)

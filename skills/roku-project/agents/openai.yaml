@@ -1,0 +1,6 @@
+interface:
+  display_name: "Roku Project"
+  short_description: "Küçük orkestrasyon: tek yönetici, tek iş kolu"
+  default_prompt: "$roku-project ile projemi bağımsız Git deposu ve RokuOS eşlemesiyle başlat."
+policy:
+  allow_implicit_invocation: true

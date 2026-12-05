@@ -1,0 +1,162 @@
+<!-- Plan: kabuksuz HTML parçası. Stil, gezinme ve şema çizimi panodan gelir; buraya yalnız içerik yazılır.
+     Kurallar: orchestration/protocols/planning.md. Uygulanmayan bölüm silinmez: <p class="uygulanmaz">Uygulanmaz: neden</p> yazılır.
+     Şema: <pre data-sema="akis|sira|zaman|ekran" data-baslik="…">. Yorumlar panoda gösterilmez.
+     Planı yönetici kendisi yazar; worker'a ya da alt agent'a yazdırmaz. Plan bir insana anlatır: ilk iki bölümü okuyan proje sahibi
+     başka hiçbir yere bakmadan karar verebilmelidir. Sayı kartı: <div data-kartlar><div data-kart><b>sayı</b><span>ne</span><small>açıklama</small></div></div>.
+     Kutu: <div data-kutu="bilgi|uyari|karar|bugun|sonra"><h4>Başlık</h4><p>…</p></div>; yan yana iki kutu <div data-ikili> içine yazılır. -->
+<header data-plan data-status="taslak" data-kind="{{KIND}}" data-created="{{DATE}}">
+<h1>{{TITLE}}</h1>
+<p>Tek paragraf: ne yapılacak, neden, bittiğinde ne değişmiş olacak.</p>
+</header>
+
+<section id="ozet"><h2>Yönetici özeti</h2>
+<!-- Teknik olmayan birine yazılır: dosya adı, komut ve kısaltma geçmez. Kartlara yalnız gerçek, bu plandan okunan sayılar yazılır. -->
+<p>Düz dille üç dört cümle: bugün ne oluyor, bu iş bitince kim neyi farklı yapacak, neden şimdi.</p>
+<div data-kartlar>
+<div data-kart><b>2</b><span>iş kolu</span><small>sırayla yürür</small></div>
+<div data-kart><b>5 gün</b><span>tahmini süre</span><small>dayanağı Zamanlama bölümünde</small></div>
+<div data-kart><b>1</b><span>senden beklenen karar</span><small>bir sonraki bölümde</small></div>
+</div>
+<div data-ikili>
+<div data-kutu="bugun"><h4>Bugün</h4><ul><li>Kullanıcının bugün yaşadığı şey</li></ul></div>
+<div data-kutu="sonra"><h4>Bittiğinde</h4><ul><li>Kullanıcının bittiğinde göreceği şey</li></ul></div>
+</div>
+</section>
+
+<section id="kararlar"><h2>Senin kararın gereken konular</h2>
+<!-- Proje sahibinden beklenen her karar ayrı kutudur. Karar gerekmiyorsa tek cümleyle "Bu plan için senden beklenen karar yok" yazılır.
+     Cevaplanan kutuya cevap ve tarihi eklenir. Bu bölüm onayın içerik özetine girmez; cevabı işlemek onayı bozmaz. -->
+<div data-kutu="karar"><h4>Karar 1: sorunun kendisi</h4>
+<p><b>Seçenekler:</b> A: … · B: …</p>
+<p><b>Önerim:</b> A, çünkü …</p>
+<p><b>Beklerse:</b> hangi iş durur</p></div>
+</section>
+
+<section id="baglam"><h2>Bağlam ve sorun</h2>
+<p>Bugünkü durum, sorunun kimde ve nasıl görüldüğü, neden şimdi. Kanıtıyla.</p>
+</section>
+
+<section id="hedefler"><h2>Hedefler ve kapsam</h2>
+<h3>Hedefler</h3><ul><li>Ölçülebilir sonuç</li></ul>
+<h3>Kapsam dışı</h3><ul><li>Makul ama bilerek yapılmayacak şey ve nedeni</li></ul>
+<h3>Başarı ölçütleri</h3><ul><li>Bittiğini neyle anlayacağız: gözlenebilir, sınanabilir ölçüt</li></ul>
+</section>
+
+<section id="kisitlar"><h2>Varsayımlar ve kısıtlar</h2>
+<ul><li>Varsayım: doğru çıkmazsa plan değişir</li><li>Kısıt: bütçe, süre, teknoloji, yetki</li></ul>
+<!-- Arayüzü olan işte plan yazılmadan önce bakılır: tasarım sözleşmesi (design/DESIGN.md) dolu mu? Boşsa tasarım yönü bu planın ilk işidir ve iş kırılımına ayrı satır olarak yazılır; bu, onaydan sonra fark edilirse plan yeniden onaya gider. -->
+</section>
+
+<section id="yaklasim"><h2>Yaklaşım ve seçenekler</h2>
+<p>Seçilen yaklaşım ve gerekçesi.</p>
+<table><thead><tr><th>Seçenek</th><th>Artısı</th><th>Eksisi</th><th>Sonuç</th></tr></thead>
+<tbody><tr><td>A</td><td></td><td></td><td>Seçildi</td></tr><tr><td>B</td><td></td><td></td><td>Elendi: neden</td></tr></tbody></table>
+</section>
+
+<section id="kullanim" data-only="software"><h2>Kullanım durumları</h2>
+<pre data-sema="akis" data-baslik="Aktörler ve kullanım durumları">
+yon LR
+K((Kullanıcı)) --> U1(Giriş yapar)
+K --> U2(Kayıt listeler)
+grup Sistem: U1, U2
+</pre>
+<table><thead><tr><th>Kod</th><th>Aktör</th><th>Amaç</th><th>Ön koşul</th><th>Ana akış</th><th>Hata ve alternatif</th></tr></thead>
+<tbody><tr><td>U1</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</section>
+
+<section id="sistem" data-only="software"><h2>Sistem tasarımı</h2>
+<h3>Bağlam ve bileşenler</h3>
+<pre data-sema="akis" data-baslik="Bileşenler">
+yon LR
+Web[Web arayüzü] -->|HTTPS| Api[API]
+Api --> Db[Veritabanı]
+Api -.->|olay| Kuyruk[Kuyruk]
+grup Sunucu: Api, Db, Kuyruk
+</pre>
+<h3>Çalışma zamanı</h3>
+<pre data-sema="sira" data-baslik="Ana akışın sırası">
+Kullanıcı -> Web: formu gönderir
+Web -> API: POST /kayit
+API --> Web: 201
+</pre>
+<h3>Veri modeli</h3>
+<pre data-sema="akis" data-baslik="Varlıklar">
+yon LR
+Kullanici[Kullanıcı\nid, eposta] ---|1..n| Kayit[Kayıt\nid, sahip, durum]
+</pre>
+<h3>Arayüzler ve sözleşmeler</h3>
+<table><thead><tr><th>Arayüz</th><th>Girdi</th><th>Çıktı</th><th>Hata</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h3>Kesişen konular</h3>
+<dl><dt>Güvenlik ve gizlilik</dt><dd></dd><dt>Performans</dt><dd></dd><dt>Veri taşıma</dt><dd></dd><dt>İzleme ve kayıt</dt><dd></dd></dl>
+</section>
+
+<section id="ekranlar" data-only="software"><h2>Ekran taslakları</h2>
+<p>Gri taslak: hangi ekranda ne olduğu ve nerede durduğu. Renk, yazı tipi ve metinler tasarım aşamasında belirlenir.</p>
+<!-- Parçalar: [!Başlık] [=Giriş alanı] [#Liste] [%Grafik] ["Metin] [@Sekme 1, Sekme 2] [~Görsel] [Ana düğme*] [İkincil düğme>] [_ boşluk]; işaretsiz kutu karttır. -->
+<pre data-sema="ekran">
+ekran Liste (masaüstü)
+2: [!Kayıtlar 5] [=Ara 4] [Yeni kayıt* 3]
+2: [@Tümü, Açık, Kapalı 12]
+8: [#Kayıt listesi 8] [%Haftalık özet 4]
+ekran Liste (mobil)
+2: [!Kayıtlar 9] [~ 3]
+2: [=Ara 12]
+9: [#Kayıt listesi 12]
+2: [Yeni kayıt* 12]
+</pre>
+</section>
+
+<section id="yontem" data-only="research"><h2>Yöntem ve kaynaklar</h2>
+<p>Soru, yöntem, kaynak türleri, dahil etme ve dışlama ölçütü, bulguların nasıl doğrulanacağı.</p>
+</section>
+
+<section id="mesaj" data-only="marketing"><h2>Kitle, mesaj ve kanallar</h2>
+<table><thead><tr><th>Kitle</th><th>Ana mesaj</th><th>Kanıt</th><th>Kanal</th><th>Biçim</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</section>
+
+<section id="is"><h2>İş kırılımı</h2>
+<table><thead><tr><th>Lane</th><th>Kapsam ve dosya sahipliği</th><th>Rol · model</th><th>Önkoşul</th><th>Teslim</th><th>Doğrulama</th></tr></thead>
+<tbody><tr><td>L1</td><td></td><td></td><td>—</td><td></td><td></td></tr><tr><td>L2</td><td></td><td></td><td>L1</td><td></td><td></td></tr></tbody></table>
+<pre data-sema="akis" data-baslik="Lane ve görev bağımlılıkları">
+yon LR
+L1[L1 Veri modeli] --> L2[L2 API]
+L2 --> L3[L3 Arayüz]
+L1 --> L4[L4 Taşıma]
+L3 --> K{Kapı}
+L4 --> K
+</pre>
+<h3>Görevler</h3>
+<table><thead><tr><th>Görev</th><th>Lane</th><th>Bağlı olduğu</th><th>Bitti ölçütü</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+</section>
+
+<section id="zaman"><h2>Zamanlama</h2>
+<pre data-sema="zaman">
+birim: gün
+bolum Hazırlık
+L1 Veri modeli: 1-2
+bolum Uygulama
+L2 API: 3-5
+L3 Arayüz: 4-7
+bolum Kapanış
+İnceleme ve kapı: 8
+Teslim: 9 *
+</pre>
+<p>Süreler tahmindir; neye dayandığı ve hangi görevin gecikmesinin teslimi kaydırdığı yazılır.</p>
+</section>
+
+<section id="riskler"><h2>Riskler ve önlemler</h2>
+<table><thead><tr><th>Risk</th><th>Olasılık</th><th>Etki</th><th>Önlem</th><th>Gerçekleşirse</th></tr></thead>
+<tbody><tr><td></td><td><span data-durum="orta">Orta</span></td><td><span data-durum="yuksek">Yüksek</span></td><td></td><td></td></tr></tbody></table>
+</section>
+
+<section id="dogrulama"><h2>Doğrulama ve kabul</h2>
+<ul><li>Hangi test, inceleme ve kapı; hangi başarı ölçütünü kanıtlıyor</li><li>Doğrulanamayacak katman ve nedeni</li></ul>
+</section>
+
+<section id="yayin" data-only="software"><h2>Yayın ve geri alma</h2>
+<ul><li>Devreye alma adımları ve sırası</li><li>Geri alma: hangi adımla, ne kadar sürede, veri kaybı var mı</li></ul>
+</section>
+
+<section id="gunluk"><h2>Değişiklik günlüğü</h2>
+<ul><li>{{DATE}}: plan açıldı</li></ul>
+</section>

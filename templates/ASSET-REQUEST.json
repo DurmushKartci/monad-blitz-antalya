@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "taskCode": "LIVE_TASK_CODE",
+  "parentRunId": "SONNET_RUN_ID",
+  "requestedByModel": "claude-sonnet-5-5",
+  "prompt": "Sonnet tarafından projenin tasarım dili ve görsel amacıyla doldurulur.",
+  "references": [],
+  "output": "design/assets/asset.png"
+}

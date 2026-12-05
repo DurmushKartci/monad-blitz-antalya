@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "managerModels": [
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "claude-opus-5-5",
+    "claude-fable-5"
+  ],
+  "roles": {
+    "design": {
+      "provider": "claude",
+      "model": "claude-sonnet-5-5",
+      "requiredSurface": "Claude Design",
+      "surfaceAndModelVerified": false,
+      "effort": "high"
+    },
+    "asset-director": {
+      "provider": "claude",
+      "model": "claude-sonnet-5-5",
+      "allowedChildRoles": [
+        "image-generator"
+      ],
+      "effort": "high",
+      "managerApprovalRequired": true,
+      "maxCallsPerRequest": 1,
+      "countsTowardWorkerLimit": true
+    },
+    "image-generator": {
+      "provider": "codex",
+      "coordinatorModel": "gpt-6.1-sol",
+      "tool": "image_gen",
+      "imageModel": "unknown",
+      "allowedChildRoles": [],
+      "effort": "medium"
+    },
+    "implementer": {
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "highWhen": [
+        "security",
+        "difficult-diagnosis"
+      ],
+      "escalateAfterFailedRounds": 2,
+      "responsibilities": [
+        "non-UI backend",
+        "data",
+        "CLI",
+        "infrastructure",
+        "non-UI tests"
+      ]
+    },
+    "verifier": {
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "freshSession": true,
+      "readOnly": true,
+      "independentFromAuthor": true,
+      "aliases": [
+        "reviewer"
+      ]
+    },
+    "design-referee": {
+      "provider": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "readOnly": true,
+      "requiredSurface": "real-browser",
+      "freshSession": true,
+      "independentFromAuthor": true
+    },
+    "ui-implementer": {
+      "provider": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "responsibilities": [
+        "UI/UX code",
+        "components",
+        "pages",
+        "interactions",
+        "styles",
+        "client-side view code"
+      ],
+      "selfReview": false
+    },
+    "content-writer": {
+      "provider": "claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "responsibilities": [
+        "strategy notes",
+        "campaign and post copy",
+        "market research"
+      ],
+      "selfReview": false
+    }
+  },
+  "silentFallback": false,
+  "extraApiBudget": 0,
+  "maxConcurrentLanes": 1,
+  "maxConcurrentWorkers": 2,
+  "subManagers": false,
+  "managerWrites": "management-records-and-single-line-product-fix"
+}

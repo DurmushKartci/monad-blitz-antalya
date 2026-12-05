@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Bağlantı grafiği · Roku Project</title>
+    <link rel="stylesheet" href="/static/pano.css" />
+    <style>
+      /* Grafın çizim renkleri: betik bu adları okur. */
+      :root {
+        --bg: #f2f6fa;
+        --paper: #ffffff;
+        --ink: #0a0a0b;
+        --muted: #5b6069;
+        --accent: #1f5f9e;
+        --accent-ink: #ffffff;
+        --red: #a1271d;
+        --edge: #858a94;
+      }
+      /* Graf, beyaz alanın tamamını kaplar; bilgi ve kontroller üstünde ada kartlardır. */
+      main.canvas { overflow: hidden; position: relative; }
+      .stage { position: relative; flex: 1; min-height: 0; background: var(--bg); }
+      .stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+      .stage canvas:active { cursor: grabbing; }
+      .stage canvas:focus-visible { outline: 2px solid var(--focus); outline-offset: -6px; border-radius: var(--r-xl); }
+      .dock { position: absolute; top: var(--s4); bottom: var(--s4); display: flex; flex-direction: column; gap: var(--s3); pointer-events: none; z-index: 2; }
+      .dock > * { pointer-events: auto; }
+      .dock--left { left: var(--s4); align-items: flex-start; max-width: min(520px, calc(100% - 380px)); }
+      .dock--right { right: var(--s4); width: 320px; align-items: stretch; }
+      .dock__end { margin-top: auto; }
+      .isle { background: var(--canvas); border-radius: var(--r-lg); padding: var(--s4); box-shadow: var(--shadow-float), inset 0 0 0 1px var(--line); min-width: 0; }
+      .isle--head { display: flex; flex-direction: column; gap: var(--s2); }
+      .isle--head h1 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.015em; }
+      .isle--head .crumb { margin: 0; }
+      .stats { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: 12px; line-height: 16px; color: var(--text-muted); }
+      .stats > span { display: inline-flex; align-items: baseline; gap: var(--s1); }
+      .stats b { font-size: 16px; line-height: 22px; font-weight: 800; color: var(--text); }
+      #status { margin: 0; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+      #error { margin: 0; color: var(--red); }
+      #error:not(:empty) { padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--tone-rose); font-weight: 600; font-size: 13px; }
+      details.isle > summary { list-style: none; cursor: pointer; font-size: 13px; line-height: 20px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+      details.isle > summary::-webkit-details-marker { display: none; }
+      details.isle > summary::after { content: "+"; font-weight: 500; color: var(--text-muted); }
+      details.isle[open] > summary::after { content: "−"; }
+      details.isle[open] > summary { margin-bottom: var(--s3); }
+      .tools { display: flex; flex-direction: column; gap: var(--s2); }
+      .tools .check { font-size: 13px; }
+      .tools .btn { width: 100%; }
+      .sub { color: var(--text-muted); font-size: 12px; line-height: 18px; margin: 0; }
+      #inspector { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; overflow: auto; scrollbar-width: thin; }
+      #inspector .inspector__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); position: sticky; top: calc(-1 * var(--s4)); background: var(--canvas); padding: var(--s1) 0 var(--s2); z-index: 1; }
+      #inspector h2 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 800; }
+      #inspector h3 { margin: var(--s3) 0 var(--s1); font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-muted); }
+      #inspector p { margin: 0; font-size: 12px; line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+      #inspector ul { list-style: none; margin: 0; padding: 0; }
+      #inspector li button, #inspector #panel > button, td button { border: 0; background: none; padding: var(--s1) 0; width: 100%; text-align: left; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; border-radius: var(--r-xs); }
+      .icon-btn { flex: none; width: 32px; height: 32px; border: 0; border-radius: var(--r-pill); background: var(--canvas-sunken); color: var(--text); font-size: 18px; line-height: 1; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+      .icon-btn:hover { background: var(--line); }
+      .zoom { align-self: flex-end; display: flex; align-items: center; gap: var(--s1); padding: var(--s2); border-radius: var(--r-pill); }
+      .zoom output { min-width: 52px; text-align: center; font-size: 13px; font-weight: 700; }
+      .zoom .btn { height: 32px; padding: 0 var(--s3); font-size: 13px; }
+      .shelf { display: flex; align-items: flex-end; gap: var(--s3); flex-wrap: wrap; max-width: 100%; }
+      .shelf details.isle { padding: var(--s3) var(--s4); max-width: 100%; }
+      .shelf details.isle[open] { max-height: min(60vh, 560px); overflow: auto; scrollbar-width: thin; }
+      .shelf details.list[open] { width: min(760px, 100%); }
+      .shelf details.guide[open] { width: min(420px, 100%); }
+      .legend { display: flex; flex-direction: column; gap: var(--s1); font-size: 12px; line-height: 18px; color: var(--text-muted); margin: 0 0 var(--s3); }
+      #groups { flex-direction: row; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: 0; }
+      .key { display: inline-flex; align-items: center; gap: 6px; }
+      .swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--color); }
+      #tooltip { position: absolute; z-index: 3; pointer-events: none; max-width: 260px; padding: 9px 12px; border-radius: var(--r-md); background: var(--shell-raised); color: var(--text-on-shell); box-shadow: var(--shadow-float); font-size: 12px; white-space: pre-line; }
+      table.table { table-layout: fixed; font-size: 13px; }
+      .table th:first-child { width: 46%; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      @media (max-width: 900px) {
+        main.canvas { height: calc(100dvh - var(--head-h)); min-height: 520px; flex: none; }
+        .dock { top: var(--s2); bottom: var(--s2); }
+        .dock--left { left: var(--s2); right: var(--s2); max-width: none; }
+        .dock--right { left: var(--s2); right: var(--s2); width: auto; top: auto; bottom: 60px; max-height: 60%; }
+        .isle { padding: var(--s3); }
+        .isle--head .stats, .isle--head .crumb { display: none; }
+        .dock__end { margin-top: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Pano"><div class="ws"><span class="ws__tile" id="ws-tile" aria-hidden="true">·</span><span class="ws__text"><strong id="ws-name">Roku Project</strong><small id="ws-kind">Proje panosu</small></span></div><nav class="nav" aria-label="Sayfalar"><p class="nav__group">Pano</p><a class="nav__item" href="/bekleyenler"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-8h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M4 13h4.5l1 2.5h5l1-2.5H20"></path></svg><span>Beni bekleyenler</span><span class="nav__count num" id="nav-inbox" data-on="0" aria-label="0 bekleyen">0</span></a><a class="nav__item" href="/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span>Canlı durum</span></a><a class="nav__item" href="/onizleme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg><span>Önizleme</span></a><a class="nav__item" href="/yonetici"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8"></path><path d="M8 12h5"></path></svg><span>Yönetici</span></a><a class="nav__item" href="/planlar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4"></path><path d="M9 12h7"></path><path d="M9 16h5"></path></svg><span>Planlar</span></a><a class="nav__item" href="/ekip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17.5" cy="9" r="2.4"></circle><path d="M16.5 14.2c2.6.3 4.5 2.5 4.5 5.3"></path></svg><span>Ekip</span></a><a class="nav__item" href="/kisiler"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><circle cx="12" cy="10" r="2.6"></circle><path d="M7.5 17c.6-2.2 2.4-3.4 4.5-3.4s3.9 1.2 4.5 3.4"></path></svg><span>Kişiler</span></a><a class="nav__item" href="/git"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"></circle><circle cx="6" cy="19" r="2.2"></circle><circle cx="17" cy="9" r="2.2"></circle><path d="M6 7.2v9.6"></path><path d="M17 11.2c0 3.4-4.6 3-8.2 5.2"></path></svg><span>Git ağacı</span></a><a class="nav__item" href="/maliyet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg><span>Maliyet</span></a><a class="nav__item" href="/graf" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="8" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8.3 6.9l7.3.8"></path><path d="M7.2 8.2l3.6 7.6"></path><path d="M16.8 10.2l-3.6 5.6"></path></svg><span>Bağlantı grafiği</span></a><p class="nav__group">Proje beyni</p><a class="nav__item" href="/testler"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg><span>Testler</span></a><a class="nav__item" href="/kararlar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M5 7l-2.5 6a3 3 0 0 0 5 0z"></path><path d="M19 7l-2.5 6a3 3 0 0 0 5 0z"></path><path d="M8 21h8"></path></svg><span>Kararlar</span></a><a class="nav__item" href="/arastirmalar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span>Araştırmalar</span></a><a class="nav__item" href="/belgeler"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h4l2 2.5h6a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path></svg><span>Belgeler</span></a><a class="nav__item" href="/toplantilar" data-modul="meetings" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"></rect><path d="M15 10.5l6-3.5v10l-6-3.5"></path></svg><span>Toplantılar</span></a></nav><div class="sidebar__foot"><div class="link-state" id="link-state" data-state="off" role="status"><strong><span class="pulse" aria-hidden="true"></span><span id="link-title">Bağlanıyor…</span></strong><small id="link-detail">&nbsp;</small></div></div></aside>
+      <main class="canvas" id="icerik">
+      <div class="stage">
+        <canvas
+          tabindex="0"
+          aria-describedby="search-help"
+          role="img"
+          aria-label="Bağlantı grafiği yükleniyor. Aynı bilgi liste görünümünde bulunur."
+        ></canvas>
+        <div id="tooltip" hidden></div>
+        <div class="dock dock--left">
+          <header class="isle isle--head">
+            <p class="crumb" data-project>Roku Project</p>
+            <h1>Bağlantı grafiği</h1>
+            <div id="stats" class="stats"></div>
+            <p id="status" role="status" aria-live="polite">Graf hesaplanıyor…</p>
+            <p id="error" role="alert"></p>
+          </header>
+          <div class="shelf dock__end">
+            <details class="isle guide">
+              <summary>Açıklama</summary>
+              <div class="legend">
+                <span>● Merkez: proje klasörü</span><span>◯ Halka: klasör</span
+                ><span>• Nokta: dosya</span
+                ><span>━ Kalın, renkli çizgi: klasör hiyerarşisi</span
+                ><span>┄ İnce, kesikli çizgi: dosyalar arası bağlantı</span
+                ><span style="color: var(--red)">┄ Kırmızı: kırık bağlantı</span
+                ><span>◌ Kesikli kenar: kök README’den yol yok</span
+                ><span>Çift halka: yetim (gelen bağlantı yok)</span
+                ><span>Dosya boyutu: gelen bağlantı sayısı</span>
+              </div>
+              <div class="legend" id="groups" aria-label="Klasör renkleri"></div>
+              <p id="search-help" class="sub" style="margin-top: 12px">
+                Tekerlek veya iki parmakla yakınlaştırın; boş alandan
+                sürükleyerek kaydırın. Düğümü sürükleyin (klasör içindekilerle
+                taşınır). Klavye: oklarla komşu seç, +/− yakınlaştır, 0 sığdır,
+                Esc seçimi kaldır.
+              </p>
+            </details>
+            <details class="isle list">
+              <summary>Liste görünümü</summary>
+              <div class="table-wrap"><table class="table">
+                <caption>
+                  Her yol düğmesi grafı odaklar ve bağlantı panelini açar.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Yol</th>
+                    <th scope="col">Tür</th>
+                    <th scope="col">Gelen</th>
+                    <th scope="col">Giden</th>
+                    <th scope="col">Durum</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table></div>
+            </details>
+          </div>
+        </div>
+        <div class="dock dock--right">
+          <details class="isle" id="graph-options" open>
+            <summary>Ara ve ayarla</summary>
+            <div class="tools">
+              <div class="find">
+                <label class="sr" for="search">Yol veya başlık ara</label
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Yol veya başlık ara…"
+                  aria-describedby="search-help"
+                />
+              </div>
+              <label class="check"
+                ><input type="checkbox" id="links" checked />Bağlantıları
+                göster</label
+              ><label class="check"
+                ><input type="checkbox" id="copies" />Keşif kopyalarını
+                göster</label
+              >
+              <p class="sub">
+                Keşif kopyası: agent becerilerinin aynı belgeleri çoğaltan
+                yerel kopyaları.
+              </p>
+              <button class="btn btn--primary" id="refresh">Yeniden hesapla</button>
+            </div>
+          </details>
+          <section class="isle" id="inspector" aria-labelledby="panel-title" hidden>
+            <div class="inspector__head">
+              <h2 id="panel-title" tabindex="-1">Bir düğüm seçin</h2>
+              <button class="icon-btn" id="close-panel" aria-label="Paneli kapat">×</button>
+            </div>
+            <div id="panel"></div>
+          </section>
+          <div class="isle zoom dock__end" role="group" aria-label="Yakınlaştırma">
+            <button class="icon-btn" id="zoom-out" aria-label="Uzaklaştır">−</button>
+            <output id="zoom-level" aria-live="off">100%</output>
+            <button class="icon-btn" id="zoom-in" aria-label="Yakınlaştır">+</button>
+            <button class="btn" id="fit">Sığdır</button>
+          </div>
+        </div>
+      </div>
+      </main>
+    </div>
+    <script src="/static/pano.js"></script><script src="/static/md.js"></script><script src="/static/sohbet.js"></script>
+    <script src="/static/graf.js"></script>
+  </body>
+</html>

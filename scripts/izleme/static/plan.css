@@ -1,0 +1,145 @@
+/* Planlar listesi ve plan sayfası. Ortak kabuk ve belirteçler pano.css içindedir. */
+
+/* Liste */
+.plans-tools{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.plans-tools .find{flex:1 1 280px;max-width:420px}
+#plans tr{cursor:pointer}
+#plans td:not(:nth-child(2)){white-space:nowrap;overflow-wrap:normal}
+.plan-cell{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plan-link{font-size:15px;line-height:24px;font-weight:700;text-decoration:none}
+.plan-link:hover{text-decoration:underline}
+.plan-cell .card__sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:64ch}
+.empty .code{padding:var(--s2) var(--s4);border-radius:var(--r-sm);background:var(--canvas-sunken);font-weight:600;font-size:13px;line-height:20px;max-width:100%;font-family:var(--mono)}
+
+/* Sayfa düzeni: gövde solda, bölüm listesi sağda sabit */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:var(--s10);padding:var(--s8) var(--s10) var(--s12);max-width:1320px}
+.plan__main{min-width:0;display:flex;flex-direction:column;gap:var(--s8)}
+.plan__head{display:flex;flex-direction:column;gap:var(--s3)}
+.plan__head .crumb a{color:var(--brand-strong);font-weight:600;text-decoration:none}
+.plan__head .crumb a:hover{text-decoration:underline}
+.plan__title{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.plan__title h1{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s8);padding:var(--s4) var(--s5);border-radius:var(--r-md);background:var(--canvas-sunken)}
+.meta__item{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:var(--fs-sm);line-height:var(--lh-sm)}
+.meta__item .code{font-size:13px}
+.meta__item .code{font-family:var(--mono);font-weight:600;overflow-wrap:anywhere}
+.plan__rail{position:sticky;top:var(--s8);align-self:start;display:flex;flex-direction:column;gap:var(--s3);max-height:calc(100dvh - 96px);overflow:auto;scrollbar-width:thin}
+.plan__rail .btn{align-self:flex-start;margin-top:var(--s2)}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc__item{display:flex;gap:var(--s2);padding:6px var(--s3);border-radius:var(--r-sm);font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-muted);text-decoration:none}
+.toc__item:hover{background:var(--canvas-sunken);color:var(--text)}
+.toc__item[aria-current]{background:var(--tone-blue);color:var(--text);font-weight:700}
+.toc__no{flex:none;min-width:20px;font-weight:700}
+.plan__pager{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);padding-top:var(--s6);border-top:1px solid var(--line)}
+.pager{display:flex;flex-direction:column;gap:2px;padding:var(--s4) var(--s5);border-radius:var(--r-md);background:var(--canvas-sunken);text-decoration:none;min-width:0}
+.pager:hover{background:var(--line)}
+.pager--end{grid-column:2;text-align:right}
+.pager[hidden]{display:none}
+
+.approve{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5);border-radius:var(--r-lg);background:var(--tone-cream);box-shadow:inset 4px 0 0 var(--warning)}
+.approve[hidden]{display:none}
+.approve__text{display:flex;flex-direction:column;gap:2px}
+.approve__acts{display:flex;gap:var(--s2);flex-wrap:wrap}
+.approve__error{margin:0;color:var(--danger);font-weight:600}
+.approve .field__control{min-height:48px;background:var(--canvas)}
+@media (max-width:900px){.approve__acts .btn{flex:1 1 auto}}
+
+/* Plan gövdesi: agent'ın yazdığı yalın HTML burada biçimlenir */
+.plan__body{display:flex;flex-direction:column;gap:var(--s10);font-size:16px;line-height:26px}
+.plan__body section{display:flex;flex-direction:column;gap:var(--s4);scroll-margin-top:var(--s6)}
+.plan__body h2{display:flex;align-items:baseline;gap:var(--s3);margin:0;font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.02em;padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
+.plan__body h2::before{content:attr(data-no);flex:none;min-width:28px;height:28px;border-radius:var(--r-pill);background:var(--shell);color:var(--text-on-shell);font-size:13px;line-height:28px;text-align:center;font-weight:700;letter-spacing:0;transform:translateY(-4px)}
+.plan__body h3{margin:var(--s3) 0 0;font-size:18px;line-height:26px;font-weight:800;letter-spacing:-.01em}
+.plan__body h4{margin:var(--s2) 0 0;font-size:15px;line-height:22px;font-weight:700;color:var(--text-muted)}
+.plan__body p,.plan__body ul,.plan__body ol,.plan__body dl{margin:0;max-width:var(--measure)}
+.plan__body ul,.plan__body ol{padding-left:var(--s6);display:flex;flex-direction:column;gap:6px}
+.plan__body li::marker{color:var(--text-muted)}
+.plan__body ul{list-style:disc}
+.plan__body ol{list-style:decimal}
+.plan__body a{color:var(--brand-strong);font-weight:600}
+.plan__body code{padding:1px 6px;border-radius:var(--r-xs);background:var(--canvas-sunken);font:500 13px/20px var(--mono)}
+.plan__body pre{margin:0;padding:var(--s4);border-radius:var(--r-md);background:var(--canvas-sunken);overflow:auto;font:500 13px/20px var(--mono)}
+.plan__body pre code{padding:0;background:none}
+.plan__body dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s2) var(--s5)}
+.plan__body dt{font-weight:700}
+.plan__body dd{margin:0;color:var(--text-muted)}
+.plan__body .table-wrap{box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-md)}
+.plan__body .table{font-size:14px;line-height:22px}
+.plan__body .table td{height:auto;padding:var(--s3) var(--s4);vertical-align:top}
+.plan__body .table th{background:var(--canvas-sunken)}
+.plan__body blockquote,.plan__body .not{margin:0;padding:var(--s3) var(--s5);border-radius:var(--r-md);background:var(--tone-cream);max-width:var(--measure)}
+.plan__body .uygulanmaz{color:var(--text-muted);font-style:italic}
+.plan__body .anchor{margin-left:auto;padding:0 var(--s2);font-size:14px;font-weight:600;color:var(--text-muted);text-decoration:none;opacity:0;transition:opacity var(--dur-hover) var(--ease-out)}
+.plan__body h2:hover .anchor,.plan__body .anchor:focus-visible{opacity:1}
+.plan__body [data-durum]{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:12.5px;line-height:16px;font-weight:700;white-space:nowrap;background:var(--canvas-sunken)}
+.plan__body [data-durum="yuksek"]{background:var(--tone-rose);color:var(--danger)}
+.plan__body [data-durum="orta"]{background:var(--tone-cream);color:var(--warning)}
+.plan__body [data-durum="dusuk"]{background:var(--tone-mint);color:var(--success)}
+
+/* Anlatım blokları: sayı kartları ve kutular (plan `data-` nitelikleriyle yazar) */
+.plan__body [data-kartlar]{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--s3)}
+.plan__body [data-kart]{display:flex;flex-direction:column;gap:2px;padding:var(--s4) var(--s5);border-radius:var(--r-lg);background:var(--canvas-sunken);min-width:0}
+.plan__body [data-kart] b{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em}
+.plan__body [data-kart] span{font-size:15px;line-height:22px;font-weight:700}
+.plan__body [data-kart] small{font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-muted)}
+.plan__body [data-ikili]{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s4)}
+.plan__body [data-kutu]{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s5);border-radius:var(--r-lg);background:var(--canvas-sunken);max-width:none}
+.plan__body [data-kutu] h4{margin:0;font-size:16px;line-height:24px;color:var(--text)}
+.plan__body [data-kutu]{font-size:15px;line-height:24px}
+.plan__body [data-kutu="bilgi"]{background:var(--tone-blue)}
+.plan__body [data-kutu="uyari"]{background:var(--tone-rose)}
+.plan__body [data-kutu="karar"]{background:var(--tone-cream);box-shadow:inset 4px 0 0 var(--warning)}
+.plan__body [data-kutu="bugun"]{background:var(--canvas-sunken)}
+.plan__body [data-kutu="sonra"]{background:var(--tone-mint)}
+.plan__body>section:first-child>p{font-size:17px;line-height:27px;max-width:70ch}
+
+/* Tek başına açılan dışa aktarım: kenar çubuğu yok, sayfa kendisi kayar */
+body.tek{height:auto;background:var(--canvas)}
+body.tek .canvas{display:block;overflow:visible;border-radius:0;min-height:100vh}
+body.tek .plan{margin:0 auto}
+body.tek .plan__rail{border-radius:0}
+
+/* Şemalar */
+.sema{margin:0;display:flex;flex-direction:column;gap:var(--s2);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:var(--s3) var(--s4) var(--s4);background:var(--canvas)}
+.sema__tools{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.sema__kind{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:700;color:var(--text-muted)}
+.sema__view{overflow:auto;scrollbar-width:thin}
+.sema__view svg{display:block;max-width:none;font-family:var(--font)}
+.sema__src{font-size:12px!important}
+.sema__error{color:var(--danger);font-weight:600}
+
+@media (max-width:1100px){
+  .plan{grid-template-columns:minmax(0,1fr);gap:0;padding:0 var(--s4) var(--s8)}
+  .plan__main{padding-top:var(--s5)}
+  /* Dar ekranda bölüm listesi başlığın üstünde tek satırlık, yana kayan ve yukarıda sabit kalan bir şerittir. */
+  .plan__rail{position:sticky;top:0;z-index:2;order:-1;flex-direction:row;align-items:center;gap:var(--s2);max-height:none;overflow:visible;margin:0 calc(-1 * var(--s4));padding:var(--s2) var(--s4);background:var(--canvas);box-shadow:inset 0 -1px 0 var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0}
+  .plan__rail .t-label,.plan__rail a.btn{display:none}
+  .plan__rail .btn{margin:0;align-self:center;flex:none}
+  .toc{position:relative;flex:1;min-width:0;flex-direction:row;gap:var(--s1);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .toc::-webkit-scrollbar{display:none}
+  .toc__item{flex:none;white-space:nowrap;padding:var(--s2) var(--s3);border-radius:var(--r-pill);background:var(--canvas-sunken)}
+  .toc__item:last-child{margin-right:var(--s6)}
+  .toc__no{min-width:0}
+  .plan__body section,.plan__body :is(h1,h2,h3)[id]{scroll-margin-top:72px}
+  .plan__body{font-size:16px;line-height:26px;gap:var(--s8)}
+  .plan__body h2{font-size:22px;line-height:28px}
+  .plan__body>section:first-child>p{font-size:17px;line-height:27px}
+  .plan__body dl{grid-template-columns:minmax(0,1fr)}
+  .plan__body dd{margin-bottom:var(--s2)}
+  .plan__pager{grid-template-columns:1fr}
+  .pager--end{grid-column:1;text-align:left}
+}
+@media (max-width:900px){
+  .plan__body .table td{padding:var(--s1) var(--s4)}
+  .plan__body .table tr{padding:var(--s3) 0}
+  .plan__body .table tr:first-child{padding-top:var(--s3)}
+  .plan__body .table tr:last-child{padding-bottom:var(--s3)}
+}
+@media print{
+  body,.shell{background:#fff;display:block;height:auto;padding:0}
+  .sidebar,.plan__rail,.plan__pager,.sema__tools .btn,.anchor{display:none!important}
+  .canvas{overflow:visible;border-radius:0}
+  .plan{display:block;padding:0}
+  .plan__rail{position:static}
+  .plan__body section{break-inside:avoid-page}
+}

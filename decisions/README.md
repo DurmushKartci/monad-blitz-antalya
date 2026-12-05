@@ -1,0 +1,20 @@
+# Kararlar
+
+Proje sahibinin **ne yapılacağına** dair seçimleri burada kaydedilir: kapsam, teknoloji, mimari, tasarım yönü. Nasıl çalışılacağına dair talimatlar [proje kurallarına](../RULES.md), ertelenen işler [takiplere](../followups/README.md) gider; ayrım [iletişim protokolündedir](../orchestration/protocols/communication.md#hangi-söz-nereye-yazılır).
+
+Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --id S-<nn>-<kisa-ad>`. Numara `S-01`'den başlar ve sırayla artar. Araç dosyayı açar ve bu sayfanın sonuna indeks satırını kendisi ekler; yönetici açılan dosyada tarihi, kaynağı, proje sahibinin sözünü ve sonucu doldurur. İlk kararda "Henüz karar yok" satırı silinir. Önceki karar silinmez; yerine geçen karar ona bağlanır.
+
+
+
+[Proje haritası](../README.md)
+
+## Yeni kayıtlar
+
+| Kimlik | Tür | Görev |
+|---|---|---|
+| [S-01-takvim-ve-roller](S-01-takvim-ve-roller.md) | decision | — |
+| [S-02-gorsel-ve-ses-araclari](S-02-gorsel-ve-ses-araclari.md) | decision | — |
+| [S-03-tanitim-filmi](S-03-tanitim-filmi.md) | decision | — |
+| [S-04-blockchain-temelli-ve-surdurulebilir](S-04-blockchain-temelli-ve-surdurulebilir.md) | decision | — |
+| [S-05-iki-aday-kategori](S-05-iki-aday-kategori.md) | decision | — |
+| [S-06-public-repo](S-06-public-repo.md) | decision | — |

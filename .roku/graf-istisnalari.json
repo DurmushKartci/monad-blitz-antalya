@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "exceptions": [
+    {
+      "pattern": ".agents/skills/**",
+      "reason": "Codex keşif kopyalarıdır; içerik otoritesi skills/ altında, sayısal graf kabulünden hariç."
+    },
+    {
+      "pattern": ".claude/skills/**",
+      "reason": "Claude keşif kopyalarıdır; içerik otoritesi skills/ altında, sayısal graf kabulünden hariç."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "name": "Monad Blitz Antalya",
+  "kind": "mixed",
+  "localProjectId": "498f69f3-e9e6-4618-8e23-d67d54237d3b",
+  "mode": "project",
+  "templateRevision": "a01f7d157e31cd18a55b50e15afd7f01d7b0d21b",
+  "syncMode": "off",
+  "modules": [
+    "assets",
+    "marketing",
+    "research"
+  ],
+  "validateIgnore": []
+}

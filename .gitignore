@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+node_modules/
+.worktrees/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-*
+.roku-local/
+.next/
+*.tsbuildinfo
+.playwright-mcp/
+meetings/gelen/*
+!meetings/gelen/README.md

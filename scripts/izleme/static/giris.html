@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Giriş · Roku Project</title><link rel="stylesheet" href="/static/pano.css"><style>
+body{display:grid;place-items:center;min-height:100vh;padding:var(--s5)}
+.login{width:min(420px,100%);display:flex;flex-direction:column;gap:var(--s4);padding:var(--s8);border-radius:var(--r-xl);background:var(--canvas);color:var(--text)}
+.login input{height:var(--control-h);padding:0 var(--s4);border:1px solid var(--line-control);border-radius:var(--r-md);background:var(--canvas);color:var(--text);font:inherit;font-size:16px}
+</style></head><body><form class="login" id="form"><h1 class="t-title">Proje panosu</h1><p class="muted">Bu pano uzaktan açılıyor. Devam etmek için pano şifresini gir.</p>
+<label class="field__label" for="password">Şifre</label><input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+<p id="msg" class="muted t-sm" role="alert">&nbsp;</p><button class="btn btn--primary" id="send" type="submit">Giriş yap</button></form>
+<script src="/static/giris.js"></script></body></html>

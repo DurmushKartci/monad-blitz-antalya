@@ -1,0 +1,81 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=\"${CLAUDE_PROJECT_DIR:-.}\"; r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" claude",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

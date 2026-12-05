@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git rev-parse --show-toplevel 2>/dev/null || pwd); r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git rev-parse --show-toplevel 2>/dev/null || pwd); r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git rev-parse --show-toplevel 2>/dev/null || pwd); r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git rev-parse --show-toplevel 2>/dev/null || pwd); r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git rev-parse --show-toplevel 2>/dev/null || pwd); r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "D=$(git rev-parse --show-toplevel 2>/dev/null || pwd); r=$(dirname \"$(git -C \"$D\" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo \"$D/.git\")\"); [ -f \"$r/scripts/core/hook.py\" ] || r=\"$D\"; [ -f \"$r/scripts/core/hook.py\" ] || exit 0; python3 \"$r/scripts/core/hook.py\" codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

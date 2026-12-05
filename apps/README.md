@@ -1,0 +1,14 @@
+# Uygulamalar
+
+Projenin ürün kodu burada yaşar: her uygulama kendi klasöründe (`apps/web/`, `apps/api/`). Uygulama kendi çerçevesinin düzenini kullanır; proje beyninin "her dizinde README" ve bağlantı kuralları uygulamanın içinde geçerli değildir.
+
+Her uygulamanın kökünde şunları söyleyen bir `README.md` bulunur ve aşağıdaki tabloya bağlanır: ne olduğu, nasıl çalıştırıldığı, **kontrol komutu** (test, tip, lint, build) ve lane'de kullanılacak port ile test veritabanı adı. Yönetici kapıda bu kontrol komutunu çalıştırır ([kalite kapıları](../orchestration/protocols/quality-gates.md#kapı)).
+
+Kod ayrı bir depodaysa klasör açılmaz; tabloya deponun yolu, dalı ve komutları yazılır.
+
+| Uygulama | Yer | Çalıştırma | Kontrol komutu |
+|---|---|---|---|
+
+Henüz uygulama yok.
+
+[Proje haritası](../README.md) · [Ne nereye gider](../orchestration/protocols/filing.md)

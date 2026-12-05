@@ -1,0 +1,6 @@
+
+# Tarihsel kanıt ve teslim kopyaları birebir korunur.
+orchestration/briefs/** -whitespace
+orchestration/runs/** -whitespace
+orchestration/integration/** -whitespace
+outputs/** -whitespace
