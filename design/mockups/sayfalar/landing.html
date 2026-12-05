@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çatının güneşi, herkesin payı · Güneş Payı</title>
+<meta name="description" content="Güneş Payı: ortak çatı santralinin her kWh'ini Monad testnet'te say, komşuna devret, sat ya da yeşil sertifikaya çevir.">
+<link rel="icon" href="../../assets/ikon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=Inter:wght@400;600&amp;display=swap&amp;subset=latin-ext">
+<link rel="stylesheet" href="../ortak/gunes-payi.css">
+<link rel="stylesheet" href="sayfalar.css">
+</head>
+<body class="landing">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 6h18l-2 12H5z"/><path d="M9 6l-1 12M15 6l1 12M4 12h16"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M2 21h20"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 4v-4l6 4V5h4v16zM7 21v-3M12 21v-3"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol></svg>
+<div class="announce"><span>Monad testnet'te çalışan demo. Gerçek para ve gerçek elektrik ticareti yok.</span><a href="#sinirlar">Sınırlar</a></div>
+<main id="icerik">
+<div class="container hero-wrap">
+<section class="hero" aria-labelledby="baslik">
+<header class="header header--landing" role="banner"><a class="header__logo" href="landing.html" aria-label="Güneş Payı, ana sayfa"><img src="../../assets/logo/gunes-payi-logo.svg" alt="Güneş Payı" width="152" height="40"></a><nav aria-label="Ana menü"><ul class="header__nav"><li><a href="landing.html#nasil">Nasıl çalışır</a></li><li><a href="landing.html#pazarlar">Pazarlar</a></li><li><a href="arama.html">Ara</a></li><li><a href="landing.html#sss">SSS</a></li></ul></nav><div class="header__actions"><a class="btn btn--sm btn--ghost hide-sm" href="giris.html">Giriş yap</a><a class="btn btn--sm" href="giris.html">Demoyu aç</a></div></header>
+<div class="hero__inner">
+  <span class="badge badge--uretim">Ortak çatı güneş santrali</span>
+  <h1 class="display hero__title" id="baslik">Çatının güneşi, herkesin payı.</h1>
+  <p class="hero__sub">Sitenin çatısında üretilen her kWh zincirde sayılır; payını komşuna devret, sat ya da yeşil sertifikaya çevir.</p>
+  <div class="row cta-row">
+    <a class="btn" href="giris.html">Demoyu aç</a>
+    <a class="btn btn--secondary" href="#nasil">Nasıl çalışır</a>
+  </div>
+</div>
+<div class="hero__scene" data-slot="hero-sahne">
+  <!-- Hero sahnesi yuvası (GPZ-Q10): hazır olunca tek <img src="../../assets/sahne/hero.svg" alt=""> ile değiştirilir. -->
+  <img src="../../assets/maskot/gunes.svg" alt="" width="128" height="128">
+  <span>Hero sahnesi yuvası</span>
+</div>
+<aside class="card hero__float hero__float--l" aria-label="Bugün basılan">
+  <div class="label-mono">Bugün basılan</div>
+  <div class="balance balance--sm">28,4<span class="unit">kWh</span></div>
+  <div class="small muted">12 panel, 48 daire · temsili</div>
+</aside>
+<aside class="card card--data hero__float hero__float--r" aria-label="Anlık fiyat">
+  <div class="row row--between"><span class="label-mono">Anlık fiyat</span><span class="live">Canlı</span></div>
+  <div class="balance balance--sm">1,24<span class="unit">MON/kWh</span></div>
+  <div class="small">≈ 3,10 TL · temsili</div>
+</aside>
+</section>
+</div>
+
+<section class="section section--tight" aria-label="Rakamlarla Güneş Payı">
+<div class="container">
+<div class="stats-strip">
+  <div><div class="stats-strip__num">48<span>daire</span></div><p class="small muted">Güneşli Konut Sitesi pazarında</p></div>
+  <div><div class="stats-strip__num">1.920<span>kWh</span></div><p class="small muted">Bu ay zincire basıldı</p></div>
+  <div><div class="stats-strip__num">37<span>sertifika</span></div><p class="small muted">Yakılmış, doğrulanabilir</p></div>
+  <div><div class="stats-strip__num">%62</div><p class="small muted">Üretimin site içinde tüketilen payı</p></div>
+</div>
+<p class="small muted note-temsili">Tüm rakamlar temsili demo verisidir.</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="sorun">
+<div class="container">
+  <div class="section__head">
+    <span class="label-mono">Sorun</span>
+    <h2 class="h1" id="sorun">Ortak çatıda kimse kimin payını bilmiyor.</h2>
+    <p class="lead">Üretim tek sayaçta toplanır, paylaşım yıl sonunda tahmini bir tabloyla yapılır. Kimse neyin kime ait olduğunu kanıtlayamaz.</p>
+  </div>
+  <div class="grid grid--3">
+    <article class="card card--soft feature">
+      <span class="icon-tile icon-tile--gece"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg></span>
+      <h3 class="h3">Çift sayım</h3>
+      <p>Aynı kWh hem siteye hem daireye, hem de yeşil enerji beyanına yazılabilir. Birimi bir kez sayan bir kayıt yok.</p>
+    </article>
+    <article class="card card--soft feature">
+      <span class="icon-tile icon-tile--gece"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span>
+      <h3 class="h3">Şeffaf olmayan paylaşım</h3>
+      <p>Yönetici tablosu "güven bana" der. Payının nasıl hesaplandığını görmek ve itiraz etmek için elinde veri yok.</p>
+    </article>
+    <article class="card card--soft feature">
+      <span class="icon-tile icon-tile--gece"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg></span>
+      <h3 class="h3">Kanıtlanamayan "yeşil"</h3>
+      <p>Bir kurum ya da daire "yeşil enerji kullandım" dese bile, hangi kWh'in, ne zaman, kimin için yakıldığını kimse doğrulayamaz.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="section section--tight" id="nasil" aria-labelledby="nasil-b">
+<div class="container">
+<div class="card card--data how-panel">
+  <span class="label-mono">Nasıl çalışır</span>
+  <h2 class="h1 how-panel__title" id="nasil-b">Dört adımda güneşten sertifikaya.</h2>
+  <ol class="how how-list">
+    <li class="how__step"><span class="how__no">1</span><h3 class="h3">Üret</h3><p>Çatıdaki panelin sayacı her saat kaç kWh ürettiğini bildirir; her kWh zincirde bir enerji birimi olarak basılır.</p></li>
+    <li class="how__step"><span class="how__no">2</span><h3 class="h3">Havuza düş</h3><p>Satış kuralına göre, örneğin üretimin %60'ı pazarın havuzuna girer; kalanı sende durur.</p></li>
+    <li class="how__step"><span class="how__no">3</span><h3 class="h3">Fiyat oluşur</h3><p>Havuzda arz arttıkça fiyat düşer, azaldıkça yükselir. Herkes aynı eğriyi görür.</p></li>
+    <li class="how__step"><span class="how__no">4</span><h3 class="h3">Al ya da yak</h3><p>Komşundan al, devret ya da kendi tüketimin kadar yak; yakılan her kWh bir kez kullanılır ve sertifikaya dönüşür.</p></li>
+  </ol>
+</div>
+</div>
+</section>
+
+<section class="section section--tight" id="sinirlar" aria-label="Sınırlar">
+<div class="container">
+<div class="banner banner--uyari" role="note"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><div><div class="banner__title">Sınırlar açıkça burada</div>
+<div class="banner__body">İlk sürüm pay ve sertifika muhasebesidir; fiziksel elektrik ticareti değildir. Faturanı ya da şebeke ilişkini değiştirmez. Fiyatlar MON cinsindendir, TL karşılığı yalnız bilgi içindir.</div></div></div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="canli">
+<div class="container">
+  <div class="section__head">
+    <span class="label-mono">Canlı pazar</span>
+    <h2 class="h1" id="canli">Fiyatı kimse belirlemez, eğri belirler.</h2>
+  </div>
+  <div class="live-grid">
+    <article class="card">
+      <div class="card__head"><div><h3 class="h3">Fiyat ve arz</h3><p class="small muted">Havuzda 80,6 kWh var; fiyat 1,24 MON/kWh.</p></div><span class="live">Canlı</span></div>
+      <svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Fiyat–arz eğrisi: havuzdaki arz arttıkça fiyat düşer. Şu an 80,6 kWh arzda fiyat 1,24 MON/kWh."><line class="chart__grid" x1="48" x2="624" y1="256.0" y2="256.0"/><text class="chart__axis" x="40" y="260.0" text-anchor="end">0</text><line class="chart__grid" x1="48" x2="624" y1="181.0" y2="181.0"/><text class="chart__axis" x="40" y="185.0" text-anchor="end">1</text><line class="chart__grid" x1="48" x2="624" y1="106.0" y2="106.0"/><text class="chart__axis" x="40" y="110.0" text-anchor="end">2</text><line class="chart__grid" x1="48" x2="624" y1="31.0" y2="31.0"/><text class="chart__axis" x="40" y="35.0" text-anchor="end">3</text><text class="chart__axis" x="48.0" y="276" text-anchor="middle">0</text><text class="chart__axis" x="144.0" y="276" text-anchor="middle">50</text><text class="chart__axis" x="240.0" y="276" text-anchor="middle">100</text><text class="chart__axis" x="336.0" y="276" text-anchor="middle">150</text><text class="chart__axis" x="432.0" y="276" text-anchor="middle">200</text><text class="chart__axis" x="528.0" y="276" text-anchor="middle">250</text><text class="chart__axis" x="624.0" y="276" text-anchor="middle">300</text><text class="chart__axis" x="624" y="296" text-anchor="end">Havuzdaki arz (kWh)</text><text class="chart__axis" x="4" y="10">MON/kWh</text><path class="chart__area" d="M55.7 31.0 L63.8 31.0 L71.9 31.0 L80.0 31.0 L88.2 31.0 L96.3 31.0 L104.4 31.0 L112.5 32.8 L120.6 57.7 L128.7 77.7 L136.9 94.0 L145.0 107.5 L153.1 119.0 L161.2 128.8 L169.3 137.3 L177.5 144.8 L185.6 151.3 L193.7 157.2 L201.8 162.4 L209.9 167.1 L218.1 171.3 L226.2 175.2 L234.3 178.7 L242.4 181.9 L250.5 184.9 L258.7 187.6 L266.8 190.2 L274.9 192.5 L283.0 194.7 L291.1 196.8 L299.2 198.7 L307.4 200.5 L315.5 202.2 L323.6 203.8 L331.7 205.2 L339.8 206.7 L348.0 208.0 L356.1 209.3 L364.2 210.5 L372.3 211.6 L380.4 212.7 L388.6 213.7 L396.7 214.7 L404.8 215.6 L412.9 216.5 L421.0 217.4 L429.1 218.2 L437.3 219.0 L445.4 219.8 L453.5 220.5 L461.6 221.2 L469.7 221.9 L477.9 222.5 L486.0 223.1 L494.1 223.7 L502.2 224.3 L510.3 224.9 L518.5 225.4 L526.6 225.9 L534.7 226.4 L542.8 226.9 L550.9 227.4 L559.0 227.8 L567.2 228.3 L575.3 228.7 L583.4 229.1 L591.5 229.5 L599.6 229.9 L607.8 230.3 L615.9 230.6 L624.0 231.0 L624.0 256.0 L55.7 256.0 Z"/><path class="chart__line" d="M55.7 31.0 L63.8 31.0 L71.9 31.0 L80.0 31.0 L88.2 31.0 L96.3 31.0 L104.4 31.0 L112.5 32.8 L120.6 57.7 L128.7 77.7 L136.9 94.0 L145.0 107.5 L153.1 119.0 L161.2 128.8 L169.3 137.3 L177.5 144.8 L185.6 151.3 L193.7 157.2 L201.8 162.4 L209.9 167.1 L218.1 171.3 L226.2 175.2 L234.3 178.7 L242.4 181.9 L250.5 184.9 L258.7 187.6 L266.8 190.2 L274.9 192.5 L283.0 194.7 L291.1 196.8 L299.2 198.7 L307.4 200.5 L315.5 202.2 L323.6 203.8 L331.7 205.2 L339.8 206.7 L348.0 208.0 L356.1 209.3 L364.2 210.5 L372.3 211.6 L380.4 212.7 L388.6 213.7 L396.7 214.7 L404.8 215.6 L412.9 216.5 L421.0 217.4 L429.1 218.2 L437.3 219.0 L445.4 219.8 L453.5 220.5 L461.6 221.2 L469.7 221.9 L477.9 222.5 L486.0 223.1 L494.1 223.7 L502.2 224.3 L510.3 224.9 L518.5 225.4 L526.6 225.9 L534.7 226.4 L542.8 226.9 L550.9 227.4 L559.0 227.8 L567.2 228.3 L575.3 228.7 L583.4 229.1 L591.5 229.5 L599.6 229.9 L607.8 230.3 L615.9 230.6 L624.0 231.0"/><line class="chart__guide" x1="202.8" x2="202.8" y1="162.9" y2="256"/><line class="chart__guide" x1="48" x2="202.8" y1="162.9" y2="162.9"/><circle class="chart__dot" cx="202.8" cy="162.9" r="7"/><text class="chart__label" x="218.8" y="148.9">Şimdi: 1,24 MON/kWh</text><text class="chart__axis" x="55.7" y="25.0">Tavan 3,00</text><text class="chart__axis" x="624.0" y="218.0" text-anchor="end">Taban 0,40</text></svg>
+      <div class="legend"><span><i class="k-gok2"></i>Fiyat eğrisi (taban 0,40, tavan 3,00)</span><span><i></i>Şu anki nokta</span></div>
+    </article>
+    <article class="card card--data live-roof">
+      <div class="row row--between"><span class="label-mono">Çatın canlı</span><span class="live">Canlı</span></div>
+      <div class="roof-top">
+        <div><div class="balance">7,2<span class="unit">kWh</span></div><p class="small">Ayşe'nin çatısı bugün ürettiği</p></div>
+        <div class="ring" style="--p:60" role="img" aria-label="Üretimin yüzde 60'ı satışta"><div class="ring__text">%60<small>satışta</small></div></div>
+      </div>
+      <div class="meter" aria-hidden="true"><span style="--p:60%"></span></div>
+      <div class="balance-card__row">
+        <div><div class="label-mono">Satışa giden</div><div class="balance-card__sub">4,3 kWh</div></div>
+        <div><div class="label-mono">Evde kalan</div><div class="balance-card__sub">2,9 kWh</div></div>
+      </div>
+      <div class="card__foot"><a class="link link--cta" href="dashboard.html">Panelini gör</a></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="section section--soft" aria-labelledby="neden">
+<div class="container">
+  <div class="section__head">
+    <span class="label-mono">Neden blockchain ve Monad</span>
+    <h2 class="h1" id="neden">Herkesin baktığı tek defter.</h2>
+    <p class="lead">Defteri bir kişi tutarsa güven o kişidedir. Zincirde kayıt herkesin elindedir ve sonradan değiştirilemez.</p>
+  </div>
+  <div class="grid grid--3">
+    <article class="card feature"><span class="icon-tile icon-tile--gunes"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3 class="h3">Bir kWh, bir kez</h3><p>Her birim tek bir kayıttır; yakıldığında bir daha kullanılamaz. Çift sayım teknik olarak mümkün olmaz.</p></article>
+    <article class="card feature"><span class="icon-tile icon-tile--gunes"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-cube"/></svg></span><h3 class="h3">Saniyeler içinde kesinleşir</h3><p>Monad hızlı kesinleşme ve düşük işlem ücreti için seçildi; küçük, sık işlemler (günlük kWh) buna uygun. Demo testnet'tedir.</p></article>
+    <article class="card feature"><span class="icon-tile icon-tile--gunes"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg></span><h3 class="h3">Cüzdanın cüzdanın</h3><p>Monad, Ethereum uyumludur; MetaMask gibi bildiğin cüzdanlarla bağlanırsın. Payın senin anahtarındadır.</p></article>
+  </div>
+</div>
+</section>
+
+<section class="section" id="pazarlar" aria-labelledby="pazarlar-b">
+<div class="container">
+  <div class="section__head">
+    <span class="label-mono">Pazar türleri</span>
+    <h2 class="h1" id="pazarlar-b">Her ortak çatıya bir pazar.</h2>
+  </div>
+  <div class="grid grid--4">
+    <a class="card market-card market-link" href="pazar.html"><span class="icon-tile icon-tile--gunes"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></span><h3 class="h3">Site</h3><p class="small muted">Ortak çatı santrali, daire payları. Güneşli Konut Sitesi canlı demoda.</p><span class="badge">48 daire</span></a>
+    <article class="card market-card"><span class="icon-tile"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-building"/></svg></span><h3 class="h3">Apartman</h3><p class="small muted">Birkaç daire, tek çatı, yöneticisiz basit paylaşım. Mavi Apartman gibi.</p><span class="badge">14 daire</span></article>
+    <article class="card market-card"><span class="icon-tile"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-factory"/></svg></span><h3 class="h3">Fabrika</h3><p class="small muted">Çatı üretimini vardiya tüketimiyle eşleştirir, sertifikayı müşterisine gösterir.</p><span class="badge">3 hat</span></article>
+    <article class="card market-card"><span class="icon-tile"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span><h3 class="h3">OSB</h3><p class="small muted">Sanayi bölgesinde onlarca firma, tek pazar, ortak fiyat eğrisi. Çiğli OSB gibi.</p><span class="badge">22 firma</span></article>
+  </div>
+</div>
+</section>
+
+<section class="section section--soft" id="sss" aria-labelledby="sss-b">
+<div class="container">
+  <h2 class="h1" id="sss-b" style="margin-bottom:var(--s-6)">Sık sorulanlar</h2>
+  <div class="faq">
+    <details open><summary>Gerçek elektrik mi alıp satıyorum?</summary><p>Hayır. İlk sürüm pay ve sertifika muhasebesidir; fiziksel elektrik ticareti değildir. Fatura ve şebeke ilişkin aynı kalır.</p></details>
+    <details><summary>Para yatırmam gerekiyor mu?</summary><p>Demo Monad testnet'te çalışır; MON bu ağda değersizdir ve hazır demo kullanıcılarına tanımlanır. Gerçek para gerekmez.</p></details>
+    <details><summary>Cüzdanım yoksa kullanabilir miyim?</summary><p>Evet. "Ayşe olarak gir" gibi hazır demo kullanıcılarıyla tek tıkla girersin. İstersen kendi cüzdanını da bağlarsın.</p></details>
+    <details><summary>Sertifikayı kim doğrular?</summary><p>Herkes. Sertifika numarasını arama sayfasına yazman yeterli; köken pazar, paneller ve yakma kaydı zincirden okunur.</p></details>
+    <details><summary>Fiyat nasıl belirleniyor?</summary><p>Pazarın havuzundaki arza bağlı bir eğriyle. Arz arttıkça fiyat düşer, azaldıkça yükselir; taban ve tavanı pazar yöneticisi belirler.</p></details>
+  </div>
+</div>
+</section>
+
+<section class="section" aria-label="Demoyu aç">
+<div class="container">
+  <div class="cta">
+    <div><h2 class="h1">Payını üç saniyede gör.</h2><p>Hazır bir kullanıcıyla gir, çatını canlı izle.</p></div>
+    <a class="btn" href="giris.html">Demoyu aç</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="container footer-wrap"><div class="footer">
+  <div class="footer__grid">
+    <div><a class="header__logo footer-logo" href="landing.html"><img src="../../assets/logo/gunes-payi-isaret.svg" alt="" width="40" height="40"><span>Güneş Payı</span></a>
+      <p class="small footer-note">Ortak çatı güneş santrali payları için şeffaf kayıt. Monad testnet demosu.</p></div>
+    <nav aria-label="Ürün"><h3>Ürün</h3><ul><li><a href="landing.html#nasil">Nasıl çalışır</a></li><li><a href="pazar.html">Pazar</a></li><li><a href="dashboard.html">Hesabım</a></li></ul></nav>
+    <nav aria-label="Keşfet"><h3>Keşfet</h3><ul><li><a href="arama.html">Ara ve doğrula</a></li><li><a href="landing.html#pazarlar">Pazar türleri</a></li><li><a href="landing.html#sss">SSS</a></li></ul></nav>
+    <nav aria-label="Hesap"><h3>Hesap</h3><ul><li><a href="giris.html">Giriş</a></li><li><a href="kayit.html">Kayıt (sonraki sürüm)</a></li></ul></nav>
+  </div>
+  <div class="footer__legal"><span>İlk sürüm pay ve sertifika muhasebesidir; fiziksel elektrik ticareti değildir.</span><span>Rakamlar temsilidir.</span></div>
+</div></footer>
+<script>
+(function(){
+  document.querySelectorAll('[role="tablist"]').forEach(function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+    function sec(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){sec(t)});
+      t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+        if(n){var k=tabs[(i+n+tabs.length)%tabs.length];k.focus();sec(k);}});});
+  });
+  var last;
+  document.querySelectorAll('[data-modal-open]').forEach(function(b){b.addEventListener('click',function(){
+    var m=document.getElementById(b.getAttribute('data-modal-open'));last=b;m.hidden=false;
+    var f=m.querySelector('button,a,input');if(f)f.focus();});});
+  function close(m){m.hidden=true;if(last)last.focus();}
+  document.querySelectorAll('.backdrop').forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m)close(m)});
+    m.querySelectorAll('[data-modal-close]').forEach(function(c){c.addEventListener('click',function(){close(m)})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close(m)});});
+  document.querySelectorAll('[data-chip]').forEach(function(c){c.addEventListener('click',function(){
+    var on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!on);});});
+})();
+</script>
+</body>
+</html>
