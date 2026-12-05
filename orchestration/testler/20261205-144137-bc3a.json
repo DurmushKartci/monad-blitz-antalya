@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-144137-bc3a",
+  "purpose": "GPD12 shared (kapı)",
+  "command": "node --test packages/shared/test/check.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:41:37+03:00",
+  "durationSec": 0.44,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "PASS: 20 uç, 26 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n✔ packages/shared/test/check.mjs (121.718917ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 128.537166\n",
+  "role": "yönetici",
+  "lane": "lane-gpd12",
+  "task": "GPD12",
+  "contributor": "durmus",
+  "branch": "lane/gpd12",
+  "commit": "2170746",
+  "dirty": false,
+  "gate": true,
+  "productTree": "0af24c3986de6efaa84f"
+}
