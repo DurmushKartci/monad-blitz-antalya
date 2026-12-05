@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { HAZIR_SORULAR, HATA_METNI, cevapla, type Mesaj } from './cevap';
 import s from './sohbet.module.css';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 type Satir = { id: number; rol: 'kullanici' | 'asistan'; metin: string; kaynak?: string };
 
@@ -184,7 +186,9 @@ export function MaskotSohbet() {
                 {m.rol === 'asistan' && <span className={s.mini} aria-hidden="true"><MaskotSvg kucuk /></span>}
                 <div className={`${s.balon} ${m.rol === 'kullanici' ? s.balonK : s.balonA}`}>
                   <span className="sr-only">{m.rol === 'kullanici' ? 'Sen: ' : 'Asistan: '}</span>
-                  {m.metin}
+                  {m.rol === 'asistan' ? <div className={s.markdown}><ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml
+                    components={{ a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" />, img: () => null }}
+                  >{m.metin}</ReactMarkdown></div> : m.metin}
                   {m.kaynak && <span className={s.kaynak}>Kaynak: {m.kaynak}</span>}
                 </div>
               </div>
