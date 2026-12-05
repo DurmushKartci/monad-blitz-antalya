@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-141440-36d5",
+  "purpose": "GPZ12 favicon SVG geçerli, 8 ışın, üç kopya aynı",
+  "command": "python3 -I -c '\nimport xml.etree.ElementTree as E,re\nfs=['\"'\"'design/assets/ikon/favicon.svg'\"'\"','\"'\"'apps/web/app/icon.svg'\"'\"','\"'\"'apps/web/public/assets/ikon/favicon.svg'\"'\"']\nbs=[open(f,'\"'\"'rb'\"'\"').read() for f in fs]\nassert bs[0]==bs[1]==bs[2]\nr=E.fromstring(bs[0]);ns='\"'\"'{http://www.w3.org/2000/svg}'\"'\"'\nd=r.find('\"'\"'.//'\"'\"'+ns+'\"'\"'path'\"'\"').get('\"'\"'d'\"'\"')\nassert len(re.findall('\"'\"'[Mm]'\"'\"',d))==8,d\nassert set(re.findall('\"'\"'#[0-9A-Fa-f]{6}'\"'\"',bs[0].decode()))=={'\"'\"'#FFC23D'\"'\"'}\nprint('\"'\"'ok'\"'\"')\n'",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:14:40+03:00",
+  "durationSec": 0.23,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ok\n",
+  "role": "worker",
+  "lane": "lane-gpz12",
+  "task": "GPZ12",
+  "contributor": "zeynep",
+  "branch": "lane/gpz12",
+  "commit": "6f1336b",
+  "dirty": true
+}
