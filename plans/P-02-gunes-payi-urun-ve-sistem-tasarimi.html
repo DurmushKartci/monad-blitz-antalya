@@ -1,0 +1,399 @@
+<!-- Plan: kabuksuz HTML parçası. Stil, gezinme ve şema çizimi panodan gelir; buraya yalnız içerik yazılır.
+     Kurallar: orchestration/protocols/planning.md. -->
+<header data-plan data-status="onay-bekliyor" data-kind="software" data-created="2026-12-05">
+<h1>Güneş Payı — ürün ve sistem tasarımı</h1>
+<p>Bu plan, Durmuş'un 5 Aralık'ta anlattığı genişletilmiş ürünü kod yazılmadan önce baştan sona tasarlar. Güneş Payı'nda her kullanıcı hem üretici hem tüketici olabilir. Kullanıcıların birden çok güneş paneli ve birden çok bağlantı noktası (ev, dükkân, tesis) olabilir. Bir site, apartman, fabrika ya da sanayi bölgesi kendi enerji pazarını kurar. Paneller ürettikçe üretim zincire yazılır ve pazara satışa çıkar. Fiyat, pazardaki satılık enerji miktarına göre anlık oluşur: az enerji varken pahalı, çok enerji varken ucuz olur. Satış ve alım, kullanıcının kurduğu kurallarla kendiliğinden yürür. Plan veri yapısını, akışları, ekranları, zincir yapısını, açık kararları, boşlukları, artıları ve eksileri tek yerde toplar; onaylandığında P-01'in sistem tasarımı ve iş kırılımı bu planla değişir.</p>
+</header>
+
+<section id="ozet"><h2>Yönetici özeti</h2>
+<p>Güneş Payı, aynı elektrik şebekesi parçasını paylaşan bir topluluğun (site, apartman, fabrika, sanayi bölgesi) kendi güneş enerjisini kendi içinde adil ve hilesiz alıp sattığı bir pazardır. Kimse fiyatı elle belirlemez; pazarda satılık enerji çoğaldıkça fiyat düşer, azaldıkça yükselir. Kullanıcı bir kez kural kurar ("üretimimin %70'ini sat, en az şu fiyattan" ya da "elektriğim bitince şu fiyatın altındaysa al") ve sistem gerisini kendisi yapar. Her birim enerjinin nereden doğduğu, kime satıldığı ve nerede tüketildiği zincirde kalır; aynı enerji iki kez satılamaz.</p>
+<p>Bu planı onaylamanız, ürünün iskeletini kilitler: hangi kavramlar var, birbirine nasıl bağlı, para ve enerji nasıl akıyor, bugün neyi gösterip neyi sonraya bırakıyoruz. Aşağıda onayınızı bekleyen 11 karar var; hepsinde önerim yazılı, "önerilerin hepsi" diyerek tek seferde onaylayabilirsiniz.</p>
+<div data-kartlar>
+<div data-kart><b>11</b><span>senden beklenen karar</span><small>hepsinde önerim var</small></div>
+<div data-kart><b>6</b><span>aktör</span><small>kullanıcı, pazar yöneticisi, sayaç, otomasyon, Claude, herkes</small></div>
+<div data-kart><b>15 dk</b><span>üretim dilimi</span><small>demoda 10 saniyeye sıkıştırılır</small></div>
+<div data-kart><b>16:00</b><span>her şey hazır</span><small>16:30 sunum</small></div>
+</div>
+<div data-ikili>
+<div data-kutu="bugun"><h4>Şu an</h4><ul><li>Fikir net, ama veri yapısı, fiyat kuralı ve otomasyonun nasıl işleyeceği yazılı değil.</li><li>P-01'deki tasarım tek site ve sabit paylarla sınırlı; yeni tanıma uymuyor.</li><li>Kod yok.</li></ul></div>
+<div data-kutu="sonra"><h4>Plan onaylanınca</h4><ul><li>Kontrat, NestJS backend, veritabanı, MCP ve ekranlar aynı kavramlarla yazılır.</li><li>Zeynep ekranları bu plandaki taslaklar ve veri sözleşmesiyle çizer.</li><li>Bugün neyin gösterileceği (zorunlu) ve neyin sonraya kaldığı bellidir.</li></ul></div>
+</div>
+</section>
+
+<section id="kararlar"><h2>Senin kararın gereken konular</h2>
+<div data-kutu="karar"><h4>Karar 1: enerji birimi ve zincire yazma sıklığı</h4>
+<p><b>Seçenekler:</b> A: Her 1 MWh üretildiğinde zincire yaz. · B: Zincirde birim 1 Wh; her panel her 15 dakikalık dilimde ürettiği kadarını tek işlemle yazar; ekranlar kWh gösterir.</p>
+<p><b>Önerim:</b> B. Bir ev paneli günde kabaca 5–20 kWh üretir; 1 MWh'ye ulaşması aylar sürer, demoda hiçbir şey olmaz. Wh birimi küsuratı yok eder, 15 dakikalık dilim gerçek sayaçların okuma sıklığıdır. Monad'ın düşük ücreti bu sıklığı mümkün kılıyor; sunumun "neden Monad" cevabı da bu.</p>
+<p><b>Beklerse:</b> kontratın birimleri ve simülatör yazılamaz.</p></div>
+<div data-kutu="karar"><h4>Karar 2: fiyat nasıl oluşur</h4>
+<p><b>Seçenekler:</b> A: Arz havuzu ve fiyat eğrisi. Satılık enerji pazarın havuzunda durur; fiyat havuzdaki miktara göre anlık hesaplanır: fiyat = referans fiyat × (referans arz ÷ mevcut arz), taban ve tavan arasında. Alıcı o anki fiyattan anında alır; satıcılar gelirden havuzdaki paylarıyla orantılı pay alır. · B: 15 dakikalık toplu açık artırma: dilim sonunda bütün alış ve satış istekleri toplanır, tek bir takas fiyatı bulunur, eşleştirme sunucu tetiklemesiyle yapılır. · C: Klasik emir defteri (alış ve satış emirleri tek tek eşleşir).</p>
+<p><b>Önerim:</b> A. Sizin tarif ettiğiniz "az üretim pahalı, çok üretim ucuz" kuralının doğrudan karşılığı; işlem anında gerçekleşir (Monad'ın hızı görünür); kontratta döngü yok, maliyet sabit. B daha adil ama her dilimde tetikleme ve uzun döngü ister; C bugün yetişmez ve kullanıcıyı emir yönetmeye zorlar.</p>
+<p><b>Beklerse:</b> kontratın pazar bölümü, fiyat grafiği ve otomasyon tasarlanamaz.</p></div>
+<div data-kutu="karar"><h4>Karar 3: pazar türleri</h4>
+<p><b>Seçenekler:</b> A: Tek bir "Pazar" kavramı; site, apartman, fabrika, sanayi bölgesi yalnız tür etiketi. · B: Her türün ayrı kuralları (ör. fabrikada tek alıcı).</p>
+<p><b>Önerim:</b> A. Bugün kurallar aynı; tür yalnız ekranda ve filtrede kullanılır. Ayrı kurallar gerektiğinde pazar ayarlarına eklenir.</p>
+<p><b>Beklerse:</b> veri modeli bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 4: kullanıcı, panel ve bağlantı noktası ilişkisi</h4>
+<p><b>Seçenekler:</b> A: Panel tek bir pazara bağlıdır. Kullanıcının elektrik kullandığı her yer bir "bağlantı noktası"dır (ev, dükkân, tesis) ve tek bir pazara bağlıdır. Bir kullanıcının farklı pazarlarda birden çok paneli ve bağlantı noktası olabilir. Pazarlar arasında alım satım yoktur. · B: Kullanıcı doğrudan pazara üye olur, panel ve tüketim kullanıcı düzeyinde toplanır.</p>
+<p><b>Önerim:</b> A. Fiziksel gerçeğe uyuyor: enerji ancak aynı şebeke parçasında paylaşılabilir. "Bir kullanıcının birden fazla elektrik bağlamak istediği yer" sorusunu bağlantı noktası çözer: Antalya'daki evi bir sitenin pazarında, dükkânı sanayi bölgesinin pazarında olabilir.</p>
+<p><b>Beklerse:</b> veri modeli ve ekranlar bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 5: pazara kim katılabilir</h4>
+<p><b>Seçenekler:</b> A: Pazar yöneticisi panel ve bağlantı noktası kaydını onaylar. · B: Herkes kendi kaydını kendisi açar.</p>
+<p><b>Önerim:</b> A. Sahte panel ve sahte üretimin ilk kapısı bu; gerçek hayatta pazar yöneticisi (site yönetimi, fabrika) zaten fiziksel bağlantıyı bilir. Demoda pazar, paneller ve kullanıcılar önceden onaylı tohum veriyle gelir; onay ekranı sonraya kalabilir.</p>
+<p><b>Beklerse:</b> kontratın yetki yapısı bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 6: otomatik alım satımı kim yürütür</h4>
+<p><b>Seçenekler:</b> A: Sunucu, kullanıcı adına onun cüzdanıyla işlem imzalar. · B: Kullanıcı kurallarını kontrata yazar ve ödeme için bir miktar MON yatırır; sunucudaki otomasyon yalnız bu kuralların izin verdiği işlemi tetikleyebilir, kuralın dışına çıkan işlemi kontrat reddeder.</p>
+<p><b>Önerim:</b> B. "Sunucu bile kuralınızı çiğneyemez" demek, blockchain'in bu üründe neden şart olduğunun ikinci güçlü cevabı. Kullanıcı vakit ayırmaz, ama kontrolü de kaybetmez.</p>
+<p><b>Beklerse:</b> kural yapısı ve otomasyon servisi yazılamaz.</p></div>
+<div data-kutu="karar"><h4>Karar 7: ödeme birimi</h4>
+<p><b>Seçenekler:</b> A: Testnet MON. · B: TL'ye sabit bir test token'ı basmak.</p>
+<p><b>Önerim:</b> A. Bugün sıfır ek iş. Tasarımda ödeme birimi soyut tutulur; gerçek kullanımda TL'ye ya da dolara sabit token (ör. USDC) geçişi tek ayardır. Ekranda MON yanında temsili TL karşılığı gösterilebilir.</p>
+<p><b>Beklerse:</b> fiyat birimi ve ekran metinleri bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 8: tüketim ve yeşil sertifika</h4>
+<p><b>Seçenekler:</b> A: Bağlantı noktasının tüketimi de simüle edilir; tüketilen kadar enerji birimi otomatik yakılır ve yeşil sertifika olur. Kullanıcı ayrıca elle de yakabilir. · B: Tüketim izlenmez; yakma yalnız elle yapılır.</p>
+<p><b>Önerim:</b> A. Otomatik alımın "elektriğim bitince al" modu tüketim bilgisine ihtiyaç duyuyor; tüketim olmadan otomasyon anlamsız kalır. Sertifika da gerçek kullanıma bağlanmış olur.</p>
+<p><b>Beklerse:</b> otomatik alım modları ve sertifika akışı bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 9: kullanıcı nasıl girer (P-01 Karar 1)</h4>
+<p><b>Seçenekler:</b> A: Hazır demo kullanıcıları; ekranda "Ayşe olarak gir" gibi tek tık. İsteyen kendi MetaMask cüzdanını da bağlar. · B: E-postayla giriş ve otomatik cüzdan (Privy vb.). · C: Yalnız MetaMask.</p>
+<p><b>Önerim:</b> A. Jüri 3 saniyede içeride olur; testnet olduğu için sunucudaki demo anahtarları değerli bir şey taşımaz.</p>
+<p><b>Beklerse:</b> giriş ekranı ve imzalama bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 10: satılmayan üretim</h4>
+<p><b>Seçenekler:</b> A: Satışa konmayan kısım üreticinin cüzdanında enerji birimi olarak kalır; kendi bağlantı noktasında tüketilince yakılır (öz tüketim) ya da sonra satışa konabilir. · B: Satılmayan üretim sayılmaz.</p>
+<p><b>Önerim:</b> A. Öz tüketim de yeşil enerjidir ve kanıtlanmaya değer; kullanıcı fiyat yükselince satmak için bekletebilir.</p>
+<p><b>Beklerse:</b> satış kuralı ekranı bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 11: kontrat yapısı ve teknoloji seti</h4>
+<p><b>Seçenekler:</b> A: Tek kontrat (enerji birimi ERC-1155 standardında, token kimliği pazar kimliği; pazar, panel, havuz, kural ve sertifika aynı kontratta), Solidity ve Foundry; backend NestJS, PostgreSQL ve TypeORM (S-11); MCP TypeScript; arayüz Next.js. · B: Kayıt, enerji birimi ve pazar için üç ayrı kontrat.</p>
+<p><b>Önerim:</b> A. Tek deploy, kontratlar arası çağrı yok, 4 saatte yazılıp test edilebilir. Hackathon sonrası bölmek kolay.</p>
+<p><b>Beklerse:</b> hiçbir kod işi başlayamaz.</p></div>
+</section>
+
+<section id="baglam"><h2>Bağlam ve sorun</h2>
+<p>Konsept <a href="../decisions/S-07-konsept-gunes-payi.md">S-07</a>, ad <a href="../decisions/S-09-isim-gunes-payi.md">S-09</a>, teknoloji <a href="../decisions/S-11-backend-nestjs-postgres.md">S-11</a>. Durmuş'un 5 Aralık'taki tarifi: kullanıcılar üretici, tüketici ya da ikisi birden olabilir; birden çok paneli olabilir; site, apartman, fabrika ya da sanayi bölgesi kendi pazarını kurar; pazara bağlı paneller ürettikçe zincire yazılır ve satışa çıkar; fiyat üretim miktarına göre anlık belirlenir; kullanıcı panel ayarlarını ve alım miktarını belirler ya da her şeyi otomatiğe bırakır.</p>
+<p>Çözülen sorunlar: aynı enerji belgesinin iki kez satılması ve iki kez iddia edilmesi; ortak üretimin şeffaf olmayan paylaşımı; küçük üreticinin fazlasını komşusuna satacak bir pazarının olmaması; kullanıcının alım satımla vakit kaybetmesi.</p>
+</section>
+
+<section id="hedefler"><h2>Hedefler ve kapsam</h2>
+<h3>Bugün gösterilecekler (zorunlu)</h3><ul>
+<li>İki pazar: bir site ve bir sanayi bölgesi (ikincisi "birden çok pazar" ve "bir kullanıcı iki pazarda" fikrini göstermek için).</li>
+<li>Dört demo kullanıcısı: yalnız üretici, yalnız tüketici, ikisi birden, iki pazarda bağlantı noktası olan kullanıcı.</li>
+<li>Panellerin simüle üretimi zincire yazılıyor; satış kuralına göre havuza düşüyor; fiyat grafiği canlı değişiyor.</li>
+<li>Alım kuralı olan tüketiciler fiyat uygunken kendiliğinden alıyor; tüketildikçe birimler yakılıp sertifika oluyor.</li>
+<li>Bir kullanıcı ekrandan panel satış kuralını ve alım kuralını değiştirebiliyor, elle de alım yapabiliyor.</li>
+<li>Her işlemin gezgin bağlantısı; sertifika doğrulama sayfası.</li>
+<li>Claude, MCP ile pazar özeti, fiyat, kullanıcı durumu ve sertifika doğrulaması yapabiliyor.</li></ul>
+<h3>Kapsam dışı (sonraya)</h3><ul>
+<li>Fiziksel elektrik ticareti ve gerçek sayaç; düzenleme gereği bugün muhasebe ve sertifika katmanıyız.</li>
+<li>Pazar oluşturma ve katılım onay ekranları (demo tohum veriyle gelir; kontratta yetki vardır).</li>
+<li>Pazarlar arası ticaret, emir defteri, kaldıraç, gerçek para.</li>
+<li>Gizlilik katmanı (tüketim verisinin şifrelenmesi).</li></ul>
+<h3>Başarı ölçütleri</h3><ul>
+<li>Havuzdaki arz arttığında fiyat düşüyor, alım olunca yükseliyor; grafikte görünüyor ve kontrat testiyle kanıtlı.</li>
+<li>Aynı panel ve aynı dilim için ikinci üretim kaydı reddediliyor (test ve gezginde başarısız işlem).</li>
+<li>Kural dışı otomatik alım (ör. kullanıcının tavan fiyatının üstü) kontrat tarafından reddediliyor (test).</li>
+<li>Yakılan birim tekrar satılamıyor ve yakılamıyor (test).</li>
+<li>Satıcının geliri havuz payıyla orantılı ve çekilebiliyor (test).</li></ul>
+</section>
+
+<section id="kisitlar"><h2>Varsayımlar ve kısıtlar</h2>
+<ul>
+<li>Kısıt: 16:00'da her şey hazır; blitz modu, uzun test yok (RULES). Şu an 12:00.</li>
+<li>Kısıt: koda bu plan onaylanmadan başlanmaz (<a href="../decisions/S-08-once-kurulum.md">S-08</a> ve Durmuş'un 5 Aralık notu).</li>
+<li>Varsayım: Monad testnet ve faucet gün boyu çalışır; deploy cüzdanında 3 MON var, gerekirse günde 10 MON'a kadar alınabilir. Demo kullanıcılarına küçük miktarlar dağıtılır.</li>
+<li>Varsayım: PostgreSQL roku-vds'te mevcut (sunucuda 5432 portunda bir PostgreSQL dinliyor; ayrı veritabanı ve kullanıcı açılacak).</li>
+<li>Kısıt: repo herkese açık; anahtarlar ve sunucu IP'si repoya girmez.</li>
+<li>Tasarım sözleşmesi (design/DESIGN.md) boş; Zeynep'in L4'ünün ilk işi.</li>
+</ul>
+</section>
+
+<section id="fikirler"><h2>Fikirler: artılar, eksiler ve boşluklar</h2>
+<h3>Ürünün güçlü yanları</h3>
+<table><thead><tr><th>Artı</th><th>Neden önemli</th></tr></thead><tbody>
+<tr><td>Blockchain çözümün kendisi</td><td>Bir birim aynı anda tek cüzdanda; yakılan birim tekrar sayılmaz; otomasyon kuralı sunucuya rağmen kontratta zorlanır.</td></tr>
+<tr><td>Monad'a özel gerekçe</td><td>Her panel her 15 dakikada bir işlem, her alım anında; pahalı bir ağda bu model çöker.</td></tr>
+<tr><td>Kullanıcı vakit ayırmaz</td><td>Kural kur, bırak; pazar kendiliğinden döner.</td></tr>
+<tr><td>Ölçeklenen model</td><td>Site, apartman, fabrika, sanayi bölgesi aynı kavramla; bir kullanıcı birden çok yerde.</td></tr>
+<tr><td>Anlaşılır fiyat</td><td>"Güneş çokken ucuz, akşam pahalı" herkesin sezgisine uyuyor; grafikte canlı görünüyor.</td></tr>
+</tbody></table>
+<h3>Zayıf yanlar ve riskler</h3>
+<table><thead><tr><th>Eksi</th><th>Önlem ya da sunumdaki cevap</th></tr></thead><tbody>
+<tr><td>Düzenleme: Türkiye'de komşuya doğrudan elektrik satışı bugün serbest değil</td><td>İlk sürüm muhasebe ve yeşil sertifika katmanı; enerji kooperatifleri ve organize sanayi bölgeleri ilk hedef.</td></tr>
+<tr><td>Sayaç güveni: zincir, sayacın bildirdiği kadar doğru</td><td>Pazar yöneticisi onaylı panel; her panelin kendi imza anahtarı; gelecekte imzalı akıllı sayaç.</td></tr>
+<tr><td>Fiyat manipülasyonu: büyük üretici havuzu doldurup fiyatı düşürebilir</td><td>Taban fiyat; satıcının en düşük fiyat kuralı; pazar yöneticisinin referans değerleri.</td></tr>
+<tr><td>Gizlilik: tüketim verisi zincirde herkese açık</td><td>Bugün demo verisi; sonra dilim toplamları ya da gizlilik katmanı. Sunumda açıkça söylenir.</td></tr>
+<tr><td>Karmaşıklık: 4 saatte kontrat, backend, otomasyon, MCP ve ekranlar</td><td>Zorunlu ve sonraya kalan iş ayrımı; tohum veri; tek kontrat.</td></tr>
+</tbody></table>
+<h3>Bilinen boşluklar (bugün kapanmayacak, kayıtta dursun)</h3><ul>
+<li>Panel üretimi gerçek sayaçtan nasıl doğrulanacak (donanım, imzalı okuma).</li>
+<li>Gerçek parayla ödeme ve vergi (TL'ye sabit token, fatura).</li>
+<li>Şebeke kaybı ve dengesizlik: üretim anı ile tüketim anı aynı değil; bugün dilim bazlı muhasebe.</li>
+<li>Pazar yöneticisi kötü niyetliyse (sahte panel onaylarsa) ne olur; çoklu imza ya da denetçi.</li>
+<li>Kullanıcı pazardan ayrılınca bakiyesi ve havuz payı.</li>
+</ul>
+<h3>Sonraya fikirler</h3><ul>
+<li>Fiyat tahmini: hava durumuna göre "yarın öğlen ucuz olacak" bildirimi.</li>
+<li>Akü sahibi kullanıcılar: ucuzken al, pahalıyken sat.</li>
+<li>Kurumsal sürdürülebilirlik raporu: çift sayımsız yeşil enerji belgesi.</li>
+<li>Pazarlar arası köprü (şebeke izin verirse).</li>
+</ul>
+</section>
+
+<section id="yaklasim"><h2>Yaklaşım ve seçenekler</h2>
+<p>Kavramlar bir kez tanımlanır ve kontrat, veritabanı, API, MCP ve ekranlar aynı adları kullanır: Kullanıcı, Pazar, Panel, Bağlantı noktası, Üretim, Tüketim, Havuz, Satış kuralı, Alım kuralı, Alım, Sertifika. Zincir gerçeğin kaynağıdır; veritabanı zincirden okunan olayların hızlı sorgulanabilir kopyasıdır ve zincirden yeniden kurulabilir. Otomasyon sunucuda çalışır ama yalnız kontratın izin verdiği işlemi yapabilir.</p>
+<h3>Fiyat eğrisi örneği</h3>
+<p>Referans fiyat 1,00, referans arz 100 kWh, taban 0,40, tavan 3,00 (pazar yöneticisi belirler):</p>
+<table><thead><tr><th>Havuzdaki satılık enerji</th><th>Fiyat (MON/kWh, temsili)</th><th>Ne zaman</th></tr></thead><tbody>
+<tr><td>20 kWh</td><td>3,00 (tavan)</td><td>Sabah erken, akşam</td></tr>
+<tr><td>50 kWh</td><td>2,00</td><td>Sabah</td></tr>
+<tr><td>100 kWh</td><td>1,00</td><td>Öğleye doğru</td></tr>
+<tr><td>250 kWh</td><td>0,40 (taban)</td><td>Öğlen, güneş tepede</td></tr>
+</tbody></table>
+<table><thead><tr><th>Seçenek</th><th>Artısı</th><th>Eksisi</th><th>Sonuç</th></tr></thead><tbody>
+<tr><td>Arz havuzu ve fiyat eğrisi (Karar 2-A)</td><td>Anında işlem, döngüsüz, anlaşılır</td><td>Fiyat talebi doğrudan değil arz üzerinden yansıtır (alım arzı azaltınca fiyat yükselir)</td><td>Önerildi</td></tr>
+<tr><td>15 dakikalık toplu açık artırma</td><td>En adil fiyat</td><td>Sunucu tetiklemesi ve döngü; anlık değil</td><td>Elendi: süre</td></tr>
+<tr><td>Emir defteri</td><td>Tanıdık borsa modeli</td><td>Karmaşık, kullanıcıya iş yükü</td><td>Elendi</td></tr>
+</tbody></table>
+</section>
+
+<section id="kullanim"><h2>Kullanım durumları</h2>
+<pre data-sema="akis" data-baslik="Aktörler ve kullanım durumları">
+yon LR
+K((Kullanıcı)) --> U1(Panel ve bağlantı noktası ekler)
+K --> U2(Satış kuralı kurar)
+K --> U3(Alım kuralı kurar)
+K --> U4(Elle alır)
+K --> U5(Gelirini çeker)
+K --> U6(Sertifikasını görür)
+Y((Pazar yöneticisi)) --> U7(Pazar kurar ve fiyat ayarlarını verir)
+Y --> U8(Panel ve bağlantı noktasını onaylar)
+S((Sayaç)) --> U9(Üretim ve tüketim bildirir)
+O((Otomasyon)) --> U10(Kurala uygun alım ve satımı tetikler)
+C((Claude)) --> U11(Pazarı ve kullanıcıyı özetler)
+H((Herkes)) --> U12(Sertifikayı doğrular)
+grup Güneş Payı: U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, U11, U12
+</pre>
+<table><thead><tr><th>Kod</th><th>Aktör</th><th>Amaç</th><th>Ön koşul</th><th>Ana akış</th><th>Hata ve alternatif</th></tr></thead><tbody>
+<tr><td>U2</td><td>Kullanıcı (üretici)</td><td>Üretiminin ne kadarını, en az hangi fiyattan satacağını belirlemek</td><td>Onaylı panel</td><td>Satış yüzdesi ve en düşük fiyat girilir ya da "tam otomatik" seçilir → kontrata yazılır</td><td>Yüzde 0–100 dışı reddedilir</td></tr>
+<tr><td>U3</td><td>Kullanıcı (tüketici)</td><td>Ne kadar ve en çok hangi fiyattan alacağını belirlemek</td><td>Onaylı bağlantı noktası, yatırılmış MON</td><td>Mod seçilir (tüketimi karşıla / günlük hedef / kapalı), tavan fiyat ve günlük bütçe girilir</td><td>Yetersiz yatırılmış MON'da otomasyon durur ve ekranda uyarı</td></tr>
+<tr><td>U4</td><td>Kullanıcı</td><td>Hemen enerji almak</td><td>MON</td><td>Miktar → güncel fiyat ve toplam gösterilir → onay → anında alım</td><td>Fiyat değiştiyse kayma sınırı aşılırsa reddedilir</td></tr>
+<tr><td>U9</td><td>Sayaç (simülatör)</td><td>Dilim üretimini ve tüketimini yazmak</td><td>Onaylı panel ya da bağlantı noktası</td><td>Üretim → birim basılır → satış kuralına göre havuza; tüketim → birim yakılır, eksikse alım kuralı devreye girer</td><td>Aynı dilim ikinci kez reddedilir</td></tr>
+<tr><td>U10</td><td>Otomasyon</td><td>Kullanıcıların kurallarını uygulamak</td><td>Kural ve bütçe</td><td>Her dilimde fiyatı ve kuralları okur, uygun alımları tetikler</td><td>Kural dışı işlem kontratta reddedilir</td></tr>
+<tr><td>U12</td><td>Herkes</td><td>Sertifikanın tek ve gerçek olduğunu görmek</td><td>Sertifika numarası ya da QR</td><td>Köken pazar ve paneller, satın alma, yakma işlemi</td><td>Bilinmeyen numara: "bulunamadı"</td></tr>
+</tbody></table>
+</section>
+
+<section id="sistem"><h2>Sistem tasarımı</h2>
+<h3>Bağlam ve bileşenler</h3>
+<pre data-sema="akis" data-baslik="Bileşenler">
+yon LR
+Web[Arayüz\nNext.js] -->|HTTPS| Api[NestJS API]
+Api --> Db[(PostgreSQL\nTypeORM)]
+Ix[İndeksleyici\nNestJS modülü] -->|olayları okur| Ch[Monad testnet\nGunesPayi kontratı]
+Ix --> Db
+Ot[Otomasyon\nNestJS zamanlayıcı] -->|kurala uygun işlem| Ch
+Sim[Sayaç simülatörü\nNestJS modülü] -->|üretim ve tüketim| Ch
+Api -->|demo kullanıcısı adına| Ch
+Mcp[MCP sunucusu] --> Api
+Cl((Claude)) --> Mcp
+grup roku-vds: Api, Db, Ix, Ot, Sim, Mcp
+</pre>
+<h3>Veri modeli (sınıf diyagramı)</h3>
+<pre data-sema="akis" data-baslik="Varlıklar ve ilişkiler">
+yon LR
+Kullanici[Kullanıcı\nid, ad, cüzdan adresi, demo mu] ---|1..n| Panel[Panel\nid, zincir no, pazar, kapasite kWp, sayaç adresi, onaylı]
+Kullanici ---|1..n| Baglanti[Bağlantı noktası\nid, zincir no, pazar, ad, tür ev/dükkân/tesis, onaylı]
+Pazar[Pazar\nid, zincir no, ad, tür site/apartman/fabrika/OSB, yönetici, referans fiyat, referans arz, taban, tavan] ---|1..n| Panel
+Pazar ---|1..n| Baglanti
+Panel ---|1| SatisKurali[Satış kuralı\nmod oto/elle, satış yüzdesi, en düşük fiyat]
+Baglanti ---|1| AlimKurali[Alım kuralı\nmod tüketim/hedef/kapalı, tavan fiyat, günlük bütçe, yatırılan MON]
+Panel ---|0..n| Uretim[Üretim\npanel, dilim, Wh, işlem]
+Baglanti ---|0..n| Tuketim[Tüketim\nbağlantı, dilim, Wh, işlem]
+Pazar ---|1| Havuz[Havuz\narz Wh, toplam pay, birikmiş gelir]
+Kullanici ---|0..n| HavuzPayi[Havuz payı\nkullanıcı, pazar, pay, çekilebilir gelir]
+Kullanici ---|0..n| Alim[Alım\nalıcı, pazar, Wh, birim fiyat, toplam, otomatik mi, işlem]
+Kullanici ---|0..n| Sertifika[Sertifika\nno, sahip, pazar, Wh, bağlantı, işlem]
+Pazar ---|0..n| FiyatNoktasi[Fiyat noktası\npazar, zaman, fiyat, arz]
+</pre>
+<h3>Zincir yapısı (tek kontrat)</h3>
+<pre data-sema="akis" data-baslik="GunesPayi kontratının bölümleri">
+yon LR
+K[GunesPayi kontratı] --> E[Enerji birimi\nERC-1155, token kimliği = pazar no, 1 birim = 1 Wh]
+K --> P[Pazarlar\nyönetici, fiyat ayarları]
+K --> R[Kayıtlar\npaneller, bağlantı noktaları, onay, sayaç adresi]
+K --> U[Üretim ve tüketim\ndilim başına tek kayıt]
+K --> H[Havuz\narz, paylar, birikmiş gelir, fiyat fonksiyonu]
+K --> L[Kurallar\nsatış ve alım kuralları, yatırılan MON]
+K --> S[Sertifikalar\nyakma kaydı]
+</pre>
+<table><thead><tr><th>Kontrat işlevi</th><th>Kim çağırır</th><th>Ne yapar</th><th>Ne zaman reddeder</th></tr></thead><tbody>
+<tr><td>createMarket</td><td>Herkes (yönetici olur)</td><td>Pazar ve fiyat ayarları</td><td>Taban &gt; tavan</td></tr>
+<tr><td>registerPanel / registerConnection</td><td>Kullanıcı</td><td>Kayıt açar (onay bekler)</td><td>Pazar yok</td></tr>
+<tr><td>approve</td><td>Pazar yöneticisi</td><td>Kaydı onaylar</td><td>Yönetici değil</td></tr>
+<tr><td>recordProduction</td><td>Panelin sayaç adresi</td><td>Wh kadar birim basar; satış kuralına göre bir kısmını havuza koyar ve sahibine havuz payı verir</td><td>Onaysız panel, aynı dilim</td></tr>
+<tr><td>recordConsumption</td><td>Bağlantının sayaç adresi</td><td>Sahibinin biriminden tüketim kadar yakar, sertifika yazar; eksik kalanı olay olarak bildirir</td><td>Aynı dilim</td></tr>
+<tr><td>price</td><td>Herkes (okuma)</td><td>Havuzdaki arza göre anlık fiyat</td><td>—</td></tr>
+<tr><td>buy</td><td>Kullanıcı</td><td>Güncel fiyattan alır; MON havuz gelirine, birim alıcıya</td><td>Eksik ödeme, kayma sınırı, arz yetersiz</td></tr>
+<tr><td>autoBuy</td><td>Otomasyon adresi</td><td>Kullanıcının yatırdığı MON'dan, onun alım kuralı içinde alır</td><td>Tavan fiyat aşımı, günlük bütçe aşımı, kural kapalı</td></tr>
+<tr><td>setSellRule / setBuyRule / deposit / withdraw</td><td>Kullanıcı</td><td>Kurallar ve otomasyon bütçesi</td><td>Geçersiz değerler</td></tr>
+<tr><td>sellFromWallet</td><td>Kullanıcı</td><td>Cüzdandaki birimi sonradan havuza koyar</td><td>Yetersiz birim</td></tr>
+<tr><td>claim</td><td>Kullanıcı</td><td>Havuz payına düşen geliri çeker</td><td>Gelir yok</td></tr>
+<tr><td>retire</td><td>Kullanıcı</td><td>Elle yakma ve sertifika</td><td>Yetersiz birim</td></tr>
+</tbody></table>
+<p>Havuz muhasebesi: satıcılar havuza koydukları Wh kadar pay alır; her satışta gelen MON "pay başına birikmiş gelir" sayacını artırır; satıcı istediği an payıyla orantılı gelirini çeker. Böylece kontratta satıcılar arasında döngü yoktur. Satılan Wh kadar pay toplamdan düşülür (orantılı).</p>
+<h3>Çalışma zamanı</h3>
+<pre data-sema="sira" data-baslik="Üretimden sertifikaya">
+Simülatör -> Kontrat: recordProduction(panel, dilim, Wh)
+Kontrat -> Kontrat: dilim tekrar mı? satış kuralı: %70 havuza, %30 cüzdana
+Kontrat --> İndeksleyici: Produced, PoolDeposit, PriceChanged
+İndeksleyici -> PostgreSQL: üretim, havuz, fiyat noktası
+Simülatör -> Kontrat: recordConsumption(bağlantı, dilim, Wh)
+Kontrat --> İndeksleyici: Consumed, Retired(sertifika), Shortfall(eksik Wh)
+Otomasyon -> PostgreSQL: eksik kalan ve alım kuralları
+Otomasyon -> Kontrat: autoBuy(kullanıcı, pazar, Wh, tavan)
+Kontrat -> Kontrat: kural ve bütçe kontrolü, fiyat hesabı
+Kontrat --> İndeksleyici: Bought, PriceChanged
+Kullanıcı -> Arayüz: gelirimi çek
+Arayüz -> API: POST /claim
+API -> Kontrat: claim(pazar)
+</pre>
+<h3>Veritabanı tabloları (TypeORM varlıkları)</h3>
+<table><thead><tr><th>Tablo</th><th>Ana alanlar</th><th>Kaynak</th></tr></thead><tbody>
+<tr><td>users</td><td>id, name, wallet, is_demo</td><td>Tohum + zincir</td></tr>
+<tr><td>markets</td><td>id, chain_id, name, kind, manager, ref_price, ref_supply, floor, cap</td><td>Zincir olayı</td></tr>
+<tr><td>panels</td><td>id, chain_id, user_id, market_id, capacity_kwp, meter, approved, sell_mode, sell_pct, min_price</td><td>Zincir olayı</td></tr>
+<tr><td>connections</td><td>id, chain_id, user_id, market_id, name, kind, approved, buy_mode, max_price, daily_budget, deposit</td><td>Zincir olayı</td></tr>
+<tr><td>readings</td><td>id, kind uretim/tuketim, source_id, slot, wh, tx_hash, block</td><td>Zincir olayı</td></tr>
+<tr><td>trades</td><td>id, market_id, buyer, wh, unit_price, total, is_auto, tx_hash</td><td>Zincir olayı</td></tr>
+<tr><td>pool_snapshots</td><td>market_id, at, supply_wh, price</td><td>Zincir olayı</td></tr>
+<tr><td>certificates</td><td>no, owner, market_id, connection_id, wh, tx_hash</td><td>Zincir olayı</td></tr>
+<tr><td>indexer_state</td><td>last_block</td><td>İndeksleyici</td></tr>
+</tbody></table>
+<h3>Arayüzler ve sözleşmeler</h3>
+<table><thead><tr><th>Arayüz</th><th>Girdi</th><th>Çıktı</th><th>Hata</th></tr></thead><tbody>
+<tr><td>GET /markets, /markets/:id</td><td>—</td><td>pazar, anlık fiyat, arz, son 24 saat fiyat noktaları, paneller, bağlantılar</td><td>404</td></tr>
+<tr><td>GET /users/:id</td><td>—</td><td>paneller, bağlantılar, bakiyeler (pazar başına), havuz payı ve çekilebilir gelir, kurallar, son işlemler</td><td>404</td></tr>
+<tr><td>PUT /panels/:id/rule, PUT /connections/:id/rule</td><td>kural alanları</td><td>işlem kodu</td><td>400</td></tr>
+<tr><td>POST /buy, /claim, /deposit, /retire</td><td>demo kullanıcısı ve parametreler</td><td>işlem kodu, gezgin bağlantısı</td><td>400 ve kontrat nedeni</td></tr>
+<tr><td>GET /certificates/:no</td><td>—</td><td>sertifika ve kökeni</td><td>404</td></tr>
+<tr><td>GET /events (SSE)</td><td>—</td><td>canlı olay akışı (üretim, fiyat, alım)</td><td>yeniden bağlanır</td></tr>
+<tr><td>MCP araçları</td><td>market_overview, user_summary, price_now, verify_certificate, explain_rules</td><td>sade dil</td><td>açık hata</td></tr>
+</tbody></table>
+<p>Veri sözleşmesi packages/shared içinde tek kaynak olur (yalnız Durmuş değiştirir, RULES); Zeynep örnek JSON'la başlar.</p>
+<h3>Kesişen konular</h3>
+<dl>
+<dt>Güvenlik ve gizlilik</dt><dd>Sayaç ve otomasyon adresleri ayrı anahtarlar; anahtarlar yalnız sunucu ortam dosyasında. Otomasyon yalnız kural içinde işlem yapabilir. Tüketim verisi zincirde açık (bilinen boşluk).</dd>
+<dt>Performans</dt><dd>Her dilimde panel ve bağlantı başına bir işlem; demoda 10 saniyede bir dilim. İndeksleyici saniyede bir okur.</dd>
+<dt>Veri taşıma</dt><dd>Yok; veritabanı zincirden yeniden kurulur.</dd>
+<dt>İzleme</dt><dd>Sunucu günlükleri; simülatör ve otomasyon tek komutla durdurulup başlatılır.</dd>
+</dl>
+</section>
+
+<section id="ekranlar"><h2>Ekran taslakları</h2>
+<p>Gri taslak; renk, tipografi, maskot ve metinler Zeynep'in tasarım aşamasında belirlenir.</p>
+<pre data-sema="ekran">
+ekran Pazar (masaüstü)
+2: [!Güneşli Konut Sitesi pazarı 6] [@Site, Sanayi bölgesi 3] [=Kullanıcı olarak gir 3]
+5: [%Anlık fiyat ve arz grafiği 8] [Şu anki fiyat ve arz 4]
+4: [#Canlı işlem akışı 6] [#Paneller ve bağlantı noktaları 6]
+2: [Hemen al* 3] [Nasıl çalışır> 3] [_ 6]
+ekran Hesabım (mobil)
+2: [!Ayşe 9] [~ 3]
+3: [Bakiye kWh ve çekilebilir gelir 12]
+2: [@Panellerim, Bağlantılarım, Sertifikalar 12]
+5: [#Panel kartları: üretim, satış yüzdesi 12]
+2: [Gelirimi çek* 12]
+ekran Panel ayarı (mobil)
+2: [!Çatı paneli 2 12]
+2: [@Tam otomatik, Elle 12]
+2: [=Satış yüzdesi 12]
+2: [=En düşük fiyat 12]
+2: [Kaydet* 12]
+ekran Alım kuralı (mobil)
+2: [!Ev, Güneşli Konut 12]
+2: [@Tüketimi karşıla, Günlük hedef, Kapalı 12]
+2: [=Tavan fiyat 6] [=Günlük bütçe 6]
+2: [Bütçe yatır> 6] [Kaydet* 6]
+ekran Sertifika (mobil)
+2: [!Sertifika no 12]
+5: [Köken pazar, paneller, alım, yakma 12]
+2: [Gezginde gör> 12]
+</pre>
+</section>
+
+<section id="is"><h2>İş kırılımı</h2>
+<table><thead><tr><th>Lane</th><th>Kapsam ve dosya sahipliği</th><th>Rol · model</th><th>Önkoşul</th><th>Teslim</th><th>Doğrulama</th></tr></thead><tbody>
+<tr><td>L1 Kontrat</td><td>contracts/ (GunesPayi, testler, deploy, tohum betiği)</td><td>Durmuş · implementer</td><td>Bu planın onayı</td><td>Testnet'te kontrat, iki pazar, dört kullanıcı tohumu</td><td>Kısa Foundry testleri (başarı ölçütleri)</td></tr>
+<tr><td>L2 Backend</td><td>apps/api/ (NestJS: API, indeksleyici, otomasyon, simülatör), packages/shared/</td><td>Durmuş · implementer</td><td>L1 ABI (12:45 taslak)</td><td>roku-vds'te çalışan API ve canlı akış, PostgreSQL</td><td>Kısa uçtan uca betik</td></tr>
+<tr><td>L3 MCP</td><td>apps/mcp/</td><td>Durmuş · implementer</td><td>L2</td><td>Beş araç</td><td>Claude'dan canlı soru</td></tr>
+<tr><td>L4 Marka ve arayüz</td><td>design/, apps/web/</td><td>Zeynep (kendi yöneticisi)</td><td>packages/shared örnek JSON</td><td>Landing, pazar, hesabım, kural ekranları, sertifika</td><td>Tarayıcıda kısa kontrol</td></tr>
+<tr><td>L5 Film</td><td>marketing/film/</td><td>Ortak</td><td>L4 marka, gerçek ekranlar</td><td>90 sn film</td><td>İzleme</td></tr>
+<tr><td>L6 Yayın</td><td>roku-vds yayın ayarları</td><td>Durmuş</td><td>L2, L4</td><td>Herkese açık adres</td><td>Telefondan demo</td></tr>
+</tbody></table>
+<pre data-sema="akis" data-baslik="Bağımlılıklar">
+yon LR
+P[Plan onayı] --> L1[L1 Kontrat]
+P --> Soz[Veri sözleşmesi]
+L1 --> L2[L2 Backend]
+Soz --> L4[L4 Arayüz]
+L2 --> L3[L3 MCP]
+L2 --> L6[L6 Yayın]
+L4 --> L6
+L4 --> L5[L5 Film]
+L6 --> L5
+L5 --> B{16:00}
+L3 --> B
+</pre>
+<h3>Görevler</h3>
+<table><thead><tr><th>Görev</th><th>Lane</th><th>Bağlı olduğu</th><th>Bitti ölçütü</th></tr></thead><tbody>
+<tr><td>Onaydan sonra açılır</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+</section>
+
+<section id="zaman"><h2>Zamanlama</h2>
+<pre data-sema="zaman">
+birim: yarım saat (1 = 12:00, 9 = 16:00)
+bolum Karar
+Plan onayı: 1-1
+bolum Durmuş
+L1 Kontrat ve tohum: 2-3
+L2 Backend: 3-6
+L3 MCP: 6-7
+L6 Yayın: 7-8
+bolum Zeynep
+L4 Marka ve sözleşme: 1-2
+L4 Ekranlar: 2-7
+bolum Ortak
+L5 Film: 6-9
+Prova ve teslim: 9 *
+</pre>
+<p>Plan 12:30'a kadar onaylanmazsa her şey kayar; bu yüzden kararların hepsinde öneri var. 14:30'da uçtan uca akış yoksa otomatik alım yalnız "günlük hedef" moduna, MCP yalnız okumaya iner.</p>
+</section>
+
+<section id="riskler"><h2>Riskler ve önlemler</h2>
+<table><thead><tr><th>Risk</th><th>Olasılık</th><th>Etki</th><th>Önlem</th><th>Gerçekleşirse</th></tr></thead><tbody>
+<tr><td>Kapsam 4 saate sığmaz</td><td><span data-durum="yuksek">Yüksek</span></td><td><span data-durum="yuksek">Yüksek</span></td><td>Zorunlu ve sonraya ayrımı; tek kontrat; tohum veri</td><td>Önce onay ekranları, sonra MCP yazma, sonra ikinci pazar düşer</td></tr>
+<tr><td>Havuz muhasebesinde hata</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="yuksek">Yüksek</span></td><td>Kısa ama hedefli testler: pay, gelir, fiyat</td><td>Satıcı geliri basitleştirilir (satış anında doğrudan satıcıya)</td></tr>
+<tr><td>Testnet gaz ve hız</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="orta">Orta</span></td><td>Dilim 10 sn; demo kullanıcı sayısı az; faucet</td><td>Dilim 20 sn'ye çıkar</td></tr>
+<tr><td>PostgreSQL kurulumu zaman alır</td><td><span data-durum="dusuk">Düşük</span></td><td><span data-durum="orta">Orta</span></td><td>Sunucudaki mevcut PostgreSQL'de ayrı veritabanı</td><td>Docker'da PostgreSQL</td></tr>
+<tr><td>Düzenleme sorusu</td><td><span data-durum="yuksek">Yüksek</span></td><td><span data-durum="orta">Orta</span></td><td>Sunumda açık sınır ve yol haritası</td><td>Hazır cevap</td></tr>
+</tbody></table>
+</section>
+
+<section id="dogrulama"><h2>Doğrulama ve kabul</h2>
+<ul>
+<li>Kontrat: başarı ölçütlerindeki beş durum için kısa Foundry testleri (blitz modu).</li>
+<li>Backend: tohum → üretim → otomatik alım → tüketim → sertifika akışını koşan tek betik.</li>
+<li>Arayüz ve MCP: gerçek tarayıcıda ve Claude'da kısa deneme.</li>
+<li>Doğrulanamayacak: gerçek sayaç, gerçek para, ölçek.</li>
+</ul>
+</section>
+
+<section id="yayin"><h2>Yayın ve geri alma</h2>
+<ul>
+<li>Sıra: kontrat deploy ve tohum → backend ve PostgreSQL roku-vds'te → arayüz → adres → prova.</li>
+<li>Geri alma: arayüz ve backend önceki commit'e döner; kontrat hatalıysa yeni adrese deploy edilir ve tohum yeniden koşar; veritabanı zincirden yeniden kurulur.</li>
+</ul>
+</section>
+
+<section id="gunluk"><h2>Değişiklik günlüğü</h2>
+<ul><li>2026-12-05 12:00: plan açıldı; P-01'in sistem tasarımı ve iş kırılımının yerine geçmek üzere. Teknoloji: S-11.</li></ul>
+</section>

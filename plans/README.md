@@ -6,6 +6,7 @@ Yeni plan: `python3 scripts/izleme/izleme.py plan yeni --title "Plan başlığı
 
 | Plan | Başlık | Tür | Tarih |
 |---|---|---|---|
+| [P-02-gunes-payi-urun-ve-sistem-tasarimi](P-02-gunes-payi-urun-ve-sistem-tasarimi.html) | Güneş Payı — ürün ve sistem tasarımı | software | 2026-12-05 |
 | [P-01-gunes-payi-hackathon-plani](P-01-gunes-payi-hackathon-plani.html) | Güneş Payı — hackathon planı | software | 2026-12-05 |
 
 
