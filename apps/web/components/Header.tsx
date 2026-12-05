@@ -6,6 +6,7 @@ import { shortAddr } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import '@/styles/vitrin.css';
 import { CopyButton } from './CopyButton';
+import { ExampleAccountMenu } from './ExampleAccountMenu';
 import { Icon } from './Icon';
 import { buttonClass } from './Button';
 
@@ -78,7 +79,7 @@ export function AppTopbar() {
       <form className="search topbar__search" role="search" action="/pazarlar" method="get">
         <span className="search__icon" aria-hidden="true"><Icon name="search" /></span>
         <label className="sr-only" htmlFor="genel-ara">Pazar, panel, bağlantı, sertifika veya işlem ara</label>
-        <input className="input" id="genel-ara" name="q" type="search" placeholder="Bende ara: panel, bağlantı, sertifika…" autoComplete="off" />
+        <input className="input" id="genel-ara" name="q" type="search" placeholder="Ara" autoComplete="off" />
         <input type="hidden" name="sekme" value="bende" />
       </form>
       <span className="live topbar__live">Canlı</span>
@@ -100,6 +101,7 @@ export function AppTopbar() {
               <li role="none"><Link className="menu__item" role="menuitem" href="/hesabim"><Icon name="user" />Hesabım</Link></li>
               <li role="none"><Link className="menu__item" role="menuitem" href="/hesabim/otomasyon"><Icon name="bolt" />Otomasyon</Link></li>
               <li role="none"><Link className="menu__item" role="menuitem" href="/hesabim/ayarlar"><Icon name="gear" />Ayarlar</Link></li>
+              <li role="none"><ExampleAccountMenu variant="menu" /></li>
               <li role="none"><button className="menu__item menu__item--danger" role="menuitem" type="button" onClick={() => { signOut(); setOpen(false); router.push('/'); }}><Icon name="logout" />Çıkış yap</button></li>
             </ul>
           )}

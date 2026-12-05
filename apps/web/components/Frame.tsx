@@ -6,6 +6,7 @@ import { DashboardShell } from './DashboardShell';
 import { ExampleAccountMenu } from './ExampleAccountMenu';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { Skeleton } from './Skeleton';
 
 /**
  * Sayfa çerçevesi. Girişli uygulama sayfaları (/hesabim, /panel, /baglanti; girişliyken /pazar ve /pazarlar)
@@ -18,6 +19,13 @@ export function Frame({ children }: { children: ReactNode }) {
   const appIfUser = /^\/pazar(lar)?(\/|$)/.test(pathname);
   const dash = appOnly || (appIfUser && ready && !!user);
   const landing = pathname === '/';
+  if (appIfUser && !ready) {
+    return (
+      <div className="app-shell"><main id="icerik" aria-busy="true" style={{ flex: 1 }}>
+        <div className="page-wrap"><Skeleton variant="title" style={{ width: 240 }} /><Skeleton style={{ width: '100%', height: 320 }} /></div>
+      </main></div>
+    );
+  }
   return (
     <>
       {dash ? <DashboardShell>{children}</DashboardShell> : (
@@ -27,7 +35,7 @@ export function Frame({ children }: { children: ReactNode }) {
           <Footer />
         </div>
       )}
-      <ExampleAccountMenu />
+      {!user && <ExampleAccountMenu variant="pill" />}
     </>
   );
 }

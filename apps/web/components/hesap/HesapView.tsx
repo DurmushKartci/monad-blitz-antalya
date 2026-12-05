@@ -84,7 +84,7 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
   const activeSeries = seri === 'uretim' ? m.prod : m.cons;
   const prodTxt = m.prod.day ? kwhNum(m.prod.totalWh) : '–';
   const consTxt = m.cons.day ? kwhNum(m.cons.totalWh) : '–';
-  const gunluk = role === 'consumer' ? ['Bugün tüketilen', consTxt] : role === 'both' ? ['Üretim / tüketim', `${prodTxt} / ${consTxt}`] : ['Bugün üretilen', prodTxt];
+  const gunluk = role === 'consumer' ? ['Bugün tüketilen', consTxt] : role === 'both' ? ['Üretim / tüketim', m.prod.day || m.cons.day ? `${prodTxt} / ${consTxt}` : '–'] : ['Bugün üretilen', prodTxt];
   const rules = [
     ...data.panels.map((p) => ({ id: p.id, name: `${p.name} · otomatik sat`, sub: sellRuleSummary(p.rule), href: `/panel/${p.id}` })),
     ...data.connections.map((c) => ({ id: c.id, name: `${c.name} · ${buyModeLabel(c.rule.mode).toLocaleLowerCase('tr-TR')}`, sub: `Tavan ${formatPrice(c.rule.maxPrice)} · günlük ${formatMon4(c.rule.dailyBudget)}`, href: `/baglanti/${c.id}` })),
@@ -102,7 +102,7 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
 
       <section aria-label="Özet" className="kpi-grid">
         <article className="card card--data kpi"><div className="kpi__top"><span className="label-mono">Bakiye</span><Icon name="bolt" /></div><div className="balance">{kwhNum(m.walletWh)}<span className="unit">kWh</span></div><span className="small">{data.balances.length ? `${data.balances.length} pazarda cüzdanında` : 'Henüz enerji yok'}</span></article>
-        <article className="card kpi"><div className="kpi__top"><span className="label-mono">{gunluk[0]}</span><span className="badge badge--uretim">{m.prod.isToday || m.cons.isToday ? 'Bugün' : 'Son okuma'}</span></div><div className="kpi__value">{gunluk[1]}<span className="unit">kWh</span></div><span className="small muted">{role === 'both' ? 'Net: ' + ((m.prod.totalWh - m.cons.totalWh) / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' kWh' : m.prod.day || m.cons.day ? 'Sayaç okumalarından' : 'Henüz okuma yok'}</span></article>
+        <article className="card kpi"><div className="kpi__top"><span className="label-mono">{gunluk[0]}</span><span className="badge badge--uretim">{m.prod.isToday || m.cons.isToday ? 'Bugün' : 'Son okuma'}</span></div><div className="kpi__value">{gunluk[1]}{gunluk[1] !== '–' && <span className="unit">kWh</span>}</div><span className="small muted">{role === 'both' && (m.prod.day || m.cons.day) ? 'Net: ' + ((m.prod.totalWh - m.cons.totalWh) / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' kWh' : m.prod.day || m.cons.day ? 'Sayaç okumalarından' : 'Henüz okuma yok'}</span></article>
         <article className="card kpi"><div className="kpi__top"><span className="label-mono">Çekilebilir gelir</span><Icon name="wallet" /></div><div className="kpi__value">{mon2(m.income)}<span className="unit">MON</span></div><span className="small muted">≈ ₺{(m.income * 2.5).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · temsili</span></article>
         <article className="card kpi"><div className="kpi__top"><span className="label-mono">Yeşil sertifika</span><span className="badge badge--sertifika">{data.certificates.length ? 'Yakıldı' : 'Yok'}</span></div><div className="kpi__value">{data.certificates.length}<span className="unit">adet</span></div><span className="small muted">{data.certificates.length ? 'Zincirde doğrulanabilir' : 'Henüz kWh yakmadın'}</span></article>
       </section>
@@ -117,7 +117,9 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
                 <div><h2 className="h3" id="gunluk">{seri === 'uretim' ? 'Üretim' : 'Tüketim'} · 15 dakikalık dilimler</h2><p className="small muted">kWh · İstanbul saati{activeSeries.day && !activeSeries.isToday ? ` · son okuma günü ${dayLabel(activeSeries.day)}` : ''}</p></div>
                 {role === 'both' ? <Segment label="Seri" value={seri} onChange={setSeri} options={[{ value: 'uretim', label: 'Üretim' }, { value: 'tuketim', label: 'Tüketim' }]} /> : <LiveDot />}
               </div>
-              <SlotChart series={activeSeries} title={seri === 'uretim' ? 'Üretim' : 'Tüketim'} soft={seri === 'tuketim'} />
+              {activeSeries.day
+                ? <SlotChart series={activeSeries} title={seri === 'uretim' ? 'Üretim' : 'Tüketim'} soft={seri === 'tuketim'} />
+                : <div className="chart-empty"><Icon name={seri === 'uretim' ? 'sun' : 'plug'} /><p className="body-strong">Bugün henüz {seri === 'uretim' ? 'üretim' : 'tüketim'} okuması yok</p><p className="small muted">Sayaç ilk okumayı gönderince grafik burada çizilir.</p></div>}
             </section>
           )}
           <div className="pair">
@@ -143,8 +145,8 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
           <section className="card" id="otomasyon" aria-labelledby="oto-b">
             <div className="card__head"><h2 className="h3" id="oto-b">Otomasyon kuralları</h2><div className="row"><Badge tone="bilgi">{rules.length} kural</Badge><Link className="link" href="/hesabim/otomasyon">Tümünü gör</Link></div></div>
             {rules.length ? (
-              <ul className="rule-list">{rules.slice(0, 3).map((r) => (
-                <li key={r.id}><Link href={r.href} style={{ textDecoration: 'none', color: 'inherit' }}><span className="body-strong">{r.name}</span><br /><span className="small muted">{r.sub}</span></Link></li>))}</ul>
+              <ul className="rule-list rule-list--kompakt">{rules.slice(0, 2).map((r) => (
+                <li key={r.id}><Link href={r.href} style={{ textDecoration: 'none', color: 'inherit' }}><span className="body-strong">{r.name}</span><span className="small muted">{r.sub}</span></Link></li>))}</ul>
             ) : <p className="small muted">Kural, panel ya da bağlantı eklediğinde oluşur.</p>}
           </section>
         </div>
@@ -154,7 +156,7 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
           <section className="card" aria-labelledby="islemler">
             <div className="card__head"><div><h2 className="h3" id="islemler">Son işlemler</h2></div><Link className="link" href="/hesabim/pazar">Tümünü gör</Link></div>
             {data.recentTrades.length ? (
-              <ul className="feed">{data.recentTrades.slice(0, 5).map((t) => (
+              <ul className="feed">{data.recentTrades.slice(0, 4).map((t) => (
                 <TxRow key={t.id} icon="down" tile="yaprak" title={`Alım · ${kwhNum(t.wh)} kWh`} time={`${formatTime(t.at)} · ${marketName(t.marketId)}${t.isAuto ? ' · otomatik' : ''}`} amount={formatMon4(t.total)} hash={t.tx.hash} explorerUrl={t.tx.explorerUrl} />))}</ul>
             ) : <p className="small muted">Henüz işlemin yok. Bir pazardan enerji aldığında ya da otomatik alım çalıştığında burada görünür.</p>}
           </section>

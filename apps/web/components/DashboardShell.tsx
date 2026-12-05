@@ -29,9 +29,11 @@ function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user } = useSession();
-  const { markets } = useHesap();
+  const { markets, data } = useHesap();
   const items = useItems();
-  const cur = pathname.match(/^\/pazar\/([^/]+)/)?.[1];
+  const urlMk = pathname.match(/^\/pazar\/([^/]+)/)?.[1];
+  const own = data?.panels[0]?.marketId ?? data?.connections[0]?.marketId ?? data?.balances[0]?.marketId ?? markets[0]?.id ?? '';
+  const cur = urlMk ? decodeURIComponent(urlMk) : own;
   return (
     <aside className="sidebar" aria-label="Uygulama menüsü">
       <Link className="sidebar__logo" href="/">
@@ -40,8 +42,7 @@ function Sidebar() {
       </Link>
       <div className="field side-market">
         <label className="label-mono" htmlFor="pazar-sec">Pazar</label>
-        <select className="select" id="pazar-sec" value={cur ? decodeURIComponent(cur) : ''} onChange={(e) => e.target.value && router.push(`/pazar/${encodeURIComponent(e.target.value)}`)}>
-          <option value="">Pazar seç…</option>
+        <select className="select" id="pazar-sec" value={cur} onChange={(e) => e.target.value && router.push(`/pazar/${encodeURIComponent(e.target.value)}`)}>
           {markets.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
         </select>
       </div>

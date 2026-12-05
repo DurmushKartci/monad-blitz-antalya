@@ -4,10 +4,10 @@ import { IS_MOCK, signInAsExample } from '@/lib/api';
 import { EXAMPLE_ACCOUNTS, clearSession, useSession, type ExampleId } from '@/lib/session';
 
 /**
- * Yalnız mock modunda görünen "Örnek hesap" seçici (Ayşe/Mehmet/Elif/Can): Hesabım'ın 4 durumunu hızlı gösterir.
- * Gerçek modda (NEXT_PUBLIC_API_URL dolu) hiçbir şey çizmez. Seçince oturum açılır; "Misafir" oturumu kapatır.
+ * Yalnız mock modunda görünen "Örnek hesap" seçici (Ayşe/Mehmet/Elif/Can). Gerçek modda hiçbir şey çizmez.
+ * variant="menu": avatar menüsünün içinde (girişliyken). variant="pill": girişsizken sol altta küçük yüzen hap.
  */
-export function ExampleAccountMenu() {
+export function ExampleAccountMenu({ variant = 'pill' }: { variant?: 'pill' | 'menu' }) {
   const { session, ready } = useSession();
   const router = useRouter();
   if (!IS_MOCK || !ready) return null;
@@ -18,12 +18,12 @@ export function ExampleAccountMenu() {
     router.refresh();
   }
   return (
-    <div className="example-pill"><div className="example-menu">
-      <label className="label-mono" htmlFor="ornek-hesap">Örnek hesap</label>
-      <select className="select" id="ornek-hesap" value={current} onChange={(e) => onChange(e.target.value)}>
+    <div className={variant === 'pill' ? 'example-menu example-pill' : 'example-menu example-in-menu'}>
+      <label className="label-mono" htmlFor={`ornek-hesap-${variant}`}>Örnek hesap</label>
+      <select className="select" id={`ornek-hesap-${variant}`} value={current} onChange={(e) => onChange(e.target.value)}>
         <option value="">{session && !current ? session.user.name : 'Misafir (girişsiz)'}</option>
         {EXAMPLE_ACCOUNTS.map((a) => <option key={a.id} value={a.id}>{a.name} · {a.desc}</option>)}
       </select>
-    </div></div>
+    </div>
   );
 }

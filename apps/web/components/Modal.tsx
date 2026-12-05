@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
@@ -9,8 +9,10 @@ import { createPortal } from 'react-dom';
 export function Modal({ open, onClose, title, children, actions, tone = 'default' }: { open: boolean; onClose: () => void; title: string; children?: ReactNode; actions?: ReactNode; tone?: 'default' | 'danger' }) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
-    if (!open) return;
+    if (!open || !mounted) return;
     const prev = document.activeElement as HTMLElement | null;
     const root = ref.current;
     const focusables = () => Array.from(root?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []);
@@ -28,8 +30,8 @@ export function Modal({ open, onClose, title, children, actions, tone = 'default
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; prev?.focus(); };
-  }, [open, onClose]);
-  if (!open) return null;
+  }, [open, mounted, onClose]);
+  if (!open || !mounted) return null;
   return createPortal(
     <div className="backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={ref} tabIndex={-1}
