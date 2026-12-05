@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { HAZIR_SORULAR, HATA_METNI, cevapla, type Mesaj } from './cevap';
 import s from './sohbet.module.css';
 import ReactMarkdown from 'react-markdown';
@@ -43,6 +43,8 @@ export function MaskotSohbet() {
   const [hata, setHata] = useState<string | null>(null); // başarısız sorunun metni
   const [girdi, setGirdi] = useState('');
   const [selam, setSelam] = useState(false);
+  const [buyuk, setBuyuk] = useState(false);
+  const boyutSurukleme = useRef<{ id: number; x: number; y: number; width: number; height: number } | null>(null);
   const idRef = useRef(1);
   const btnRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -176,6 +178,39 @@ export function MaskotSohbet() {
     if (e.key === 'Escape' && acik) { e.stopPropagation(); setAcik(false); }
   }
 
+  function boyutla(width: number, height: number) {
+    const panel = panelRef.current;
+    if (!panel) return;
+    panel.style.width = `${Math.min(window.innerWidth * 0.9, Math.max(320, width))}px`;
+    panel.style.height = `${Math.min(window.innerHeight * 0.9, window.innerHeight - 120, Math.max(360, height))}px`;
+  }
+
+  function boyutBaslat(e: ReactPointerEvent<HTMLButtonElement>) {
+    if (e.button !== 0 || !panelRef.current) return;
+    e.preventDefault();
+    const panel = panelRef.current;
+    boyutSurukleme.current = { id: e.pointerId, x: e.clientX, y: e.clientY, width: panel.offsetWidth, height: panel.offsetHeight };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function boyutTasi(e: ReactPointerEvent<HTMLButtonElement>) {
+    const start = boyutSurukleme.current;
+    if (!start || start.id !== e.pointerId) return;
+    boyutla(start.width + start.x - e.clientX, start.height + start.y - e.clientY);
+    setBuyuk(false);
+  }
+
+  function boyutBitir(e: ReactPointerEvent<HTMLButtonElement>) {
+    if (boyutSurukleme.current?.id !== e.pointerId) return;
+    boyutSurukleme.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+  }
+
+  function boyutDegistir() {
+    boyutla(buyuk ? 340 : 640, buyuk ? 460 : Math.min(window.innerHeight * 0.8, 760));
+    setBuyuk(!buyuk);
+  }
+
   const ciplerGoster = satirlar.length === 1;
   const Cipler = (
     <ul className={s.cipler} aria-label="Hazır sorular">
@@ -189,12 +224,24 @@ export function MaskotSohbet() {
     <div className={`${s.kok} ${acik ? s.acik : ''}`} onKeyDown={tus}>
       {acik && (
         <section ref={panelRef} className={s.panel} role="dialog" aria-modal="false" aria-labelledby={baslikId}>
+          <button type="button" className={s.boyutTutamac} aria-label="Pencereyi boyutlandır"
+            onPointerDown={boyutBaslat} onPointerMove={boyutTasi} onPointerUp={boyutBitir}
+            onPointerCancel={boyutBitir} onLostPointerCapture={() => { boyutSurukleme.current = null; }}
+            onKeyDown={(e) => {
+              const panel = panelRef.current;
+              if (!panel || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+              e.preventDefault();
+              boyutla(panel.offsetWidth + (e.key === 'ArrowLeft' ? 20 : e.key === 'ArrowRight' ? -20 : 0),
+                panel.offsetHeight + (e.key === 'ArrowUp' ? 20 : e.key === 'ArrowDown' ? -20 : 0));
+              setBuyuk(false);
+            }} />
           <header className={s.baslik}>
             <span className={s.avatar} aria-hidden="true"><MaskotSvg kucuk /></span>
             <div className={s.baslikMetin}>
               <h2 id={baslikId} className={s.h}>Güneş Payı asistanı</h2>
               <span className={s.alt}>Proje hakkında sorabilirsin</span>
             </div>
+            <button type="button" className={s.boyutDugme} aria-label={buyuk ? 'Pencereyi küçült' : 'Pencereyi büyüt'} onClick={boyutDegistir}>{buyuk ? 'Küçült' : 'Büyüt'}</button>
             <button type="button" className={s.kapat} aria-label="Sohbeti kapat" onClick={() => setAcik(false)}>
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
             </button>
