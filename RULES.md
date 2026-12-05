@@ -8,7 +8,8 @@ Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak
 
 ## Kurallar
 
-- 5 Aralık 2026, Durmuş: Görseller yalnız Claude SVG çizimi ve Codex image_gen ile üretilir; Magnific yalnız ses (seslendirme, müzik, efekt) için kullanılır.
+- 5 Aralık 2026, Durmuş: Raster görselleri (resim, render, sahne) Codex image_gen üretir; SVG çizimleri (logo, maskot, ikon, illüstrasyon) ve animasyonlarını Claude elle yazar. Magnific yalnız ses (seslendirme, müzik, efekt) için kullanılır.
+- 5 Aralık 2026, Durmuş: Blitz modu, 4 saat var: uzun testler yapılmaz. Her lane yalnız kısa, hedefli testlerle (birkaç saniye) kanıtlanır; ağır uçtan uca takım, yük testi ve uzun tarayıcı turları yok. İnceleme kısa ve tek turdur. Güvenlik kuralları gevşemez.
 - 5 Aralık 2026, Durmuş: Ürün ve 90 saniyelik tanıtım filmi 16:00'da bitmiş ve push edilmiş olur; 16:00–16:30 yalnız demo provası ve teslim içindir.
 - 5 Aralık 2026, Durmuş: Dosya sahipliği tektir. Zeynep yalnız `design/` ve `apps/web/` altına yazar; Durmuş `contracts/`, `apps/api/`, `apps/mcp/`, `packages/shared/` ve `scripts/tunel/` altına yazar. `marketing/film/` ortak işidir ama her dosyanın tek yazarı olur.
 - 5 Aralık 2026, Durmuş: Ekranlarla sunucu arasındaki veri sözleşmesi `packages/shared/` içindedir; yalnız Durmuş değiştirir ve her değişikliği tünelden Zeynep'e bildirir.
