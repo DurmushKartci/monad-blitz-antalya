@@ -1,0 +1,8 @@
+<!-- roku-record type=brief id=GPD21 -->
+# Lane brief
+Görev: GPD21 (ACİL) — Panel / tüketim noktası oluşturma ve kural kaydetme zincirde başarılı olduğu hâlde arayüz hata gösteriyor; kullanıcı tekrar basınca aynı panel birkaç kez açılıyor (yayında "Deneme" ×3). Proje sahibi: "panel oluşturunca aslında üretiyor ama hata veriyormuş gibi gözüküyor".
+Model codex gpt-6.1-sol, medium. Workspace .worktrees/lane-gpd21. İzinli: apps/api, test kayıtları.
+Kök sebep adayı: apps/api zincir yazma use case'leri (createPanel, createConnection, setSellRule, setBuyRule, deposit) işlemi gönderip waitForTransactionReceipt ile bekliyor; demo açıkken onay 20 sn'yi aşınca hata fırlatılıyor (yayında WaitForTransactionReceiptTimeoutError görüldü) ya da DB kaydı onaydan sonra yazıldığından istek uzuyor.
+Yap: işlem hash'i alındığı anda DB kaydını 'pending' durumla yaz ve cevabı hemen dön (tx hash + kayıt, status: 'pending'); onayı arka planda bekle, gelince 'confirmed' (mevcut alan adlarıyla; yoksa yalnız API cevabına opsiyonel alan, packages/shared'a dokunma), başarısızsa 'failed' ve logla. Receipt zaman aşımı hata DEĞİL: kayıt pending kalır, sonraki okuma/indexer onaylar. Aynı kullanıcı + aynı ad + aynı pazar için 30 sn içinde gelen tekrar isteği (çift tıklama) yeni işlem göndermesin, mevcut pending kaydı dönsün. Harcama sınırları ve nonce sırası değişmez. S-14 katman kuralı.
+Test (kısa): sahte zincir receipt 30 sn geciktiğinde createPanel < 2 sn döner ve kayıt pending; çift istek tek işlem. API testlerini test_kaydi.py ile koş (amaç: "Zincir yazımı onayı beklemeden döner"). Canlı zincir işlemi yok.
+Teslim: commit "GPD21: zincir yazımları onayı beklemeden döner" + Co-Authored-By. Push yok. 10 dk. İzleme worker gpd21-yazim.
