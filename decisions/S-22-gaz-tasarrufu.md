@@ -1,0 +1,18 @@
+<!-- roku-record type=decision id=S-22-gaz-tasarrufu -->
+# S-22-gaz-tasarrufu — Demo daha az MON harcayacak şekilde ayarlanır
+
+Tarih: 5 Aralık 2026 · Kaynak: sohbet (Durmuş)
+Durum: kabul edildi · Görev: GPD10 sonrası ek tur
+
+Proje sahibinin sözü aynen: “o zaman daha az mon kullanacak şekilde ayarlayabilir miyiz?”
+Bağlam / seçenekler / öneri: 3 dakikalık canlı demo 0,38 MON harcadı (~0,13 MON/dk); deploy cüzdanında ~1,9 MON; faucet günlük hakkı doldu. Kontrat değişmez.
+Sonuç / gerekçe / etkilenen kayıtlar:
+- Zincire toplu kayıt aralığı 180 sn (SETTLE_SECONDS=180); ekrandaki akış her saniye sürer.
+- Zincire yazılan katılımcı pazar başına sınırlı (tohum + en yeni kullanıcılar; varsayılan en çok 6 panel ve 6 tüketim noktası, env ile); diğerleri zincir dışı akar ve "zincir kaydı sırada" görünür.
+- 0 Wh'lik kayıt zincire gönderilmez.
+- Kayıt onboarding'inde deposit kayıtta değil, kullanıcı alım kuralını açınca; gaz yüklemesi buna göre düşürülür.
+- Hedef: dakikada ≤ 0,04 MON.
+Yerine geçtiği karar: S-16'daki 30 sn mutabakat aralığı (180 sn'ye çıkar)
+Yerine geçen karar: yok
+
+[Karar indeksi](README.md) · [İletişim](../orchestration/protocols/communication.md) · [Şablonlar](../templates/README.md)
