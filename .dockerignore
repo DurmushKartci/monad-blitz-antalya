@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/dist
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+.git
+.worktrees
+.roku-local
+.claude
+.codex
+contracts
+marketing
+design
+outputs
