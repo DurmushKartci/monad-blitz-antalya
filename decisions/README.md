@@ -22,3 +22,4 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-08-once-kurulum](S-08-once-kurulum.md) | decision | — |
 | [S-09-isim-gunes-payi](S-09-isim-gunes-payi.md) | decision | — |
 | [S-10-tunel-adresi](S-10-tunel-adresi.md) | decision | — |
+| [S-11-backend-nestjs-postgres](S-11-backend-nestjs-postgres.md) | decision | — |
