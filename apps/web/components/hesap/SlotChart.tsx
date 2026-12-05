@@ -6,13 +6,13 @@ import { dayLabel, type Series } from './util';
 const W = 640, H = 180, L = 48, R = 628, T = 26, B = 148;
 
 /** 24 saatlik, 96 dilimli (15 dk) çubuk grafik. Verisi olmayan dilim ince taban işareti; tek okuma ince bir çubuk. */
-export function SlotChart({ series, title, soft }: { series: Series; title: string; soft?: boolean }) {
+export function SlotChart({ series, title, soft, estimated = false }: { series: Series; title: string; soft?: boolean; estimated?: boolean }) {
   const uid = useId();
   const max = Math.max(...series.slots, 1);
   const bw = (R - L) / 96;
   const y = (wh: number) => B - (wh / max) * (B - T);
   const ticks = [0, 0.5, 1].map((k) => k * max);
-  const note = `${series.isToday ? 'Bugün' : series.day ? dayLabel(series.day) : 'Bugün'} ${series.count === 0 ? 'henüz ölçüm yok' : series.isToday ? `henüz ${series.count} ölçüm` : `${series.count} ölçüm`}`;
+  const note = estimated ? `Bugün ${series.count} tahmini dilim · ölçüm değildir` : `${series.isToday ? 'Bugün' : series.day ? dayLabel(series.day) : 'Bugün'} ${series.count === 0 ? 'henüz ölçüm yok' : series.isToday ? `henüz ${series.count} ölçüm` : `${series.count} ölçüm`}`;
   return (
     <div>
       <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`}>

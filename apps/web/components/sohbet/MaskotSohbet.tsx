@@ -46,11 +46,30 @@ export function MaskotSohbet() {
   const idRef = useRef(1);
   const btnRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const gozRef = useRef<SVGGElement>(null);
   const yuzRef = useRef<SVGGElement>(null);
   const oncekiAcik = useRef(false);
   const baslikId = useId();
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!acik || !panel) return;
+    try {
+      const size = JSON.parse(localStorage.getItem('gp.sohbet.boyut') ?? 'null');
+      if (size && Number.isFinite(size.width) && Number.isFinite(size.height)) {
+        panel.style.width = `${Math.max(320, size.width)}px`;
+        panel.style.height = `${Math.max(360, size.height)}px`;
+      }
+    } catch { /* depolama kapalı veya geçersiz kayıt */ }
+    const observer = new ResizeObserver(() => {
+      const width = panel.offsetWidth, height = panel.offsetHeight;
+      try { localStorage.setItem('gp.sohbet.boyut', JSON.stringify({ width, height })); } catch { /* depolama kapalı */ }
+    });
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [acik]);
 
   /* Göz takibi: yalnız ince işaretçi + hareket serbestse; rAF ile yumuşatılır, pasif dinleyici. */
   useEffect(() => {
@@ -169,7 +188,7 @@ export function MaskotSohbet() {
   return (
     <div className={`${s.kok} ${acik ? s.acik : ''}`} onKeyDown={tus}>
       {acik && (
-        <section className={s.panel} role="dialog" aria-modal="false" aria-labelledby={baslikId}>
+        <section ref={panelRef} className={s.panel} role="dialog" aria-modal="false" aria-labelledby={baslikId}>
           <header className={s.baslik}>
             <span className={s.avatar} aria-hidden="true"><MaskotSvg kucuk /></span>
             <div className={s.baslikMetin}>

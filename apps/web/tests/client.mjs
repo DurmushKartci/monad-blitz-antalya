@@ -57,3 +57,25 @@ for (const key of ['login', 'register']) {
   }
 }
 console.log('PASS: GPD20 tam sayfa giriş, güvenli next, giriş/kayıt hatası ve 30 sn zaman aşımı');
+
+// GPD22: solar estimate, demo ticks, capacity scaling and local midnight.
+const { estimatedProduction } = await import('../lib/estimated-production.ts');
+const morning = estimatedProduction(5, '2026-12-05T06:30:00+03:00');
+assert.equal(morning.totalWh, 0);
+const noon = estimatedProduction(5, '2026-12-05T12:45:00+03:00');
+assert.ok(Math.abs(noon.slots[50] - 1000) < 0.00001);
+assert.equal(noon.slots[51], 0, 'Future slots stay empty');
+assert.ok(estimatedProduction(5, '2026-12-05T13:00:00+03:00').totalWh > noon.totalWh);
+assert.equal(estimatedProduction(10, '2026-12-05T12:45:00+03:00').totalWh, noon.totalWh * 2);
+assert.equal(estimatedProduction(5, '2026-12-05T19:00:00+03:00').totalWh, estimatedProduction(5, '2026-12-05T23:45:00+03:00').totalWh);
+assert.equal(estimatedProduction(5, '2026-12-05T21:00:00Z').totalWh, 0);
+assert.equal(estimatedProduction(5, 'invalid').day, null);
+window.location = { pathname: '/panel/yeni', assign: path => navigations.push(path) };
+globalThis.fetch = async () => Response.json({ panel: { id: 'new' } });
+await api.createPanel({});
+assert.equal(navigations.at(-1), '/hesabim/paneller');
+const beforeFailure = navigations.length;
+globalThis.fetch = async () => Response.json({ error: { code: 'INVALID', message: 'Hata' } }, { status: 400 });
+await assert.rejects(api.createPanel({}));
+assert.equal(navigations.length, beforeFailure);
+console.log('PASS: GPD22 tahmini üretim, demo saati, kapasite, gece ve başarılı panel yönlendirmesi');

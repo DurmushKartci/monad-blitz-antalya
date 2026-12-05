@@ -42,7 +42,7 @@
 @keyframes gir { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---- Panel ---- */
-.panel { width: 340px; height: min(460px, calc(100vh - 140px)); display: flex; flex-direction: column; background: var(--bulut); color: var(--gece); border: 1.5px solid var(--gok-2); border-radius: var(--r-lg); box-shadow: var(--golge-kart); overflow: hidden; }
+.panel { resize: both; min-width: min(320px, 90vw); min-height: min(360px, calc(100dvh - 120px)); max-width: 90vw; max-height: min(90dvh, calc(100dvh - 120px)); width: 340px; height: min(460px, calc(100vh - 140px)); display: flex; flex-direction: column; background: var(--bulut); color: var(--gece); border: 1.5px solid var(--gok-2); border-radius: var(--r-lg); box-shadow: var(--golge-kart); overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { .panel { transform-origin: bottom right; animation: ac 220ms cubic-bezier(.2, .9, .3, 1.1); } }
 @keyframes ac { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 .baslik { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); background: var(--gok-3); border-bottom: 1.5px solid var(--gok-2); }
@@ -58,7 +58,7 @@
 .sol { justify-content: flex-start; }
 .sag { justify-content: flex-end; }
 .mini { flex: none; width: 26px; height: 26px; }
-.balon { max-width: 82%; padding: var(--s-2) var(--s-3); border-radius: var(--r-md); font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+.balon { max-width: 82%; padding: var(--s-2) var(--s-3); border-radius: var(--r-md); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .balonA { background: var(--gok-3); color: var(--gece); border-bottom-left-radius: 4px; }
 .balonK { background: var(--gunes); color: var(--gece); border-bottom-right-radius: 4px; font-weight: 600; }
 .balonH { background: var(--bulut); color: var(--hata); border: 1px solid var(--hata); border-bottom-left-radius: 4px; display: grid; gap: var(--s-2); justify-items: start; }
@@ -86,21 +86,21 @@
 /* ---- Mobil: alt sayfa ---- */
 @media (max-width: 560px) {
   .kok { right: 16px; bottom: 16px; }
-  .kok.acik { right: 0; left: 0; bottom: 0; }
+  .kok.acik { right: 5vw; left: auto; bottom: 16px; }
   .acik .maskot, .acik .selam { display: none; }
-  .panel { width: 100%; height: min(78vh, 600px); border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 0; }
+  .panel { width: 90vw; height: min(78dvh, 600px); max-height: 90dvh; min-height: min(360px, 90dvh); }
   .gonder { padding: 0 var(--s-3); }
 }
 /* Alt sekme çubuğu yalnız ≤860 px'te görünür; maskot onun üstünde durur. */
 @media (max-width: 860px) { :global(body:has(.tabbar)) .kok { bottom: 92px; } }
-@media (max-width: 560px) { :global(body:has(.tabbar)) .kok.acik { bottom: 0; } }
+@media (max-width: 560px) { :global(body:has(.tabbar)) .kok.acik { bottom: 16px; } }
 
 /* Yanıt içeriği: sohbetin mevcut renk ve ölçüleriyle Markdown tipografisi. */
 .markdown { min-width: 0; }
 .markdown > :first-child { margin-top: 0; }
 .markdown > :last-child { margin-bottom: 0; }
 .markdown :is(p, ul, ol, pre, table, blockquote) { margin: 0 0 var(--s-2); }
-.markdown :is(h1, h2, h3, h4, h5, h6) { font: 600 15px/21px var(--font-baslik); margin: var(--s-3) 0 var(--s-1); }
+.markdown :is(h1, h2, h3, h4, h5, h6) { font: 600 14px/21px var(--font-baslik); margin: var(--s-3) 0 var(--s-1); }
 .markdown :is(ul, ol) { padding-left: 20px; }
 .markdown li + li { margin-top: var(--s-1); }
 .markdown a { color: var(--gok-koyu); text-decoration: underline; text-underline-offset: 2px; }

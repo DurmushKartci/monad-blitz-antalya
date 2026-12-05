@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-160538-0743",
+  "purpose": "GPD22 arayüz düzeltmeleri",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T16:05:38+03:00",
+  "durationSec": 3.51,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\napp/api/sohbet/route.ts(1,23): error TS2307: Cannot find module '@anthropic-ai/sdk' or its corresponding type declarations.\napp/api/sohbet/route.ts(58,38): error TS7006: Parameter 'b' implicitly has an 'any' type.\napp/api/sohbet/route.ts(58,66): error TS7006: Parameter 'b' implicitly has an 'any' type.\ncomponents/sohbet/MaskotSohbet.tsx(5,27): error TS2307: Cannot find module 'react-markdown' or its corresponding type declarations.\ncomponents/sohbet/MaskotSohbet.tsx(6,23): error TS2307: Cannot find module 'remark-gfm' or its corresponding type declarations.\ncomponents/sohbet/MaskotSohbet.tsx(209,41): error TS7031: Binding element 'node' implicitly has an 'any' type.\nlib/sohbet/mesajlar.ts(1,35): error TS2307: Cannot find module '@anthropic-ai/sdk/resources/messages' or its corresponding type declarations.\n",
+  "role": "worker",
+  "lane": "lane-gpd22",
+  "task": "GPD22",
+  "contributor": "durmus",
+  "branch": "lane/gpd22",
+  "commit": "4be5e71",
+  "dirty": true
+}
