@@ -2,8 +2,9 @@
 import { API_ROUTES } from '@gunes-payi/shared';
 import type { ServerEvent } from '@gunes-payi/shared';
 import sample from '@gunes-payi/shared/mocks/events.sample.json';
+import clockFixture from '@gunes-payi/shared/mocks/clock.json';
+import marketFixture from '@gunes-payi/shared/mocks/markets.json';
 import { API_URL, IS_MOCK } from './api';
-import { getToken } from './session';
 
 export type TickEvent = Extract<ServerEvent, { type: 'tick' }>;
 export type DemoStoppedEvent = Extract<ServerEvent, { type: 'demoStopped' }>;
@@ -29,19 +30,32 @@ export function subscribeEvents(opts: {
   return IS_MOCK ? playSample(opts) : streamReal(opts);
 }
 
-function playSample({ marketId, onEvent, onStatus }: Parameters<typeof subscribeEvents>[0]) {
-  const list = (sample.events as unknown as ServerEvent[]).filter((e) => !marketId || e.marketId === marketId);
-  let i = 0, round = 0, stopped = false;
+function playSample({ marketId, onEvent, onTick, onDemoStopped, onStatus }: Parameters<typeof subscribeEvents>[0]) {
+  const list = (sample.events as unknown as ServerEvent[]).filter((e) => !marketId || e.marketId === marketId || e.type === 'tick' || e.type === 'demoStopped');
+  let i = 0, elapsed = 0, stopped = false;
   onStatus?.('live');
-  if (!list.length) return () => {};
-  const timer = setInterval(() => {
+  const tickTimer = setInterval(() => {
     if (stopped) return;
-    const base = list[i % list.length];
-    onEvent({ ...base, id: `${base.id}-${round}`, at: new Date().toISOString() } as ServerEvent);
-    i++;
-    if (i % list.length === 0) round++;
+    elapsed++;
+    const clock = { ...clockFixture, demoTime: new Date(Date.parse(clockFixture.demoTime) + elapsed * 900000).toISOString(), nextSettlementInSec: Math.max(0, clockFixture.nextSettlementInSec - elapsed % clockFixture.nextSettlementInSec) };
+    const event: TickEvent = { id: `mock-tick-${elapsed}`, type: 'tick', marketId: 'global', at: new Date().toISOString(), data: { clock, markets: marketFixture.markets.map(m => ({ id: m.id, chainPrice: m.currentPrice, projectedPrice: m.currentPrice, chainSupplyWh: m.supplyWh, projectedSupplyWh: m.supplyWh })) } };
+    onTick?.(event); onEvent(event);
+  }, 1000);
+  const timer = setInterval(() => {
+    if (stopped || !list.length) return;
+    const base = list[i];
+    const event = { ...base, at: new Date().toISOString() } as ServerEvent;
+    if (event.type === 'tick') onTick?.(event);
+    if (event.type === 'demoStopped') onDemoStopped?.(event);
+    onEvent(event); i++;
+    if (i === list.length) {
+      stopped = true;
+      const end: DemoStoppedEvent = { id: 'mock-stopped', type: 'demoStopped', marketId: 'global', at: new Date().toISOString(), data: { reason: 'SPEND_LIMIT' } };
+      onDemoStopped?.(end); onEvent(end);
+      clearInterval(tickTimer); clearInterval(timer);
+    }
   }, 6000);
-  return () => { stopped = true; clearInterval(timer); };
+  return () => { stopped = true; clearInterval(timer); clearInterval(tickTimer); };
 }
 
 function streamReal({ marketId, onEvent, onTick, onDemoStopped, onStatus }: Parameters<typeof subscribeEvents>[0]) {
@@ -55,11 +69,9 @@ function streamReal({ marketId, onEvent, onTick, onDemoStopped, onStatus }: Para
     while (!stopped) {
       try {
         const headers: Record<string, string> = { Accept: 'text/event-stream' };
-        const token = getToken();
-        if (token) headers.Authorization = `Bearer ${token}`;
         if (lastId) headers['Last-Event-ID'] = lastId;
         const q = marketId ? `?marketId=${encodeURIComponent(marketId)}` : '';
-        const res = await fetch(`${API_URL}${API_ROUTES.events.path}${q}`, { headers, signal: ctrl.signal });
+        const res = await fetch(`/api/olaylar${q}`, { headers, signal: ctrl.signal });
         if (!res.ok || !res.body) throw new Error('stream');
         onStatus?.('live');
         const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();

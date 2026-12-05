@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-142121-cdd7",
+  "purpose": "GPD8 JWT sızıntı konumunu teşhis",
+  "command": "node apps/web/tests/pages-integration.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:21:21+03:00",
+  "durationSec": 24.94,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "<anonymous_script>:1\nInternal Server Error\n^\n\nSyntaxError: Unexpected token 'I', \"Internal S\"... is not valid JSON\n    at JSON.parse (<anonymous>)\n    at parseJSONFromBytes (node:internal/deps/undici/undici:4394:19)\n    at successSteps (node:internal/deps/undici/undici:7048:27)\n    at readAllBytes (node:internal/deps/undici/undici:5965:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true,
+  "diagnostic": true
+}

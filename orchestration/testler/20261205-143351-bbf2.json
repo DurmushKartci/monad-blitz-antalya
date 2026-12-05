@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143351-bbf2",
+  "purpose": "GPD8 final veri katmanı ve canlı yenileme tipleri",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:33:51+03:00",
+  "durationSec": 2.04,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { GirisFormu } from '@/components/vitrin/GirisFormu';
+import { GirisFormu } from '@/app/GirisFormu';
 
 export const metadata: Metadata = { title: 'Giriş yap', description: 'E-posta ve şifrenle Güneş Payı hesabına gir.' };
 

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-142732-00c5",
+  "purpose": "GPD8 geliştirme RSC ham çerez sızıntısının engellenmesi ve SSR",
+  "command": "node apps/web/tests/pages-integration.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:27:32+03:00",
+  "durationSec": 44.74,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The input did not match the regular expression /HttpOnly/i. Input:\n\n'gp_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT'\n\n    at call (file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd8/apps/web/tests/pages-integration.mjs:15:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd8/apps/web/tests/pages-integration.mjs:65:1 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 'gp_session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT',\n  expected: /HttpOnly/i,\n  operator: 'match',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}
