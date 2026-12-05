@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-122012-3704",
+  "purpose": "GPD2 veri sözleşmesi kontrolü (kapı)",
+  "command": "node --test packages/shared/test/check.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:20:12+03:00",
+  "durationSec": 0.23,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "PASS: 19 uç, 25 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n✔ packages/shared/test/check.mjs (98.850833ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 104.829666\n",
+  "role": "yönetici",
+  "lane": "lane-gpd2",
+  "task": "GPD2",
+  "contributor": "durmus",
+  "branch": "lane/gpd2",
+  "commit": "8535cd2",
+  "dirty": false,
+  "gate": true,
+  "productTree": "d6aa6fbc6df814babddd"
+}
