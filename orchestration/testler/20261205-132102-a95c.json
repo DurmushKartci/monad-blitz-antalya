@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-132102-a95c",
+  "purpose": "GPZ7: mimik SVG'leri, animasyon CSS'i ve sahne/kurgu sayfaları ayrışıyor, yollar ve palet geçerli",
+  "command": "python3 /private/tmp/claude-501/s/167331107059/scratchpad/gpz7/dogrula.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:21:02+03:00",
+  "durationSec": 0.09,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ok anlatici.svg ['#0E1B4D', '#FFC23D']\nok endiseli.svg ['#0E1B4D', '#FFC23D']\nok gurur.svg ['#0E1B4D', '#22A06B', '#FFC23D', '#FFFFFF']\nok heyecan.svg ['#0E1B4D', '#FFC23D', '#FFFFFF']\nok kararli.svg ['#0E1B4D', '#FFC23D']\nok nese.svg ['#0E1B4D', '#FFC23D']\nok uyanik.svg ['#0E1B4D', '#FFC23D', '#FFFFFF']\nok veda.svg ['#0E1B4D', '#FFC23D']\nhepsi tamam\n",
+  "role": "worker",
+  "lane": "lane-gpz7",
+  "task": "GPZ7",
+  "contributor": "zeynep",
+  "branch": "lane/gpz7",
+  "commit": "1ab4af1",
+  "dirty": true
+}

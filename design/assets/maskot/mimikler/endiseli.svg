@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Güneş Payı maskotu: endişeli ama sakin güneş, sorunu dinliyor</title>
+  <g class="isinlar" fill="none" stroke="#FFC23D" stroke-width="6.5" stroke-linecap="round"><path d="M60 8L60 16M96.8 23.2L91.1 28.9M112 60L104 60M96.8 96.8L91.1 91.1M60 112L60 104M23.2 96.8L28.9 91.1M8 60L16 60M23.2 23.2L28.9 28.9"/></g>
+  <circle class="yuz" cx="60" cy="60" r="32" fill="#FFC23D"/>
+  <path d="M43 52L55 47M77 52L65 47" fill="none" stroke="#0E1B4D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="goz"><circle cx="51" cy="58" r="3.8" fill="#0E1B4D"/><circle cx="69" cy="58" r="3.8" fill="#0E1B4D"/></g>
+  <path d="M50 71q2.5 -3.5 5 0t5 0t5 0t5 0" fill="none" stroke="#0E1B4D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

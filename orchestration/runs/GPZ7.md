@@ -1,0 +1,11 @@
+<!-- roku-record type=run id=GPZ7 -->
+# Worker raporu GPZ7 (film maskotu)
+
+Görev / lane / brief: GPZ7 / lane-gpz7 / orchestration/briefs/GPZ7.md (+ 3 yönetici eki: yumuşak geçiş, hikâye anlatımı, kurgunun repoya alınması)
+İstenen model ve effort / gerçekte bildirilen model / bilgi kaynağı: claude-sonnet-5-5 high / claude-sonnet-5-5 (oturum bilgisi) / çağrı
+Sonuç: READY_FOR_REVIEW; yönetici kabulü ayrı.
+Ne değişti ve neden: 8 mimik SVG (design/assets/maskot/mimikler), animasyon CSS (…/animasyon/gunes-animasyon.css), DESIGN.md "Film mimikleri", assets.json 8 kayıt; marketing/film/maskot-sahneleri.html (8 sahne, 90 sn oynatıcı, zaman şeridi, Ayşe/Elif/Mehmet/Can hikâyesi, alt yazılar, geçişler, kart başına mimik/konum/hareket/işlev/geçiş); marketing/film/kurgu.html (onaylı taslak, yollar düzeltildi, sahne bağlantıları); marketing/film/kareler (6 gerçek site karesi, mock veri).
+Geçiş tablosu (süre, easing hepsi cubic-bezier(.4,0,.2,1); maskot önceki konumundan 900 ms süzülür, mimik kısa göz kırpmayla değişir; reduced-motion 200 ms opaklık):
+ 1 açılış fade 600 ms · 2 renk akışı (lacivert yukarıdan iner) 700 ms · 3 renk akışı (gök aşağıdan açılır, clip-path) 700 ms · 4 çapraz + zoom 600 ms · 5 telefon büyüyerek + çapraz 600 ms · 6 zoom-through 600 ms · 7 çapraz 500 ms · 8 çapraz 700 ms.
+Test kayıtları: orchestration/testler/20261205-132102-a95c.json (GEÇTİ: SVG ayrışma, viewBox/role/title, palet, CSS reduced-motion, HTML yolları, kare boyutu ≤400 KB); 20261205-132056-44b4.json düşen ilk koşu (test betiği şablon yolunu yol sandı, düzeltildi). Tarayıcı (puppeteer-core + Chrome, 1440 px): 8 kart ve 3× oynatıcı geçiş ortası kareleri incelendi, konsol hatası yok; görüntüler /private/tmp/claude-501/s/167331107059/scratchpad/gpz7/.
+Doğrulanmayan katmanlar / açık problemler: /baglanti/[id], /hesabim, /sertifika/[no] bu ağaçta "hazırlanıyor" yer tutucusu (GPZ6 yok); Bölüm 6-7 ve Ayşe ekranı "yer tutucu ekran" etiketli CSS temsiller, gerçek kare alınmadı. Reduced-motion tarayıcıda denenmedi (kod ve CSS incelemesi). 1× tam oynatma uçtan uca izlenmedi (3× ve kartlar izlendi). Pazar karelerinde Elif'in hesabı 5 kWh alıyor, canlı akıştaki "Mehmet Demir 1,00 kWh" mock verisidir. Önerilen metin eki (onay bekliyor): Bölüm 2 "Aynı üretim, iki farklı iddia", Bölüm 4 "Örnek: Ayşe'nin çatısı üretir, Elif alır". Port 4604 sunucusu kapatıldı.

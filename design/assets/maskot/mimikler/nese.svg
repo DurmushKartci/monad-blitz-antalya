@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Güneş Payı maskotu: neşeli, kapalı gözlerle gülen güneş</title>
+  <g class="isinlar" fill="none" stroke="#FFC23D" stroke-width="7" stroke-linecap="round"><path d="M60 6L60 18M98.2 21.8L89.7 30.3M114 60L102 60M98.2 98.2L89.7 89.7M60 114L60 102M21.8 98.2L30.3 89.7M6 60L18 60M21.8 21.8L30.3 30.3"/></g>
+  <circle class="yuz" cx="60" cy="60" r="32" fill="#FFC23D"/>
+  <g class="goz"><path d="M45 59q6 -8 12 0" fill="none" stroke="#0E1B4D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 59q6 -8 12 0" fill="none" stroke="#0E1B4D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path class="agiz" d="M46 65h28q-1 15 -14 15t-14 -15z" fill="#0E1B4D"/>
+</svg>
