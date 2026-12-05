@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-131630-52a8",
+  "purpose": "GPD4 backend testleri (kapı)",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:16:30+03:00",
+  "durationSec": 7.27,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 19
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (5.308 s)\nPASS test/e2e/projection.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/architecture.spec.ts\n\nTest Suites: 5 passed, 5 total\nTests:       19 passed, 19 total\nSnapshots:   0 total\nTime:        6.398 s, estimated 15 s\nRan all test suites.\n",
+  "role": "yönetici",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "d655e7b",
+  "dirty": false,
+  "gate": true,
+  "productTree": "a485dbf9fb4f19ff3892"
+}
