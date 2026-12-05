@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-145827-4e9f",
+  "purpose": "GPZ16: film cila: HTML ayrışma, yollar, künye, süre toplamı 88, reduced-motion koruması",
+  "command": "python3 -c '\nimport re,os\nfrom html.parser import HTMLParser\nfor f in ['\"'\"'marketing/film/maskot-sahneleri.html'\"'\"','\"'\"'marketing/film/kurgu.html'\"'\"']:\n    t=open(f).read();HTMLParser().feed(t)\n    for m in re.findall(r'\"'\"'(?:src|href)=\"([^\"#:]+)\"'\"'\"',t):\n        if m.startswith('\"'\"'http'\"'\"') or '\"'\"'$'\"'\"' in m: continue\n        assert os.path.exists(os.path.join('\"'\"'marketing/film'\"'\"',m)),(f,m)\nh=open('\"'\"'marketing/film/maskot-sahneleri.html'\"'\"').read()\ns=[int(x) for x in re.findall(r\"no:\\d,ad:'\"'\"'[^'\"'\"']*'\"'\"',bas:\\d+,(?:altx:\\d+,altw:\\d+,)?sure:(\\d+)\",h)]\nprint(s,sum(s)); ass",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:58:27+03:00",
+  "durationSec": 0.33,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "[6, 8, 15, 18, 11, 14, 8, 8] 88\ntamam\n",
+  "role": "worker",
+  "lane": "lane-gpz16",
+  "task": "GPZ16",
+  "contributor": "zeynep",
+  "branch": "lane/gpz16",
+  "commit": "3a834b2",
+  "dirty": true
+}
