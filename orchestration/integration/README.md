@@ -6,3 +6,9 @@ Yönetici görev başına inceleme, kabul, SHA ve arşiv etiketini bir kayıtta 
 |---|---|
 
 [Dosyalama ve kullanım](../../orchestration/protocols/filing.md) · [Proje haritası](../../README.md)
+
+## Yeni kayıtlar
+
+| Kimlik | Tür | Görev |
+|---|---|---|
+| [GPD1](GPD1.md) | integration | GPD1 |

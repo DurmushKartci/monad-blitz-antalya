@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-114635-ab41",
+  "purpose": "GPD1 tünel testleri (kapı)",
+  "command": "python3 -m unittest discover -s tests/tunel",
+  "cwd": ".",
+  "startedAt": "2026-12-05T11:46:35+03:00",
+  "durationSec": 10.51,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "..............\n----------------------------------------------------------------------\nRan 14 tests in 10.264s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpd1",
+  "task": "GPD1",
+  "contributor": "durmus",
+  "branch": "lane/gpd1",
+  "commit": "9f8ec27",
+  "dirty": false,
+  "gate": true,
+  "productTree": "0a67760398c1e4212a0a"
+}
