@@ -21,7 +21,7 @@ Yönetici kapsam açarken, worker entegrasyon yaparken bu envanteri kullanır. D
 | Skill kurulum · koşullu | `python3 scripts/core/install_skill.py` | [proje skill'i](skills/roku-project/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
 | CI · koşullu | GitHub pull_request | [workflows](.github/workflows/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
 | Ajan profilleri · koşullu | Rolün başlatılması | [Codex](.codex/agents/README.md), [Claude](.claude/agents/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
-| GitHub şablonları · koşullu | Issue / PR açılışı | [GitHub](.github/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
+| GitHub şablonları · koşullu | Issue / PR açılışı | [GitHub](.github/REHBER.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
 | Araştırma/tasarım merkezleri · koşullu | Araştırma veya UI kapsamı | [research](research/README.md), [design](design/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
 
 Bu tabloda aday sistem yok. Projeye yeni bir araç veya betik sistemi ekleyen, sahibi, tetikleyicisi, tüketicisi ve kanıtıyla buraya satır ekler. Ürün uygulamaları burada değil [uygulamalar indeksindedir](apps/README.md).

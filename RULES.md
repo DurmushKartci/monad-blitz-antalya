@@ -21,6 +21,8 @@ Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak
 - 5 Aralık 2026, Durmuş: `main` üzerinde doğrudan çalışılmaz; ürün işi lane dallarında yapılır ve yerel `main`'e birleşir. Uzaktaki `main`'e yalnız Zeynep'e bir şey gönderileceğinde push edilir. Her gönderimde ne yapıldığı commit mesajında ve görev durumlarında (BACKLOG) yazar.
 - 5 Aralık 2026, Durmuş: Karşı makinede kapıdan geçmiş (kabul kaydında bağımsız MERGE-OK bulunan) iş, iki makine düzeninin gereği olarak `ROKU_BIRLESIM=sahip-istedi git pull --rebase origin main` ile çekilir; kabul kaydı olmayan ürün değişikliği çekilmez, tünelden sorulur.
 
+- 5 Aralık 2026, Durmuş: GitHub ana sayfada kök README'yi (jüri sayfası) göstersin diye şablonun `.github/README.md` dosyası `.github/REHBER.md` olarak yeniden adlandırıldı; GitHub `.github/README.md`'yi kökün önüne koyuyor.
+
 ## Modeller
 
 Hangi rolün hangi modelle çalıştığı [models.json](orchestration/policies/models.json) içindedir ve bu projenindir. Varsayılandan sapma (ör. bir sağlayıcının kullanılmaması, yönetici modeli) buraya bir satır olarak yazılır ve yönetici `models.json` dosyasını buna göre günceller; hangi alanların değişeceği [model politikasındadır](orchestration/policies/MODELS.md#kurallar). Yerine hangi modelin geçeceğini proje sahibi söyler; agent kendisi seçmez.

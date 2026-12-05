@@ -160,7 +160,7 @@ Monad Blitz Antalya · **5 Aralık 2026**
 
 [Uygulamalar](apps/README.md) · [Tasarım](design/README.md) · [Araştırma](research/README.md) · [Marketing](marketing/README.md) · Toplantılar · [Çıktılar](outputs/README.md)
 
-[Orkestrasyon](orchestration/README.md) · [Roller](orchestration/roles/README.md) · [Ne nereye gider](orchestration/protocols/filing.md) · [GitHub](.github/README.md) · [Araçlar](scripts/README.md) · [Testler](tests/README.md)
+[Orkestrasyon](orchestration/README.md) · [Roller](orchestration/roles/README.md) · [Ne nereye gider](orchestration/protocols/filing.md) · [GitHub](.github/REHBER.md) · [Araçlar](scripts/README.md) · [Testler](tests/README.md)
 
 [Şablonlar](templates/README.md) · [Beceriler](skills/README.md) · [Kimlik](.roku/README.md) · [Codex](.codex/README.md) · [Claude profilleri](.claude/README.md)
 
