@@ -30,9 +30,16 @@
   </div>
 </div>
 <div class="hero__sahne" data-slot="hero-sahne">
-  <!-- Hero sahnesi yuvası (GPZ-Q10): dosya gelene kadar CSS maskotu görünür; onerror kırık ikonu gizler. -->
-  <img src="../../assets/sahne/hero.svg" alt="Konut sitesinin çatısında güneş panelleri" onload="this.parentNode.classList.add('is-loaded')" onerror="this.hidden=true">
+  <img class="hero__binalar" src="sahne/hero-binalar.png" alt="Konut sitesinin çatısında güneş panelleri olan üç bina" width="1536" height="1024">
+  <svg class="hero__isik" viewBox="0 0 860 700" aria-hidden="true" focusable="false">
+    <circle class="isik" cx="740" cy="95" r="11" style="--dx:-10px;--dy:235px;--d:0s"/>
+    <circle class="isik" cx="740" cy="95" r="9" style="--dx:-105px;--dy:150px;--d:1.4s"/>
+    <circle class="isik" cx="740" cy="95" r="10" style="--dx:-470px;--dy:95px;--d:2.8s"/>
+    <circle class="isik" cx="740" cy="95" r="8" style="--dx:-120px;--dy:165px;--d:4.2s"/>
+  </svg>
+  <img class="hero__gunes" src="../../assets/maskot/gunes.svg" alt="" width="112" height="112">
 </div>
+<div class="hero__kartlar">
 <aside class="card hero__float hero__float--l" aria-label="Bugün basılan">
   <div class="label-mono">Bugün basılan</div>
   <div class="balance balance--sm">28,4<span class="unit">kWh</span></div>
@@ -43,6 +50,7 @@
   <div class="balance balance--sm">1,24<span class="unit">MON/kWh</span></div>
   <div class="small">≈ ₺3,10 · temsili</div>
 </aside>
+</div>
 </section>
 </div>
 

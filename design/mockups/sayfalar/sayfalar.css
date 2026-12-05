@@ -48,12 +48,18 @@
 .hero__sub { font-weight: 600; font-size: 20px; line-height: 30px; }
 .cta-row { justify-content: center; margin-top: var(--s-2); }
 .hero__inner { margin-top: var(--s-7); }
-.hero__sahne { position: relative; margin: var(--s-5) auto 0; width: min(100%, 560px); min-height: 240px; display: grid; place-items: center; background: center / 128px no-repeat url("../../assets/maskot/gunes.svg"); }
-.hero__sahne.is-loaded { background: none; }
-.hero__sahne img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; }
-.hero__sahne img[hidden] { display: none; }
-.hero__float--l { left: var(--s-6); bottom: var(--s-6); }
-.hero__float--r { right: var(--s-6); bottom: var(--s-6); }
+/* Hibrit sahne: CSS gökyüzü (hero) + şeffaf raster binalar + SVG güneş + ışık topları.
+   Görüntünün (1536x1024) konu bölgesi 340..1200 x 250..950 kırpılır; boş kenar boşluğu yer kaplamaz. */
+.hero__sahne { position: relative; margin: var(--s-4) auto 0; width: min(100%, 520px); aspect-ratio: 860 / 700; }
+.hero__binalar { position: absolute; left: -39.5%; top: -35.7%; width: 178.6%; max-width: none; height: auto; display: block; }
+.hero__isik { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.isik { fill: var(--gunes); opacity: 0; animation: isik-dus 6s ease-in infinite; animation-delay: var(--d, 0s); }
+.hero__gunes { position: absolute; right: 1%; top: -1%; width: 112px; height: 112px; animation: nefes 5s ease-in-out infinite; transform-origin: center; }
+.hero__kartlar { display: contents; }
+@keyframes isik-dus { 0% { opacity: 0; transform: translate(0, 0); } 12% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes nefes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.hero__float--l { left: max(var(--s-5), calc(50% - 540px)); bottom: var(--s-6); z-index: 2; }
+.hero__float--r { right: max(var(--s-5), calc(50% - 540px)); bottom: var(--s-6); z-index: 2; }
 .how-panel { padding: var(--s-7) var(--s-6); display: grid; gap: var(--s-4); }
 .how-panel__title { color: var(--bulut); max-width: 18ch; }
 .how-list { list-style: none; margin: var(--s-4) 0 0; padding: 0; }
@@ -195,7 +201,6 @@ body.app-page { background: var(--gok-3); }
 @media (max-width: 640px) {
   .hero__title { font-size: 40px; line-height: 44px; }
   .hero__sub { font-size: 18px; line-height: 28px; }
-  .hero__float { display: none; }
   .how-panel { padding: var(--s-6) var(--s-4); }
   .live-roof { padding: var(--s-5) var(--s-4); }
   .role-grid, .role-grid--2 { grid-template-columns: minmax(0, 1fr); }
@@ -242,3 +247,16 @@ body.app-page { background: var(--gok-3); }
 }
 .header--landing > nav { margin-inline: auto; }
 #r-pazar > .market-card { max-width: 520px; }
+
+@media (max-width: 1024px) {
+  .hero__kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-4); text-align: left; }
+  .hero__float { display: block; position: static; width: auto; min-width: 0; }
+}
+@media (max-width: 640px) {
+  .hero__sahne { width: 100%; margin-top: var(--s-2); }
+  .hero__gunes { width: 80px; height: 80px; }
+  .hero__float { padding: var(--s-3); }
+  .hero__float .balance--sm { font-size: 26px; line-height: 30px; }
+  .hero__float .live { display: none; }
+}
+.header__nav a { white-space: nowrap; }

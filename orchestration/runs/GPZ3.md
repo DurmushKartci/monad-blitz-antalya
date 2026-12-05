@@ -19,6 +19,11 @@ Yeni karar adayları: demo kullanıcı adları (Ayşe/Mert/Deniz/Selin), 1 MON =
 - Dashboard dar ekranda lejant başlık altında. Arama `verify__grid` (sertifika + doğrulama sonucu yan yana); kullanılmayan sınıflar kaldırıldı; prefers-reduced-motion bloğu eklendi.
 - Test: ilk koşu (c7f8) hero.svg bilinçli eksik olduğu için düştü; denetim bu yolu hariç tutacak şekilde düzeltilip yeniden koşuldu (GEÇTİ). 390 px iframe: SW=390 (landing, dashboard, arama). Doğrulanmayan: hero.svg henüz yok (yönetici ekleyecek), sahne dosyası gelince kompozisyon yeniden bakılmalı.
 
+## Düzeltme turu 2 (GPZ-Q12 hibrit hero)
+- sahne/hero-binalar.png (outputs/GPZ2-hero/hero-raster-2.png, olduğu gibi, 1536x1024 alfa, 1,3 MB) + sahne/README.md. hero.svg img'i ve onerror yer tutucusu kaldırıldı.
+- Hero: kırpılmış binalar ortada, sağ üstte gunes.svg (112 px, scale 1→1.04 nefes, 5 sn), 4 sarı ışık topu güneşten çatılara (6 sn, ease-in, kademeli); prefers-reduced-motion'da durur. Veri kartları binaların kenarına hafif biner (>1024 px), dar ekranda sahnenin altında yan yana.
+- Görüntüler: scratchpad/gpz3/shots/landing-1440.png, landing-390.png (iframe, SW=390). Doğrulanmayan: animasyonun akışı hareketli olarak izlenmedi (tek kare); ışık topu konumları 1440'ta tek karede gözle doğrulandı.
+
 [Kalite kapıları](../protocols/quality-gates.md) · [Şablonlar](../../templates/README.md)
 
 [İlgili görev](../../tasks/GPZ3.md)
