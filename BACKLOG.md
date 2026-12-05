@@ -10,6 +10,7 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPD12 | [Fiyat grafiği: demo saati ekseni, anlamlı basamak, zincir/öngörülen ayrımı](tasks/GPD12.md) | normal | BACKLOG | 90 | durmus |
 | GPD13 | [GitHub README: Güneş Payı proje sayfası](tasks/GPD13.md) | normal | BACKLOG | 70 | durmus |
 | GPD14 | [Arayüz düzeltmeleri: Tüketim noktası adı, havuz payı yüzde, middleware](tasks/GPD14.md) | normal | BACKLOG | 90 | durmus |
+| GPD15 | [README: jüri ve katılımcılar için proje sayfası (gerçek ekranlarla)](tasks/GPD15.md) | normal | BACKLOG | 95 | durmus |
 | GPD2 | [Veri sözleşmesi: paylaşılan tipler ve örnek JSON (packages/shared)](tasks/GPD2.md) | normal | BACKLOG | 95 | durmus |
 | GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](tasks/GPD3.md) | normal | BACKLOG | 90 | durmus |
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](tasks/GPD4.md) | normal | BACKLOG | 85 | durmus |

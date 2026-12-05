@@ -35,3 +35,4 @@ Yönetici iş başlamadan kapsam, kabul ve güvenlik sınırlarını burada yaza
 | [GPD12](GPD12.md) | brief | GPD12 |
 | [GPD13](GPD13.md) | brief | GPD13 |
 | [GPD14](GPD14.md) | brief | GPD14 |
+| [GPD15](GPD15.md) | brief | GPD15 |
