@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-123917-979c",
+  "purpose": "Backend TypeScript derlemesi ve shared cevap tipleri",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:39:17+03:00",
+  "durationSec": 2.77,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true
+}

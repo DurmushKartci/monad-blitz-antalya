@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261205-124049-6df0",
+  "purpose": "Backend: auth, şifreleme, fiyat; indeksleyici atomik yeniden deneme ve SSE",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:40:49+03:00",
+  "durationSec": 5.75,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 6
+  },
+  "failures": [
+    "test/projection.spec.ts",
+    "Test suite failed to run"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nFAIL test/projection.spec.ts\n  ● Test suite failed to run\n\n    test/projection.spec.ts:21:165 - error TS2322: Type 'string' is not assignable to type '`0x${string}`'.\n\n    21   const event = (eventName: string, args: Record<string, unknown>, logIndex: number, blockNumber = block): ChainEvent => ({ eventName, args, logIndex, blockNumber, transactionHash: tx });\n                                                                                                                                                                           ~~~~~~~~~~~~~~~\n\n      src/chain/chain.service.ts:12:74\n        12 export type ChainEvent = { eventName: string; args: Record<string, any>; transactionHash: Hex; blockNumber: bigint; logIndex: number };\n                                                                                    ~~~~~~~~~~~~~~~\n        The expected type comes from property 'transactionHash' which is declared here on type 'ChainEvent'\n\nPASS test/backend.spec.ts\n\nTest Suites: 1 failed, 1 passed, 2 total\nTests:       6 passed, 6 total\nSnapshots:   0 total\nTime:        5.022 s, estimated 6 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true
+}

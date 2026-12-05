@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-123909-87e1",
+  "purpose": "Backend: auth, şifreleme, fiyat",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:39:09+03:00",
+  "durationSec": 6.67,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 6
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/backend.spec.ts (5.749 s)\n  AES-256-GCM\n    ✓ roundtrips a key, uses random IVs, rejects a wrong key and tampering (27 ms)\n  Shared price and meter models\n    ✓ uses the shared formula at zero, cap, reference, floor and intermediate supply (1 ms)\n    ✓ has no night production and has morning/evening consumption peaks\n  PostgreSQL auth e2e (only gunes_payi_test)\n    ✓ registers despite failed gas topup, logs in, serves /me, and never leaks secrets (779 ms)\n    ✓ rejects invalid credentials, malformed JWT and short passwords with ApiError (9 ms)\n    ✓ refuses production or non-local databases in test mode (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       6 passed, 6 total\nSnapshots:   0 total\nTime:        5.947 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true
+}

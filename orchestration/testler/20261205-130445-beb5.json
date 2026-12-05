@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-130445-beb5",
+  "purpose": "Gerçek Monad testnet: idempotent dört demo kullanıcı seed",
+  "command": "npm --prefix apps/api run seed",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:04:45+03:00",
+  "durationSec": 6.19,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": ".; account: { ...; }; } | ... 4 more ... | { ...; }' is not assignable to parameter of type 'WriteContractParameters<readonly [never], string, readonly unknown[], { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; blockTime?: number | undefined; ... 17 more ...; verifyHash?: ChainVerifyHashFn | undefined; }, { ...; }, Chain | { ...; }>'.\n  Type '{ gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 12 more ...; account: { ...; }; }' is not assignable to type 'WriteContractParameters<readonly [never], string, readonly unknown[], { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; blockTime?: number | undefined; ... 17 more ...; verifyHash?: ChainVerifyHashFn | undefined; }, { ...; }, Chain | { ...; }>'.\n    Type '{ gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 12 more ...; account: { ...; }; }' is not assignable to type '({ abi: readonly [never]; functionName: string; } & { args?: readonly unknown[] | undefined; } & { address: `0x${string}`; } & { chain?: Chain | { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; ... 18 more ...; verifyHash?: ChainVerifyHashFn | undefined; } | null | ...'.\n      Type '{ gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 12 more ...; account: { ...; }; }' is not assignable to type '{ abi: readonly [never]; functionName: string; } & { args?: readonly unknown[] | undefined; } & { address: `0x${string}`; } & { chain?: Chain | { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; ... 18 more ...; verifyHash?: ChainVerifyHashFn | undefined; } | null | u...'.\n        Type '{ gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 12 more ...; account: { ...; }; }' is not assignable to type '{ gas?: bigint | undefined; nonce?: number | undefined; accessList?: AccessList | undefined; authorizationList?: AuthorizationList<number, boolean> | undefined; ... 8 more ...; sidecars?: undefined; }'.\n          Types of property 'type' are incompatible.\n            Type '\"legacy\" | undefined' is not assignable to type '\"eip7702\" | undefined'.\n              Type '\"legacy\"' is not assignable to type '\"eip7702\"'.\n\n    at createTSError (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd4/apps/api/node_modules/ts-node/src/index.ts:859:12)\n    at reportTSError (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd4/apps/api/node_modules/ts-node/src/index.ts:863:19)\n    at getOutput (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd4/apps/api/node_modules/ts-node/src/index.ts:1077:36)\n    at Object.compile (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd4/apps/api/node_modules/ts-node/src/index.ts:1433:41)\n    at Module.m._compile (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd4/apps/api/node_modules/ts-node/src/index.ts:1617:30)\n    at node:internal/modules/cjs/loader:2060:10\n    at Object.require.extensions.<computed> [as .ts] (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd4/apps/api/node_modules/ts-node/src/index.ts:1621:12)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {\n  diagnosticCodes: [ 2345 ]\n}\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

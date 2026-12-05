@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-130139-9fce",
+  "purpose": "Onion ilk derleme teşhisi",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:01:39+03:00",
+  "durationSec": 1.52,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ProjectionTables[K][P]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n        Type 'ProjectionTables[K][keyof ProjectionTables[K]]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n          Type 'ProjectionTables[K][string] | ProjectionTables[K][number] | ProjectionTables[K][symbol]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n            Type 'ProjectionTables[K][string]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\nsrc/modules/indexer/infrastructure/typeorm-projection-store.ts(23,70): error TS2345: Argument of type 'Partial<ProjectionTables[K]>' is not assignable to parameter of type 'FindOptionsWhere<ProjectionTables[K]> | FindOptionsWhere<ProjectionTables[K]>[]'.\n  Type 'Partial<ProjectionTables[K]>' is not assignable to type 'FindOptionsWhere<ProjectionTables[K]>'.\n    Type 'ProjectionTables[K][P] | undefined' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n      Type 'ProjectionTables[K][P]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n        Type 'ProjectionTables[K][keyof ProjectionTables[K]]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n          Type 'ProjectionTables[K][string] | ProjectionTables[K][number] | ProjectionTables[K][symbol]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n            Type 'ProjectionTables[K][string]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\nsrc/modules/indexer/infrastructure/typeorm-projection-store.ts(24,52): error TS2345: Argument of type 'Partial<ProjectionTables[K]>' is not assignable to parameter of type 'FindOptionsWhere<ProjectionTables[K]> | FindOptionsWhere<ProjectionTables[K]>[]'.\n  Type 'Partial<ProjectionTables[K]>' is not assignable to type 'FindOptionsWhere<ProjectionTables[K]>'.\n    Type 'ProjectionTables[K][P] | undefined' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n      Type 'ProjectionTables[K][P]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n        Type 'ProjectionTables[K][keyof ProjectionTables[K]]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n          Type 'ProjectionTables[K][string] | ProjectionTables[K][number] | ProjectionTables[K][symbol]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n            Type 'ProjectionTables[K][string]' is not assignable to type '(P extends \"toString\" ? unknown : FindOptionsWhereProperty<NonNullable<ProjectionTables[K][P]>, NonNullable<ProjectionTables[K][P]>>) | undefined'.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true,
+  "diagnostic": true
+}

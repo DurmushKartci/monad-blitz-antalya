@@ -1,0 +1,29 @@
+import { DataSource, MoreThanOrEqual } from 'typeorm';
+import { MarketRepository } from '../domain/market.repository.port';
+import { MarketEntity } from './market.orm-entity.ts';
+import { SnapshotEntity } from './snapshot.orm-entity.ts';
+export class TypeOrmMarketRepository implements MarketRepository {
+    constructor(private readonly db: DataSource) {
+    }
+    list() {
+        return this.db.getRepository(MarketEntity).find({
+            order: {
+                id: 'ASC'
+            }
+        });
+    }
+    get(id: string) {
+        return this.db.getRepository(MarketEntity).findOneBy({
+            id
+        });
+    }
+    history(marketId: string, since: string) {
+        return this.db.getRepository(SnapshotEntity).find({
+            where: {
+                marketId, at: MoreThanOrEqual(since)
+            }, order: {
+                at: 'ASC'
+            }, take: 2000
+        });
+    }
+}

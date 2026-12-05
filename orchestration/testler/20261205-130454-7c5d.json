@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-130454-7c5d",
+  "purpose": "Backend onion TypeScript derlemesi",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:04:54+03:00",
+  "durationSec": 5.3,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\nsrc/shared/chain/viem-chain.gateway.ts(61,49): error TS2345: Argument of type '{ type: \"eip1559\"; gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 11 more ...; account: { ...; }; } | ... 4 more ... | { ...; }' is not assignable to parameter of type 'WriteContractParameters<readonly [never], string, readonly unknown[], { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; blockTime?: number | undefined; ... 17 more ...; verifyHash?: ChainVerifyHashFn | undefined; }, { ...; }, Chain | { ...; }>'.\n  Type '{ type: \"eip1559\"; gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 11 more ...; account: { ...; }; }' is not assignable to type 'WriteContractParameters<readonly [never], string, readonly unknown[], { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; blockTime?: number | undefined; ... 17 more ...; verifyHash?: ChainVerifyHashFn | undefined; }, { ...; }, Chain | { ...; }>'.\n    Type '{ type: \"eip1559\"; gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 11 more ...; account: { ...; }; }' is not assignable to type '{ abi: readonly [never]; functionName: string; } & { args?: readonly unknown[] | undefined; } & { address: `0x${string}`; } & { chain?: Chain | { blockExplorers?: { [key: string]: ChainBlockExplorer; default: ChainBlockExplorer; } | undefined; ... 18 more ...; verifyHash?: ChainVerifyHashFn | undefined; } | null | u...'.\n      Type '{ type: \"eip1559\"; gas: bigint; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint; nonce: number; value?: bigint | undefined; accessList?: undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 11 more ...; account: { ...; }; }' is not assignable to type '{ type?: \"eip1559\" | undefined; gas?: bigint | undefined; nonce?: number | undefined; accessList?: AccessList | undefined; authorizationList?: undefined; blobVersionedHashes?: undefined; ... 6 more ...; sidecars?: undefined; }'.\n        Types of property 'gasPrice' are incompatible.\n          Type 'bigint | undefined' is not assignable to type 'undefined'.\n            Type 'bigint' is not assignable to type 'undefined'.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

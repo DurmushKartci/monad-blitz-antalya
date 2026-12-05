@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261205-130218-bc1d",
+  "purpose": "Backend onion: birim + auth e2e",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:02:18+03:00",
+  "durationSec": 5.03,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 7,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "total": 8
+  },
+  "failures": [
+    "test/e2e/auth.spec.ts",
+    "PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/projection.spec.ts\nFAIL test/e2e/auth.spec.ts\n  ● PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets\n\n    expect(jest.fn()).toHaveBeenCalledWith(...expected)\n\n    Expected: StringMatching /^0x[a-fA-F\\d]{40}$/\n    Received: \"0xE4dB5AC325c7aCA3a51290e3262b2e45D3eD37A1\", undefined\n\n    Number of calls: 1\n\n      65 |     expect(body.gasTopup.status).toBe('failed'); expect(body.gasFunding.wei).toBe('0');\n      66 |     expect(body.user.email).toBe(email); expect(body.user.walletAddress).toMatch(/^0x[a-f\\d]{40}$/);\n    > 67 |     expect(fund).toHaveBeenCalledWith(expect.stringMatching(/^0x[a-fA-F\\d]{40}$/));\n         |                  ^\n      68 |     const stored = await db.getRepository(UserEntity).createQueryBuilder('u').addSelect(['u.passwordHash', 'u.encryptedKey']).where('u.id = :id', { id: body.user.id }).getOneOrFail();\n      69 |     expect(stored.passwordHash).toMatch(/^\\$2[aby]\\$/); expect(stored.passwordHash).not.toBe(password);\n      70 |     const key = decryptKey(stored.encryptedKey);\n\n      at Object.<anonymous> (test/e2e/auth.spec.ts:67:18)\n\nTest Suites: 1 failed, 1 passed, 2 total\nTests:       1 failed, 7 passed, 8 total\nSnapshots:   0 total\nTime:        4.403 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

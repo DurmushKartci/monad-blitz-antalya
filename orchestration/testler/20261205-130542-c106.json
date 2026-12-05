@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-130542-c106",
+  "purpose": "Gerçek Monad testnet: idempotent dört demo kullanıcı seed",
+  "command": "npm --prefix apps/api run seed",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:05:42+03:00",
+  "durationSec": 4.29,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 seed\n> ts-node src/cli/seed.ts\n\nAyşe: mevcut, atlandı\nMehmet: mevcut, atlandı\nElif: mevcut, atlandı\nCan: mevcut, atlandı\nDört demo kullanıcı ve zincir kayıtları hazır. İşlem: 0, toplam üst muhasebe: 0 MON.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

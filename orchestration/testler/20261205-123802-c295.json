@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-123802-c295",
+  "purpose": "Backend: auth, şifreleme, fiyat",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:38:02+03:00",
+  "durationSec": 6.36,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "go",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nFAIL test/backend.spec.ts\n  ● Test suite failed to run\n\n    SolidityProtectedKeywordError: Invalid ABI parameter.\n\n    \"auto\" is a protected Solidity keyword. More info: https://docs.soliditylang.org/en/latest/cheatsheet.html\n\n    Details: bool auto\n    Version: abitype@1.2.3\n\n      1 | import { parseAbi } from 'viem';\n      2 | /** GPD3 brief signatures; official packages/shared/abi/GunesPayi.json takes precedence. */\n    > 3 | export const fallbackAbi = parseAbi([\n        |                                    ^\n      4 |   'function registerPanel(uint256 marketId,uint256 capacityW) returns (uint256)',\n      5 |   'function registerConnection(uint256 marketId,uint8 kind) returns (uint256)',\n      6 |   'function setSellRule(uint256 panelId,bool auto,uint256 sellBps,uint256 minPricePerKwh)',\n\n      at parseAbiParameter (node_modules/abitype/src/human-readable/runtime/utils.ts:219:11)\n      at parseFunctionSignature (node_modules/abitype/src/human-readable/runtime/utils.ts:82:7)\n      at parseSignature (node_modules/abitype/src/human-readable/runtime/utils.ts:48:12)\n      at parseAbi (node_modules/abitype/src/human-readable/parseAbi.ts:72:28)\n      at Object.<anonymous> (src/chain/abi.fallback.ts:3:36)\n      at Object.<anonymous> (src/chain/chain.service.ts:6:1)\n      at Object.<anonymous> (src/auth.ts:10:1)\n      at Object.<anonymous> (src/app.module.ts:8:1)\n      at Object.<anonymous> (test/backend.spec.ts:8:1)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        5.148 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true
+}

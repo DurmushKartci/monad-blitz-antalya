@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-123733-9288",
+  "purpose": "Backend ilk derleme teşhisi",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:37:33+03:00",
+  "durationSec": 4.36,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\nsrc/runtime.ts(13,60): error TS17006: An unary expression with the '-' operator is not allowed in the left-hand side of an exponentiation expression. Consider enclosing the expression in parentheses.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true,
+  "diagnostic": true
+}

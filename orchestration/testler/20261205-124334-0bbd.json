@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-124334-0bbd",
+  "purpose": "Son smoke: 4100 start:dev ve DB markets, arka plan kapalı",
+  "command": "node apps/api/test/smoke.cjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:43:34+03:00",
+  "durationSec": 6.5,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: start:dev 4100, all background senders disabled, GET /markets matches gunes_payi_dev.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true
+}
