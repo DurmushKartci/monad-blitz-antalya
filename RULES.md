@@ -26,6 +26,6 @@ Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak
 
 Hangi rolün hangi modelle çalıştığı [models.json](orchestration/policies/models.json) içindedir ve bu projenindir. Varsayılandan sapma (ör. bir sağlayıcının kullanılmaması, yönetici modeli) buraya bir satır olarak yazılır ve yönetici `models.json` dosyasını buna göre günceller; hangi alanların değişeceği [model politikasındadır](orchestration/policies/MODELS.md#kurallar). Yerine hangi modelin geçeceğini proje sahibi söyler; agent kendisi seçmez.
 
-Henüz sapma yok; varsayılan geçerli.
+- 5 Aralık 2026, Durmuş: Backend worker'ları (implementer rolü) Claude Opus 5.5 ile çalışır (effort high); `models.json` buna göre güncellendi.
 
 [Proje haritası](README.md)
