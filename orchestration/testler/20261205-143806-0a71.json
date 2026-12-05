@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143806-0a71",
+  "purpose": "PriceChart saf fonksiyonları: basamak, tekilleştirme, saat ve seri çizgileri",
+  "command": "apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/price-chart.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:38:06+03:00",
+  "durationSec": 1.11,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS PriceChart: precision, coalescing, series isolation, demo/real ticks, step/projected paths\n",
+  "role": "worker",
+  "lane": "lane-gpd12",
+  "task": "GPD12",
+  "contributor": "durmus",
+  "branch": "lane/gpd12",
+  "commit": "ae94e2f",
+  "dirty": true
+}
