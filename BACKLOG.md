@@ -15,7 +15,7 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPD9 | [MCP sunucusu: pazar, fiyat, saat, kullanıcı ve sertifika araçları (L3)](tasks/GPD9.md) | normal | BACKLOG | 80 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](tasks/GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ10 | [GPZ10 Landing hero iki sütun, Pazar canlı arz rengi, mobil hero ve menü düzeltmeleri](tasks/GPZ10.md) | normal | COMPLETED | 96 | zeynep |
-| GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](tasks/GPZ11.md) | küçük | BACKLOG | 93 | zeynep |
+| GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](tasks/GPZ11.md) | normal | BACKLOG | 93 | zeynep |
 | GPZ12 | [GPZ12 Favicon: dört ışın daha (toplam 8)](tasks/GPZ12.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ13 | [GPZ13 Landing hero giriş animasyonu (eşgüdümlü, kademeli; kartlar yer tutar)](tasks/GPZ13.md) | normal | BACKLOG | 96 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](tasks/GPZ2.md) | normal | COMPLETED | 85 | zeynep |

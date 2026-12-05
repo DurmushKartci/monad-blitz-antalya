@@ -15,7 +15,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPD9 | [MCP sunucusu: pazar, fiyat, saat, kullanıcı ve sertifika araçları (L3)](GPD9.md) | normal | BACKLOG | 80 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ10 | [GPZ10 Landing hero iki sütun, Pazar canlı arz rengi, mobil hero ve menü düzeltmeleri](GPZ10.md) | normal | COMPLETED | 96 | zeynep |
-| GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](GPZ11.md) | küçük | BACKLOG | 93 | zeynep |
+| GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](GPZ11.md) | normal | BACKLOG | 93 | zeynep |
 | GPZ12 | [GPZ12 Favicon: dört ışın daha (toplam 8)](GPZ12.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ13 | [GPZ13 Landing hero giriş animasyonu (eşgüdümlü, kademeli; kartlar yer tutar)](GPZ13.md) | normal | BACKLOG | 96 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | COMPLETED | 85 | zeynep |
