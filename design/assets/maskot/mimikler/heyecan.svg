@@ -2,6 +2,8 @@
   <title id="t">Güneş Payı maskotu: heyecanlı güneş, ağzı açık gülümsüyor</title>
   <g class="isinlar" fill="none" stroke="#FFC23D" stroke-width="7" stroke-linecap="round"><path d="M60 4L60 20M99.6 20.4L88.3 31.7M116 60L100 60M99.6 99.6L88.3 88.3M60 116L60 100M20.4 99.6L31.7 88.3M4 60L20 60M20.4 20.4L31.7 31.7"/></g>
   <circle class="yuz" cx="60" cy="60" r="32" fill="#FFC23D"/>
+  <g class="yuzgrp">
   <g class="goz"><circle cx="51" cy="55" r="4.6" fill="#0E1B4D"/><circle cx="69" cy="55" r="4.6" fill="#0E1B4D"/><circle cx="52.6" cy="53.4" r="1.5" fill="#FFFFFF"/><circle cx="70.6" cy="53.4" r="1.5" fill="#FFFFFF"/></g>
   <path class="agiz" d="M47 64h26a13 13 0 0 1 -26 0z" fill="#0E1B4D"/>
+  </g>
 </svg>

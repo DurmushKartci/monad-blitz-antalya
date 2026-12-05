@@ -2,6 +2,8 @@
   <title id="t">Güneş Payı maskotu: uyanık, meraklı güneş</title>
   <g class="isinlar" fill="none" stroke="#FFC23D" stroke-width="7" stroke-linecap="round"><path d="M60 6L60 18M98.2 21.8L89.7 30.3M114 60L102 60M98.2 98.2L89.7 89.7M60 114L60 102M21.8 98.2L30.3 89.7M6 60L18 60M21.8 21.8L30.3 30.3"/></g>
   <circle class="yuz" cx="60" cy="60" r="32" fill="#FFC23D"/>
+  <g class="yuzgrp">
   <g class="goz"><circle cx="52" cy="54" r="4.4" fill="#0E1B4D"/><circle cx="70" cy="54" r="4.4" fill="#0E1B4D"/><circle cx="53.4" cy="52.4" r="1.3" fill="#FFFFFF"/><circle cx="71.4" cy="52.4" r="1.3" fill="#FFFFFF"/></g>
   <ellipse class="agiz" cx="61" cy="68" rx="3.4" ry="4.2" fill="#0E1B4D"/>
+  </g>
 </svg>

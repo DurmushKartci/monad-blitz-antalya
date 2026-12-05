@@ -51,14 +51,19 @@
 
 /* logoya dönüşüm: yüz solar, gövde işaret boyutuna küçülür (GÜNEŞ PAYI işareti yüzsüz maskottur) */
 .gm-logoya { animation: gm-logoya-olcek var(--gm-logoya-sure) var(--gm-ease) both; }
-.gm-logoya .goz, .gm-logoya .agiz, .gm-logoya .yaprak, .gm-logoya .kilit { animation: gm-logoya-yuz calc(var(--gm-logoya-sure) * .6) var(--gm-ease) both; }
+.gm-logoya .yuzgrp, .gm-logoya .yaprak, .gm-logoya .kilit { animation: gm-logoya-yuz calc(var(--gm-logoya-sure) * .6) var(--gm-ease) both; }
 @keyframes gm-logoya-olcek { to { transform: scale(var(--gm-logoya-olcek)); } }
 @keyframes gm-logoya-yuz { to { opacity: 0; } }
+
+/* bakış: yüz öğeleri (göz, ağız) hafifçe kayar; ışınlar ve gövde yerinde kalır */
+.gm-bak .yuzgrp { transform: translate(var(--gm-bakis-x, 0px), var(--gm-bakis-y, 0px)); transition: transform .5s var(--gm-ease); }
 
 /* hareket azaltma: her şey durur */
 @media (prefers-reduced-motion: reduce) {
   .gm-nefes, .gm-zipla, .gm-top-dus, .gm-logoya,
   .gm-kirp .goz, .gm-kirp-ac .goz, .gm-isin-don .isinlar,
+  .gm-logoya .yuzgrp, .gm-logoya .yaprak, .gm-logoya .kilit,
   .gm-isaret .isaret-isini path, .gm-salla .salla-isini { animation: none !important; }
+  .gm-bak .yuzgrp { transition: none; }
   .gm-top-dus { opacity: 1; transform: none; }
 }

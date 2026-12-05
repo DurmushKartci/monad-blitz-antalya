@@ -2,8 +2,10 @@
   <title id="t">Güneş Payı maskotu: yaprak takmış, mutlu güneş; sertifika yakıldı</title>
   <g class="isinlar" fill="none" stroke="#FFC23D" stroke-width="7" stroke-linecap="round"><path d="M60 6L60 18M98.2 21.8L89.7 30.3M114 60L102 60M98.2 98.2L89.7 89.7M60 114L60 102M21.8 98.2L30.3 89.7M6 60L18 60M21.8 21.8L30.3 30.3"/></g>
   <circle class="yuz" cx="60" cy="60" r="32" fill="#FFC23D"/>
+  <g class="yuzgrp">
   <g class="goz"><path d="M45 59q6 -8 12 0" fill="none" stroke="#0E1B4D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 59q6 -8 12 0" fill="none" stroke="#0E1B4D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   <path d="M51 67q9 8 18 0" fill="none" stroke="#0E1B4D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
   <path class="yaprak" d="M76 36C76 16 92 8 108 10C110 28 98 42 76 36Z" fill="#22A06B" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
   <path d="M82 34C90 26 98 20 104 15" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
 </svg>

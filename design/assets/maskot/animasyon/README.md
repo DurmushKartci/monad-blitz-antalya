@@ -11,6 +11,7 @@
 | `.gm-isaret` | `anlatici` ışını yön gösterir | `--isaret-aci`, `--gm-isaret-sure` |
 | `.gm-salla` | `veda` ışını sallanır | `--gm-salla-sure` |
 | `.gm-top-dus` | ışık topu düşüşü | `--gm-dus-sure`, `--gm-dus-mesafe` |
+| `.gm-bak` | yüz öğeleri bakış yönüne kayar | `--gm-bakis-x`, `--gm-bakis-y` (px, SVG birimi, ±5 içinde) |
 | `.gm-logoya` | yüz solar, işaret boyutuna küçülür | `--gm-logoya-sure`, `--gm-logoya-olcek` |
 
 Easing `--gm-ease` (cubic-bezier(.4,0,.2,1)). `prefers-reduced-motion: reduce` altında hepsi durur. Gövde döndürülmez ve gerilmez.
