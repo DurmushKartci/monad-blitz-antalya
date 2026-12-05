@@ -1,0 +1,7 @@
+<!-- roku-record type=brief id=GPD23 -->
+# Lane brief
+Görev: GPD23 (ACİL) — Yayında yalnız tohum paneller (id 1–6 ve birkaç eski) üretim okuması alıyor; kullanıcıların sonradan eklediği paneller (ör. id 25, 23) ve tüketim noktaları hiç okuma almıyor → panel detayında "Veri yok". Proje sahibi: "hepsini yaptırmamız lazım, önemli değil kaç MON harcadığımız". Commit izni var (bu iş), push yapma.
+Model codex gpt-6.1-sol, medium. Workspace .worktrees/lane-gpd23. İzinli: apps/api, test kayıtları.
+Bul ve düzelt: run-demo / run-slot / settlement (zincire toplu kayıt) / indexer zincirinde hangi adım yeni panelleri eliyor (simulator/domain/demo.ts DEMO_USERS "gas guard", pending→batch→recordProduction gönderimi, pazar başına panel/kaynak sınırı, indexer'ın readings'e yazması). Tüm onaylı paneller ve tüketim noktaları (demo pazarları 3 ve 5) her pencerede okunsun ve zincire toplu kaydedilsin; toplu kayıt tek işlemde çok kaynak taşıyorsa ölçeklensin. Harcama sınırı env'den kalsın (yönetici yayında MON_SPEND_LIMIT_PER_HOUR'u artıracak). Okuma, zincir onayından önce de DB'ye 'pending' görünür olsun ki arayüz hemen veri görsün (mevcut alanlarla). Mimari S-14.
+Test (kısa): yeni (tohum olmayan) kullanıcının paneli bir pencerede okuma alır birim testi. API testlerini test_kaydi.py ile koş (amaç: "Tüm paneller ölçülür"). Canlı zincir işlemi yok.
+Teslim: commit "GPD23: tüm paneller ve tüketim noktaları ölçülür" + Co-Authored-By; rapor orchestration/runs/GPD23.md (≤ 6 satır, kök sebep). 10 dk. İzleme worker gpd23-olcum.

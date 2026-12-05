@@ -19,6 +19,7 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPD20 | [ACİL: giriş sonrası yükleniyor takılması](tasks/GPD20.md) | normal | BACKLOG | 100 | durmus |
 | GPD21 | [ACİL: panel oluşturma başarılı ama hata görünüyor](tasks/GPD21.md) | küçük | BACKLOG | 100 | durmus |
 | GPD22 | [Panel yönlendirme, tahmini üretim eğrisi, sohbet penceresi](tasks/GPD22.md) | normal | BACKLOG | 100 | durmus |
+| GPD23 | [ACİL: kullanıcı panelleri ve tüketim noktaları ölçülmüyor](tasks/GPD23.md) | normal | BACKLOG | 100 | durmus |
 | GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](tasks/GPD3.md) | normal | BACKLOG | 90 | durmus |
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](tasks/GPD4.md) | normal | BACKLOG | 85 | durmus |
 | GPD5 | [Hibrit demo saati: hızlı akış, toplu zincir kaydı, demo modu, harcama sınırı](tasks/GPD5.md) | normal | BACKLOG | 95 | durmus |
