@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-135134-5ba0",
+  "purpose": "GPD7 açık gaz tavanıyla RPC teşhisi",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:51:34+03:00",
+  "durationSec": 11.96,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"operation\":\"createMarket\",\"signer\":\"0x844e2e2501fD8361Bea70f2C403D1920bb84E981\",\"balanceWei\":\"2719598383994854210\",\"gasPrice\":\"102000000000\"}\n{\"id\":5,\"name\":\"Antalya OSB\",\"refSupplyWh\":20622,\"txHash\":\"0x98c76f9bf760ab5ed20eed8d1ea9e27b9ae29f10f5b7e2d56c73ca34117b142d\"}\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true,
+  "diagnostic": true
+}

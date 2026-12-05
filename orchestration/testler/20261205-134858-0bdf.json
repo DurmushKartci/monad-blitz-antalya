@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134858-0bdf",
+  "purpose": "GPD7 OSB sınırlı RPC hızıyla oluştur",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:48:58+03:00",
+  "durationSec": 10.51,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "Chain createMarket: HttpRequestError HTTP_429\nDemo market failed: CHAIN_REJECTED\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

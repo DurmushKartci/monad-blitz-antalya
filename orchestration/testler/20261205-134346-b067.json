@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-134346-b067",
+  "purpose": "GPD7 zincir autoBuy eth_call teşhisi",
+  "command": "npm --prefix apps/api exec -- ts-node src/cli/diagnose-autobuy.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:43:46+03:00",
+  "durationSec": 1.29,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "node:internal/modules/cjs/loader:1568\n  throw err;\n  ^\n\nError: Cannot find module './diagnose-autobuy.ts'\nRequire stack:\n- /Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/src/cli/imaginaryUncacheableRequireResolveScript\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1564:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\n    at require.resolve (node:internal/modules/helpers:175:31)\n    at requireResolveNonCached (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/dist/bin.js:549:16)\n    at getProjectSearchDir (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/dist/bin.js:519:40)\n    at phase3 (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/dist/bin.js:267:27)\n    at bootstrap (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/dist/bin.js:47:30)\n    at main (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/dist/bin.js:33:12)\n    at Object.<anonymous> (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/dist/bin.js:579:5) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/src/cli/imaginaryUncacheableRequireResolveScript'\n  ]\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": false,
+  "diagnostic": true
+}

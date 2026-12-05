@@ -123,3 +123,9 @@ Tüm onaylı paneller/bağlantılar her 15 sanal dakikada pending_readings birik
 [Canlı kanıtlar](evidence/README.md).
 
 API ts-node çalıştırıcısı, shared kaynaklarını yerel moduleTypes ayarıyla CommonJS olarak yükler; shared paketinin ESM sözleşmesi değişmez. `node apps/api/test/module-load.cjs` seed/start:dev kaynak modül yüklemesini ağsız denetler.
+
+## S-18 fiyat dinamiği
+
+`DEMO_MARKET_IDS=3,5` yalnız seçili pazarları listeler ve simülatör/otomasyon o pazarlarda çalışır. Değişken yoksa `deployment.json.demoMarkets` kullanılır; eski varlıklar silinmez. `npm run demo:markets` iki yeni pazarı idempotent kurar; `npm run seed` dört kullanıcının yeni pazarlardaki eksik panel, bağlantı, kural ve ortak deposit'ini tamamlar. Elif'in paneli OSB'dedir; Ayşe'nin 6+4 kWp panelleri sitededir. Referans arz = günlük üretim × %80 satış × 30/56 gündüz dilimi: 34.368 ve 20.622 Wh. Tüketim pazar başına günlük üretimin %120'sidir; tür ağırlıkları home/shop/facility = 1/3/10 ve sabah/akşam tepeleri kullanılır. Kontrat önce kullanıcının kendi enerji bakiyesini yakar, sonra shortfall biriktirir; otomasyon shortfall, havuz, zincir kuralı, bütçe, deposit ve güncel fiyatı sınırlar. Gün UTC blok zamanından alınır.
+
+RPC istekleri süreç başına 400 ms aralıklıdır. Birincil RPC hata verirse `RPC_FALLBACK_URL` (varsayılan [dRPC Monad testnet](https://blog.drpc.org/drpc-adds-support-for-monad-rpc/)) kullanılır. Gaz tahmininin tavanı bakiyenin maksimum ücretle karşılayabileceği gaz ve 1.000.000 ile sınırlanır; tahmin edilen gaz ve harcama koruması gönderimde korunur. `npm run verify:prices` 4100 üzerinde en az dört pencereyi, fiyatın iki yönde hareketini, iki otomatik alımı, sertifikayı ve `/admin/spend` çıktısını ölçer; bütün kaynakları finally içinde kapatır. Bu GPD7 kabul komutu önceden kayıtlı GPD5 toplamını taban alır; genel amaçlı harcama ölçümü değildir.

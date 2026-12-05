@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-135115-c619",
+  "purpose": "GPD7 bakiyeye uygun gaz tahmin tavanı",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:51:15+03:00",
+  "durationSec": 6.42,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ore ...; type: \"local\"; }; ... 19 more ...; chain: Chain | { ...; }; } | ... 4 more ... |...' is not assignable to parameter of type 'EstimateContractGasParameters<readonly [never], string, readonly unknown[], Chain | undefined>'.\n  Type '{ account: { address: Address; nonceManager?: NonceManager | undefined; sign: (parameters: { hash: Hash; }) => Promise<Hex>; signAuthorization: (parameters: AuthorizationRequest) => Promise<SignAuthorizationReturnType>; ... 5 more ...; type: \"local\"; }; ... 19 more ...; chain: Chain | { ...; }; }' is not assignable to type 'EstimateContractGasParameters<readonly [never], string, readonly unknown[], Chain | undefined>'.\n    Type '{ account: { address: Address; nonceManager?: NonceManager | undefined; sign: (parameters: { hash: Hash; }) => Promise<Hex>; signAuthorization: (parameters: AuthorizationRequest) => Promise<SignAuthorizationReturnType>; ... 5 more ...; type: \"local\"; }; ... 19 more ...; chain: Chain | { ...; }; }' is not assignable to type '({ abi: readonly [never]; functionName: string; } & { args?: readonly unknown[] | undefined; } & { address: `0x${string}`; } & Omit<Omit<{ data?: `0x${string}` | undefined; from?: `0x${string}` | undefined; gas?: bigint | undefined; ... 13 more ...; sidecars?: undefined; }, \"from\"> & { ...; } & { ...; }, \"to\" | ... ...'.\n      Type '{ account: { address: Address; nonceManager?: NonceManager | undefined; sign: (parameters: { hash: Hash; }) => Promise<Hex>; signAuthorization: (parameters: AuthorizationRequest) => Promise<SignAuthorizationReturnType>; ... 5 more ...; type: \"local\"; }; ... 19 more ...; chain: Chain | { ...; }; }' is not assignable to type '{ abi: readonly [never]; functionName: string; } & { args?: readonly unknown[] | undefined; } & { address: `0x${string}`; } & Omit<Omit<{ data?: `0x${string}` | undefined; from?: `0x${string}` | undefined; gas?: bigint | undefined; nonce?: number | undefined; ... 12 more ...; sidecars?: undefined; }, \"from\"> & { ......'.\n        Type '{ account: { address: Address; nonceManager?: NonceManager | undefined; sign: (parameters: { hash: Hash; }) => Promise<Hex>; signAuthorization: (parameters: AuthorizationRequest) => Promise<SignAuthorizationReturnType>; ... 5 more ...; type: \"local\"; }; ... 19 more ...; chain: Chain | { ...; }; }' is not assignable to type 'Omit<Omit<{ data?: `0x${string}` | undefined; from?: `0x${string}` | undefined; gas?: bigint | undefined; nonce?: number | undefined; to?: `0x${string}` | null | undefined; type?: \"eip2930\" | undefined; ... 10 more ...; sidecars?: undefined; }, \"from\"> & { ...; } & { ...; }, \"to\" | ... 1 more ... | \"data\">'.\n          Types of property 'type' are incompatible.\n            Type '\"eip1559\" | undefined' is not assignable to type '\"eip2930\" | undefined'.\n              Type '\"eip1559\"' is not assignable to type '\"eip2930\"'.\n\n    at createTSError (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/src/index.ts:859:12)\n    at reportTSError (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/src/index.ts:863:19)\n    at getOutput (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/src/index.ts:1077:36)\n    at Object.compile (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/src/index.ts:1433:41)\n    at Module.m._compile (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/src/index.ts:1617:30)\n    at node:internal/modules/cjs/loader:2060:10\n    at Object.require.extensions.<computed> [as .ts] (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd7/apps/api/node_modules/ts-node/src/index.ts:1621:12)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {\n  diagnosticCodes: [ 2345 ]\n}\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true,
+  "diagnostic": true
+}

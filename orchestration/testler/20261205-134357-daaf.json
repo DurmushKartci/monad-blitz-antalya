@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-134357-daaf",
+  "purpose": "GPD7 zincir autoBuy eth_call teşhisi",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/diagnose-autobuy.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:43:57+03:00",
+  "durationSec": 14.18,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"connection\":\"4\",\"market\":\"2\",\"mode\":1,\"price\":\"3000000000000000\",\"shortfall\":\"8722\",\"deposit\":\"3000370171245311\",\"budget\":\"2000000000000000\",\"spent\":\"0\",\"quantity\":\"0\",\"result\":\"SKIP_ZERO\"}\n{\"connection\":\"1\",\"market\":\"1\",\"mode\":1,\"price\":\"400000000000000\",\"shortfall\":\"9276\",\"deposit\":\"3000285888095662\",\"budget\":\"2000000000000000\",\"spent\":\"1999714111904338\",\"quantity\":\"0\",\"result\":\"SKIP_ZERO\"}\n{\"connection\":\"2\",\"market\":\"1\",\"mode\":1,\"price\":\"400000000000000\",\"shortfall\":\"0\",\"deposit\":\"5000000000000000\",\"budget\":\"2000000000000000\",\"spent\":\"0\",\"quantity\":\"0\",\"result\":\"SKIP_ZERO\"}\nDiagnostic failed\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": false,
+  "diagnostic": true
+}

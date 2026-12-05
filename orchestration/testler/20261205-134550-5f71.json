@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-134550-5f71",
+  "purpose": "GPD7 fiyat dinamiği",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:45:50+03:00",
+  "durationSec": 32.48,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 34,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 34
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (21.614 s)\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 8 passed, 8 total\nTests:       34 passed, 34 total\nSnapshots:   0 total\nTime:        29.805 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

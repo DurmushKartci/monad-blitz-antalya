@@ -72,35 +72,32 @@ export async function seed() {
             }
             else
                 log(`${config.name}: mevcut, atlandı`);
-            const panels = await db.getRepository(PanelEntity).findBy({
-                userId: user.id
-            });
-            const connections = await db.getRepository(ConnectionEntity).findBy({
-                userId: user.id
-            });
+            const panelMarket = markets[config.name === 'Elif' ? 1 : 0];
+            const panels = await db.getRepository(PanelEntity).findBy({ userId: user.id, marketId: panelMarket.id });
+            const connections = (await db.getRepository(ConnectionEntity).findBy({ userId: user.id })).filter(c => markets.some(m => m.id === c.marketId));
             const missingPanels = Math.max(0, config.panels - panels.length);
             const missingConnections = config.connections.filter(index => !connections.some(c => c.marketId === markets[index].id)).length;
-            const unruled = panels.filter(p => p.rule.mode !== 'auto').length + connections.filter(c => c.rule.mode === 'off').length;
-            const needsDeposit = config.connections.length > 0 && BigInt(await chain.read('deposits', [user.wallet])) === 0n;
+            const unruled = panels.filter(p => p.rule.mode !== 'auto').length + connections.filter(c => c.rule.mode !== 'consumption' || c.rule.maxPrice.wei !== markets.find(m => m.id === c.marketId)!.cap.wei || c.rule.dailyBudget.wei !== '20000000000000000').length;
+            const needsDeposit = config.connections.length > 0 && BigInt(await chain.read('deposits', [user.wallet])) < 20000000000000000n;
             const txCount = missingPanels * 2 + missingConnections * 2 + unruled + (needsDeposit ? 1 : 0);
             if (txCount === 0)
                 continue;
-            await ensureGas(user, txCount);
+            await ensureGas(user, txCount + (needsDeposit ? 2 : 0));
             const sell = {
-                ...defaultSell(), mode: 'auto' as const, sellPercent: 80, minPrice: markets[0].floor
+                ...defaultSell(), mode: 'auto' as const, sellPercent: 80, minPrice: panelMarket.floor
             };
             for (const panel of panels.filter(p => p.rule.mode !== 'auto'))
                 await api.panelRule(user, panel.id, sell);
             for (let index = panels.length; index < config.panels; index++) {
                 const created = await api.createPanel(user, {
-                    marketId: markets[0].id, name: `${config.name} çatı ${index + 1}`, capacityKwp: index === 0 ? 6 : 4, rule: sell
+                    marketId: panelMarket.id, name: `${config.name} çatı ${index + 1}`, capacityKwp: index === 0 ? 6 : 4, rule: sell
                 });
                 log(`${config.name}: panel ${created.panel.id} (${created.tx.hash})`);
             }
             for (const marketIndex of config.connections) {
                 const market = markets[marketIndex];
                 const buy = {
-                    ...defaultBuy(), mode: 'consumption' as const, maxPrice: market.cap, dailyBudget: amount(2000000000000000n)
+                    ...defaultBuy(), mode: 'consumption' as const, maxPrice: market.cap, dailyBudget: amount(20000000000000000n)
                 };
                 const connection = await db.getRepository(ConnectionEntity).findOneBy({
                     userId: user.id, marketId: market.id
@@ -111,7 +108,7 @@ export async function seed() {
                     });
                     log(`${config.name}: bağlantı ${created.connection.id} pazar ${market.id} (${created.tx.hash})`);
                 }
-                else if (connection.rule.mode === 'off')
+                else if (connection.rule.mode !== buy.mode || connection.rule.maxPrice.wei !== buy.maxPrice.wei || connection.rule.dailyBudget.wei !== buy.dailyBudget.wei)
                     await api.connectionRule(user, connection.id, buy);
             }
             if (needsDeposit) {
@@ -119,9 +116,9 @@ export async function seed() {
                     userId: user.id, marketId: markets[config.connections[0]].id
                 });
                 const deposit = await api.funds(user, {
-                    connectionId: first.id, amount: amount(5000000000000000n)
+                    connectionId: first.id, amount: amount(20000000000000000n - BigInt(await chain.read('deposits', [user.wallet])))
                 });
-                log(`${config.name}: deposit 0.005 MON (${deposit.tx.hash})`);
+                log(`${config.name}: deposit topped up to 0.02 MON (${deposit.tx.hash})`);
             }
         }
         const transactions = (chain as ViemChainGateway).spending.transactions;

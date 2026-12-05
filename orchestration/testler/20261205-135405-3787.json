@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-135405-3787",
+  "purpose": "GPD7 canlı fiyat, autoBuy, sertifika ve toplam 0.8 MON sınırı",
+  "command": "npm --prefix apps/api run verify:prices",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:54:05+03:00",
+  "durationSec": 100.51,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:prices\n> ts-node src/cli/verify-price-dynamics.ts\n\n[Nest] 98237  - 12/05/2026, 1:55:43 PM    WARN [SpendGuard] SPEND_LIMIT: demo durduruldu.\nChain autoBuy: DomainError HTTP_400\n[Nest] 98237  - 12/05/2026, 1:55:43 PM    WARN [Settlement] autoBuy reddedildi (SPEND_LIMIT); kayıt bekliyor.\n[Nest] 98237  - 12/05/2026, 1:55:45 PM    WARN [Settlement] autoBuy reddedildi (CHAIN_REJECTED); kayıt bekliyor.\nDoğrulama hata türü: 35\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

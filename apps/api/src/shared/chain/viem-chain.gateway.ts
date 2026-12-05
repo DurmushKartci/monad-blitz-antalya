@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { readFileSync } from 'node:fs';
-import { Abi, Address, createPublicClient, createWalletClient, decodeEventLog, defineChain, Hex, http, isAddress, parseEther } from 'viem';
+import { Abi, Address, EIP1193RequestFn, Transport, createPublicClient, createWalletClient, decodeEventLog, defineChain, Hex, http, fallback, isAddress, parseEther } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import type { MonAmount, TxRef } from '../../../../../packages/shared/src/types';
 import { required } from '../config/app-config';
@@ -23,10 +23,21 @@ export class ViemChainGateway implements ChainGateway {
             }
         }
     });
+    private nextRpcAt = 0;
+    private readonly transport: Transport = (config) => {
+        const transport = fallback([
+            http(undefined, { timeout: 12000, retryCount: 0 }),
+            http(process.env.RPC_FALLBACK_URL || 'https://monad-testnet.drpc.org', { timeout: 12000, retryCount: 1 })
+        ], { rank: false, retryCount: 0 })(config);
+        return { ...transport, request: (async (request: any) => {
+            const at = Math.max(Date.now(), this.nextRpcAt);
+            this.nextRpcAt = at + 400;
+            await new Promise(resolve => setTimeout(resolve, Math.max(0, at - Date.now())));
+            return transport.request(request);
+        }) as EIP1193RequestFn };
+    };
     readonly client = createPublicClient({
-        chain: this.chain, transport: http(undefined, {
-            timeout: 12000, retryCount: 1
-        })
+        chain: this.chain, transport: this.transport
     });
     readonly abi: Abi;
     readonly deployment: {
@@ -86,16 +97,21 @@ export class ViemChainGateway implements ChainGateway {
         return this.nonceManager.sequential(account.address, async () => {
             try {
                 if (['recordProduction', 'recordConsumption', 'autoBuy'].includes(functionName) && !this.demo?.running) return fail('DEMO_STOPPED', 'Demo kapalı.');
-                const request = await this.client.simulateContract({
+                await this.client.simulateContract({
                     address: this.address, abi: this.abi, functionName, args, account, value
                 });
                 const wallet = createWalletClient({
-                    account, chain: this.chain, transport: http()
+                    account, chain: this.chain, transport: this.transport
                 });
+                const gasPrice = await this.client.getGasPrice();
+                const balance = await this.client.getBalance({ address: account.address });
+                // Some RPC nodes start estimates at the block gas limit and reject funded
+                // demo wallets. Bound the search by their actual fee-paying capacity.
+                const affordableGas = balance > value ? (balance - value) / (gasPrice * 2n) : 0n;
                 const gas = await this.client.estimateContractGas({
-                    ...request.request, account
+                    address: this.address, abi: this.abi, functionName, args, value, account, gasPrice, gas: affordableGas < 1000000n ? affordableGas : 1000000n
                 });
-                const maxFeePerGas = (await this.client.getGasPrice()) * 2n;
+                const maxFeePerGas = gasPrice * 2n;
                 const reservation = await this.spending.authorize(gas, maxFeePerGas, value, functionName);
                 let hash: Hex;
                 try {
@@ -120,6 +136,10 @@ export class ViemChainGateway implements ChainGateway {
                 };
             }
             catch (error) {
+                // Only class/error names: RPC payloads may contain signed transactions.
+                const causes: string[] = [];
+                for (let e: any = error; e && causes.length < 6; e = e.cause) causes.push(`${e.data?.errorName || e.name || 'Unknown'}${typeof e.status === 'number' ? ` HTTP_${e.status}` : ''}${typeof e.code === 'number' ? ` code_${e.code}` : ''}`);
+                console.warn(`Chain ${functionName}: ${causes.join(' > ')}`);
                 return chainFailure(error);
             }
         });
@@ -141,7 +161,7 @@ export class ViemChainGateway implements ChainGateway {
             return await this.nonceManager.sequential(account.address, async () => {
                 const value = valueWei ?? parseEther(process.env.GAS_TOPUP_MON || '0.05');
                 const wallet = createWalletClient({
-                    account, chain: this.chain, transport: http()
+                    account, chain: this.chain, transport: this.transport
                 });
                 const gas = await this.client.estimateGas({
                     account, to: address, value

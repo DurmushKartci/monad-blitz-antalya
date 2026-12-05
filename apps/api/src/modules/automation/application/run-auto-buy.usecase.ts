@@ -9,11 +9,13 @@ export class RunAutoBuy {
     constructor(private readonly chain: ChainGateway, private readonly clock: Clock, private readonly users: UserDirectory, private readonly assets: AssetReader, private readonly markets: MarketReader, private readonly writer: SystemWriter) {
     }
     async execute(onFailure: (name: string, error: unknown) => void = () => undefined) {
-        const day = BigInt(Math.floor(this.clock.now().getTime() / 86400000));
+        const block = await this.chain.getBlockNumber();
+        const day = (await this.chain.getBlockTimestamp(block)) / 86400n;
+        const active = new Set((await this.markets.list()).map(m => m.id));
         for (const connection of await this.assets.connections({
             approved: true
         })) {
-            if (connection.rule.mode === 'off')
+            if (!active.has(connection.marketId))
                 continue;
             const user = await this.users.get(connection.userId);
             const market = await this.markets.get(connection.marketId);
@@ -23,12 +25,14 @@ export class RunAutoBuy {
                 const connId = BigInt(connection.chainId), marketId = BigInt(market.chainId);
                 // Sequential reads keep the public RPC under its rate limit.
                 const read = <T>(name: string, args: readonly unknown[]) => this.chain.read(name, args) as Promise<T>;
+                const [mode, maxPrice, dailyBudget, target] = await read<readonly bigint[]>('buyRules', [connId]);
+                if (Number(mode) === 0) continue;
                 const price = await read<bigint>('price', [marketId]);
-                if (price === 0n || price > BigInt(connection.rule.maxPrice.wei))
+                if (price === 0n || price > maxPrice)
                     continue;
-                const shortfall = connection.rule.mode === 'consumption' ? await read<bigint>('outstandingShortfall', [connId]) : 0n;
-                const bought = connection.rule.mode === 'daily_target' ? await read<bigint>('dailyBoughtWh', [connId, day]) : 0n;
-                const need = connection.rule.mode === 'consumption' ? shortfall : BigInt(connection.rule.dailyTargetWh) - bought;
+                const shortfall = Number(mode) === 1 ? await read<bigint>('outstandingShortfall', [connId]) : 0n;
+                const bought = Number(mode) === 2 ? await read<bigint>('dailyBoughtWh', [connId, day]) : 0n;
+                const need = Number(mode) === 1 ? shortfall : target - bought;
                 if (need <= 0n)
                     continue;
                 const pool = await read<readonly bigint[]>('pools', [marketId]);
@@ -36,7 +40,7 @@ export class RunAutoBuy {
                     continue;
                 const deposit = await read<bigint>('deposits', [user.wallet as Address]), spent = await read<bigint>('dailySpent', [connId, day]);
                 const quantity = autoBuyQuantity({
-                    price, maxPrice: BigInt(connection.rule.maxPrice.wei), need, supply: pool[0], deposit, dailyBudget: BigInt(connection.rule.dailyBudget.wei), spent
+                    price, maxPrice: maxPrice, need, supply: pool[0], deposit, dailyBudget: dailyBudget, spent
                 });
                 if (quantity <= 0n)
                     continue;

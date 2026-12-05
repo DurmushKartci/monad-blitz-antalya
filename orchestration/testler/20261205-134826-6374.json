@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134826-6374",
+  "purpose": "GPD7 OSB pazarını tamamla",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:48:26+03:00",
+  "durationSec": 20.82,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "Chain createMarket: ContractFunctionExecutionError > EstimateGasExecutionError > HttpRequestError HTTP_429\nDemo market failed: CHAIN_REJECTED\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}
