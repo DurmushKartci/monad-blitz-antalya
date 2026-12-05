@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-150209-943a",
+  "purpose": "Origin kontrolü proxy arkasında",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:02:09+03:00",
+  "durationSec": 4.27,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd16",
+  "task": "GPD16",
+  "contributor": "durmus",
+  "branch": "lane/gpd16",
+  "commit": "8423820",
+  "dirty": true
+}

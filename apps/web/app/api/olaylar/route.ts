@@ -1,7 +1,10 @@
+import { checkSameOrigin } from '@/lib/same-origin';
 import { NextRequest } from 'next/server';
 export const dynamic = 'force-dynamic';
 /** Public SSE stream; never forwards the session cookie or JWT. */
 export async function GET(request: NextRequest) {
+  const forbidden = checkSameOrigin(request);
+  if (forbidden) return forbidden;
   const base = (process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
   if (!base) return new Response(null, { status: 404 });
   const market = request.nextUrl.searchParams.get('marketId');

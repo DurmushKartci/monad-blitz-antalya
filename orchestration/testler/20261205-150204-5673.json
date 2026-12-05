@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-150204-5673",
+  "purpose": "Origin kontrolü proxy arkasında birim testi",
+  "command": "apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/same-origin.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:02:04+03:00",
+  "durationSec": 1.19,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS GPD16: forwarded origin/protocol, forbidden origin/cross-site, APP_ORIGIN and direct fallback\n",
+  "role": "worker",
+  "lane": "lane-gpd16",
+  "task": "GPD16",
+  "contributor": "durmus",
+  "branch": "lane/gpd16",
+  "commit": "8423820",
+  "dirty": true
+}
