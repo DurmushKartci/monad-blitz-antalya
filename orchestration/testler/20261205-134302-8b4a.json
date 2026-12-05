@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134302-8b4a",
+  "purpose": "GPZ7 tur 2: 9 sahne, gerçek kareler, Monad bölümü, kurgu güncellemesi; SVG/CSS/HTML kontrolleri",
+  "command": "python3 /private/tmp/claude-501/s/167331107059/scratchpad/gpz7/dogrula.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:43:02+03:00",
+  "durationSec": 0.2,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ok anlatici.svg ['#0E1B4D', '#FFC23D']\nok endiseli.svg ['#0E1B4D', '#FFC23D']\nok gurur.svg ['#0E1B4D', '#22A06B', '#FFC23D', '#FFFFFF']\nok heyecan.svg ['#0E1B4D', '#FFC23D', '#FFFFFF']\nok kararli.svg ['#0E1B4D', '#FFC23D']\nok nese.svg ['#0E1B4D', '#FFC23D']\nok uyanik.svg ['#0E1B4D', '#FFC23D', '#FFFFFF']\nok veda.svg ['#0E1B4D', '#FFC23D']\nhepsi tamam\n",
+  "role": "worker",
+  "lane": "lane-gpz7",
+  "task": "GPZ7",
+  "contributor": "zeynep",
+  "branch": "lane/gpz7",
+  "commit": "0317be6",
+  "dirty": true
+}

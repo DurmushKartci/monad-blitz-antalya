@@ -77,6 +77,94 @@
       "format": "image/png, 1536x1024, gerçek alfa, 1.295.366 bayt",
       "palette": "DESIGN.md Gökyüzü paleti",
       "acceptance": "kabul: GPZ3 tasarım hakemi (hakem-gpz23) ve yönetici"
+    },
+    {
+      "id": "mimik-uyanik",
+      "path": "design/assets/maskot/mimikler/uyanik.svg",
+      "purpose": "Film mimiği (merak); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-endiseli",
+      "path": "design/assets/maskot/mimikler/endiseli.svg",
+      "purpose": "Film mimiği (endişe (sorunu dinleyen tanık)); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-nese",
+      "path": "design/assets/maskot/mimikler/nese.svg",
+      "purpose": "Film mimiği (neşe); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-anlatici",
+      "path": "design/assets/maskot/mimikler/anlatici.svg",
+      "purpose": "Film mimiği (anlatıcı: ışın yön gösterir); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-heyecan",
+      "path": "design/assets/maskot/mimikler/heyecan.svg",
+      "purpose": "Film mimiği (heyecan); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-kararli",
+      "path": "design/assets/maskot/mimikler/kararli.svg",
+      "purpose": "Film mimiği (güven, kilit); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-gurur",
+      "path": "design/assets/maskot/mimikler/gurur.svg",
+      "purpose": "Film mimiği (sertifika, yaprak); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "mimik-veda",
+      "path": "design/assets/maskot/mimikler/veda.svg",
+      "purpose": "Film mimiği (göz kırpma ve el sallama); yalnız film/pazarlama",
+      "source": "Claude elle yazılmış SVG (RULES.md); raster/Codex yok",
+      "taskCode": "GPZ7",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
     }
   ]
 }

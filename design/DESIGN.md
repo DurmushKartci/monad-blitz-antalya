@@ -100,6 +100,10 @@ Dosyalar: [gunes.svg](assets/maskot/gunes.svg) (ana), [gunes-isik-topu.svg](asse
 - Zemin: beyaz, `--gok-3`, gök degradesi ve `--gece` üstünde kullanılır.
 - Yapılmaz: degrade, gölge, yanak, dış çizgi, ışın sayısını değiştirme, yüzü gülümsemeden başka ifadeye çevirme, sarıyı başka tonla değiştirme, maskotu hata veya para kaybı anlarında gösterme, yaprağı yakılmamış kWh için kullanma, germe ve döndürme.
 
+### Film mimikleri
+
+5 Aralık 2026, proje sahibinin isteğiyle: "yüzü gülümsemeden başka ifadeye çevirme" kuralı yalnız film ve pazarlama yüzeyleri için gevşer. Ürün arayüzünde maskot [gunes.svg](assets/maskot/gunes.svg) gülümsemesiyle kalır. Sekiz mimik [assets/maskot/mimikler](assets/maskot/mimikler/README.md) içindedir: uyanık, endişeli, neşe, anlatıcı, heyecan, kararlı, gurur, veda. Aynı geometri; yalnız göz, ağız, ışın boyu ve küçük aksesuar değişir. Geri kalan yasaklar geçerlidir (degrade, gölge, yanak, dış çizgi yok; 8 ışın; tek sarı; gövde germe ve döndürme yok, ışın halkası kendi ekseninde dönebilir). `endiseli` yalnız sorunu dinleyen tanıktır; hata ve para kaybı anında yine kullanılmaz. Hareket parçaları: [animasyon](assets/maskot/animasyon/README.md); sahne konumları: [marketing/film/maskot-sahneleri.html](../marketing/film/maskot-sahneleri.html).
+
 ## Ses tonu
 
 Samimi ama net; "sen" dili, kısa cümle, teknik terim yerine günlük karşılık ("blok zinciri" yerine gerekirse "zincir"). Para ve işlemde süsleme yok. Ünlem yalnız başarıda ve tek.

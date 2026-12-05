@@ -22,4 +22,6 @@ Dil ve görsel kimlik [tasarım sözleşmesine](../design/DESIGN.md) uyar. İddi
 
 Henüz kampanya yok.
 
+Film: [marketing/film](film/README.md) (90 sn tanıtım filmi kurgusu, maskot sahneleri ve ekran kareleri).
+
 [Proje haritası](../README.md) · [İş akışı: içerik ve marketing](../orchestration/protocols/workflow.md#iş-türüne-göre)

@@ -1,0 +1,69 @@
+/* Güneş Payı maskotu: yeniden kullanılabilir hareket parçaları (yalnız film ve pazarlama yüzeyleri).
+   Kullanım: mimik SVG'sini satır içi koy (<img> ile stil uygulanmaz), kapsayıcıya sınıf ekle.
+   Kurallar: gövde döndürülmez ve gerilmez; ışın halkası kendi ekseninde dönebilir. Süreler değişkenle. */
+:root {
+  --gm-nefes-sure: 3.6s;
+  --gm-kirp-sure: 4.8s;
+  --gm-don-sure: 40s;
+  --gm-zipla-sure: .7s;
+  --gm-zipla-yuk: -14px;
+  --gm-isaret-sure: 1.4s;
+  --isaret-aci: 0deg;           /* .isaret-isini yönü: 0 = sağa, -45deg = sağ üst, 45deg = sağ alt, 180deg = sola */
+  --gm-salla-sure: .9s;
+  --gm-dus-sure: 1.6s;
+  --gm-dus-mesafe: 180px;
+  --gm-logoya-sure: 1.1s;
+  --gm-logoya-olcek: .62;
+  --gm-ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* nefes: 1 → 1.04 (orantılı, germe yok) */
+.gm-nefes { animation: gm-nefes var(--gm-nefes-sure) var(--gm-ease) infinite; }
+@keyframes gm-nefes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+/* göz kırpma: gözler kapağa iner (yalnız göz grubu) */
+.gm-kirp .goz { transform-origin: 60px 57px; animation: gm-kirp var(--gm-kirp-sure) var(--gm-ease) infinite; }
+@keyframes gm-kirp { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+/* mimik değişiminde tek seferlik açılış (yeni mimik gözü kapalı başlar) */
+.gm-kirp-ac .goz { transform-origin: 60px 57px; animation: gm-kirp-ac .22s var(--gm-ease) both; }
+@keyframes gm-kirp-ac { from { transform: scaleY(.08); } to { transform: scaleY(1); } }
+
+/* ışın halkası yavaş dönüş (yalnız ışınlar) */
+.gm-isin-don .isinlar { transform-origin: 60px 60px; animation: gm-don var(--gm-don-sure) linear infinite; }
+@keyframes gm-don { to { transform: rotate(360deg); } }
+
+/* zıplama: yalnız dikey öteleme */
+.gm-zipla { animation: gm-zipla var(--gm-zipla-sure) var(--gm-ease) 1; }
+@keyframes gm-zipla { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(var(--gm-zipla-yuk)); } 70% { transform: translateY(0); } 85% { transform: translateY(calc(var(--gm-zipla-yuk) / 4)); } }
+
+/* işaret ışını: yön --isaret-aci, ucu hafif ileri geri */
+.gm-isaret .isaret-isini { transform-origin: 60px 60px; transform: rotate(var(--isaret-aci)); }
+.gm-isaret .isaret-isini path { animation: gm-isaret var(--gm-isaret-sure) var(--gm-ease) infinite; }
+@keyframes gm-isaret { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+
+/* el sallama: sallanan ışın kendi iç ucundan sallanır */
+.gm-salla .salla-isini { transform-origin: 100px 60px; animation: gm-salla var(--gm-salla-sure) var(--gm-ease) infinite; }
+@keyframes gm-salla { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(22deg); } }
+
+/* ışık topu düşüşü (gunes-isik-topu.svg ya da .isik-topu daire) */
+.gm-top-dus { animation: gm-top-dus var(--gm-dus-sure) cubic-bezier(.55, 0, .8, .4) both; }
+@keyframes gm-top-dus { 0% { transform: translateY(calc(var(--gm-dus-mesafe) * -1)); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
+
+/* logoya dönüşüm: yüz solar, gövde işaret boyutuna küçülür (GÜNEŞ PAYI işareti yüzsüz maskottur) */
+.gm-logoya { animation: gm-logoya-olcek var(--gm-logoya-sure) var(--gm-ease) both; }
+.gm-logoya .yuzgrp, .gm-logoya .yaprak, .gm-logoya .kilit { animation: gm-logoya-yuz calc(var(--gm-logoya-sure) * .6) var(--gm-ease) both; }
+@keyframes gm-logoya-olcek { to { transform: scale(var(--gm-logoya-olcek)); } }
+@keyframes gm-logoya-yuz { to { opacity: 0; } }
+
+/* bakış: yüz öğeleri (göz, ağız) hafifçe kayar; ışınlar ve gövde yerinde kalır */
+.gm-bak .yuzgrp { transform: translate(var(--gm-bakis-x, 0px), var(--gm-bakis-y, 0px)); transition: transform .5s var(--gm-ease); }
+
+/* hareket azaltma: her şey durur */
+@media (prefers-reduced-motion: reduce) {
+  .gm-nefes, .gm-zipla, .gm-top-dus, .gm-logoya,
+  .gm-kirp .goz, .gm-kirp-ac .goz, .gm-isin-don .isinlar,
+  .gm-logoya .yuzgrp, .gm-logoya .yaprak, .gm-logoya .kilit,
+  .gm-isaret .isaret-isini path, .gm-salla .salla-isini { animation: none !important; }
+  .gm-bak .yuzgrp { transition: none; }
+  .gm-top-dus { opacity: 1; transform: none; }
+}
