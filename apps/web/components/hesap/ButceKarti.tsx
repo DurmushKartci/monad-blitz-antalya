@@ -10,6 +10,7 @@ import { Input } from '../Field';
 import { Modal } from '../Modal';
 import { useToast } from '../Toast';
 import { NUM_ERR, parseDecimal, toMon } from './util';
+import s from './hesap.module.css';
 
 /** Otomasyon bütçesi kartı: kalan MON, Yatır, Çek. Başarıda güncel bağlantıyı onChange ile verir. */
 export function ButceKarti({ connection, onChange }: { connection: Connection; onChange: (c: Connection) => void }) {
@@ -34,7 +35,8 @@ export function ButceKarti({ connection, onChange }: { connection: Connection; o
   const close = () => { setOp(null); setVal(''); setErr(undefined); };
 
   return (
-    <Card variant="data" aria-labelledby="butce-b">
+    <>
+    <Card variant="data" className={s.butce} aria-labelledby="butce-b">
       <CardHead id="butce-b" title="Otomasyon bütçesi" hint="Sistemin senin yerine alım yaparken harcayabileceği MON" />
       <p className="balance">{left.mon.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}<span className="unit">MON</span></p>
       <span className="small">{tlHint(left)} · temsili</span>
@@ -43,11 +45,12 @@ export function ButceKarti({ connection, onChange }: { connection: Connection; o
         <Button variant="primary" onClick={() => setOp('deposit')}>Yatır</Button>
         <Button variant="secondary" onClick={() => setOp('withdraw')} disabled={left.mon <= 0}>Çek</Button>
       </div>
-      <Modal open={op !== null} onClose={close} title={op === 'deposit' ? 'Bütçe yatır' : 'Bütçeden çek'}
+    </Card>
+    <Modal open={op !== null} onClose={close} title={op === 'deposit' ? 'Bütçe yatır' : 'Bütçeden çek'}
         actions={<><Button variant="ghost" onClick={close}>Vazgeç</Button><Button loading={busy} onClick={go}>{op === 'deposit' ? 'Yatır' : 'Çek'}</Button></>}>
         <Input label="Tutar" unit="MON" inputMode="decimal" value={val} error={err} data-autofocus onChange={(e) => setVal(e.target.value)}
           hint={`Şu an bütçede ${formatMon4(left)} var.`} />
       </Modal>
-    </Card>
+    </>
   );
 }

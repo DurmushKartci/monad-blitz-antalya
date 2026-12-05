@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { BuyRule } from '@gunes-payi/shared';
 import { api } from '@/lib/api';
-import { BarChart } from '../BarChart';
+import { SlotChart } from './SlotChart';
 import { Badge } from '../Badge';
 import { Banner } from '../Banner';
 import { Button } from '../Button';
@@ -51,7 +51,7 @@ export function BaglantiDetay({ id }: { id: string }) {
           <Card as="section" aria-labelledby="tuketim-b">
             <CardHead id="tuketim-b" title="Bugünkü tüketim" hint={series.day ? `${series.isToday ? 'Bugün' : dayLabel(series.day)} · toplam ${kwhNum(series.totalWh)} kWh · 15 dakikalık dilimler` : 'kWh · 15 dakikalık dilimler'} />
             {series.data.length
-              ? <BarChart data={series.data} highlight={series.isToday ? series.data.length - 1 : undefined} title={`${conn.name} tüketimi`} soft />
+              ? <SlotChart series={series} title={`${conn.name} tüketimi`} soft />
               : <EmptyState title="Veri yok">Bu bağlantı için henüz tüketim okuması gelmedi.</EmptyState>}
           </Card>
           <Card as="section" aria-labelledby="alim-b">

@@ -60,7 +60,7 @@ export function SertifikaGorunum({ no }: { no: string }) {
               <div><dt>Yakma işlemi</dt><dd><span className={`mono ${s.plain}`}>{shortHash(c.tx.hash)}</span> <a className="link link--ext" href={c.tx.explorerUrl} target="_blank" rel="noopener">Gezginde gör<span className="sr-only"> (yeni sekme)</span></a></dd></div>
               <div><dt>Yakılan bağlantı</dt><dd>{c.connectionId ?? 'Bağlantı belirtilmedi'}</dd></div>
             </dl>
-            <Banner tone="bilgi" title="Bu enerji bir kez kullanıldı ve tekrar sayılamaz">Sertifikadaki kWh zincirde yakıldı; aynı enerji bir daha sertifikaya çevrilemez.</Banner>
+            <div style={{ marginTop: 'var(--s-5)' }}><Banner tone="bilgi" title="Bu enerji bir kez kullanıldı ve tekrar sayılamaz">Sertifikadaki kWh zincirde yakıldı; aynı enerji bir daha sertifikaya çevrilemez.</Banner></div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="cert__mascot" src="/assets/maskot/gunes-yaprak.svg" alt="" width={96} height={96} />

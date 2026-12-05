@@ -13,7 +13,7 @@ export function PazarSec({ markets, value, onChange, error }: { markets: Market[
   const list = useMemo(() => markets.filter((m) => `${m.name} ${KIND_LABEL[m.kind]}`.toLocaleLowerCase('tr').includes(q.trim().toLocaleLowerCase('tr'))), [markets, q]);
   return (
     <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
-      <legend className="field__label">Pazar</legend>
+      <legend className="sr-only">Pazar seç</legend>
       <Input label="Pazar ara" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ad ya da tür (Site, OSB…)" />
       <div className={s.marketList} role="radiogroup" aria-label="Pazar listesi">
         {list.map((m) => (

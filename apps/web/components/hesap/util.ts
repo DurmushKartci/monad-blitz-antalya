@@ -22,19 +22,28 @@ const TZ = 'Europe/Istanbul';
 const dayKey = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(iso));
 const hm = (iso: string) => new Intl.DateTimeFormat('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(new Date(iso));
 
-export interface Series { data: { label: string; wh: Wh }[]; totalWh: Wh; day: string | null; isToday: boolean }
+export interface Series { data: { label: string; wh: Wh }[]; totalWh: Wh; day: string | null; isToday: boolean; /** 96 dilimlik (15 dk) gün; okuması olmayan dilim 0 */ slots: Wh[]; count: number }
+
+const partsFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TZ });
+const slotIndex = (iso: string) => {
+  const p = partsFmt.formatToParts(new Date(iso));
+  const h = Number(p.find((x) => x.type === 'hour')?.value ?? 0), m = Number(p.find((x) => x.type === 'minute')?.value ?? 0);
+  return Math.min(95, h * 4 + Math.floor(m / 15));
+};
 
 /** Okumalardan (readings) 15 dk seri. Bugün okuma yoksa en son okuma gününü gösterir (isToday=false). Okuma yoksa boş. */
 export function slotSeries(readings: Reading[], kind: Reading['kind'], sourceIds?: string[]): Series {
   const rs = readings.filter((r) => r.kind === kind && (!sourceIds || sourceIds.includes(r.sourceId)));
-  if (!rs.length) return { data: [], totalWh: 0, day: null, isToday: false };
+  if (!rs.length) return { data: [], totalWh: 0, day: null, isToday: false, slots: Array(96).fill(0), count: 0 };
   const today = dayKey(new Date().toISOString());
   const last = rs.map((r) => dayKey(r.slot)).sort().pop() as string;
   const day = rs.some((r) => dayKey(r.slot) === today) ? today : last;
   const bySlot = new Map<string, number>();
   for (const r of rs) if (dayKey(r.slot) === day) bySlot.set(r.slot, (bySlot.get(r.slot) ?? 0) + r.wh);
   const data = [...bySlot.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([slot, wh]) => ({ label: hm(slot), wh }));
-  return { data, totalWh: data.reduce((a, d) => a + d.wh, 0), day, isToday: day === today };
+  const slots: Wh[] = Array(96).fill(0);
+  for (const [slot, wh] of bySlot) slots[slotIndex(slot)] += wh;
+  return { data, totalWh: data.reduce((a, d) => a + d.wh, 0), day, isToday: day === today, slots, count: data.length };
 }
 
 export const dayLabel = (day: string) => new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));

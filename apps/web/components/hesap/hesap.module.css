@@ -39,3 +39,5 @@
 .addLink { text-decoration: none; color: inherit; display: grid; gap: var(--s-2); justify-items: center; text-align: center; min-height: 44px; }
 .addLink:hover { border-color: var(--gece); }
 .plain { text-transform: none; letter-spacing: 0; }
+/* Lacivert kart üstünde AA: soluk metinler --gok-2 (gece üstünde yüksek kontrast) */
+.butce :global(.muted), .butce :global(.small) { color: var(--gok-2); }

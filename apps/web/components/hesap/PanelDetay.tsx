@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { SellRule } from '@gunes-payi/shared';
 import { api } from '@/lib/api';
-import { BarChart } from '../BarChart';
+import { SlotChart } from './SlotChart';
 import { Badge } from '../Badge';
 import { Banner } from '../Banner';
 import { Button } from '../Button';
@@ -55,7 +55,7 @@ export function PanelDetay({ id }: { id: string }) {
         <Card as="section" aria-labelledby="uretim-b">
           <CardHead id="uretim-b" title="Bugünkü üretim" hint="kWh · 15 dakikalık dilimler · İstanbul saati" />
           {series.data.length
-            ? <BarChart data={series.data} highlight={series.isToday ? series.data.length - 1 : undefined} title={`${panel.name} üretimi`} />
+            ? <SlotChart series={series} title={`${panel.name} üretimi`} />
             : <EmptyState title="Veri yok">Bu panel için henüz üretim okuması gelmedi.</EmptyState>}
         </Card>
         <Card as="section" aria-labelledby="satis-b">
