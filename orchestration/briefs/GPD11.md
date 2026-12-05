@@ -1,0 +1,16 @@
+<!-- roku-record type=brief id=GPD11 -->
+# Lane brief
+
+Görev: GPD11 — Yayın altyapısı (S-19): roku-vds'te Docker Compose ile PostgreSQL + NestJS API + Next.js web; Nginx Proxy Manager (NPM) arkasında `gunespayi.zeynepsalan.com.tr`.
+Rol: yazar (implementer). Model: codex gpt-6.1-sol, medium. Workspace: .worktrees/lane-gpd11 (lane/gpd11, main'den).
+İzinli yollar: deploy/ (yeni), apps/api/Dockerfile, apps/web/Dockerfile, apps/api/.dockerignore, apps/web/.dockerignore, .dockerignore, apps/web/next.config.mjs (yalnız `output: 'standalone'` ve gerekirse sunucu tarafı API_URL), test kayıtları. Yasak: apps/api/src, apps/web/app|lib|components, packages/, contracts/, kayıt dosyaları. Sunucuya bağlanma, deploy etme — yayını yönetici yapar.
+Bağlam: monorepo; apps/api ve apps/web packages/shared'i göreli yolla kullanıyor (build bağlamı repo kökü olmalı). API `npm run build` → `node dist/apps/api/src/main.js`. Web Next.js 15 (App Router; GPD8 ile SSR + httpOnly çerez + route handler vekâleti geliyor; web sunucu tarafında backend'e `API_URL` ile gider). Sunucuda NPM `npm` adlı konteyner, varsayılan bridge ağında; host'a 172.17.0.1 üzerinden erişebiliyor. Sunucuda 80/443 NPM'de; bizim servisler dışarıya port açmaz.
+Kapsam:
+- `deploy/docker-compose.yml`: `db` (postgres:16-alpine, kalıcı volume, şifre env'den), `api` (apps/api Dockerfile, env_file `deploy/.env.api` — Git dışında), `web` (apps/web Dockerfile, env: API_URL=http://api:4100, NEXT_PUBLIC_API_URL=/api). Yayın portları yalnız `172.17.0.1:4700` (web) ve `172.17.0.1:4701` (api) — internete açık değil, NPM erişir. healthcheck'ler, restart: unless-stopped.
+- Dockerfile'lar çok aşamalı, küçük; build bağlamı repo kökü; node:22-alpine; web `output: 'standalone'`.
+- `deploy/.env.api.example` ve `deploy/.env.web.example` (anahtarsız, açıklamalı): DATABASE_URL, JWT_SECRET, WALLET_ENC_KEY, RPC_URL (Ankr önerilir: https://rpc.ankr.com/monad_testnet), CHAIN_ID, CONTRACT_ADDRESS, DEPLOY_BLOCK, FUNDER/METER/AUTOMATION_PRIVATE_KEY, GAS_TOPUP_*, SIMULATOR/AUTOMATION/INDEXER_ENABLED, DEMO_AUTOSTART, DEMO_MARKET_IDS=3,5, SETTLE_SECONDS=240, SECONDS_PER_SLOT=1, MON_SPEND_LIMIT_PER_HOUR=5, CORS_ORIGIN=https://gunespayi.zeynepsalan.com.tr, ADMIN_TOKEN, PORT=4100.
+- `deploy/README.md`: sunucuda adımlar (rsync/git pull, `.env.api` oluşturma, `docker compose up -d --build`, logs), NPM proxy kaydı tarifi: Domain gunespayi.zeynepsalan.com.tr → http 172.17.0.1:4700, Websockets/akış desteği açık, Custom location `/api/` → http://172.17.0.1:4701/ (sonda / ile önek siler; SSE için `proxy_buffering off;` gelişmiş ayar), SSL Let's Encrypt + Force SSL. Ayrıca sunum modu için admin ucu komutları (demo start/stop, SETTLE değişimi).
+- `deploy/check.sh`: yerelde `docker compose -f deploy/docker-compose.yml config` doğrulaması (Docker kapalıysa yalnız YAML doğrulaması).
+Test (blitz): `python3 scripts/core/test_kaydi.py --amac "Yayın dosyaları geçerli" -- bash deploy/check.sh`; mümkünse `docker build` yerel denemesi gerekmez (Docker kapalı olabilir).
+Teslim: commit "GPD11: ..." + Co-Authored-By; rapor orchestration/runs/GPD11.md (≤ 12 satır). Push yok. Süre hedefi 20 dk.
+İzleme: worker `gpd11-yayin`; teslimde `python3 scripts/izleme/izleme.py calisan --worker gpd11-yayin --task GPD11 --model "gpt-6.1-sol" --effort medium --step 3 --durum bekliyor --olay "teslim edildi"`.

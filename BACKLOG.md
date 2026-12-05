@@ -6,6 +6,8 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 |---|---|---|---|---|---|
 | GPD1 | [roku-vds mesaj tüneli ve push bildirimi (L0)](tasks/GPD1.md) | normal | BACKLOG | 90 | durmus |
 | GPD10 | [Demo hesap zenginleştirme ve fiyat dinamiği ölçekleme (S-21, S-18)](tasks/GPD10.md) | normal | BACKLOG | 95 | durmus |
+| GPD11 | [Yayın altyapısı: Docker Compose (PostgreSQL, API, web), NPM arkasında gunespayi.zeynepsalan.com.tr (S-19)](tasks/GPD11.md) | normal | BACKLOG | 90 | durmus |
+| GPD12 | [Fiyat grafiği: demo saati ekseni, anlamlı basamak, zincir/öngörülen ayrımı](tasks/GPD12.md) | normal | BACKLOG | 90 | durmus |
 | GPD2 | [Veri sözleşmesi: paylaşılan tipler ve örnek JSON (packages/shared)](tasks/GPD2.md) | normal | BACKLOG | 95 | durmus |
 | GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](tasks/GPD3.md) | normal | BACKLOG | 90 | durmus |
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](tasks/GPD4.md) | normal | BACKLOG | 85 | durmus |
