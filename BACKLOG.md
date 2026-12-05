@@ -22,6 +22,7 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](tasks/GPZ11.md) | normal | COMPLETED | 93 | zeynep |
 | GPZ12 | [GPZ12 Favicon: dört ışın daha (toplam 8)](tasks/GPZ12.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ13 | [GPZ13 Landing hero giriş animasyonu (eşgüdümlü, kademeli; kartlar yer tutar)](tasks/GPZ13.md) | normal | COMPLETED | 96 | zeynep |
+| GPZ14 | [GPZ14 Maskotlu sohbet balonu (göz takibi, hover gülümseme, SSS sohbet kutusu)](tasks/GPZ14.md) | normal | BACKLOG | 95 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](tasks/GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](tasks/GPZ3.md) | normal | COMPLETED | 84 | zeynep |
 | GPZ4 | [GPZ4 Mockup'ları veri sözleşmesi ve S-13 girişle hizala; tasarım dizini belgeleri](tasks/GPZ4.md) | normal | COMPLETED | 88 | zeynep |
