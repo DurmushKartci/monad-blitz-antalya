@@ -30,3 +30,11 @@ Ekran yalnız bu cevap şekillerini kullansın. Mock servisinde `GET /markets` �
 - SSE: `event: <type>`, `id: <id>`, `data: <ServerEvent JSON>`, boş satırla ayrılır; tekrar bağlantıda `Last-Event-ID` başlığı, isteğe bağlı `marketId` query. Tarayıcının yerleşik EventSource'u Bearer başlığı koyamadığından kimlik isteyen istemciler fetch stream kullanmalıdır. Örnek dizi HTTP cevabı değil, ayrı çerçevelerdir.
 
 Kontrol (Node 24+, kurulum/ağ yok): `node packages/shared/test/check.mjs` (repo kökünde). Geliştirme tip kontrolü için kurulu TypeScript varsa `tsc -p packages/shared/tsconfig.json`; bu paket bağımlılık kurmaz.
+
+## Demo saati
+
+`GET /clock` → `ClockResponse`: `demoTime` ISO (UTC), `slot`, `dayIndex`, `secondsPerSlot`, `running`, `nextSettlementInSec`. Bir gerçek saniye 15 sanal dakikadır. Başlangıç 07:00 UTC; gün gece yarısında değişir. Saat demo kapalıyken donar.
+
+Zeynep: ekranda demo saatini, `projectedPrice` **öngörülen fiyat** ve `chainPrice` **zincir fiyatı** etiketleriyle ayrı göster. `currentPrice` zincir fiyatını korur. `projectedSupplyWh` bekleyen otomatik satışı da içerir. “Sonraki zincir kaydı: 12 sn” için `nextSettlementInSec` kullan. Yeni Market alanları ve kullanıcı cevabındaki `pendingProductionWh` / `pendingConsumptionWh` opsiyoneldir. Fiyat geçmişindeki `projected?: true` noktalarını ayrı seri olarak çiz.
+
+SSE `tick` verisi `{clock, markets:[{id, chainPrice, projectedPrice, chainSupplyWh, projectedSupplyWh}]}`; zarfın `marketId` alanı global olaylarda boş olur. `demoStopped` verisi `{reason:"SPEND_LIMIT"}` harcama sınırında saatin durduğunu bildirir. Bu iki canlı olay replay arşivinde tutulmaz; yeniden bağlantıda `/clock` ve `/markets` ile güncel durumu al. Zincir olaylarının Last-Event-ID tekrar oynatması korunur.

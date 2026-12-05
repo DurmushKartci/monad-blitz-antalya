@@ -15,7 +15,7 @@ export class StreamEvents {
             let replaying = true, closed = false;
             const queued: ServerEvent[] = [], seen = new Set<string>();
             const send = (event: ServerEvent) => {
-                if (closed || (marketId && event.marketId !== marketId) || seen.has(event.id))
+                if (closed || (marketId && event.marketId !== marketId && event.type !== 'tick' && event.type !== 'demoStopped') || seen.has(event.id))
                     return;
                 seen.add(event.id);
                 subscriber.next({

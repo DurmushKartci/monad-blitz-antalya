@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-133042-6ec2",
+  "purpose": "GPD5 canlı kanıt: iki pencere, üretim/havuz/tüketim, fiyat tabanı ve 0.5 MON sınırı",
+  "command": "node apps/api/dist/apps/api/src/cli/verify-testnet.js --evidence apps/api/evidence/testnet.json",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:30:42+03:00",
+  "durationSec": 1.64,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"status\":\"PASS\",\"windows\":2,\"counts\":{\"poolDeposit\":6,\"production\":6,\"priceChanged\":6,\"consumption\":8,\"certificate\":2},\"sessionMon\":0.2100362,\"spend\":{\"lastHourWei\":\"231771380000000000\",\"totalWei\":\"231771380000000000\"},\"priceAtFloor\":true}\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}

@@ -1,3 +1,5 @@
+import { PendingReadingEntity } from '../../modules/simulator/infrastructure/pending-reading.orm-entity';
+import { SpendLedgerEntity } from '../chain/spend-ledger.orm-entity';
 import { ConnectionEntity } from '../../modules/asset/infrastructure/connection.orm-entity.ts';
 import { PanelEntity } from '../../modules/asset/infrastructure/panel.orm-entity.ts';
 import { CertificateEntity } from '../../modules/certificate/infrastructure/certificate.orm-entity.ts';
@@ -9,7 +11,7 @@ import { EventEntity } from '../../modules/realtime/infrastructure/event.orm-ent
 import { ReadingEntity } from '../../modules/simulator/infrastructure/reading.orm-entity.ts';
 import { TradeEntity } from '../../modules/trading/infrastructure/trade.orm-entity.ts';
 import { WalletBudgetEntity } from '../../modules/wallet/infrastructure/wallet-budget.orm-entity.ts';
-export const ENTITIES = [UserEntity, MarketEntity, PanelEntity, ConnectionEntity, ReadingEntity, TradeEntity, SnapshotEntity, CertificateEntity, IndexerStateEntity, EventEntity, WalletBudgetEntity];
+export const ENTITIES = [PendingReadingEntity, SpendLedgerEntity, UserEntity, MarketEntity, PanelEntity, ConnectionEntity, ReadingEntity, TradeEntity, SnapshotEntity, CertificateEntity, IndexerStateEntity, EventEntity, WalletBudgetEntity];
 export { ConnectionEntity } from '../../modules/asset/infrastructure/connection.orm-entity.ts';
 export { PanelEntity } from '../../modules/asset/infrastructure/panel.orm-entity.ts';
 export { CertificateEntity } from '../../modules/certificate/infrastructure/certificate.orm-entity.ts';

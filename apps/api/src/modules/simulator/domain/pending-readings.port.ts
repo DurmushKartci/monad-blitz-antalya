@@ -1,0 +1,9 @@
+export type PendingReading = { id: string; kind: 'production' | 'consumption'; sourceId: string; marketId: string; userId: string; window: number; wh: number; state: 'pending' | 'batch' | 'done' };
+export const PENDING_READINGS = Symbol('PendingReadings');
+export interface PendingReadings {
+    append(rows: PendingReading[]): Promise<void>;
+    list(): Promise<PendingReading[]>;
+    batches(window: number): Promise<PendingReading[]>;
+    complete(id: string): Promise<void>;
+    project(markets: { id: string; supplyWh: number; price: { wei: string; mon: number }; at: string }[]): Promise<void>;
+}

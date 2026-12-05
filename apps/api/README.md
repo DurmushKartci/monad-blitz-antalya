@@ -60,12 +60,12 @@ npm --prefix apps/api run seed
 | CONTRACT_ADDRESS / DEPLOY_BLOCK | İndekslenecek kontrat / ilk blok; boşsa `packages/shared/abi/deployment.json` |
 | FUNDER_PRIVATE_KEY / GAS_TOPUP_MON | Yeni cüzdana fon gönderici / varsayılan 0.05 MON |
 | METER_PRIVATE_KEY / AUTOMATION_PRIVATE_KEY | Yetkili sayaç ve otomasyon imzacıları |
-| SLOT_SECONDS / DEMO_DAY_MINUTES | Varsayılan 10 saniye/dilim ve 16 dakika/demo günü; testnet demosu için 15 önerilir (64 dilim) |
-| INDEXER_ENABLED / SIMULATOR_ENABLED / AUTOMATION_ENABLED | Yalnız `true` açar; varsayılan kapalı |
+| SECONDS_PER_SLOT / SETTLE_SECONDS | Varsayılan 1 saniye/sanal 15 dakika ve 30 saniye/zincir mutabakatı |
+| INDEXER_ENABLED / DEMO_AUTOSTART / ADMIN_TOKEN | İndeksleyici / demo otomatik başlatma varsayılan kapalı; yönetici uçları için token |
 | CORS_ORIGIN | İzinli web origin; virgülle birden fazla origin, varsayılan localhost:3000 |
 | SEED_PASSWORD | Dört demo kullanıcısının şifresi; yalnız seed için, en az 8 karakter |
 | PORT | Varsayılan 4100 |
-| MON_SPEND_LIMIT | Süreçteki bütün imzacılar için transfer + gaz üst sınırı; varsayılan 1 MON, işlem öncesi ayrılır |
+| MON_SPEND_LIMIT_PER_HOUR / MON_SPEND_LIMIT | Kalıcı saatlik gaz + transfer üst sınırı varsayılan 3 MON; eski limit tanımlıysa daha küçük olan uygulanır |
 
 `.env` yoksa süreç ortamı kullanılabilir. Testler `.env` yüklemez; `NODE_ENV=test` altında uzak sunucu veya `gunes_payi_dev` URL'si reddedilir. Şifreli anahtarların çözülmesi için aynı WALLET_ENC_KEY korunmalıdır.
 
@@ -94,21 +94,13 @@ Girdi ve çıktılar [`packages/shared/src/api.ts`](../../packages/shared/src/ap
 
 İndeksleyici saniyede bir 100 blokluk parçalar okur; RPC aralığı reddederse tek bloğa kadar küçültür. Her parça, projeksiyonlar + SSE arşivi + son blok olarak tek DB transaction'ında yazılır. Yeniden başlatma son bloktan devam eder; `block:logIndex` kalıcı SSE kimliğidir. Aynı süreçte sorgu sonrası canlı akışa geçişte olay kaybı/tekrarı engellenir. SSE geçmişi 500 olaylık sayfalarla akışa aktarılır. Yeniden zincirden kurmada kullanıcı/cüzdan kayıtlarını ve panel/bağlantı görünen adlarını korumak gerekir; adlar kontratta bulunmaz. Zincir reorg geri alma bugün yoktur.
 
-Simülatör her dilimde 06–20 güneş eğrisi + bulut katsayısı, sabah/akşam tüketim tepesi kullanır. Simülasyon dilimi DB'de korunur; varsayılan her dilim 15 sanal dakikadır. Tek imzacı işlemleri adres bazında sıraya alınır ve receipt beklenir. Bu nonce garantisi tek API süreci içindir; aynı anahtarla ikinci bir süreç başlatılmaz. Otomasyon eksik tüketim veya günlük hedef için arz/fiyat/bütçe kontrolünden sonra gönderir; son otorite kontrat kurallarıdır. Reddedilen işlem sır açığa çıkarmadan loglanır.
+Simülatör tüm onaylı panel ve bağlantıları global demo saatinde zincir dışında ölçer. Saat 07:00 UTC'den başlar; 96 gerçek saniyede bir sanal gün geçer. Pending Wh her gerçek saniyede büyür; her 30 saniyede panel/bağlantı başına değişmez toplam zincire yazılır. Fiyat tahmini satış yüzdesi ve minimum fiyat kurallarını dikkate alır; zincir fiyatı ve öngörü ayrı alanlardır. Başarısız mutabakat payloadları DB'de kalır; yeniden başlatma bunları aynı slot ile tekrar dener.
 
-Seed zincir olaylarından iki pazarı yükler; Ayşe (2 panel), Mehmet (tüketici), Elif (panel + bağlantı), Can (iki pazarda bağlantı), satış kuralı (otomatik %80, taban fiyat), alım kuralı (consumption, tavan fiyat, günlük 0,002 MON) ve cüzdan başına 0,005 MON deposit oluşturur. Kullanıcı başına gereken gaz (işlem × 150k gas × gaz fiyatı × 1,2) funder'dan tamamlanır. Tekrar çalıştırmada mevcut kullanıcı, panel, bağlantı, kural ve deposit atlanır; hiç işlem gönderilmez. Simülatör yalnız bu dört tohum kullanıcısının panel/bağlantılarını ölçer (gaz sınırı); otomasyon kuralı açık tüm bağlantılara uygulanır.
+Seed iki pazarı ve Ayşe, Mehmet, Elif, Can demo kullanıcılarını kurar. Yeni kullanıcıların onaylı varlıkları da otomatik katılır. Seed bir kurulum işlemidir; demo saati kapalıyken otomatik simülasyon ve alım gönderilmez. Kullanıcının elle yaptığı işlemler anında zincirde çalışır.
 
-### Gerçek testnet çalıştırma sırası
+### Gerçek testnet denemesi
 
-```sh
-npm --prefix apps/api run build
-npm --prefix apps/api run seed      # bir kez; tekrar güvenli
-SIMULATOR_ENABLED=true AUTOMATION_ENABLED=true INDEXER_ENABLED=true SLOT_SECONDS=15 npm --prefix apps/api start
-```
-
-Komut satırı değişkenleri `.env` değerlerinin önüne geçer. Demo için **SLOT_SECONDS=15** önerilir: bir dilimde 7 sayaç işlemi + 0–3 otomatik alım sıralı gönderilir (~8–12 sn); 10 sn dilim taşar ve atlanır. İlk dilim yeni bir demo gününün 07:00'sinden başlar.
-
-Gaz (Monad gaz limitini ücretlendirir, ~102 gwei ile ölçüldü): sayaç/otomasyon işlemi başına ~0,01 MON, dilim başına ~0,07–0,1 MON, yani dakikada ~0,3–0,4 MON (SLOT_SECONDS=15). Seed bir kez ~0,33 MON (4 kullanıcı gazı + 0,015 MON deposit). Funder = meter = automation (deployer) olduğu için demo süresini bakiyeye göre sınırlayın; simülatörü demo dışında kapalı tutun. Her dilimden sonra log toplam işlem ve gaz harcamasını yazar.
+`npm --prefix apps/api run verify:testnet` derlenmiş uygulamayı 4100'de açar; yalnız bu süreç için 0,5 MON üst sınırı ve geçici admin token kullanır, iki mutabakat penceresini ölçer, HTTP /clock ve /markets/1 örneklerini, /admin/spend çıktısını ve zincir olaylarını `apps/api/evidence/testnet.json` içine yazar; finally bloğunda saati durdurup bütün kaynaklarını kapatır. Token/anahtar yazdırılmaz. Fiyat tabandaysa arz artarken değişmeden kalması beklenir; sayısal fiyat hareketi bu durumda ileri sürülmez. Kanıtı yeniden zincir harcaması yapmadan denetlemek için build sonrası `node apps/api/dist/apps/api/src/cli/verify-testnet.js --evidence apps/api/evidence/testnet.json`.
 
 ## Entegrasyon notları
 
@@ -122,8 +114,12 @@ Gaz (Monad gaz limitini ücretlendirir, ~102 gwei ile ölçüldü): sayaç/otoma
 - ERC-1155 değiştirilebilir birimlerinin belirli üretim okumasına köken bağı kontratta yoktur; `originReadings` boş kalır. Sahte köken eklenmez.
 - Varlıkların para ve kural alanları JSONB'de ortak tiplerin kesin wei değerleriyle saklanır; okuma/trade iç alanları HTTP'ye çıkarılmaz. Ek `server_events` tablosu SSE tekrarını, `wallet_budgets` tablosu ortak otomasyon bakiyesini sağlar.
 
-## Sınırlı canlı doğrulama
+## S-16 hibrit demo saati
 
-`npm --prefix apps/api run verify:testnet` gerçek API'yi açar, `SLOT_SECONDS=15` ile üç tamamlanmış dilimi bekler, `/markets/1` fiyat/arz örneklerini ve altı olay türünün yeni projeksiyonlarını doğrular; en az bir otomatik alım ve sertifika arar. Sistem gönderim sınırı 0,5 MON'dur; en fazla 105 saniye bekler ve kendi sunucusunu kapatır. 4100 kullanımdaysa `PORT=4101` gibi boş, kaydedilmiş bir port seçilir. Başka API sürecinin aynı imzacıyla sayaç/otomasyon göndermediğinden emin olun.
+[Clock modülü](src/modules/clock/README.md). `GET /clock`; `POST /admin/demo/start`, `POST /admin/demo/stop` ve `GET /admin/spend` için `x-admin-token: ADMIN_TOKEN`. Token yoksa yönetici uçları kapalıdır. `DEMO_AUTOSTART=false` ile saat ve bütün otomatik zincir yazımları kapalı başlar. `SECONDS_PER_SLOT=1`, `SETTLE_SECONDS=30`, `MON_SPEND_LIMIT_PER_HOUR=3`, `GAS_TOPUP_ENABLED=true`, `GAS_TOPUP_MON=0.05` güvenli varsayılanlardır. Eski SLOT_SECONDS/SIMULATOR_ENABLED/AUTOMATION_ENABLED hibrit scheduler tarafından kullanılmaz. Kayıt IP başına 5/dakika ile sınırlıdır; proxy başlığına güvenilmez.
 
-`evidence/seed.json` ve `evidence/testnet.json` yalnız açık zincir verisini, işlem hash'lerini, gazı ve HTTP örneklerini saklar; sır veya ortam çıktısı içermez. Seed tekrarında işlem sayısı sıfır olmalıdır. Harcama muhasebesi transferleri ve alıcı cüzdandaki sonraki gazı birlikte saydığı için muhafazakârdır. Monad'da ücretlendirilen gönderim gaz limiti kullanılır.
+Tüm onaylı paneller/bağlantılar her 15 sanal dakikada pending_readings biriktirir. Değişmez mutabakat payloadları receipt belirsizliğinde aynı zincir slotuyla tekrar denenir; DuplicateReading başarıdır. Bir penceredeki hata sonraki mutabakata kalır. Tick zincir receiptlerini beklemez. `spend_ledger` gönderim öncesi üst sınır rezervasyonunu ve kesin gaz/değer ücretini tutar; belirsiz gönderimler ihtiyatla rezervde kalır. /admin/spend alanları kesin wei olarak lastHourWei ve totalWei döner. MON_SPEND_LIMIT varsa saatlik sınırın daha küçüğü uygulanır (canlı deneme: 0.5). Sınır aşılacaksa demo durur ve demoStopped SSE uyarısı yayınlanır. Aynı DB/imzacı için yalnız tek API süreci çalıştırılır.
+
+[Canlı kanıtlar](evidence/README.md).
+
+API ts-node çalıştırıcısı, shared kaynaklarını yerel moduleTypes ayarıyla CommonJS olarak yükler; shared paketinin ESM sözleşmesi değişmez. `node apps/api/test/module-load.cjs` seed/start:dev kaynak modül yüklemesini ağsız denetler.

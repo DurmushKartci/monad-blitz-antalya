@@ -21,7 +21,9 @@ export interface PriceHistoryRequest extends IdRequest { range: '24h' }
 export interface PriceHistoryResponse { marketId: Id; range: '24h'; points: PoolSnapshot[] }
 /** /users/:id yalnız JWT sahibine açıktır; diğer kullanıcı için 403. */
 export type UserRequest = IdRequest;
+export interface ClockResponse { demoTime: string; slot: number; dayIndex: number; secondsPerSlot: number; running: boolean; nextSettlementInSec: number }
 export interface UserResponse {
+  pendingProductionWh?: Wh; pendingConsumptionWh?: Wh;
   user: User; panels: Panel[]; connections: Connection[]; balances: MarketBalance[];
   poolShares: PoolShare[]; recentTrades: Trade[]; readings: Reading[]; certificates: Certificate[];
 }
@@ -66,6 +68,7 @@ export const API_ROUTES = {
 } as const;
 /** Her anahtarın request/response eşleşmesi; id/no path, range/marketId query, kalan alanlar JSON body. */
 export interface ApiContract {
+  clock?: { request: EmptyRequest; response: ClockResponse };
   register: { request: RegisterRequest; response: RegisterResponse };
   login: { request: LoginRequest; response: LoginResponse };
   me: { request: MeRequest; response: MeResponse };

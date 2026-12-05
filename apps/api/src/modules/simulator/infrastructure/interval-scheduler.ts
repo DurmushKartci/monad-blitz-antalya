@@ -1,44 +1,27 @@
 import { Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import { ChainGateway } from '../../../shared/chain/chain-gateway.port';
-import { contractErrorName } from '../../../shared/chain/contract-errors';
-import { enabled } from '../../../shared/config/app-config';
-import { RunAutoBuy } from '../../automation/application/run-auto-buy.usecase';
-import { Indexer } from '../../indexer/application/indexer.port';
-import { RunSlot } from '../application/run-slot.usecase';
-import { SystemWriter } from '../application/system-writer';
+import { DemoRunner } from '../application/pending.port';
+/** Scheduling depends only on an application port; ticks never wait for chain receipts. */
 export class IntervalScheduler implements OnModuleInit, OnModuleDestroy {
     completedSlots = 0;
     private timer?: NodeJS.Timeout;
-    private running?: Promise<void>;
+    private ticking?: Promise<void>;
+    private settling?: Promise<void>;
     private stopping = false;
     private readonly logger = new Logger('Simulator');
-    constructor(private readonly slot: RunSlot, private readonly automation: RunAutoBuy, private readonly writer: SystemWriter, private readonly chain: ChainGateway, private readonly indexer: Indexer) {
-    }
+    constructor(private readonly runner: DemoRunner) {}
     onModuleInit() {
-        if (enabled('SIMULATOR_ENABLED') || enabled('AUTOMATION_ENABLED'))
-            this.timer = setInterval(() => {
-                if (!this.running && !this.stopping)
-                    this.running = this.tick().catch(() => this.logger.warn('Demo dilimi tamamlanamadı.')).finally(() => {
-                        this.running = undefined;
-                    });
-            }, Number(process.env.SLOT_SECONDS || 10) * 1000);
+        this.timer = setInterval(() => {
+            if (this.stopping) return;
+            if (!this.ticking) this.ticking = this.runner.tick().then(() => { this.completedSlots++; })
+                .catch(() => this.logger.warn('Demo dilimi tamamlanamadı.')).finally(() => { this.ticking = undefined; });
+            if (!this.settling) this.settling = this.runner.settle()
+                .catch(() => this.logger.warn('Mutabakat tamamlanamadı; bekleyen kayıtlar korunuyor.')).finally(() => { this.settling = undefined; });
+        }, Math.max(20, Math.min(Number(process.env.SECONDS_PER_SLOT || 1) * 1000, 1000)));
     }
-    async tick() {
-        await this.indexer.syncTo(await this.chain.getBlockNumber());
-        const failure = (name: string, error: unknown) => this.logger.warn(`${name} reddedildi (${contractErrorName(error) || 'CHAIN_REJECTED'}).`);
-        if (enabled('SIMULATOR_ENABLED')) {
-            const slot = await this.slot.execute(Number(process.env.SLOT_SECONDS || 10), Number(process.env.DEMO_DAY_MINUTES || 16), failure);
-            this.logger.log(`Dilim ${slot.slot} (demo saat ${slot.hour.toFixed(1)}) işlendi.`);
-        }
-        if (enabled('AUTOMATION_ENABLED'))
-            await this.automation.execute(failure);
-        this.completedSlots++;
-        this.logger.log(`Toplam ${this.writer.sent} sistem işlemi, gaz ${Number(this.writer.gasWei) / 1e18} MON.`);
-    }
+    async tick() { await this.runner.tick(); await this.runner.settle(); }
     async onModuleDestroy() {
         this.stopping = true;
-        if (this.timer)
-            clearInterval(this.timer);
-        await this.running;
+        if (this.timer) clearInterval(this.timer);
+        await Promise.all([this.ticking, this.settling]);
     }
 }

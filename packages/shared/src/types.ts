@@ -14,6 +14,7 @@ export type MarketKind = 'site' | 'apartman' | 'fabrika' | 'osb';
 export interface Market {
   id: Id; chainId: string; name: string; kind: MarketKind; manager: PublicUser;
   refPrice: UnitPrice; refSupplyWh: Wh; floor: UnitPrice; cap: UnitPrice;
+  chainPrice?: UnitPrice; projectedPrice?: UnitPrice; projectedSupplyWh?: Wh;
   supplyWh: Wh; currentPrice: UnitPrice; updatedAt: ISODate;
 }
 export interface SellRule { mode: 'auto' | 'manual'; sellPercent: number; minPrice: UnitPrice }
@@ -38,7 +39,7 @@ export interface Trade {
   id: Id; marketId: Id; buyer: PublicUser; wh: Wh; unitPrice: UnitPrice;
   total: MonAmount; isAuto: boolean; at: ISODate; tx: TxRef;
 }
-export interface PoolSnapshot { marketId: Id; at: ISODate; supplyWh: Wh; price: UnitPrice }
+export interface PoolSnapshot { projected?: boolean; marketId: Id; at: ISODate; supplyWh: Wh; price: UnitPrice }
 export interface PoolShare {
   userId: Id; marketId: Id; shares: string; totalShares: string;
   claimableIncome: MonAmount;

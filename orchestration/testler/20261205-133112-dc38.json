@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-133112-dc38",
+  "purpose": "GPD5 son testler: saat, idempotens, kalıcı harcama, admin ve onion",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:31:12+03:00",
+  "durationSec": 5.56,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 28
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/e2e/auth.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 7 passed, 7 total\nTests:       28 passed, 28 total\nSnapshots:   0 total\nTime:        5.097 s, estimated 6 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}

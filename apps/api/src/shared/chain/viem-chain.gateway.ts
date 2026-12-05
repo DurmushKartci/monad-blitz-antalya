@@ -10,6 +10,7 @@ import { sharedFile } from './abi';
 import { ChainEvent, ChainGateway, ChainResult } from './chain-gateway.port';
 import { chainFailure } from './contract-errors';
 import { NonceManager } from './nonce-manager';
+import { DemoControl } from '../kernel/demo-control';
 import { SpendGuard } from './spend-guard';
 @Injectable()
 export class ViemChainGateway implements ChainGateway {
@@ -36,9 +37,10 @@ export class ViemChainGateway implements ChainGateway {
             name: string;
         }[];
     };
-    readonly spending = new SpendGuard(parseEther(process.env.MON_SPEND_LIMIT || '1'));
+    readonly spending: SpendGuard;
     private readonly nonceManager = new NonceManager(this.client);
-    constructor() {
+    constructor(spending: SpendGuard, private readonly demo?: DemoControl) {
+        this.spending = spending;
         const file = sharedFile('GunesPayi.json'), deployment = sharedFile('deployment.json');
         // GPD3 ABI is the single source; no hand-written fallback.
         if (!file)
@@ -83,6 +85,7 @@ export class ViemChainGateway implements ChainGateway {
         const account = privateKeyToAccount(key);
         return this.nonceManager.sequential(account.address, async () => {
             try {
+                if (['recordProduction', 'recordConsumption', 'autoBuy'].includes(functionName) && !this.demo?.running) return fail('DEMO_STOPPED', 'Demo kapalı.');
                 const request = await this.client.simulateContract({
                     address: this.address, abi: this.abi, functionName, args, account, value
                 });
@@ -93,11 +96,13 @@ export class ViemChainGateway implements ChainGateway {
                     ...request.request, account
                 });
                 const maxFeePerGas = (await this.client.getGasPrice()) * 2n;
-                const reservation = this.spending.reserve(gas, maxFeePerGas, value);
+                const reservation = await this.spending.authorize(gas, maxFeePerGas, value, functionName);
                 let hash: Hex;
                 try {
+                    const nonce = await this.nonceManager.nonce(account.address);
+                    if (['recordProduction', 'recordConsumption', 'autoBuy'].includes(functionName) && !this.demo?.running) return fail('DEMO_STOPPED', 'Demo kapalı.');
                     hash = await wallet.writeContract({
-                        address: this.address, abi: this.abi, functionName, args, value, type: 'eip1559', gas, maxFeePerGas, maxPriorityFeePerGas: 0n, nonce: await this.nonceManager.nonce(account.address)
+                        address: this.address, abi: this.abi, functionName, args, value, type: 'eip1559', gas, maxFeePerGas, maxPriorityFeePerGas: 0n, nonce
                     });
                 }
                 catch (error) {
@@ -107,7 +112,7 @@ export class ViemChainGateway implements ChainGateway {
                 const receipt = await this.client.waitForTransactionReceipt({
                     hash, timeout: 30000
                 });
-                this.spending.confirm(reservation, hash, functionName, gas, receipt.effectiveGasPrice, value);
+                await this.spending.settled(reservation, hash, functionName, gas, receipt.effectiveGasPrice, receipt.status === 'success' ? value : 0n);
                 if (receipt.status !== 'success')
                     return fail('CHAIN_REVERTED', 'Zincir işlemi reddedildi.');
                 return {
@@ -120,6 +125,7 @@ export class ViemChainGateway implements ChainGateway {
         });
     }
     systemWrite(role: 'METER' | 'AUTOMATION', name: string, args: readonly unknown[]) {
+        if (!this.demo?.running) return Promise.reject(new Error('Demo kapalı.'));
         return this.write(required(`${role}_PRIVATE_KEY`) as Hex, name, args);
     }
     async fund(address: Address, valueWei?: bigint): Promise<{
@@ -130,6 +136,7 @@ export class ViemChainGateway implements ChainGateway {
         };
     }> {
         try {
+            if (process.env.GAS_TOPUP_ENABLED === 'false') return { tx: txRef(''), gasFunding: amount(0n), gasTopup: { status: 'failed' as const } };
             const account = privateKeyToAccount(required('FUNDER_PRIVATE_KEY') as Hex);
             return await this.nonceManager.sequential(account.address, async () => {
                 const value = valueWei ?? parseEther(process.env.GAS_TOPUP_MON || '0.05');
@@ -140,7 +147,7 @@ export class ViemChainGateway implements ChainGateway {
                     account, to: address, value
                 });
                 const maxFeePerGas = (await this.client.getGasPrice()) * 2n;
-                const reservation = this.spending.reserve(gas, maxFeePerGas, value);
+                const reservation = await this.spending.authorize(gas, maxFeePerGas, value, 'gasFunding');
                 let hash: Hex | undefined;
                 for (let attempt = 0; !hash; attempt++) {
                     try {
@@ -158,7 +165,7 @@ export class ViemChainGateway implements ChainGateway {
                 const receipt = await this.client.waitForTransactionReceipt({
                     hash, timeout: 30000
                 });
-                this.spending.confirm(reservation, hash, 'gasFunding', gas, receipt.effectiveGasPrice, value);
+                await this.spending.settled(reservation, hash, 'gasFunding', gas, receipt.effectiveGasPrice, receipt.status === 'success' ? value : 0n);
                 if (receipt.status !== 'success')
                     throw new Error('topup rejected');
                 return {

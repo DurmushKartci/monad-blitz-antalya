@@ -26,3 +26,5 @@
 | Hata (400 örneği) | [error.json](error.json) |
 
 POST/PUT örnekleri bağımsız başarılı cevap senaryolarıdır, sırayla oynatılan bir muhasebe geçmişi değildir. Kullanıcı örnekleri ayrı JWT oturumlarını temsil eder; kullanıcı listesini sunan bir uç yoktur. POST body şekilleri ve PUT path/body ayrımı [API tiplerinde](../src/api.ts).
+
+[Demo saati ve opsiyonel alan örnekleri](demo.ts): ClockResponse, Market ekleri, kullanıcı bekleyen Wh ve tick olayı. Mevcut JSON fixture dosyaları eski istemciler için korunur.

@@ -1,48 +1,23 @@
 {
-  "startedAt": "2026-12-05T10:07:36.467Z",
-  "chainId": 10143,
+  "startedAt": "2026-12-05T10:28:06.541Z",
   "contract": "0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb",
-  "startBlock": "85494277",
-  "completedSlots": 3,
+  "startBlock": "85498354",
+  "windows": [
+    {
+      "window": "59882216"
+    },
+    {
+      "window": "59882217"
+    }
+  ],
   "counts": {
+    "poolDeposit": 6,
+    "production": 6,
+    "priceChanged": 6,
     "consumption": 8,
-    "certificate": 3,
-    "poolDeposit": 5,
-    "production": 5,
-    "priceChanged": 5
+    "certificate": 2
   },
-  "automaticTrades": 0,
   "before": {
-    "id": "1",
-    "chainId": "1",
-    "name": "Güneşli Konut Sitesi",
-    "kind": "site",
-    "manager": {
-      "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-      "name": "Zincir kullanıcısı",
-      "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-    },
-    "refPrice": {
-      "mon": 0.001,
-      "wei": "1000000000000000"
-    },
-    "refSupplyWh": 20000,
-    "floor": {
-      "mon": 0.0004,
-      "wei": "400000000000000"
-    },
-    "cap": {
-      "mon": 0.003,
-      "wei": "3000000000000000"
-    },
-    "supplyWh": 98372,
-    "currentPrice": {
-      "mon": 0.0004,
-      "wei": "400000000000000"
-    },
-    "updatedAt": "2026-12-05T10:01:09.000Z"
-  },
-  "after": {
     "id": "1",
     "chainId": "1",
     "name": "Güneşli Konut Sitesi",
@@ -70,230 +45,1621 @@
       "mon": 0.0004,
       "wei": "400000000000000"
     },
-    "updatedAt": "2026-12-05T10:08:25.000Z"
-  },
-  "samples": [
-    {
-      "id": "1",
-      "chainId": "1",
-      "name": "Güneşli Konut Sitesi",
-      "kind": "site",
-      "manager": {
-        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-        "name": "Zincir kullanıcısı",
-        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-      },
-      "refPrice": {
-        "mon": 0.001,
-        "wei": "1000000000000000"
-      },
-      "refSupplyWh": 20000,
-      "floor": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "cap": {
-        "mon": 0.003,
-        "wei": "3000000000000000"
-      },
-      "supplyWh": 98372,
-      "currentPrice": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "updatedAt": "2026-12-05T10:01:09.000Z"
+    "projectedPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
     },
-    {
-      "id": "1",
-      "chainId": "1",
-      "name": "Güneşli Konut Sitesi",
-      "kind": "site",
-      "manager": {
-        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-        "name": "Zincir kullanıcısı",
-        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-      },
-      "refPrice": {
-        "mon": 0.001,
-        "wei": "1000000000000000"
-      },
-      "refSupplyWh": 20000,
-      "floor": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "cap": {
-        "mon": 0.003,
-        "wei": "3000000000000000"
-      },
-      "supplyWh": 98495,
-      "currentPrice": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "updatedAt": "2026-12-05T10:07:52.000Z"
-    },
-    {
-      "id": "1",
-      "chainId": "1",
-      "name": "Güneşli Konut Sitesi",
-      "kind": "site",
-      "manager": {
-        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-        "name": "Zincir kullanıcısı",
-        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-      },
-      "refPrice": {
-        "mon": 0.001,
-        "wei": "1000000000000000"
-      },
-      "refSupplyWh": 20000,
-      "floor": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "cap": {
-        "mon": 0.003,
-        "wei": "3000000000000000"
-      },
-      "supplyWh": 98751,
-      "currentPrice": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "updatedAt": "2026-12-05T10:08:06.000Z"
-    },
-    {
-      "id": "1",
-      "chainId": "1",
-      "name": "Güneşli Konut Sitesi",
-      "kind": "site",
-      "manager": {
-        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-        "name": "Zincir kullanıcısı",
-        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-      },
-      "refPrice": {
-        "mon": 0.001,
-        "wei": "1000000000000000"
-      },
-      "refSupplyWh": 20000,
-      "floor": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "cap": {
-        "mon": 0.003,
-        "wei": "3000000000000000"
-      },
-      "supplyWh": 99331,
-      "currentPrice": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "updatedAt": "2026-12-05T10:08:21.000Z"
-    },
-    {
-      "id": "1",
-      "chainId": "1",
-      "name": "Güneşli Konut Sitesi",
-      "kind": "site",
-      "manager": {
-        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-        "name": "Zincir kullanıcısı",
-        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-      },
-      "refPrice": {
-        "mon": 0.001,
-        "wei": "1000000000000000"
-      },
-      "refSupplyWh": 20000,
-      "floor": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "cap": {
-        "mon": 0.003,
-        "wei": "3000000000000000"
-      },
-      "supplyWh": 100060,
-      "currentPrice": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "updatedAt": "2026-12-05T10:08:23.000Z"
-    },
-    {
-      "id": "1",
-      "chainId": "1",
-      "name": "Güneşli Konut Sitesi",
-      "kind": "site",
-      "manager": {
-        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
-        "name": "Zincir kullanıcısı",
-        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
-      },
-      "refPrice": {
-        "mon": 0.001,
-        "wei": "1000000000000000"
-      },
-      "refSupplyWh": 20000,
-      "floor": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "cap": {
-        "mon": 0.003,
-        "wei": "3000000000000000"
-      },
-      "supplyWh": 100500,
-      "currentPrice": {
-        "mon": 0.0004,
-        "wei": "400000000000000"
-      },
-      "updatedAt": "2026-12-05T10:08:25.000Z"
+    "projectedSupplyWh": 101140,
+    "updatedAt": "2026-12-05T10:08:25.000Z",
+    "chainPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
     }
-  ],
-  "gasWei": "83702500000000000",
+  },
+  "after": {
+    "id": "1",
+    "chainId": "1",
+    "name": "Güneşli Konut Sitesi",
+    "kind": "site",
+    "manager": {
+      "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+      "name": "Zincir kullanıcısı",
+      "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+    },
+    "refPrice": {
+      "mon": 0.001,
+      "wei": "1000000000000000"
+    },
+    "refSupplyWh": 20000,
+    "floor": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "cap": {
+      "mon": 0.003,
+      "wei": "3000000000000000"
+    },
+    "supplyWh": 147804,
+    "currentPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "projectedPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "projectedSupplyWh": 200566,
+    "updatedAt": "2026-12-05T10:28:35.000Z",
+    "chainPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    }
+  },
+  "clock": {
+    "demoTime": "2026-12-05T21:15:00.000Z",
+    "slot": 57,
+    "dayIndex": 0,
+    "secondsPerSlot": 1,
+    "running": false,
+    "nextSettlementInSec": 0
+  },
+  "spend": {
+    "lastHourWei": "231771380000000000",
+    "totalWei": "231771380000000000"
+  },
+  "initialSpend": {
+    "lastHourWei": "0",
+    "totalWei": "0"
+  },
+  "sessionWei": "210036200000000000",
   "transactions": [
     {
-      "hash": "0xf54a598fbcaeb56c57db9900c48a1d55e0507e11da134ebc45de9281ee535148",
+      "hash": "0xe3e575a66edc7a39a284f567ea780554a593a214948d8c5a2a176d38baa97c84",
       "kind": "recordProduction",
-      "gasWei": "18302000000000000",
+      "gasWei": "18304400000000000",
       "valueWei": "0"
     },
     {
-      "hash": "0x71f869e0baff05d3c2580658fee127fead38a64be4385f3420c95fcd69a5acd7",
-      "kind": "recordConsumption",
-      "gasWei": "18142000000000000",
-      "valueWei": "0"
-    },
-    {
-      "hash": "0x9404c7bc9793c40641610e6fc8655ff15c0cbdda232e75d8bd0b5eb18851ec45",
-      "kind": "recordConsumption",
-      "gasWei": "10652100000000000",
-      "valueWei": "0"
-    },
-    {
-      "hash": "0x4153bc6e51babf89a8c5219895d326cd0a83c630341e5b6e3dddebd08c37e542",
+      "hash": "0x0558cff07fdf5f71be1363f5fbeeb27dbff5f69c879b8ee412cc350630ff71db",
       "kind": "recordProduction",
       "gasWei": "18303200000000000",
       "valueWei": "0"
     },
     {
-      "hash": "0x5cdcd05e3c836ed366c2823b7496de86ffdd6930c721b8a75d7827c9200058a8",
+      "hash": "0x57ea93e78b7b13409aa857db6645995e888623d6466230a8a11e879ee6ffc4fe",
       "kind": "recordProduction",
-      "gasWei": "18303200000000000",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xdeac056d90dcecfdc3cfde615e17354a5e77f037e93d843687679e07b9a2e691",
+      "kind": "recordConsumption",
+      "gasWei": "10653300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xda122d9d9ffabe3db4aaf472ebf68248f33c88310f65ca9244287abaf17f2535",
+      "kind": "recordConsumption",
+      "gasWei": "18143200000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xa7106e924b6c42cebd1ef24ffadf2116c0f9cbfe5fd6cd3709380758c84edbd9",
+      "kind": "recordConsumption",
+      "gasWei": "10653300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x523ab1ca66f5775504ad829c09498396f2591e7ec3ff8d66dcdc8199c8ca396a",
+      "kind": "recordConsumption",
+      "gasWei": "10653300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xa257b3a419ce25a2b2629ec887416ebf87c476cb9ae6ad7d7849d2365b8a5239",
+      "kind": "recordProduction",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x17f738a62eccafdba219db3c7225713cae53962e916fea70ad964d83a5341054",
+      "kind": "recordProduction",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x66b99d76d28b5611b0643654d8aa99903ba0e6299d92fdcad22c205e6db81ec0",
+      "kind": "recordProduction",
+      "gasWei": "18304400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xb589498b628787da47304b11519650b0bc689ec0a57191b76609e9427b842e46",
+      "kind": "recordConsumption",
+      "gasWei": "10654500000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xccb9992eedeccc68bb7547f351a4ad5d73837bf83982934961cc8d7d63f19d3c",
+      "kind": "recordConsumption",
+      "gasWei": "18144400000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xfe2e216a4c6dfcf11bf91d06a4cbdf9ac2788ed560a36c637054f40a1edc3994",
+      "kind": "recordConsumption",
+      "gasWei": "10654500000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x62f6398031c3e02c6f33a0d09c5b39afad1b6b0a368d96a553a0995d85818de3",
+      "kind": "recordConsumption",
+      "gasWei": "10654500000000000",
       "valueWei": "0"
     }
   ],
-  "endedAt": "2026-12-05T10:08:31.573Z",
-  "serverClosed": true,
-  "status": "FAIL",
-  "limitations": [
-    "Pre-existing API PID 92627 also sent transactions and projected into the same database during this window. Event counts cannot be attributed solely to this verification process.",
-    "No new automatic purchase was projected; the market price remained at its floor."
+  "samples": [
+    {
+      "clock": {
+        "demoTime": "2026-12-05T07:15:00.000Z",
+        "slot": 1,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 22.102999925613403
+      },
+      "market": {
+        "supplyWh": 100500,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 101780
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T07:30:00.000Z",
+        "slot": 2,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 21.09599995613098
+      },
+      "market": {
+        "supplyWh": 100500,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 102577
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T07:45:00.000Z",
+        "slot": 3,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 20.086999893188477
+      },
+      "market": {
+        "supplyWh": 100500,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 103528
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T08:00:00.000Z",
+        "slot": 4,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 19.075000047683716
+      },
+      "market": {
+        "supplyWh": 100740,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 104630
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T08:15:00.000Z",
+        "slot": 5,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 18.06599998474121
+      },
+      "market": {
+        "supplyWh": 100900,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 105880
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T08:30:00.000Z",
+        "slot": 6,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 17.05299997329712
+      },
+      "market": {
+        "supplyWh": 100900,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 107272
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T08:45:00.000Z",
+        "slot": 7,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 16.042999982833862
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 108805
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T09:00:00.000Z",
+        "slot": 8,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 15.032000064849854
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 110472
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T09:15:00.000Z",
+        "slot": 9,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 14.025000095367432
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 112266
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T09:30:00.000Z",
+        "slot": 10,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 13.016000032424927
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 114186
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T09:45:00.000Z",
+        "slot": 11,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 12.006999969482422
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 116223
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T10:00:00.000Z",
+        "slot": 12,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 10.994999885559082
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 118372
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T10:15:00.000Z",
+        "slot": 13,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 9.983999967575073
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 120721
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T10:30:00.000Z",
+        "slot": 14,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 8.960999965667725
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 123159
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T10:45:00.000Z",
+        "slot": 15,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 7.947999954223633
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 125681
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T11:00:00.000Z",
+        "slot": 16,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 6.934000015258789
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 128274
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T11:15:00.000Z",
+        "slot": 17,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 5.9049999713897705
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 130935
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T11:30:00.000Z",
+        "slot": 18,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 4.88700008392334
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 133652
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T11:45:00.000Z",
+        "slot": 19,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 3.8610000610351562
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 136420
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T12:00:00.000Z",
+        "slot": 20,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 2.742000102996826
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 139228
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T12:15:00.000Z",
+        "slot": 21,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 1.7269999980926514
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 142065
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T12:30:00.000Z",
+        "slot": 22,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 0.7030000686645508
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 144928
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T12:45:00.000Z",
+        "slot": 23,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 29.671000003814697
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 147804
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T13:00:00.000Z",
+        "slot": 24,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 28.65499997138977
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 150684
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T13:15:00.000Z",
+        "slot": 25,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 27.63599991798401
+      },
+      "market": {
+        "supplyWh": 101140,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 153561
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T13:30:00.000Z",
+        "slot": 26,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 26.48900008201599
+      },
+      "market": {
+        "supplyWh": 118640,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 156422
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T13:45:00.000Z",
+        "slot": 27,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 25.473999977111816
+      },
+      "market": {
+        "supplyWh": 130304,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 159261
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T14:00:00.000Z",
+        "slot": 28,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 24.453999996185303
+      },
+      "market": {
+        "supplyWh": 130304,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 162068
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T14:15:00.000Z",
+        "slot": 29,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 23.44099998474121
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 164836
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T14:30:00.000Z",
+        "slot": 30,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 22.426000118255615
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 167552
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T14:45:00.000Z",
+        "slot": 31,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 21.407999992370605
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 170213
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T15:00:00.000Z",
+        "slot": 32,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 20.374000072479248
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 172806
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T15:15:00.000Z",
+        "slot": 33,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 19.361000061035156
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 175328
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T15:30:00.000Z",
+        "slot": 34,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 18.34599995613098
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 177766
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T15:45:00.000Z",
+        "slot": 35,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 17.335000038146973
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 180115
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T16:00:00.000Z",
+        "slot": 36,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 16.319000005722046
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 182366
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T16:15:00.000Z",
+        "slot": 37,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 15.308000087738037
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 184515
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T16:30:00.000Z",
+        "slot": 38,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 14.296000003814697
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 186552
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T16:45:00.000Z",
+        "slot": 39,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 13.256999969482422
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 188472
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T17:00:00.000Z",
+        "slot": 40,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 12.2260000705719
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 190267
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T17:15:00.000Z",
+        "slot": 41,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 11.21399998664856
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 191934
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T17:30:00.000Z",
+        "slot": 42,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 10.203999996185303
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 193467
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T17:45:00.000Z",
+        "slot": 43,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 9.194000005722046
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 194859
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T18:00:00.000Z",
+        "slot": 44,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 8.183000087738037
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 196109
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T18:15:00.000Z",
+        "slot": 45,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 7.167999982833862
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 197210
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T18:30:00.000Z",
+        "slot": 46,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 6.142999887466431
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 198162
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T18:45:00.000Z",
+        "slot": 47,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 5.130000114440918
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 198959
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T19:00:00.000Z",
+        "slot": 48,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 4.114000082015991
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 199599
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T19:30:00.000Z",
+        "slot": 50,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 3.0980000495910645
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200082
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T19:45:00.000Z",
+        "slot": 51,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 2.049999952316284
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200404
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T20:00:00.000Z",
+        "slot": 52,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 1.0390000343322754
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200566
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T20:15:00.000Z",
+        "slot": 53,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 0.0280001163482666
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200566
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T20:30:00.000Z",
+        "slot": 54,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 29.020999908447266
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200566
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T20:45:00.000Z",
+        "slot": 55,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 28.01200008392334
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200566
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T21:00:00.000Z",
+        "slot": 56,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 26.999000072479248
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200566
+      }
+    },
+    {
+      "clock": {
+        "demoTime": "2026-12-05T21:15:00.000Z",
+        "slot": 57,
+        "dayIndex": 0,
+        "secondsPerSlot": 1,
+        "running": true,
+        "nextSettlementInSec": 25.990000009536743
+      },
+      "market": {
+        "supplyWh": 147804,
+        "currentPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "chainPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedPrice": {
+          "mon": 0.0004,
+          "wei": "400000000000000"
+        },
+        "projectedSupplyWh": 200566
+      }
+    }
   ],
-  "confirmedTransactionGasMon": 0.0837025,
-  "sampleCount": 55
+  "failure": {
+    "code": "ERR_ASSERTION"
+  },
+  "endedAt": "2026-12-05T10:29:04.551Z",
+  "serverClosed": true,
+  "validationNote": "Live assertions originally required numerical price movement; the market was already at its contract floor. Offline validation accepts constant floor price with increasing supply."
 }

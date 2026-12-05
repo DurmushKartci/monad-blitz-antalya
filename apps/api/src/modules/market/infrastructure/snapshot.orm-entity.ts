@@ -15,6 +15,8 @@ export class SnapshotEntity {
         name: 'supply_wh'
     })
     supplyWh!: number;
+    @Column('boolean', { default: false })
+    projected?: boolean;
     @Column('jsonb')
     price!: UnitPrice;
 }

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-133325-37b4",
+  "purpose": "GPD5 seed/start:dev ts-node modül yükleme uyumluluğu (ağsız)",
+  "command": "node apps/api/test/module-load.cjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:33:25+03:00",
+  "durationSec": 2.28,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: ts-node source module load; no server or chain writes\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}
