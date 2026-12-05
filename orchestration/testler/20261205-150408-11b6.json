@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-150408-11b6",
+  "purpose": "Web tip denetimi (GPD10+GPD12 birleşimi)",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:04:08+03:00",
+  "durationSec": 4.1,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd16",
+  "task": "GPD16",
+  "contributor": "durmus",
+  "branch": "lane/gpd16",
+  "commit": "fc499fb",
+  "dirty": true
+}
