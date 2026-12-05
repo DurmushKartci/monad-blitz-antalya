@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-124050-e08e",
+  "purpose": "GPD3 kapı: proje araçları testleri (forge test 6/6 ayrıca geçti, kayıt aracı forge çıktısını okuyamıyor)",
+  "command": "python3 -m unittest discover -s tests",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:40:50+03:00",
+  "durationSec": 120.24,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 190,
+    "passed": 190,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": ".................................................................................................../opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 28292 is still running\n  _warn(\"subprocess %s is still running\" % self.pid,\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 28373 is still running\n  _warn(\"subprocess %s is still running\" % self.pid,\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py:1127: ResourceWarning: subprocess 28475 is still running\n  _warn(\"subprocess %s is still running\" % self.pid,\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n...........................................................................................\n----------------------------------------------------------------------\nRan 190 tests in 119.656s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpd3",
+  "task": "GPD3",
+  "contributor": "durmus",
+  "branch": "lane/gpd3",
+  "commit": "ff094bf",
+  "dirty": false,
+  "gate": true,
+  "productTree": "23435af32f7d56e8a0c0"
+}
