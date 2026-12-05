@@ -82,9 +82,9 @@ body.auth--gok { background: var(--gok-degrade) no-repeat, var(--gok-3); backgro
 .auth-intro { display: grid; gap: var(--s-3); justify-items: start; }
 .auth-intro .h1 { color: var(--gece); text-wrap: balance; }
 .auth-intro .lead { color: var(--gece); }
-.demo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-.demo-user { justify-content: space-between; }
-.demo-roles { gap: var(--s-1); margin-top: var(--s-1); }
+.user-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.user-card { justify-content: space-between; }
+.user-roles { gap: var(--s-1); margin-top: var(--s-1); }
 .auth-alt { display: grid; gap: var(--s-4); }
 .auth-alt .divider { margin: var(--s-1) 0; }
 .auth-alt .label-mono { color: var(--gece); }
@@ -227,8 +227,8 @@ body.app-page { background: var(--gok-3); }
 .filter-card .form-group + .form-group { border-top: 0; padding-top: 0; margin-top: var(--s-2); }
 .search-results > .tabs { margin-bottom: 0; }
 .auth-top .link { color: var(--gece); }
-.demo-head { flex-wrap: nowrap; gap: var(--s-3); }
-.demo-user .demo-roles { margin-top: calc(-1 * var(--s-2)); }
+.user-head { flex-wrap: nowrap; gap: var(--s-3); }
+.user-card .user-roles { margin-top: calc(-1 * var(--s-2)); }
 .pazar-title .row { gap: var(--s-1) var(--s-3); }
 .stats-card { padding: var(--s-6); }
 .stats-strip { align-items: start; }
@@ -261,3 +261,17 @@ body.app-page { background: var(--gok-3); }
   .hero__float .live { display: none; }
 }
 .header__nav a { white-space: nowrap; }
+
+/* GPZ4: giriş ve kayıt hâlleri */
+[hidden] { display: none !important; }
+.durum-sec { display: grid; gap: var(--s-2); }
+.durum-sec .chip { min-height: 40px; font-size: 14px; }
+.kayit-side .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.kayit-side .check-list li { display: flex; gap: var(--s-3); align-items: flex-start; color: var(--bulut); }
+.kayit-side .check-list .icon { flex: none; margin-top: 2px; color: var(--gunes); }
+.kayit-side > p { color: var(--bulut); }
+.add-card { padding: var(--s-5); border: 2px dashed var(--gok-2); box-shadow: none; background: transparent; align-content: center; }
+.add-card p { max-width: 30ch; }
+#fiyat { display: grid; gap: var(--s-3); align-content: start; }
+.cert .row { margin-top: var(--s-3); gap: var(--s-4); }
+.add-card { padding: var(--s-4); gap: var(--s-2); }
