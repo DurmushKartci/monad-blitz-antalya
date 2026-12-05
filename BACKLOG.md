@@ -16,6 +16,6 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPZ5 | [GPZ5 Next.js iskeleti, veri katmanı, ortak bileşenler; landing, giriş, kayıt, pazarlar, pazar](tasks/GPZ5.md) | normal | COMPLETED | 95 | zeynep |
 | GPZ6 | [GPZ6 Next.js hesap sayfaları: Hesabım (4 durum), panel, bağlantı, sertifika](tasks/GPZ6.md) | normal | COMPLETED | 94 | zeynep |
 | GPZ7 | [GPZ7 Film maskotu: mimik seti, animasyonlar ve sahne konumları](tasks/GPZ7.md) | normal | BACKLOG | 92 | zeynep |
-| GPZ8 | [GPZ8 Arayüz yoğunluk ve vitrin revizyonu (galeri bileşenleri, header, landing ilk ekran)](tasks/GPZ8.md) | normal | BACKLOG | 97 | zeynep |
+| GPZ8 | [GPZ8 Arayüz yoğunluk ve vitrin revizyonu (galeri bileşenleri, header, landing ilk ekran)](tasks/GPZ8.md) | normal | COMPLETED | 97 | zeynep |
 
 [Proje](README.md) · [Görevler](tasks/README.md) · [Contributor'lar](contributions/README.md)
