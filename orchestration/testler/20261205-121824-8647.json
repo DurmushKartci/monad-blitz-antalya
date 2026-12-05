@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-121824-8647",
+  "purpose": "Veri sözleşmesi: fiyat formülü ve örnek JSON geçerli",
+  "command": "node packages/shared/test/check.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:18:24+03:00",
+  "durationSec": 0.27,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: 19 uç, 25 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n",
+  "role": "worker",
+  "lane": "lane-gpd2",
+  "task": "GPD2",
+  "contributor": "durmus",
+  "branch": "lane/gpd2",
+  "commit": "a69a823",
+  "dirty": false
+}

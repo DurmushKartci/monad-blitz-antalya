@@ -1,0 +1,928 @@
+{
+  "_ornek": true,
+  "market": {
+    "id": "antalya-osb",
+    "chainId": "2",
+    "name": "Antalya OSB",
+    "kind": "osb",
+    "manager": {
+      "id": "ayse",
+      "name": "Ayşe Yılmaz",
+      "walletAddress": "0x0000000000000000000000000000000000000001"
+    },
+    "refPrice": {
+      "wei": "1000000000000000000",
+      "mon": 1
+    },
+    "refSupplyWh": 100000,
+    "floor": {
+      "wei": "400000000000000000",
+      "mon": 0.4
+    },
+    "cap": {
+      "wei": "3000000000000000000",
+      "mon": 3
+    },
+    "supplyWh": 100000,
+    "currentPrice": {
+      "wei": "1000000000000000000",
+      "mon": 1
+    },
+    "updatedAt": "2026-12-05T09:00:00Z"
+  },
+  "panels": [],
+  "connections": [
+    {
+      "id": "dukkan-can",
+      "chainId": "4",
+      "userId": "can",
+      "marketId": "antalya-osb",
+      "name": "Can’ın atölyesi",
+      "kind": "shop",
+      "approved": true,
+      "rule": {
+        "mode": "consumption",
+        "maxPrice": {
+          "wei": "2000000000000000000",
+          "mon": 2
+        },
+        "dailyBudget": {
+          "wei": "10000000000000000000",
+          "mon": 10
+        },
+        "deposit": {
+          "wei": "20000000000000000000",
+          "mon": 20
+        },
+        "dailyTargetWh": 5000
+      }
+    }
+  ],
+  "priceHistory": [
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T09:00:00Z",
+      "supplyWh": 250000,
+      "price": {
+        "wei": "400000000000000000",
+        "mon": 0.4
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T09:15:00Z",
+      "supplyWh": 249518,
+      "price": {
+        "wei": "400772689745829952",
+        "mon": 0.40077268974582997
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T09:30:00Z",
+      "supplyWh": 248075,
+      "price": {
+        "wei": "403103900030232768",
+        "mon": 0.4031039000302328
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T09:45:00Z",
+      "supplyWh": 245677,
+      "price": {
+        "wei": "407038509913422912",
+        "mon": 0.4070385099134229
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T10:00:00Z",
+      "supplyWh": 242333,
+      "price": {
+        "wei": "412655313143484352",
+        "mon": 0.41265531314348436
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T10:15:00Z",
+      "supplyWh": 238059,
+      "price": {
+        "wei": "420063933730713792",
+        "mon": 0.4200639337307138
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T10:30:00Z",
+      "supplyWh": 232873,
+      "price": {
+        "wei": "429418610143726400",
+        "mon": 0.4294186101437264
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T10:45:00Z",
+      "supplyWh": 226796,
+      "price": {
+        "wei": "440924884036755520",
+        "mon": 0.4409248840367555
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T11:00:00Z",
+      "supplyWh": 219856,
+      "price": {
+        "wei": "454843170074958144",
+        "mon": 0.45484317007495817
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T11:15:00Z",
+      "supplyWh": 212081,
+      "price": {
+        "wei": "471517957761421376",
+        "mon": 0.47151795776142136
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T11:30:00Z",
+      "supplyWh": 203505,
+      "price": {
+        "wei": "491388417974988352",
+        "mon": 0.49138841797498833
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T11:45:00Z",
+      "supplyWh": 194164,
+      "price": {
+        "wei": "515028532580705024",
+        "mon": 0.515028532580705
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T12:00:00Z",
+      "supplyWh": 184099,
+      "price": {
+        "wei": "543186003183069952",
+        "mon": 0.54318600318307
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T12:15:00Z",
+      "supplyWh": 173353,
+      "price": {
+        "wei": "576857625769383808",
+        "mon": 0.5768576257693838
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T12:30:00Z",
+      "supplyWh": 161971,
+      "price": {
+        "wei": "617394471849899008",
+        "mon": 0.617394471849899
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T12:45:00Z",
+      "supplyWh": 150003,
+      "price": {
+        "wei": "666653333599994624",
+        "mon": 0.6666533335999947
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T13:00:00Z",
+      "supplyWh": 137500,
+      "price": {
+        "wei": "727272727272727296",
+        "mon": 0.7272727272727273
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T13:15:00Z",
+      "supplyWh": 124515,
+      "price": {
+        "wei": "803116090430871680",
+        "mon": 0.8031160904308717
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T13:30:00Z",
+      "supplyWh": 111104,
+      "price": {
+        "wei": "900057603686635904",
+        "mon": 0.9000576036866359
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T13:45:00Z",
+      "supplyWh": 97324,
+      "price": {
+        "wei": "1027495787267272320",
+        "mon": 1.0274957872672723
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T14:00:00Z",
+      "supplyWh": 83234,
+      "price": {
+        "wei": "1201432107071629312",
+        "mon": 1.2014321070716294
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T14:15:00Z",
+      "supplyWh": 68895,
+      "price": {
+        "wei": "1451484142535742720",
+        "mon": 1.4514841425357428
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T14:30:00Z",
+      "supplyWh": 54368,
+      "price": {
+        "wei": "1839317245438493184",
+        "mon": 1.8393172454384932
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T14:45:00Z",
+      "supplyWh": 39716,
+      "price": {
+        "wei": "2517876926175848448",
+        "mon": 2.5178769261758487
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T15:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T15:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T15:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T15:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T16:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T16:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T16:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T16:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T17:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T17:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T17:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T17:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T18:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T18:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T18:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T18:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T19:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T19:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T19:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T19:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T20:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T20:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T20:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T20:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T21:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T21:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T21:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T21:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T22:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T22:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T22:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T22:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T23:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T23:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T23:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-04T23:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T00:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T00:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T00:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T00:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T01:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T01:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T01:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T01:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T02:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T02:15:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T02:30:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T02:45:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T03:00:00Z",
+      "supplyWh": 25000,
+      "price": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T03:15:00Z",
+      "supplyWh": 39716,
+      "price": {
+        "wei": "2517876926175848448",
+        "mon": 2.5178769261758487
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T03:30:00Z",
+      "supplyWh": 54368,
+      "price": {
+        "wei": "1839317245438493184",
+        "mon": 1.8393172454384932
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T03:45:00Z",
+      "supplyWh": 68895,
+      "price": {
+        "wei": "1451484142535742720",
+        "mon": 1.4514841425357428
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T04:00:00Z",
+      "supplyWh": 83234,
+      "price": {
+        "wei": "1201432107071629312",
+        "mon": 1.2014321070716294
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T04:15:00Z",
+      "supplyWh": 97324,
+      "price": {
+        "wei": "1027495787267272320",
+        "mon": 1.0274957872672723
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T04:30:00Z",
+      "supplyWh": 111104,
+      "price": {
+        "wei": "900057603686635904",
+        "mon": 0.9000576036866359
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T04:45:00Z",
+      "supplyWh": 124515,
+      "price": {
+        "wei": "803116090430871680",
+        "mon": 0.8031160904308717
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T05:00:00Z",
+      "supplyWh": 137500,
+      "price": {
+        "wei": "727272727272727296",
+        "mon": 0.7272727272727273
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T05:15:00Z",
+      "supplyWh": 150003,
+      "price": {
+        "wei": "666653333599994624",
+        "mon": 0.6666533335999947
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T05:30:00Z",
+      "supplyWh": 161971,
+      "price": {
+        "wei": "617394471849899008",
+        "mon": 0.617394471849899
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T05:45:00Z",
+      "supplyWh": 173353,
+      "price": {
+        "wei": "576857625769383808",
+        "mon": 0.5768576257693838
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T06:00:00Z",
+      "supplyWh": 184099,
+      "price": {
+        "wei": "543186003183069952",
+        "mon": 0.54318600318307
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T06:15:00Z",
+      "supplyWh": 194164,
+      "price": {
+        "wei": "515028532580705024",
+        "mon": 0.515028532580705
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T06:30:00Z",
+      "supplyWh": 203505,
+      "price": {
+        "wei": "491388417974988352",
+        "mon": 0.49138841797498833
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T06:45:00Z",
+      "supplyWh": 212081,
+      "price": {
+        "wei": "471517957761421376",
+        "mon": 0.47151795776142136
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T07:00:00Z",
+      "supplyWh": 219856,
+      "price": {
+        "wei": "454843170074958144",
+        "mon": 0.45484317007495817
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T07:15:00Z",
+      "supplyWh": 226796,
+      "price": {
+        "wei": "440924884036755520",
+        "mon": 0.4409248840367555
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T07:30:00Z",
+      "supplyWh": 232873,
+      "price": {
+        "wei": "429418610143726400",
+        "mon": 0.4294186101437264
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T07:45:00Z",
+      "supplyWh": 238059,
+      "price": {
+        "wei": "420063933730713792",
+        "mon": 0.4200639337307138
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T08:00:00Z",
+      "supplyWh": 242333,
+      "price": {
+        "wei": "412655313143484352",
+        "mon": 0.41265531314348436
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T08:15:00Z",
+      "supplyWh": 245677,
+      "price": {
+        "wei": "407038509913422912",
+        "mon": 0.4070385099134229
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T08:30:00Z",
+      "supplyWh": 248075,
+      "price": {
+        "wei": "403103900030232768",
+        "mon": 0.4031039000302328
+      }
+    },
+    {
+      "marketId": "antalya-osb",
+      "at": "2026-12-05T08:45:00Z",
+      "supplyWh": 249518,
+      "price": {
+        "wei": "400772689745829952",
+        "mon": 0.40077268974582997
+      }
+    }
+  ],
+  "recentTrades": []
+}

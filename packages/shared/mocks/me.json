@@ -1,0 +1,10 @@
+{
+  "_ornek": true,
+  "user": {
+    "id": "ayse",
+    "name": "Ayşe Yılmaz",
+    "walletAddress": "0x0000000000000000000000000000000000000001",
+    "email": "ayse@example.invalid",
+    "createdAt": "2026-12-05T06:00:00Z"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_ornek": true,
+  "error": {
+    "code": "INSUFFICIENT_SUPPLY",
+    "message": "Pazardaki satılık enerji yetersiz."
+  }
+}

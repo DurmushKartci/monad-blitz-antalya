@@ -1,0 +1,34 @@
+{
+  "_ornek": true,
+  "certificate": {
+    "no": "GP-2026-0001",
+    "owner": {
+      "id": "mehmet",
+      "name": "Mehmet Demir",
+      "walletAddress": "0x0000000000000000000000000000000000000002"
+    },
+    "marketId": "gunesli",
+    "connectionId": "ev-mehmet",
+    "wh": 500,
+    "issuedAt": "2026-12-05T09:00:00Z",
+    "tx": {
+      "hash": "0xabc0000000000000000000000000000000000000000000000000000000000004",
+      "explorerUrl": "https://testnet.monadvision.com/tx/0xabc0000000000000000000000000000000000000000000000000000000000004"
+    },
+    "originReadings": [
+      {
+        "id": "okuma-1",
+        "kind": "production",
+        "sourceId": "panel-ayse-1",
+        "marketId": "gunesli",
+        "slot": "2026-12-05T08:45:00Z",
+        "wh": 1250,
+        "tx": {
+          "hash": "0xabc0000000000000000000000000000000000000000000000000000000000001",
+          "explorerUrl": "https://testnet.monadvision.com/tx/0xabc0000000000000000000000000000000000000000000000000000000000001"
+        },
+        "blockNumber": "123456"
+      }
+    ]
+  }
+}

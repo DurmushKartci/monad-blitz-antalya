@@ -1,0 +1,78 @@
+{
+  "_ornek": true,
+  "user": {
+    "id": "elif",
+    "name": "Elif Kaya",
+    "walletAddress": "0x0000000000000000000000000000000000000003",
+    "email": "elif@example.invalid",
+    "createdAt": "2026-12-05T06:00:00Z"
+  },
+  "panels": [
+    {
+      "id": "panel-elif",
+      "chainId": "3",
+      "userId": "elif",
+      "marketId": "gunesli",
+      "name": "Teras paneli",
+      "capacityKwp": 3,
+      "meterAddress": "0x0000000000000000000000000000000000000067",
+      "approved": true,
+      "rule": {
+        "mode": "auto",
+        "sellPercent": 70,
+        "minPrice": {
+          "wei": "400000000000000000",
+          "mon": 0.4
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "ev-elif",
+      "chainId": "2",
+      "userId": "elif",
+      "marketId": "gunesli",
+      "name": "Elif’in evi",
+      "kind": "home",
+      "approved": true,
+      "rule": {
+        "mode": "consumption",
+        "maxPrice": {
+          "wei": "2000000000000000000",
+          "mon": 2
+        },
+        "dailyBudget": {
+          "wei": "10000000000000000000",
+          "mon": 10
+        },
+        "deposit": {
+          "wei": "20000000000000000000",
+          "mon": 20
+        },
+        "dailyTargetWh": 5000
+      }
+    }
+  ],
+  "balances": [
+    {
+      "marketId": "gunesli",
+      "wh": 2000
+    }
+  ],
+  "poolShares": [
+    {
+      "userId": "elif",
+      "marketId": "gunesli",
+      "shares": "30000",
+      "totalShares": "100000",
+      "claimableIncome": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      }
+    }
+  ],
+  "recentTrades": [],
+  "readings": [],
+  "certificates": []
+}

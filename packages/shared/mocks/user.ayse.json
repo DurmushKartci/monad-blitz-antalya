@@ -1,0 +1,84 @@
+{
+  "_ornek": true,
+  "user": {
+    "id": "ayse",
+    "name": "Ayşe Yılmaz",
+    "walletAddress": "0x0000000000000000000000000000000000000001",
+    "email": "ayse@example.invalid",
+    "createdAt": "2026-12-05T06:00:00Z"
+  },
+  "panels": [
+    {
+      "id": "panel-ayse-1",
+      "chainId": "1",
+      "userId": "ayse",
+      "marketId": "gunesli",
+      "name": "Güney çatı",
+      "capacityKwp": 6,
+      "meterAddress": "0x0000000000000000000000000000000000000065",
+      "approved": true,
+      "rule": {
+        "mode": "auto",
+        "sellPercent": 70,
+        "minPrice": {
+          "wei": "400000000000000000",
+          "mon": 0.4
+        }
+      }
+    },
+    {
+      "id": "panel-ayse-2",
+      "chainId": "2",
+      "userId": "ayse",
+      "marketId": "gunesli",
+      "name": "Garaj çatısı",
+      "capacityKwp": 4,
+      "meterAddress": "0x0000000000000000000000000000000000000066",
+      "approved": true,
+      "rule": {
+        "mode": "auto",
+        "sellPercent": 70,
+        "minPrice": {
+          "wei": "400000000000000000",
+          "mon": 0.4
+        }
+      }
+    }
+  ],
+  "connections": [],
+  "balances": [
+    {
+      "marketId": "gunesli",
+      "wh": 2000
+    }
+  ],
+  "poolShares": [
+    {
+      "userId": "ayse",
+      "marketId": "gunesli",
+      "shares": "70000",
+      "totalShares": "100000",
+      "claimableIncome": {
+        "wei": "7000000000000000000",
+        "mon": 7
+      }
+    }
+  ],
+  "recentTrades": [],
+  "readings": [
+    {
+      "id": "okuma-1",
+      "kind": "production",
+      "sourceId": "panel-ayse-1",
+      "marketId": "gunesli",
+      "slot": "2026-12-05T08:45:00Z",
+      "wh": 1250,
+      "tx": {
+        "hash": "0xabc0000000000000000000000000000000000000000000000000000000000001",
+        "explorerUrl": "https://testnet.monadvision.com/tx/0xabc0000000000000000000000000000000000000000000000000000000000001"
+      },
+      "blockNumber": "123456"
+    }
+  ],
+  "certificates": []
+}

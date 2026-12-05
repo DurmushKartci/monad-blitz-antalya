@@ -1,0 +1,35 @@
+{
+  "_ornek": true,
+  "tx": {
+    "hash": "0xabc0000000000000000000000000000000000000000000000000000000000003",
+    "explorerUrl": "https://testnet.monadvision.com/tx/0xabc0000000000000000000000000000000000000000000000000000000000003"
+  },
+  "trade": {
+    "id": "alim-1",
+    "marketId": "gunesli",
+    "buyer": {
+      "id": "mehmet",
+      "name": "Mehmet Demir",
+      "walletAddress": "0x0000000000000000000000000000000000000002"
+    },
+    "wh": 1000,
+    "unitPrice": {
+      "wei": "1000000000000000000",
+      "mon": 1
+    },
+    "total": {
+      "wei": "1000000000000000000",
+      "mon": 1
+    },
+    "isAuto": false,
+    "at": "2026-12-05T09:00:00Z",
+    "tx": {
+      "hash": "0xabc0000000000000000000000000000000000000000000000000000000000003",
+      "explorerUrl": "https://testnet.monadvision.com/tx/0xabc0000000000000000000000000000000000000000000000000000000000003"
+    }
+  },
+  "balance": {
+    "marketId": "gunesli",
+    "wh": 1500
+  }
+}

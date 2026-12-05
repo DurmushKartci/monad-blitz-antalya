@@ -1,0 +1,21 @@
+{
+  "_ornek": true,
+  "tx": {
+    "hash": "0xabc000000000000000000000000000000000000000000000000000000000000f",
+    "explorerUrl": "https://testnet.monadvision.com/tx/0xabc000000000000000000000000000000000000000000000000000000000000f"
+  },
+  "poolShare": {
+    "userId": "ayse",
+    "marketId": "gunesli",
+    "shares": "70000",
+    "totalShares": "100000",
+    "claimableIncome": {
+      "wei": "7000000000000000000",
+      "mon": 7
+    }
+  },
+  "balance": {
+    "marketId": "gunesli",
+    "wh": 1000
+  }
+}

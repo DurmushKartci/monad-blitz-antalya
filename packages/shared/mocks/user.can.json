@@ -1,0 +1,77 @@
+{
+  "_ornek": true,
+  "user": {
+    "id": "can",
+    "name": "Can Akın",
+    "walletAddress": "0x0000000000000000000000000000000000000004",
+    "email": "can@example.invalid",
+    "createdAt": "2026-12-05T06:00:00Z"
+  },
+  "panels": [],
+  "connections": [
+    {
+      "id": "ev-can",
+      "chainId": "3",
+      "userId": "can",
+      "marketId": "gunesli",
+      "name": "Can’ın evi",
+      "kind": "home",
+      "approved": true,
+      "rule": {
+        "mode": "daily_target",
+        "maxPrice": {
+          "wei": "2000000000000000000",
+          "mon": 2
+        },
+        "dailyBudget": {
+          "wei": "10000000000000000000",
+          "mon": 10
+        },
+        "deposit": {
+          "wei": "20000000000000000000",
+          "mon": 20
+        },
+        "dailyTargetWh": 5000
+      }
+    },
+    {
+      "id": "dukkan-can",
+      "chainId": "4",
+      "userId": "can",
+      "marketId": "antalya-osb",
+      "name": "Can’ın atölyesi",
+      "kind": "shop",
+      "approved": true,
+      "rule": {
+        "mode": "consumption",
+        "maxPrice": {
+          "wei": "2000000000000000000",
+          "mon": 2
+        },
+        "dailyBudget": {
+          "wei": "10000000000000000000",
+          "mon": 10
+        },
+        "deposit": {
+          "wei": "20000000000000000000",
+          "mon": 20
+        },
+        "dailyTargetWh": 5000
+      }
+    }
+  ],
+  "balances": [
+    {
+      "marketId": "antalya-osb",
+      "wh": 2000
+    },
+    {
+      "marketId": "gunesli",
+      "wh": 2000
+    }
+  ],
+  "poolShares": [],
+  "recentTrades": [],
+  "readings": [],
+  "certificates": []
+}

@@ -1,0 +1,65 @@
+{
+  "_ornek": true,
+  "markets": [
+    {
+      "id": "gunesli",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "ayse",
+        "name": "Ayşe Yılmaz",
+        "walletAddress": "0x0000000000000000000000000000000000000001"
+      },
+      "refPrice": {
+        "wei": "1000000000000000000",
+        "mon": 1
+      },
+      "refSupplyWh": 100000,
+      "floor": {
+        "wei": "400000000000000000",
+        "mon": 0.4
+      },
+      "cap": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      },
+      "supplyWh": 100000,
+      "currentPrice": {
+        "wei": "1000000000000000000",
+        "mon": 1
+      },
+      "updatedAt": "2026-12-05T09:00:00Z"
+    },
+    {
+      "id": "antalya-osb",
+      "chainId": "2",
+      "name": "Antalya OSB",
+      "kind": "osb",
+      "manager": {
+        "id": "ayse",
+        "name": "Ayşe Yılmaz",
+        "walletAddress": "0x0000000000000000000000000000000000000001"
+      },
+      "refPrice": {
+        "wei": "1000000000000000000",
+        "mon": 1
+      },
+      "refSupplyWh": 100000,
+      "floor": {
+        "wei": "400000000000000000",
+        "mon": 0.4
+      },
+      "cap": {
+        "wei": "3000000000000000000",
+        "mon": 3
+      },
+      "supplyWh": 100000,
+      "currentPrice": {
+        "wei": "1000000000000000000",
+        "mon": 1
+      },
+      "updatedAt": "2026-12-05T09:00:00Z"
+    }
+  ]
+}

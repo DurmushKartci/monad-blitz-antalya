@@ -1,0 +1,25 @@
+{
+  "_ornek": true,
+  "tx": {
+    "hash": "0xabc000000000000000000000000000000000000000000000000000000000000a",
+    "explorerUrl": "https://testnet.monadvision.com/tx/0xabc000000000000000000000000000000000000000000000000000000000000a"
+  },
+  "panel": {
+    "id": "panel-ayse-1",
+    "chainId": "1",
+    "userId": "ayse",
+    "marketId": "gunesli",
+    "name": "Güney çatı",
+    "capacityKwp": 6,
+    "meterAddress": "0x0000000000000000000000000000000000000065",
+    "approved": true,
+    "rule": {
+      "mode": "auto",
+      "sellPercent": 70,
+      "minPrice": {
+        "wei": "400000000000000000",
+        "mon": 0.4
+      }
+    }
+  }
+}
