@@ -29,3 +29,4 @@ Worker her teslimde testleri, hataları ve doğrulanmayan katmanları burada kay
 | [GPD7](GPD7.md) | run | GPD7 |
 | [GPD9](GPD9.md) | run | GPD9 |
 | [GPZ10](GPZ10.md) | run | GPZ10 |
+| [GPZ11](GPZ11.md) | run | GPZ11 |
