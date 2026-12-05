@@ -28,3 +28,5 @@ Hangi rolün hangi modelle çalıştığı [models.json](orchestration/policies/
 Henüz sapma yok; varsayılan geçerli. (5 Aralık 2026, Durmuş: backend worker'larını Opus 5.5'e alma kararı hız için geri alındı; Codex varsayılanı geçerli.)
 
 [Proje haritası](README.md)
+
+- 5 Aralık 2026, Durmuş: Hız için aynı anda en çok 4 lane açık olabilir (`.roku/project.json` → `maxActiveLanes: 4`); paralel lane'lerin yazma kapsamları kesişmez.

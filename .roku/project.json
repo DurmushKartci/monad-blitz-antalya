@@ -11,5 +11,6 @@
     "marketing",
     "research"
   ],
-  "validateIgnore": []
+  "validateIgnore": [],
+  "maxActiveLanes": 4
 }
