@@ -16,8 +16,9 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPD18 | [Landing sohbet asistanı: Claude Haiku 5.5, proje bağlamı, markdown](GPD18.md) | normal | BACKLOG | 95 | durmus |
 | GPD19 | [Landing Pazar canlı grafiği yumuşak](GPD19.md) | küçük | BACKLOG | 95 | durmus |
 | GPD2 | [Veri sözleşmesi: paylaşılan tipler ve örnek JSON (packages/shared)](GPD2.md) | normal | BACKLOG | 95 | durmus |
-| GPD20 | [ACİL: giriş sonrası yükleniyor takılması](GPD20.md) | küçük | BACKLOG | 100 | durmus |
+| GPD20 | [ACİL: giriş sonrası yükleniyor takılması](GPD20.md) | normal | BACKLOG | 100 | durmus |
 | GPD21 | [ACİL: panel oluşturma başarılı ama hata görünüyor](GPD21.md) | küçük | BACKLOG | 100 | durmus |
+| GPD22 | [Panel yönlendirme, tahmini üretim eğrisi, sohbet penceresi](GPD22.md) | normal | BACKLOG | 100 | durmus |
 | GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](GPD3.md) | normal | BACKLOG | 90 | durmus |
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](GPD4.md) | normal | BACKLOG | 85 | durmus |
 | GPD5 | [Hibrit demo saati: hızlı akış, toplu zincir kaydı, demo modu, harcama sınırı](GPD5.md) | normal | BACKLOG | 95 | durmus |
