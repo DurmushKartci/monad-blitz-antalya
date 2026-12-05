@@ -32,3 +32,4 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-18-fiyat-dinamigi-hizli-yol](S-18-fiyat-dinamigi-hizli-yol.md) | decision | — |
 | [S-19-yayin-adresi](S-19-yayin-adresi.md) | decision | — |
 | [S-20-ssr-ve-sse](S-20-ssr-ve-sse.md) | decision | — |
+| [S-21-demo-hesap-zenginlestirme](S-21-demo-hesap-zenginlestirme.md) | decision | — |
