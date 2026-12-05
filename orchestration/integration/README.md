@@ -36,3 +36,4 @@ Yönetici görev başına inceleme, kabul, SHA ve arşiv etiketini bir kayıtta 
 | [GPD17](GPD17.md) | integration | GPD17 |
 | [GPD20](GPD20.md) | integration | GPD20 |
 | [GPD22](GPD22.md) | integration | GPD22 |
+| [GPD24](GPD24.md) | integration | GPD24 |
