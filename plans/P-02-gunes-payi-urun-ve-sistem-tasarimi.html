@@ -7,7 +7,7 @@
 
 <section id="ozet"><h2>Yönetici özeti</h2>
 <p>Güneş Payı, aynı elektrik şebekesi parçasını paylaşan bir topluluğun (site, apartman, fabrika, sanayi bölgesi) kendi güneş enerjisini kendi içinde adil ve hilesiz alıp sattığı bir pazardır. Kimse fiyatı elle belirlemez; pazarda satılık enerji çoğaldıkça fiyat düşer, azaldıkça yükselir. Kullanıcı bir kez kural kurar ("üretimimin %70'ini sat, en az şu fiyattan" ya da "elektriğim bitince şu fiyatın altındaysa al") ve sistem gerisini kendisi yapar. Her birim enerjinin nereden doğduğu, kime satıldığı ve nerede tüketildiği zincirde kalır; aynı enerji iki kez satılamaz.</p>
-<p>Bu planı onaylamanız, ürünün iskeletini kilitler: hangi kavramlar var, birbirine nasıl bağlı, para ve enerji nasıl akıyor, bugün neyi gösterip neyi sonraya bırakıyoruz. Bu plandaki 11 karar panodan cevaplandı (S-12); iki tanesi öneriden farklı: kayıt herkese açık ve giriş e-postayla (Privy).</p>
+<p>Bu planı onaylamanız, ürünün iskeletini kilitler: hangi kavramlar var, birbirine nasıl bağlı, para ve enerji nasıl akıyor, bugün neyi gösterip neyi sonraya bırakıyoruz. Bu plandaki 11 karar panodan cevaplandı (S-12, S-13); iki tanesi öneriden farklı: kayıt herkese açık ve giriş kendi basit e-posta ve şifre sistemimizle.</p>
 <div data-kartlar>
 <div data-kart><b>11</b><span>karar verildi</span><small>S-12, ikisi öneriden farklı</small></div>
 <div data-kart><b>6</b><span>aktör</span><small>kullanıcı, pazar yöneticisi, sayaç, otomasyon, Claude, herkes</small></div>
@@ -65,7 +65,7 @@
 <p><b>Seçenekler:</b> A: Hazır demo kullanıcıları; ekranda "Ayşe olarak gir" gibi tek tık. İsteyen kendi MetaMask cüzdanını da bağlar. · B: E-postayla giriş ve otomatik cüzdan (Privy vb.). · C: Yalnız MetaMask.</p>
 <p><b>Önerim:</b> A. Jüri 3 saniyede içeride olur; testnet olduğu için sunucudaki demo anahtarları değerli bir şey taşımaz.</p>
 <p><b>Beklerse:</b> giriş ekranı ve imzalama bekler.</p>
-<p><b>Cevap (5 Aralık, panodan Q19):</b> B — e-postayla giriş ve otomatik cüzdan (Privy). Kayıt: S-12.</p></div>
+<p><b>Cevap (5 Aralık, panodan Q19):</b> B — e-postayla giriş ve otomatik cüzdan (Privy). Kayıt: S-12. Sonra değişti: Privy istenmedi; kendi basit giriş ve kayıt sistemimiz, kayıtta backend kullanıcıya şifreli saklanan bir testnet cüzdanı üretir (S-13).</p></div>
 <div data-kutu="karar"><h4>Karar 10: satılmayan üretim</h4>
 <p><b>Seçenekler:</b> A: Satışa konmayan kısım üreticinin cüzdanında enerji birimi olarak kalır; kendi bağlantı noktasında tüketilince yakılır (öz tüketim) ya da sonra satışa konabilir. · B: Satılmayan üretim sayılmaz.</p>
 <p><b>Önerim:</b> A. Öz tüketim de yeşil enerjidir ve kanıtlanmaya değer; kullanıcı fiyat yükselince satmak için bekletebilir.</p>
@@ -86,7 +86,7 @@
 <section id="hedefler"><h2>Hedefler ve kapsam</h2>
 <h3>Bugün gösterilecekler (zorunlu)</h3><ul>
 <li>İki pazar: bir site ve bir sanayi bölgesi (ikincisi "birden çok pazar" ve "bir kullanıcı iki pazarda" fikrini göstermek için).</li>
-<li>E-postayla giriş (Privy): kullanıcıya otomatik cüzdan açılır, ilk girişte gaz için küçük bir MON gönderilir. Jüri kendi e-postasıyla girip kendi panelini ve bağlantı noktasını kaydedebilir (onay yok, S-12).</li><li>Tohum veride hazır dört kullanıcı: yalnız üretici, yalnız tüketici, ikisi birden, iki pazarda bağlantı noktası olan; pazar hareketli görünsün diye.</li>
+<li>Kendi giriş ve kayıt sistemimiz (S-13): e-posta ve şifreyle kayıt; backend kullanıcıya bir testnet cüzdanı üretir ve gaz için küçük bir MON gönderir. Jüri kendi e-postasıyla girip kendi panelini ve bağlantı noktasını kaydedebilir (onay yok, S-12).</li><li>Tohum veride hazır dört kullanıcı: yalnız üretici, yalnız tüketici, ikisi birden, iki pazarda bağlantı noktası olan; pazar hareketli görünsün diye.</li>
 <li>Panellerin simüle üretimi zincire yazılıyor; satış kuralına göre havuza düşüyor; fiyat grafiği canlı değişiyor.</li>
 <li>Alım kuralı olan tüketiciler fiyat uygunken kendiliğinden alıyor; tüketildikçe birimler yakılıp sertifika oluyor.</li>
 <li>Bir kullanıcı ekrandan panel satış kuralını ve alım kuralını değiştirebiliyor, elle de alım yapabiliyor.</li>
@@ -109,7 +109,6 @@
 <ul>
 <li>Kısıt: 16:00'da her şey hazır; blitz modu, uzun test yok (RULES). Şu an 12:00.</li>
 <li>Kısıt: koda bu plan onaylanmadan başlanmaz (<a href="../decisions/S-08-once-kurulum.md">S-08</a> ve Durmuş'un 5 Aralık notu).</li>
-<li>Varsayım: Privy ücretsiz katmanı yeterli ve Monad testnet'i özel zincir olarak destekliyor; Privy uygulaması ve App ID açılmalı (hesap ve giriş Durmuş'ta).</li>
 <li>Varsayım: Monad testnet ve faucet gün boyu çalışır; deploy cüzdanında 3 MON var, gerekirse günde 10 MON'a kadar alınabilir. Demo kullanıcılarına küçük miktarlar dağıtılır.</li>
 <li>Varsayım: PostgreSQL roku-vds'te mevcut (sunucuda 5432 portunda bir PostgreSQL dinliyor; ayrı veritabanı ve kullanıcı açılacak).</li>
 <li>Kısıt: repo herkese açık; anahtarlar ve sunucu IP'si repoya girmez.</li>
@@ -198,14 +197,12 @@ grup Güneş Payı: U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, U11, U12
 <pre data-sema="akis" data-baslik="Bileşenler">
 yon LR
 Web[Arayüz\nNext.js] -->|HTTPS| Api[NestJS API]
-Web -->|e-posta girişi| Pv[Privy\ngömülü cüzdan]
-Web -->|kullanıcı imzalı işlem| Ch
 Api --> Db[(PostgreSQL\nTypeORM)]
 Ix[İndeksleyici\nNestJS modülü] -->|olayları okur| Ch[Monad testnet\nGunesPayi kontratı]
 Ix --> Db
 Ot[Otomasyon\nNestJS zamanlayıcı] -->|kurala uygun işlem| Ch
 Sim[Sayaç simülatörü\nNestJS modülü] -->|üretim ve tüketim| Ch
-Api -->|yeni cüzdana gaz MON'u| Ch
+Api -->|kullanıcının cüzdanıyla imzalı işlem, yeni cüzdana gaz MON'u| Ch
 Mcp[MCP sunucusu] --> Api
 Cl((Claude)) --> Mcp
 grup roku-vds: Api, Db, Ix, Ot, Sim, Mcp
@@ -213,7 +210,7 @@ grup roku-vds: Api, Db, Ix, Ot, Sim, Mcp
 <h3>Veri modeli (sınıf diyagramı)</h3>
 <pre data-sema="akis" data-baslik="Varlıklar ve ilişkiler">
 yon LR
-Kullanici[Kullanıcı\nid, ad, cüzdan adresi, demo mu] ---|1..n| Panel[Panel\nid, zincir no, pazar, kapasite kWp, sayaç adresi, onaylı]
+Kullanici[Kullanıcı\nid, ad, e-posta, şifre özeti, cüzdan adresi, şifreli anahtar] ---|1..n| Panel[Panel\nid, zincir no, pazar, kapasite kWp, sayaç adresi, onaylı]
 Kullanici ---|1..n| Baglanti[Bağlantı noktası\nid, zincir no, pazar, ad, tür ev/dükkân/tesis, onaylı]
 Pazar[Pazar\nid, zincir no, ad, tür site/apartman/fabrika/OSB, yönetici, referans fiyat, referans arz, taban, tavan] ---|1..n| Panel
 Pazar ---|1..n| Baglanti
@@ -271,7 +268,7 @@ API -> Kontrat: claim(pazar)
 </pre>
 <h3>Veritabanı tabloları (TypeORM varlıkları)</h3>
 <table><thead><tr><th>Tablo</th><th>Ana alanlar</th><th>Kaynak</th></tr></thead><tbody>
-<tr><td>users</td><td>id, name, wallet, is_demo</td><td>Tohum + zincir</td></tr>
+<tr><td>users</td><td>id, name, email, password_hash, wallet, encrypted_key, created_at</td><td>Kayıt + tohum</td></tr>
 <tr><td>markets</td><td>id, chain_id, name, kind, manager, ref_price, ref_supply, floor, cap</td><td>Zincir olayı</td></tr>
 <tr><td>panels</td><td>id, chain_id, user_id, market_id, capacity_kwp, meter, approved, sell_mode, sell_pct, min_price</td><td>Zincir olayı</td></tr>
 <tr><td>connections</td><td>id, chain_id, user_id, market_id, name, kind, approved, buy_mode, max_price, daily_budget, deposit</td><td>Zincir olayı</td></tr>
@@ -286,7 +283,7 @@ API -> Kontrat: claim(pazar)
 <tr><td>GET /markets, /markets/:id</td><td>—</td><td>pazar, anlık fiyat, arz, son 24 saat fiyat noktaları, paneller, bağlantılar</td><td>404</td></tr>
 <tr><td>GET /users/:id</td><td>—</td><td>paneller, bağlantılar, bakiyeler (pazar başına), havuz payı ve çekilebilir gelir, kurallar, son işlemler</td><td>404</td></tr>
 <tr><td>PUT /panels/:id/rule, PUT /connections/:id/rule</td><td>kural alanları</td><td>işlem kodu</td><td>400</td></tr>
-<tr><td>POST /auth/session</td><td>Privy oturum belirteci</td><td>kullanıcı kaydı (cüzdan adresiyle), ilk girişte gaz MON'u</td><td>401</td></tr><tr><td>Alım, gelir çekme, bütçe yatırma, yakma, kural ve kayıt işlemleri</td><td>—</td><td>Tarayıcıda kullanıcının Privy cüzdanıyla doğrudan kontrata gönderilir; API yalnız okur ve olayları gösterir</td><td>Kontrat nedeni ekranda</td></tr>
+<tr><td>POST /auth/register, /auth/login</td><td>e-posta, şifre, ad</td><td>JWT; kayıtta yeni cüzdan adresi ve gaz MON'u</td><td>400, 401, 409 (kayıtlı e-posta)</td></tr><tr><td>POST /panels, /connections, /buy, /claim, /deposit, /retire, PUT kurallar</td><td>JWT ve parametreler</td><td>Backend kullanıcının cüzdanıyla imzalar; işlem kodu ve gezgin bağlantısı</td><td>400 ve kontrat nedeni</td></tr>
 <tr><td>GET /certificates/:no</td><td>—</td><td>sertifika ve kökeni</td><td>404</td></tr>
 <tr><td>GET /events (SSE)</td><td>—</td><td>canlı olay akışı (üretim, fiyat, alım)</td><td>yeniden bağlanır</td></tr>
 <tr><td>MCP araçları</td><td>market_overview, user_summary, price_now, verify_certificate, explain_rules</td><td>sade dil</td><td>açık hata</td></tr>
@@ -294,7 +291,7 @@ API -> Kontrat: claim(pazar)
 <p>Veri sözleşmesi packages/shared içinde tek kaynak olur (yalnız Durmuş değiştirir, RULES); Zeynep örnek JSON'la başlar.</p>
 <h3>Kesişen konular</h3>
 <dl>
-<dt>Güvenlik ve gizlilik</dt><dd>Sayaç ve otomasyon adresleri ayrı anahtarlar; anahtarlar yalnız sunucu ortam dosyasında. Otomasyon yalnız kural içinde işlem yapabilir. Tüketim verisi zincirde açık (bilinen boşluk).</dd>
+<dt>Güvenlik ve gizlilik</dt><dd>Şifreler bcrypt özeti; kullanıcı cüzdan anahtarları veritabanında AES-256-GCM ile şifreli, şifreleme anahtarı yalnız sunucu ortamında; emanetli cüzdan yalnız testnet içindir. Sayaç ve otomasyon adresleri ayrı anahtarlar; anahtarlar yalnız sunucu ortam dosyasında. Otomasyon yalnız kural içinde işlem yapabilir. Tüketim verisi zincirde açık (bilinen boşluk).</dd>
 <dt>Performans</dt><dd>Her dilimde panel ve bağlantı başına bir işlem; demoda 10 saniyede bir dilim. İndeksleyici saniyede bir okur.</dd>
 <dt>Veri taşıma</dt><dd>Yok; veritabanı zincirden yeniden kurulur.</dd>
 <dt>İzleme</dt><dd>Sunucu günlükleri; simülatör ve otomasyon tek komutla durdurulup başlatılır.</dd>
@@ -305,7 +302,7 @@ API -> Kontrat: claim(pazar)
 <p>Gri taslak; renk, tipografi, maskot ve metinler Zeynep'in tasarım aşamasında belirlenir.</p>
 <pre data-sema="ekran">
 ekran Pazar (masaüstü)
-2: [!Güneşli Konut Sitesi pazarı 6] [@Site, Sanayi bölgesi 3] [E-postayla gir* 3]
+2: [!Güneşli Konut Sitesi pazarı 6] [@Site, Sanayi bölgesi 3] [Giriş yap / Kayıt ol* 3]
 5: [%Anlık fiyat ve arz grafiği 8] [Şu anki fiyat ve arz 4]
 4: [#Canlı işlem akışı 6] [#Paneller ve bağlantı noktaları 6]
 2: [Hemen al* 3] [Nasıl çalışır> 3] [_ 6]
@@ -409,5 +406,5 @@ Prova ve teslim: 9 *
 </section>
 
 <section id="gunluk"><h2>Değişiklik günlüğü</h2>
-<ul><li>2026-12-05 12:10: Q11–Q21 cevaplandı (S-12). Karar 5 ve 9 öneriden farklı: kayıt açık, giriş Privy. Kapsam, bileşenler, arayüz sözleşmesi ve ekranlar buna göre güncellendi; plan yeniden onaya sunuldu.</li><li>2026-12-05 12:00: plan açıldı; P-01'in sistem tasarımı ve iş kırılımının yerine geçmek üzere. Teknoloji: S-11.</li></ul>
+<ul><li>2026-12-05 12:15: Privy istenmedi; kendi giriş ve kayıt sistemi, emanetli testnet cüzdanı (S-13).</li><li>2026-12-05 12:10: Q11–Q21 cevaplandı (S-12). Karar 5 ve 9 öneriden farklı: kayıt açık, giriş Privy. Kapsam, bileşenler, arayüz sözleşmesi ve ekranlar buna göre güncellendi; plan yeniden onaya sunuldu.</li><li>2026-12-05 12:00: plan açıldı; P-01'in sistem tasarımı ve iş kırılımının yerine geçmek üzere. Teknoloji: S-11.</li></ul>
 </section>
