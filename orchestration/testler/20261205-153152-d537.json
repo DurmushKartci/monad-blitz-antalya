@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-153152-d537",
+  "purpose": "Hesap ucu TypeScript derlenir",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:31:52+03:00",
+  "durationSec": 10.92,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "f7f50eb",
+  "dirty": true
+}

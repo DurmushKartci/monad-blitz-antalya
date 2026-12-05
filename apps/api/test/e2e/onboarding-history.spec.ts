@@ -37,9 +37,14 @@ describe('GPD10 history persistence (local test DB)', () => {
     });
     it('returns 96 slots, 30 daily totals, 50 trades and 30 certificates without simulated tx fields', async () => {
         const repo = new TypeOrmAccountRepository(db);
+        const timed = async <T>(name: string, read: () => Promise<T>): Promise<T> => {
+            const start = performance.now(); const value = await read();
+            console.log(`[account.db fixture: 5760 readings/30 days] ${name}: ${(performance.now() - start).toFixed(1)}ms`);
+            return value;
+        };
         const [readings, trades, certificates, daily] = await Promise.all([
-            repo.readings([panel.id], [conn.id]), repo.trades(user.id), repo.certificates(user.id),
-            repo.dailySummaries(user.id, [panel.id], [conn.id])
+            timed('readings', () => repo.readings([panel.id], [conn.id])), timed('trades', () => repo.trades(user.id)),
+            timed('certificates', () => repo.certificates(user.id)), timed('dailySummaries', () => repo.dailySummaries(user.id, [panel.id], [conn.id]))
         ]);
         expect(new Set(readings.map(r => r.slot)).size).toBe(96);
         expect(readings).toHaveLength(192); expect(trades).toHaveLength(50); expect(certificates).toHaveLength(30);

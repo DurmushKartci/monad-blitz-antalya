@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-153213-6b5b",
+  "purpose": "Yerel test DB hesap sorgusu süreleri",
+  "command": "node -r ./apps/api/node_modules/ts-node/register",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:32:13+03:00",
+  "durationSec": 4.99,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "node:internal/modules/esm/resolve:1022\n    throw error;\n    ^\n\nError: Cannot find module '/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd17/apps/api/src/shared/persistence/entities' imported from /Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd17/apps/api/src/shared/persistence/database.module.ts\n    at finalizeResolution (node:internal/modules/esm/resolve:272:11)\n    at moduleResolve (node:internal/modules/esm/resolve:879:10)\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n    at ModuleLoader.#cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\n    at ModuleLoader.#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:604:27)\n    at ModuleJobSync.syncLink (node:internal/modules/esm/module_job:276:33)\n    at ModuleJobSync.link (node:internal/modules/esm/module_job:611:17)\n    at new ModuleJobSync (node:internal/modules/esm/module_job:601:26) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd17/apps/api/src/shared/persistence/entities'\n}\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "f7f50eb",
+  "dirty": true
+}
