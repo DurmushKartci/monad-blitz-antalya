@@ -10,6 +10,9 @@ Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak
 
 - 5 Aralık 2026, Durmuş: Görseller yalnız Claude SVG çizimi ve Codex image_gen ile üretilir; Magnific yalnız ses (seslendirme, müzik, efekt) için kullanılır.
 - 5 Aralık 2026, Durmuş: Ürün ve 90 saniyelik tanıtım filmi 16:00'da bitmiş ve push edilmiş olur; 16:00–16:30 yalnız demo provası ve teslim içindir.
+- 5 Aralık 2026, Durmuş: Dosya sahipliği tektir. Zeynep yalnız `design/` ve `apps/web/` altına yazar; Durmuş `contracts/`, `apps/api/`, `apps/mcp/`, `packages/shared/` ve `tunnel/` altına yazar. `marketing/film/` ortak işidir ama her dosyanın tek yazarı olur.
+- 5 Aralık 2026, Durmuş: Ekranlarla sunucu arasındaki veri sözleşmesi `packages/shared/` içindedir; yalnız Durmuş değiştirir ve her değişikliği tünelden Zeynep'e bildirir.
+- 5 Aralık 2026, Durmuş: Cüzdan özel anahtarları, faucet ve deploy anahtarları ile tünel belirteci repoya yazılmaz; yalnız makinede `~/.config/gunes-payi/` altında ve sunucunun ortam dosyasında durur.
 - 5 Aralık 2026, Durmuş: Push eden taraf roku-vds mesaj tüneliyle karşı tarafa "pushladım" bildirimi gönderir.
 
 ## Modeller
