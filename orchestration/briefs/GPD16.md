@@ -1,0 +1,6 @@
+# GPD16 (acil, küçük)
+Workspace .worktrees/lane-gpd16. Model codex gpt-6.1-sol, low. İzinli yollar: apps/web/app/api, apps/web/lib, apps/web/tests.
+Sorun: yayında (Cloudflare → NPM → Next standalone konteyner) apps/web/app/api/oturum/[action]/route.ts:7 origin kontrolü request.nextUrl.origin ile karşılaştırıyor; konteynerde bu http://<iç host>:3000 olduğu için https://gunespayi.zeynepsalan.com.tr kaynaklı her kayıt/giriş isteği 403 dönüyor. Aynı kontrol varsa /api/veri ve /api/olaylar route handler'larında da.
+Düzelt: beklenen origin'i proxy başlıklarından kur: proto = x-forwarded-proto (ilk değer) ya da nextUrl.protocol; host = x-forwarded-host (ilk değer) ya da host başlığı; expected = proto://host. Ayrıca env APP_ORIGIN (virgüllü liste) verilirse ona da izin ver. sec-fetch-site cross-site reddi kalsın. Ortak yardımcı lib/same-origin.ts; üç route handler aynı yardımcıyı kullansın. Cookie secure kararı da aynı proto'dan.
+Test: kısa birim testi (x-forwarded başlıklarıyla eşleşen origin kabul, farklı origin 403, cross-site 403); npm --prefix apps/web run typecheck; python3 scripts/core/test_kaydi.py --amac "Origin kontrolü proxy arkasında" -- npm --prefix apps/web run typecheck
+Teslim: tek commit "GPD16: proxy arkasında origin kontrolü" + Co-Authored-By. Push yok. 6 dk. İzleme worker gpd16-origin.
