@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-123730-839c",
+  "purpose": "GPZ4: HTML ayrışma, yollar, yinelenen id, DESIGN.md dışı hex ve eski veri kalıntısı yok",
+  "command": "python3 -c 'import re,sys,os,glob\nfrom html.parser import HTMLParser\nroot='\"'\"'design'\"'\"'\ndh=set(h.lower() for h in re.findall(r'\"'\"'#[0-9a-fA-F]{6}\\b|#[0-9a-fA-F]{3}\\b'\"'\"',open(root+'\"'\"'/DESIGN.md'\"'\"').read()))\nbad=[]\nclass P(HTMLParser):\n    def __init__(s,f): super().__init__(); s.f=f; s.ids=[]; s.refs=[]\n    def handle_starttag(s,tag,a):\n        a=dict(a)\n        if '\"'\"'id'\"'\"' in a: s.ids.append(a['\"'\"'id'\"'\"'])\n        for k in ('\"'\"'href'\"'\"','\"'\"'src'\"'\"'):\n            v=a.get(k)\n            if v and not re.match(r'\"'\"'(https?:|#|mailto:|data:)'\"'\"',v): s.refs.append(v)\nfor f in g",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:37:30+03:00",
+  "durationSec": 0.1,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "[]\n",
+  "role": "worker",
+  "lane": "lane-gpz4",
+  "task": "GPZ4",
+  "contributor": "zeynep",
+  "branch": "lane/gpz4",
+  "commit": "4fe6c46",
+  "dirty": true
+}

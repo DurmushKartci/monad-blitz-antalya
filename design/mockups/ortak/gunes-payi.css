@@ -418,9 +418,9 @@ a { color: var(--gok-koyu); text-underline-offset: 3px; }
 .cert__mascot { position: absolute; right: -18px; bottom: -22px; width: 96px; opacity: .14; pointer-events: none; }
 .profile { display: flex; flex-direction: column; gap: var(--s-4); align-items: flex-start; }
 .profile__addr { display: inline-flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-1) var(--s-1) var(--s-3); background: var(--gok-3); border-radius: var(--r-pill); font: 500 13px var(--font-mono); }
-.demo-user { display: flex; flex-direction: column; gap: var(--s-4); text-align: left; }
-.demo-user__desc { font-size: 14px; color: var(--soluk); }
-.demo-user:hover, .demo-user.is-hover { box-shadow: 0 0 0 2px var(--gece), var(--golge-kart); }
+.user-card { display: flex; flex-direction: column; gap: var(--s-4); text-align: left; }
+.user-card__desc { font-size: 14px; color: var(--soluk); }
+.user-card:hover, .user-card.is-hover { box-shadow: 0 0 0 2px var(--gece), var(--golge-kart); }
 
 /* ---------- 11. Geri bildirim ---------- */
 .banner { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); border-radius: var(--r-md); background: var(--gok-3); border: 1px solid var(--gok-2); color: var(--gece); }
