@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-144909-548b",
+  "purpose": "GPD13 kapı: README bağlantıları + araç testleri",
+  "command": "python3 -m unittest discover -s tests/tunel",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:49:09+03:00",
+  "durationSec": 13.86,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "..............\n----------------------------------------------------------------------\nRan 14 tests in 12.367s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpd13",
+  "task": "GPD13",
+  "contributor": "durmus",
+  "branch": "lane/gpd13",
+  "commit": "1c1308d",
+  "dirty": false,
+  "gate": true,
+  "productTree": "6528484bbf2dfececbfa"
+}
