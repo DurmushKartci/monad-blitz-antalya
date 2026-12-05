@@ -281,7 +281,7 @@
 .landing .hero__title { max-width: 14ch; }
 .landing .hero-checks { justify-content: flex-start; }
 .landing .hero__kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); width: 100%; margin: 0; text-align: left; }
-.landing .hero__float { position: static; width: auto; min-width: 0; padding: var(--s-4); }
+.landing .hero__float { position: relative; inset: auto; width: auto; min-width: 0; padding: var(--s-4); }
 .landing .hero__sahne { width: min(100%, 78svh); margin: 0 auto; justify-self: center; }
 .landing .hero__gunes { width: 15%; height: auto; aspect-ratio: 1; }
 .header__scrim { display: none; }
@@ -323,7 +323,6 @@
   .hero .hg--rozet { display: flex; }
 }
 /* Kartlar yer tutar: veri gelene kadar aynı boyutta iskelet; veri gelince içerik yumuşakça belirir. */
-.hero__float { position: relative; }
 .hero__float > * { transition: opacity 400ms cubic-bezier(.4, 0, .2, 1); }
 .hero__float--bos > * { opacity: 0; }
 .hero__float--bos::after { content: ""; position: absolute; inset: var(--s-4); border-radius: var(--r-md); background: linear-gradient(90deg, var(--gok-3) 0%, color-mix(in srgb, var(--bulut) 80%, var(--gok-2)) 50%, var(--gok-3) 100%); background-size: 220% 100%; animation: parilti 1.8s ease-in-out infinite; opacity: .55; -webkit-mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; }
