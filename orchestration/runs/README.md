@@ -12,3 +12,4 @@ Worker her teslimde testleri, hataları ve doğrulanmayan katmanları burada kay
 | Kimlik | Tür | Görev |
 |---|---|---|
 | [GPD1](GPD1.md) | run | GPD1 |
+| [GPZ1](GPZ1.md) | run | GPZ1 |

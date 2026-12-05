@@ -1,4 +1,71 @@
 {
   "schemaVersion": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "gunes",
+      "path": "design/assets/maskot/gunes.svg",
+      "purpose": "Ana maskot: gülümseyen sade güneş (S2 kısa ışın), 8 ışın",
+      "source": "Claude elle yazılmış SVG (RULES.md: SVG'leri Claude yazar); raster/Codex yok",
+      "taskCode": "GPZ1",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "gunes-isik-topu",
+      "path": "design/assets/maskot/gunes-isik-topu.svg",
+      "purpose": "kWh birimi: güneşten çıkan düz sarı ışık topu",
+      "source": "Claude elle yazılmış SVG (RULES.md: SVG'leri Claude yazar); raster/Codex yok",
+      "taskCode": "GPZ1",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 64x64 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "gunes-yaprak",
+      "path": "design/assets/maskot/gunes-yaprak.svg",
+      "purpose": "Sertifika durumu: güneş yeşil yaprak takar (kWh yakıldı)",
+      "source": "Claude elle yazılmış SVG (RULES.md: SVG'leri Claude yazar); raster/Codex yok",
+      "taskCode": "GPZ1",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "gunes-payi-logo",
+      "path": "design/assets/logo/gunes-payi-logo.svg",
+      "purpose": "Yatay logo: işaret + 'Güneş Payı' yazısı (Bricolage Grotesque 800, yedek Inter/system-ui; yazı path değil)",
+      "source": "Claude elle yazılmış SVG (RULES.md: SVG'leri Claude yazar); raster/Codex yok",
+      "taskCode": "GPZ1",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 380x100 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "gunes-payi-isaret",
+      "path": "design/assets/logo/gunes-payi-isaret.svg",
+      "purpose": "Yüzsüz marka işareti (8 ışınlı güneş)",
+      "source": "Claude elle yazılmış SVG (RULES.md: SVG'leri Claude yazar); raster/Codex yok",
+      "taskCode": "GPZ1",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "favicon",
+      "path": "design/assets/ikon/favicon.svg",
+      "purpose": "Favicon: dört ışınlı güneş, 16/32 px okunur",
+      "source": "Claude elle yazılmış SVG (RULES.md: SVG'leri Claude yazar); raster/Codex yok",
+      "taskCode": "GPZ1",
+      "createdAt": "2026-12-05",
+      "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    }
+  ]
 }
