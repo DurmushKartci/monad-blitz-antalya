@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144639-3e9b",
+  "purpose": "README bağlantıları (düzeltme)",
+  "command": "python3 docs/readme/check_links.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:46:39+03:00",
+  "durationSec": 1.23,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "README: 45 göreli hedef mevcut; SVG XML ve gömülü kaynak kontrolü geçti.\n",
+  "role": "worker",
+  "lane": "lane-gpd13",
+  "task": "GPD13",
+  "contributor": "durmus",
+  "branch": "lane/gpd13",
+  "commit": "78fd1f5",
+  "dirty": true
+}

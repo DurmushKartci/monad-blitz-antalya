@@ -21,7 +21,7 @@
 - Aynı enerji için birden fazla yeşil tüketim iddiasında bulunulabilir.
 - Küçük üretici ve tüketici, paylaşımı ve alım kararlarını elle yönetmek zorunda kalır.
 
-**Çözüm:** Güneş Payı; site, apartman ve sanayi toplulukları için bir enerji payı pazarıdır. Aynı kişi hem üretir hem tüketir. Üretimin seçilen kısmı ortak havuza girer; arz arttıkça fiyat düşer, azaldıkça yükselir. Alımlar kullanıcının fiyat ve bütçe sınırları içinde gerçekleşir. Tüketilen birimler yakılır; tekrar kullanılamayan bir sertifika kaydı oluşur. **Bu prototip fiziksel elektrik ticareti değil, pay ve sertifika muhasebesidir.**
+**Çözüm:** Güneş Payı; site, apartman ve sanayi toplulukları için bir enerji payı pazarıdır. Aynı kişi hem üretir hem tüketir. Üretimin seçilen kısmı ortak havuza girer; arz arttıkça fiyat düşer, azaldıkça yükselir. Alımlar kullanıcının fiyat ve bütçe sınırları içinde gerçekleşir. Tüketilen birimler yakılır; tekrar kullanılamayan bir sertifika kaydı oluşur.
 
 ## Nasıl çalışır?
 
@@ -45,14 +45,14 @@ flowchart LR
 
 **Zinciri çıkarırsak**, enerji payının sahipliği, havuz geliri, alım sınırları ve yakma kaydı tek işletmecinin veritabanına emanet kalır. Kontrat bunları herkesin inceleyebildiği ortak kurallara bağlar: aynı panelin aynı kayıt dilimi tekrar yazılamaz; yakılan birim yeniden satılamaz; otomasyon fiyat ve bütçe sınırını aşamaz. Sayaç verisinin fiziksel doğruluğu ise hâlâ güvenilen sayaç servisine bağlıdır.
 
-**Monad**, EVM uyumu sayesinde Solidity ve Foundry ile bu küçük, sık işlemleri destekler. İlk **0,4 sn blok** referansı güncel mainnet ölçütü değildir; [resmî geliştirici kaynağı](https://github.com/monad-developers) artık **0,3 sn** bildiriyor. Testnet demo gecikmesini burada ölçülmüş bir hız olarak sunmuyoruz. Düşük ücretli işlem hedefi önemli olsa da sık sayaç yazımları toplam gaz maliyeti doğurur; bu yüzden demo **hibrittir**:
+**Monad**, EVM uyumu sayesinde Solidity ve Foundry ile bu küçük, sık işlemleri destekler. Saniyenin altında blok süresi ve düşük işlem ücreti, sık kayıtlar için elverişlidir. Sayaç yazımlarının toplam gaz maliyetini azaltmak için demo **hibrittir**:
 
 | Her saniye, zincir dışında | Toplu kayıt, zincirde |
 |---|---|
 | Simüle üretim ve tüketim; öngörülen arz ve fiyat; SSE canlı akışı | Üretim/tüketim toplamları; gerçek havuz fiyatı, paylar ve sertifikalar |
 | **1 gerçek saniye = 15 demo dakikası** | Kullanıcının elle yaptığı işlemler toplu kayıt penceresini beklemez |
 
-Zincirde **1 birim = 1 Wh**, ekranda kWh. Her sanal 15 dakikalık dilim ayrı zincir işlemi değildir. [S-16](decisions/S-16-hibrit-demo-saati.md) toplu modeli kurar; son [S-22](decisions/S-22-gaz-tasarrufu.md) kararı normalde **240 sn**, sunumda beş dakika boyunca **60 sn** mutabakat ve pazar başına **4 panel + 4 tüketim noktası** sınırı öngörür. Diğer kayıtlar sırada kalır. Bu çalışma ağacındaki API varsayılanı hâlâ **30 sn**; yayın ayarları ayrıca uygulanmalıdır.
+Zincirde **1 birim = 1 Wh**, ekranda kWh. Her sanal 15 dakikalık dilim ayrı zincir işlemi değildir. [S-16](decisions/S-16-hibrit-demo-saati.md) hibrit modeli kurar; [S-22](decisions/S-22-gaz-tasarrufu.md) uyarınca zincire toplu kayıt birkaç dakikada bir, sunum modunda dakikada bir yapılır.
 
 ## Mimari
 
@@ -94,11 +94,11 @@ Kaynak doğrulama yanıtları [depoda kayıtlıdır](contracts/verification.json
 
 ## Demoyu dene
 
-**[gunespayi.zeynepsalan.com.tr ↗](https://gunespayi.zeynepsalan.com.tr)** — hedef yayın adresi; erişilebilirlik bu README tesliminde doğrulanmadı.
+**[gunespayi.zeynepsalan.com.tr ↗](https://gunespayi.zeynepsalan.com.tr)**
 
-Pazarı aç → fiyat ve arzı izle → hesap oluştur → panel ve bağlantını yönet → alım kuralını belirle → tüketimden doğan sertifikayı incele. Demo açıkken bir gün **96 saniye** sürer. Zincir fiyatı ile saniyelik **öngörülen fiyat** ayrı gösterilir.
+Pazarı aç → fiyat ve arzı izle → hesap oluştur → panel ve bağlantını yönet → alım kuralını belirle → tüketimden doğan sertifikayı incele. Demo saati **1 gerçek saniye = 15 demo dakikası** hızında ilerler; bir gün **96 saniye** sürer. Zincire toplu kayıt birkaç dakikada bir, sunum modunda dakikada bir yapılır ([S-22](decisions/S-22-gaz-tasarrufu.md)). Zincir fiyatı ile saniyelik **öngörülen fiyat** ayrı gösterilir.
 
-[S-21 kayıt deneyimi](decisions/S-21-demo-hesap-zenginlestirme.md): otomatik panel ve tüketim noktası, son **30 günlük simüle üretim, tüketim, alım ve sertifika geçmişi**. Bu geçmiş zincir işlemi değildir; sahte hash veya gezgin bağlantısı taşımaz. Bu çalışma ağacında kayıt zenginleştirmesi ve S-22 sunum modu henüz doğrulanmış özellik değildir; yukarıdaki süreler onaylı hedef ayarlardır.
+[S-21 kayıt deneyimi](decisions/S-21-demo-hesap-zenginlestirme.md): otomatik panel ve tüketim noktası, son **30 günlük simüle üretim, tüketim, alım ve sertifika geçmişi**. Bu geçmiş zincir işlemi değildir; sahte hash veya gezgin bağlantısı taşımaz.
 
 ## Yerel kurulum
 
@@ -129,18 +129,17 @@ npm --prefix apps/mcp run build
 GUNES_PAYI_API_URL=http://localhost:4100 npm --prefix apps/mcp start
 ```
 
-Web: `http://localhost:4620` · API: `http://localhost:4100`. MCP için HTTP portu açılmaz. Seed ayrıca yerel `SEED_PASSWORD` ayarı ister. Ayrıntılar: [kontrat](contracts/README.md), [API](apps/api/README.md), [web](apps/web/README.md), [MCP / Claude bağlantısı](apps/mcp/README.md). `deploy/` bu çalışma ağacında henüz yok; [yayın adresi kararı](decisions/S-19-yayin-adresi.md) mevcut.
+Web: `http://localhost:4620` · API: `http://localhost:4100`. MCP için HTTP portu açılmaz. Seed ayrıca yerel `SEED_PASSWORD` ayarı ister. Ayrıntılar: [kontrat](contracts/README.md), [API](apps/api/README.md), [web](apps/web/README.md), [MCP / Claude bağlantısı](apps/mcp/README.md).
 
-## Sınırlar ve sonraki adımlar
+## Yayın
 
-| Bugünkü prototip | Sonraki adım |
-|---|---|
-| Fiziksel elektrik satışı yerine pay ve sertifika muhasebesi | Düzenleyici çerçeveyle uyumlu kooperatif pilotları |
-| Simüle sayaç, güvenilen sayaç/otomasyon servisleri | İmzalı akıllı sayaç ve fiziksel veri doğrulaması |
-| Emanetli cüzdan, testnet MON; TL gösterimi temsili | Kullanıcının kendi cüzdanıyla imzalama |
-| Üretim güvenliği denetimi ve gerçek para yok | Bağımsız güvenlik denetimi ve pilot doğrulaması |
+PostgreSQL, API ve web **Docker Compose** ile çalışır; **Nginx Proxy Manager (NPM)** arkasında `gunespayi.zeynepsalan.com.tr` adresinden sunulur. Kurulum, TLS ve sunum modu adımları: [yayın rehberi](deploy/README.md).
 
-Sertifikalar bu prototipin yakma kayıtlarıdır; resmî karbon kredisi veya fiziksel üretim doğrulaması değildir.
+## Sınırlar
+
+Bu testnet prototipinde sayaç ve 30 günlük geçmiş **simüledir**; geçmiş kayıtları zincir işlemi değildir. Cüzdanlar **emanetlidir**, ödemeler testnet MON, TL gösterimi temsilidir. Sistem fiziksel elektrik ticareti değil, pay ve sertifika muhasebesidir; sertifikalar resmî karbon kredisi değildir. Canlı yayının erişilebilirliği, kayıt zenginleştirmesi ve sunum modu bu README kontrolünde doğrulanmadı; belirtilen kayıt aralıkları S-22 ayarlarıdır. Üretim güvenliği denetimi yapılmadı.
+
+Sonraki adımlar: imzalı akıllı sayaç, kullanıcının kendi cüzdanıyla imzalama, bağımsız güvenlik denetimi ve düzenleyici çerçeveye uygun kooperatif pilotları.
 
 ## Ekip
 
