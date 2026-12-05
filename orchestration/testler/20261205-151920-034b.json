@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-151920-034b",
+  "purpose": "Landing grafiği production build",
+  "command": "npm --prefix apps/web run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:19:20+03:00",
+  "durationSec": 14.25,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 build\n> next build\n\n   ▲ Next.js 15.5.29\n   - Experiments (use with caution):\n     ✓ externalDir\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 6.3s\n   Linting and checking validity of types ...\nFailed to compile.\n\n./components/vitrin/landingCurve.ts:38:9\nType error: Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\n\n  36 |       return { marketId: market.id, at: new Date(start + i * 86400000 / 36).toISOString(),\n  37 |         supplyWh: Math.max(market.refSupplyWh, market.supplyWh, 1000) * (0.08 + 0.92 * solar),\n> 38 |         price: { mon: Math.max(market.currentPrice.mon, market.refPrice.mon, 0.001) * (1.2 - 0.65 * solar) } };\n     |         ^\n  39 |     }) };\n  40 |   }\n  41 |   const radius = Math.max(2, Math.floor(points.length / 18));\nNext.js build worker exited with code: 1 and signal: null\n",
+  "role": "worker",
+  "lane": "lane-gpd19",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd19",
+  "commit": "5c40f83",
+  "dirty": true
+}

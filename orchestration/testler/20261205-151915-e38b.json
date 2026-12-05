@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-151915-e38b",
+  "purpose": "Landing grafiği yumuşatma",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:19:15+03:00",
+  "durationSec": 3.06,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\ncomponents/vitrin/landingCurve.test.ts(7,62): error TS2322: Type '{ marketId: string; at: string; supplyWh: number; price: { mon: number; }; }[]' is not assignable to type 'PoolSnapshot[]'.\n  Type '{ marketId: string; at: string; supplyWh: number; price: { mon: number; }; }' is not assignable to type 'PoolSnapshot'.\n    Types of property 'price' are incompatible.\n      Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.test.ts(13,33): error TS2345: Argument of type '{ price: { mon: number; }; demoTime?: string | null | undefined; projected?: boolean | undefined; marketId: string; at: string; supplyWh: number; }[]' is not assignable to parameter of type 'PoolSnapshot[]'.\n  Type '{ price: { mon: number; }; demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; supplyWh: Wh; }' is not assignable to type 'PoolSnapshot'.\n    Types of property 'price' are incompatible.\n      Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.ts(38,9): error TS2741: Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.ts(52,49): error TS2345: Argument of type '{ supplyWh: number; price: { mon: number; }; demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; }' is not assignable to parameter of type 'PoolSnapshot'.\n  Types of property 'price' are incompatible.\n    Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.ts(54,33): error TS2345: Argument of type '{ supplyWh: number; price: { mon: number; }; demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; }' is not assignable to parameter of type 'PoolSnapshot'.\n  Types of property 'price' are incompatible.\n    Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.ts(54,45): error TS2345: Argument of type '{ supplyWh: number; price: { mon: number; }; demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; }' is not assignable to parameter of type 'PoolSnapshot'.\n  Types of property 'price' are incompatible.\n    Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.ts(54,55): error TS2345: Argument of type '{ supplyWh: number; price: { mon: number; }; demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; }' is not assignable to parameter of type 'PoolSnapshot'.\n  Types of property 'price' are incompatible.\n    Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\ncomponents/vitrin/landingCurve.ts(57,7): error TS2741: Property 'wei' is missing in type '{ mon: number; }' but required in type 'MonAmount'.\n",
+  "role": "worker",
+  "lane": "lane-gpd19",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd19",
+  "commit": "5c40f83",
+  "dirty": true
+}

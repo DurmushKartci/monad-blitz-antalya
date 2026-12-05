@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-151935-ea21",
+  "purpose": "Landing grafiği yumuşatma",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:19:35+03:00",
+  "durationSec": 6.7,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd19",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd19",
+  "commit": "5c40f83",
+  "dirty": true
+}

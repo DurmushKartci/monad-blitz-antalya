@@ -9,6 +9,7 @@ import { Card } from '../Card';
 import { Icon } from '../Icon';
 import { PriceChart } from '../PriceChart';
 import { Reveal } from '../Reveal';
+import { landingCurve } from './landingCurve';
 
 /** Landing için tek seferlik pazar verisi. Yüklenemezse markets=null → canlı bölümler gizlenir. */
 function useLandingData() {
@@ -89,6 +90,7 @@ export function HesapVeCanli() {
   const [kwp, setKwp] = useState(6);
   const [tuketim, setTuketim] = useState(400);
   const first = markets?.[0];
+  const curve = first ? landingCurve(points, first) : null;
   const fiyat = first?.currentPrice.mon ?? 1;
   const uretim = kwp * 125; // kWh/ay, temsili (güneşlenme ~4,2 saat/gün)
   const satis = uretim * 0.7;
@@ -118,9 +120,9 @@ export function HesapVeCanli() {
         </Card></Reveal>
         {first && (
           <Reveal className="calc-wrap" delay={90}><Card className="live-roof">
-            <div className="card__head"><div><h2 className="h3">Pazar canlı</h2><p className="small">{first.name} · son 24 saat</p></div><LiveDot /></div>
+            <div className="card__head"><div><h2 className="h3">Pazar canlı</h2><p className="small">{first.name} · son 24 saat</p>{curve?.representative && <p className="small muted">Temsili gün eğrisi</p>}</div><LiveDot /></div>
             <div className="balance">{priceNum(first.currentPrice.mon)}<span className="unit">MON/kWh</span></div>
-            {points.length > 1 && <PriceChart points={points} />}
+            {curve && <PriceChart points={curve.points} smooth title={curve.representative ? 'Temsili gün eğrisi: fiyat ve arz' : 'Yumuşatılmış fiyat ve arz'} readoutPoint={{ marketId: first.id, at: first.updatedAt, price: first.currentPrice, supplyWh: first.supplyWh }} />}
             <div className="card__foot"><Link className="link link--cta" href={`/pazar/${encodeURIComponent(first.id)}`}>Pazarı gör</Link></div>
           </Card></Reveal>
         )}
