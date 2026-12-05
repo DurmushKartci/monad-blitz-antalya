@@ -261,10 +261,10 @@
 .live-roof .balance { color: var(--gece); }
 .live-roof .live { color: var(--gece); }
 .live-roof .chart__line { stroke: var(--gok-koyu); }
-.live-roof .chart__area--gunes { fill: var(--gok-2); opacity: .55; }
+.live-roof .chart__area--gunes { fill: var(--gunes-pastel); opacity: .9; }
 .live-roof .chart__grid { stroke: var(--gok-2); }
 .live-roof .chart__dot { fill: var(--gok-koyu); stroke: var(--bulut); }
-.live-roof .legend i:not(.k-gok) { background: var(--gok-2); }
+.live-roof .legend i:not(.k-gok) { background: var(--gunes-pastel); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gunes) 55%, transparent); }
 .live-roof .card__foot { border-color: var(--cizgi); }
 .live-roof .link--cta { color: var(--gok-koyu); font-weight: 600; }
 .live-roof .link--cta::after { content: " →"; }
@@ -272,3 +272,58 @@
 /* Kaydırmayla gelen bileşenler (Reveal): yalnız JS hazır ve hareket serbestken gizli başlar. */
 .rv--wait { opacity: 0; transform: translateY(20px); transition: opacity 500ms cubic-bezier(.4, 0, .2, 1) var(--rv-delay, 0ms), transform 500ms cubic-bezier(.4, 0, .2, 1) var(--rv-delay, 0ms); }
 .rv--wait.rv--in { opacity: 1; transform: none; }
+
+/* ---------- GPZ10: iki sütunlu hero, pastel arz, mobil menü ---------- */
+:root { --gunes-pastel: #FFE7A3; } /* yalnız dolgu/grafik alanı; metin rengi değil */
+.landing .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--s-6); text-align: left; padding: 104px max(var(--s-5), calc((100% - 1240px) / 2)) var(--s-6); }
+.landing .hero__sol { display: grid; gap: var(--s-5); min-width: 0; justify-items: start; }
+.landing .hero__inner { max-width: none; justify-items: start; margin: 0; }
+.landing .hero__title { max-width: 14ch; }
+.landing .hero-checks { justify-content: flex-start; }
+.landing .hero__kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); width: 100%; margin: 0; text-align: left; }
+.landing .hero__float { position: relative; inset: auto; width: auto; min-width: 0; padding: var(--s-4); }
+.landing .hero__sahne { width: min(100%, 78svh); margin: 0 auto; justify-self: center; }
+.landing .hero__gunes { width: 15%; height: auto; aspect-ratio: 1; }
+.header__scrim { display: none; }
+@media (max-width: 1023px) {
+  .landing .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 96px var(--s-4) var(--s-6); gap: var(--s-4); }
+  .landing .hero__sol { display: contents; }
+  .landing .hero__inner { justify-items: center; order: 1; }
+  .landing .hero__inner { margin: 0 auto; }
+  .landing .hero-checks { justify-content: center; }
+  .landing .hero__sahne { order: 2; width: min(100%, 480px, 46svh); }
+  .landing .hero__kartlar { order: 3; max-width: 720px; }
+  .landing .hero__gunes { width: 18%; }
+}
+@media (max-width: 599px) {
+  .landing .hero__kartlar { grid-template-columns: minmax(0, 1fr); }
+  .landing .hero__float .live { display: inline-flex; }
+  .landing .hero__sahne { width: min(100%, 420px); }
+  .landing .hero__title { max-width: 100%; }
+  .landing .hero { overflow-x: clip; }
+}
+@media (max-width: 860px) {
+  .header__scrim { display: block; position: fixed; inset: 0; z-index: 49; background: color-mix(in srgb, var(--gece) 45%, transparent); }
+  .header--landing.is-open { background: var(--bulut); backdrop-filter: none; }
+  .header--landing.is-open > nav { position: absolute; left: 0; right: 0; top: calc(100% + 8px); width: auto; order: 0; background: var(--bulut); padding: var(--s-2); border-radius: var(--r-lg); box-shadow: var(--golge-kart); overflow: visible; }
+  .header--landing > nav .header__nav { display: grid; gap: 2px; overflow: visible; width: auto; padding: 0; background: transparent; border-radius: 0; }
+  .header--landing > nav .header__nav li { min-width: 0; }
+  .header--landing > nav .header__nav a { display: flex; width: 100%; padding: 0 var(--s-4); box-sizing: border-box; overflow: visible; }
+  .header--landing .header__actions { flex-wrap: nowrap; }
+}
+
+/* ---------- GPZ13: hero giriş koreografisi ----------
+   Başlangıç gizliliğini (opacity 0 + translate) yalnız hareket serbestken HeroKoreografi'nin satır içi betiği ekler;
+   JS kapalı / prefers-reduced-motion'da hiçbiri uygulanmaz ve içerik doğrudan görünür.
+   Sıra (--i): rozet 0, başlık 1, alt cümle 2, CTA 3, notlar 4, sol kart 5, sağ kart 6, sahne 7, güneş 8, ışık 9. Kademe 80 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hg { --hg-gec: max(0ms, calc((var(--i, 0) - var(--hg-ofs, 0)) * 80ms)); transition: opacity 520ms cubic-bezier(.4, 0, .2, 1) var(--hg-gec), translate 520ms cubic-bezier(.4, 0, .2, 1) var(--hg-gec), scale 600ms cubic-bezier(.4, 0, .2, 1) var(--hg-gec); }
+  .hero.hg-in .hg:not(.hg-sahne) { opacity: 1; translate: 0 0; }
+  .hero.hg-sahne-in .hg-sahne { opacity: 1; translate: 0 0; scale: 1; }
+  .hero .hg--rozet { display: flex; }
+}
+/* Kartlar yer tutar: veri gelene kadar aynı boyutta iskelet; veri gelince içerik yumuşakça belirir. */
+.hero__float > * { transition: opacity 400ms cubic-bezier(.4, 0, .2, 1); }
+.hero__float--bos > * { opacity: 0; }
+.hero__float--bos::after { content: ""; position: absolute; inset: var(--s-4); border-radius: var(--r-md); background: linear-gradient(90deg, var(--gok-3) 0%, color-mix(in srgb, var(--bulut) 80%, var(--gok-2)) 50%, var(--gok-3) 100%); background-size: 220% 100%; animation: parilti 1.8s ease-in-out infinite; opacity: .55; -webkit-mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; }
+@media (prefers-reduced-motion: reduce) { .hero__float--bos::after { animation: none; } .hero__float > * { transition: none; } }

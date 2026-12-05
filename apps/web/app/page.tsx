@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon';
 import { Header } from '@/components/Header';
 import { Reveal } from '@/components/Reveal';
 import { HesapVeCanli, HeroKartlari, IstatistikSeridi } from '@/components/vitrin/LandingCanli';
+import { HeroKoreografi, HERO_ILK_STIL } from '@/components/vitrin/HeroKoreografi';
 import '@/styles/vitrin.css';
 
 const ADIMLAR = [
@@ -35,29 +36,34 @@ export default function Home() {
       <Header />
       <div className="hero-wrap">
         <section className="hero" aria-labelledby="baslik">
+          {/* GPZ13: başlangıç gizliliğini ilk boyamadan önce kuran satır içi betik; JS kapalıyken çalışmaz → içerik görünür kalır. */}
+          <script dangerouslySetInnerHTML={{ __html: HERO_ILK_STIL }} />
+          <HeroKoreografi />
+          <div className="hero__sol">
           <div className="hero__inner">
-            <Badge tone="uretim">Ortak çatı güneş santrali</Badge>
-            <h1 className="display hero__title" id="baslik">Çatının güneşi, herkesin payı.</h1>
-            <p className="hero__sub">Çatıda üretilen her kWh zincirde sayılır; payını havuza bırak, fiyat kendiliğinden oluşsun, yeşil sertifikaya çevir.</p>
-            <div className="row cta-row">
+            <div className="hg hg--rozet" style={{ ['--i' as string]: 0 }}><Badge tone="uretim">Ortak çatı güneş santrali</Badge></div>
+            <h1 className="display hero__title hg" style={{ ['--i' as string]: 1 }} id="baslik">Çatının güneşi, herkesin payı.</h1>
+            <p className="hero__sub hg" style={{ ['--i' as string]: 2 }}>Çatıda üretilen her kWh zincirde sayılır; payını havuza bırak, fiyat kendiliğinden oluşsun, yeşil sertifikaya çevir.</p>
+            <div className="row cta-row hg" style={{ ['--i' as string]: 3 }}>
               <Link className={buttonClass({ size: 'lg' })} href="/kayit">Payımı gör</Link>
               <Link className={buttonClass({ variant: 'secondary', size: 'lg' })} href="/pazarlar">Pazarı gör</Link>
             </div>
-            <div className="hero-checks"><span>Cüzdan kendiliğinden açılır</span><span>Gerçek para yok</span><span>Zincirde doğrulanır</span></div>
+            <div className="hero-checks hg" style={{ ['--i' as string]: 4 }}><span>Cüzdan kendiliğinden açılır</span><span>Gerçek para yok</span><span>Zincirde doğrulanır</span></div>
           </div>
-          <div className="hero__sahne">
+          <HeroKartlari />
+          </div>
+          <div className="hero__sahne hg hg-sahne" style={{ ['--i' as string]: 7 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero__binalar" src="/sahne/hero-binalar.png" alt="Konut sitesinin çatısında güneş panelleri olan üç bina" width={1536} height={1024} fetchPriority="high" />
-            <svg className="hero__isik" viewBox="0 0 860 700" aria-hidden="true" focusable="false">
+            <svg className="hero__isik hg hg-sahne" style={{ ['--i' as string]: 9 }} viewBox="0 0 860 700" aria-hidden="true" focusable="false">
               <circle className="isik" cx="740" cy="95" r="11" style={{ ['--dx' as string]: '-10px', ['--dy' as string]: '235px', ['--d' as string]: '0s' }} />
               <circle className="isik" cx="740" cy="95" r="9" style={{ ['--dx' as string]: '-105px', ['--dy' as string]: '150px', ['--d' as string]: '1.4s' }} />
               <circle className="isik" cx="740" cy="95" r="10" style={{ ['--dx' as string]: '-470px', ['--dy' as string]: '95px', ['--d' as string]: '2.8s' }} />
               <circle className="isik" cx="740" cy="95" r="8" style={{ ['--dx' as string]: '-120px', ['--dy' as string]: '165px', ['--d' as string]: '4.2s' }} />
             </svg>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hero__gunes" src="/assets/maskot/gunes.svg" alt="" width={112} height={112} />
+            <img className="hero__gunes hg hg-sahne" style={{ ['--i' as string]: 8 }} src="/assets/maskot/gunes.svg" alt="" width={112} height={112} />
           </div>
-          <HeroKartlari />
         </section>
       </div>
 

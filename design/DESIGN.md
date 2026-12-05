@@ -94,7 +94,7 @@ Gölge: `--golge-kart: 0 8px 24px rgba(14, 27, 77, 0.08)`; tek seviye. Lacivert 
 
 Dosyalar: [gunes.svg](assets/maskot/gunes.svg) (ana), [gunes-isik-topu.svg](assets/maskot/gunes-isik-topu.svg) (1 kWh birimi), [gunes-yaprak.svg](assets/maskot/gunes-yaprak.svg) (sertifika). Logo: [gunes-payi-logo.svg](assets/logo/gunes-payi-logo.svg), [işaret](assets/logo/gunes-payi-isaret.svg); simge: [favicon.svg](assets/ikon/favicon.svg).
 
-- Boyutlar: 128 px ve üstü tam maskot (8 ışın, yüz); 24-64 px yüzsüz [işaret](assets/logo/gunes-payi-isaret.svg) veya maskot; 16-32 px yalnız favicon (dört ışın, yüzsüz).
+- Boyutlar: 128 px ve üstü tam maskot (8 ışın, yüz); 24-64 px yüzsüz [işaret](assets/logo/gunes-payi-isaret.svg) veya maskot; 16-32 px yalnız favicon (sekiz ışın, yüzsüz).
 - Durumlar: üretim = güneş + ışık topları; devir = ışık topu komşu daireye gider; yakma/sertifika = güneş yaprak takar (yaprak yalnız bu durumda).
 - Boşluk: maskotun çevresinde ışın uzunluğunun (12 birim) en az iki katı boş alan.
 - Zemin: beyaz, `--gok-3`, gök degradesi ve `--gece` üstünde kullanılır.

@@ -28,6 +28,15 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
   const landing = pathname === '/';
+  // Menü açıkken arka plan kaydırması kilitlenir; Escape kapatır.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey); };
+  }, [open]);
   const openRef = useRef(open);
   openRef.current = open;
   // Landing'de header sabittir: aşağı kaydırınca gizlenir, yukarı kaydırınca (ya da en üstte) görünür.
@@ -48,6 +57,8 @@ export function Header() {
   }, [landing]);
   const cur = (h: string) => (h === '/' ? pathname === '/' : h === '/pazarlar' ? pathname.startsWith('/pazar') : false);
   return (
+    <>
+    {open && <div className="header__scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
     <header className={`header header--landing${landing ? ' header--fixed' : ''}${open ? ' is-open' : ''}${landing && hidden && !open ? ' is-hidden' : ''}`} onFocusCapture={() => setHidden(false)}>
       <Link className="header__logo" href="/" aria-label="Güneş Payı, ana sayfa">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,6 +79,7 @@ export function Header() {
         <button className="btn btn--ghost btn--sm btn--icon header__burger" type="button" aria-label="Menü" aria-expanded={open} aria-controls="ana-menu" onClick={() => setOpen((o) => !o)}><Icon name={open ? 'x' : 'menu'} /></button>
       </div>
     </header>
+    </>
   );
 }
 

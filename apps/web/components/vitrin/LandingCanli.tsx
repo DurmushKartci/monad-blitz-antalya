@@ -15,6 +15,7 @@ function useLandingData() {
   const [markets, setMarkets] = useState<Market[] | null>(null);
   const [panels, setPanels] = useState(0);
   const [points, setPoints] = useState<PoolSnapshot[]>([]);
+  const [hata, setHata] = useState(false);
   useEffect(() => {
     let off = false;
     api.markets().then(async (r) => {
@@ -25,34 +26,38 @@ function useLandingData() {
       setPanels(details.reduce((n, d) => n + (d.status === 'fulfilled' ? d.value.panels.length : 0), 0));
       const first = r.markets[0];
       if (first) api.priceHistory(first.id).then((h) => !off && setPoints(h.points)).catch(() => {});
-    }).catch(() => { if (!off) setMarkets(null); });
+    }).catch(() => { if (!off) { setMarkets(null); setHata(true); } });
     return () => { off = true; };
   }, []);
-  return { markets, panels, points };
+  return { markets, panels, points, hata };
 }
 
 const SAATLER = [0.05, 0.12, 0.3, 0.52, 0.74, 0.92, 1, 0.9, 0.68, 0.42, 0.18, 0.06];
 
-/** Hero içindeki iki yüzen kart: bugün üretilen (mini çubuk grafik) ve anlık fiyat. */
+/** Hero içindeki iki yüzen kart: bugün üretilen (mini çubuk grafik) ve anlık fiyat.
+ *  Veri gelene kadar aynı boyutta iskelet çerçeve çizilir (düzen kaymaz); veri gelince içerik kart içinde belirir.
+ *  Kartlar koreografinin 5. ve 6. adımıdır (hg sınıfı, bkz. HeroKoreografi). */
 export function HeroKartlari() {
-  const { markets } = useLandingData();
+  const { markets, hata } = useLandingData();
+  if (hata || (markets && markets.length === 0)) return null; // veri hiç gelmezse kartlar gizlenir (önceki davranış)
   const m = markets?.[0];
-  if (!m) return null;
-  const toplam = markets.reduce((a, x) => a + x.supplyWh, 0);
+  const bos = !m;
+  const toplam = markets ? markets.reduce((a, x) => a + x.supplyWh, 0) : 0;
+  const bosCls = bos ? ' hero__float--bos' : '';
   return (
-    <div className="hero__kartlar">
-      <aside className="card hero__float hero__float--l" aria-label="Bugün üretilen">
+    <div className="hero__kartlar" aria-busy={bos}>
+      <aside className={`card hero__float hero__float--l hg${bosCls}`} style={{ ['--i' as string]: 5 }} aria-label="Bugün üretilen">
         <div className="row row--between"><span className="label-mono">Bugün üretilen</span><span className="icon-tile icon-tile--gunes"><Icon name="sun" size="sm" /></span></div>
         <div className="balance balance--sm">{kwhNum(toplam)}<span className="unit">kWh</span></div>
         <div className="minibar" aria-hidden="true">{SAATLER.map((v, i) => <i key={i} style={{ height: `${Math.round(v * 100)}%` }} className={i === 6 ? 'is-now' : undefined} />)}</div>
         <div className="minibar__axis" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span></div>
       </aside>
-      <aside className="card card--data hero__float hero__float--r" aria-label="Anlık fiyat">
+      <aside className={`card card--data hero__float hero__float--r hg${bosCls}`} style={{ ['--i' as string]: 6 }} aria-label="Anlık fiyat">
         <div className="row row--between"><span className="label-mono">Anlık fiyat</span><LiveDot /></div>
-        <div className="balance balance--sm">{priceNum(m.currentPrice.mon)}<span className="unit">MON/kWh</span></div>
-        <div className="small">{m.name} · {tlHint(m.currentPrice)} · temsili</div>
-        <div className="meter" aria-hidden="true"><span style={{ ['--p' as string]: `${Math.min(100, Math.round((m.supplyWh / Math.max(m.refSupplyWh, 1)) * 50))}%` }} /></div>
-        <div className="small">Havuzdaki arz {kwhNum(m.supplyWh)} kWh</div>
+        <div className="balance balance--sm">{m ? priceNum(m.currentPrice.mon) : '0,00'}<span className="unit">MON/kWh</span></div>
+        <div className="small">{m ? `${m.name} · ${tlHint(m.currentPrice)} · temsili` : 'Pazar · temsili'}</div>
+        <div className="meter" aria-hidden="true"><span style={{ ['--p' as string]: m ? `${Math.min(100, Math.round((m.supplyWh / Math.max(m.refSupplyWh, 1)) * 50))}%` : '0%' }} /></div>
+        <div className="small">Havuzdaki arz {m ? kwhNum(m.supplyWh) : '0'} kWh</div>
       </aside>
     </div>
   );
