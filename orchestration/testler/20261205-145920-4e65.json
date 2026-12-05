@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-145920-4e65",
+  "purpose": "GPD15 README bağlantıları (kapı) + araç testleri",
+  "command": "python3 -m unittest discover -s tests/tunel",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:59:20+03:00",
+  "durationSec": 11.38,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "..............\n----------------------------------------------------------------------\nRan 14 tests in 11.075s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpd15",
+  "task": "GPD15",
+  "contributor": "durmus",
+  "branch": "lane/gpd15",
+  "commit": "7f3f036",
+  "dirty": false,
+  "gate": true,
+  "productTree": "3cc14952375456facf3c"
+}
