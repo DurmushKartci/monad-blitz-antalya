@@ -35,6 +35,7 @@ export default function Home() {
       <Header />
       <div className="hero-wrap">
         <section className="hero" aria-labelledby="baslik">
+          <div className="hero__sol">
           <div className="hero__inner">
             <Badge tone="uretim">Ortak çatı güneş santrali</Badge>
             <h1 className="display hero__title" id="baslik">Çatının güneşi, herkesin payı.</h1>
@@ -44,6 +45,8 @@ export default function Home() {
               <Link className={buttonClass({ variant: 'secondary', size: 'lg' })} href="/pazarlar">Pazarı gör</Link>
             </div>
             <div className="hero-checks"><span>Cüzdan kendiliğinden açılır</span><span>Gerçek para yok</span><span>Zincirde doğrulanır</span></div>
+          </div>
+          <HeroKartlari />
           </div>
           <div className="hero__sahne">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -57,7 +60,6 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="hero__gunes" src="/assets/maskot/gunes.svg" alt="" width={112} height={112} />
           </div>
-          <HeroKartlari />
         </section>
       </div>
 
