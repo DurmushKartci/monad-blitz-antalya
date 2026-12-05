@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144430-2bb9",
+  "purpose": "GPZ14 build geçiyor",
+  "command": "npm --prefix apps/web run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:44:30+03:00",
+  "durationSec": 8.7,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": " ✓ Compiled successfully in 1619ms\n   Linting and checking validity of types ...\n   Collecting page data ...\n   Generating static pages (0/17) ...\n   Generating static pages (4/17) \r\n   Generating static pages (8/17) \r\n   Generating static pages (12/17) \r\n ✓ Generating static pages (17/17)\n   Finalizing page optimization ...\n   Collecting build traces ...\n\nRoute (app)                                 Size  First Load JS\n┌ ○ /                                    4.62 kB         123 kB\n├ ○ /_not-found                            992 B         104 kB\n├ ƒ /baglanti/[id]                       5.16 kB         124 kB\n├ ○ /baglanti/yeni                       3.28 kB         122 kB\n├ ○ /giris                               2.49 kB         117 kB\n├ ○ /hesabim                               170 B         128 kB\n├ ○ /hesabim/ayarlar                       172 B         131 kB\n├ ○ /hesabim/baglantilar                   172 B         131 kB\n├ ○ /hesabim/otomasyon                     171 B         131 kB\n├ ○ /hesabim/paneller                      172 B         131 kB\n├ ○ /hesabim/pazar                         172 B         131 kB\n├ ○ /hesabim/sertifikalar                  172 B         131 kB\n├ ○ /icon.svg                                0 B            0 B\n├ ○ /kayit                               4.41 kB         119 kB\n├ ƒ /panel/[id]                          3.91 kB         123 kB\n├ ○ /panel/yeni                          3.25 kB         122 kB\n├ ƒ /pazar/[id]                          11.1 kB         126 kB\n├ ○ /pazarlar                            5.86 kB         120 kB\n└ ƒ /sertifika/[no]                       4.1 kB         119 kB\n+ First Load JS shared by all             103 kB\n  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB\n  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB\n  └ other shared chunks (total)          1.95 kB\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n",
+  "role": "worker",
+  "lane": "lane-gpz14",
+  "task": "GPZ14",
+  "contributor": "zeynep",
+  "branch": "lane/gpz14",
+  "commit": "7a44b56",
+  "dirty": true
+}
