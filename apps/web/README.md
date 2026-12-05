@@ -22,3 +22,18 @@ Sunucu backend adresi `API_URL`, yoksa `NEXT_PUBLIC_API_URL`; ikisi de boşsa mo
 `npm run typecheck`, `npm run build`, `npm run test:client`, `npm run test:mock`. Gerçek SSR akışı: `node apps/web/tests/pages-integration.mjs` (repo kökünde). Kayıt aracı ile çalıştırma ayrıntıları [test rehberinde](tests/README.md).
 
 Next 15 geliştirme modunda awaited `cookies()`/`headers()` değerlerinin RSC debug HTML'ine girmesini önlemek için yalnız geliştirmede Next 15'in senkron uyumluluk API'si kullanılır; Next bir geçiş uyarısı yazabilir. Üretimde asenkron API kullanılır. Gerçek SSR testi her iki modda JWT'nin HTML'de bulunmadığını denetler. Next sürüm yükseltmesinde bu uyarlama yeniden değerlendirilmelidir.
+## Maskotlu sohbet (GPZ14)
+
+`components/sohbet/` sağ altta maskotlu asistan çizer (göz takibi, hover gülümsemesi, tıkla-aç). Cevap kaynağı `cevap.ts`: `NEXT_PUBLIC_CHAT_URL` doluysa `POST {url}` gövde `{ soru, gecmis: [{ rol: 'kullanici'|'asistan', metin }] }` → `{ metin }` (15 sn zaman aşımı; hatada kutuda "Tekrar dene"). Boşken yalnız 4–5 hazır soruya örnek cevap verilir. Bu değişken `.env.example`'a eklenmedi (Durmuş'un kararı bekleniyor).
+
+## Kontrol komutu
+
+`npm run build` (tip kontrolü dahil) · `npm run typecheck` · port 4620 · veritabanı yok.
+
+## Yapı
+
+- `app/` rotalar (/, /giris, /kayit, /hesabim ve alt sayfaları (paneller, baglantilar, pazar, sertifikalar, otomasyon, ayarlar), /panel/yeni, /panel/[id], /baglanti/yeni, /baglanti/[id], /pazarlar, /pazar/[id], /sertifika/[no]).
+- `components/Frame.tsx` çerçeveyi seçer: girişli uygulama sayfaları `DashboardShell` (sol sidebar, hap üst bar, mobilde alt sekme), diğerleri cam hap `Header` + footer. `styles/yogunluk.css` uygulama yoğunluk katmanıdır.
+- `components/` ortak bileşenler (`components/index.ts` dışa verir).
+- `lib/api.ts` mock↔gerçek veri katmanı, `lib/session.ts` oturum, `lib/events.ts` SSE, `lib/format.ts` biçimleyiciler.
+- `styles/` GPZ2 stilleri (design/mockups'tan kopya), `public/` design/assets kopyaları.

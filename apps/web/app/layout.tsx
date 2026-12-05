@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Inter } from 'next/font/google';
 import { Frame } from './DataFrame';
+import { Frame } from '@/components/Frame';
+import { MaskotSohbet } from '@/components/sohbet/MaskotSohbet';
 import { Sprite } from '@/components/Sprite';
 import { ToastProvider } from '@/components/Toast';
 import './globals.css';
@@ -25,6 +27,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Sprite />
         <ToastProvider>
           <Frame session={user ? { user } : null} data={data} markets={markets} mock={isMockServer()}>{children}</Frame>
+          <Frame>{children}</Frame>
+          <MaskotSohbet />
         </ToastProvider>
       </body>
     </html>

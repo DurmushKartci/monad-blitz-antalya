@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144332-950d",
+  "purpose": "GPZ14 cevap.ts: 4 hazır soru beklenen konuya eşleşiyor, serbest soru yakında metni",
+  "command": "npx --prefix apps/web tsx /private/tmp/claude-501/s/167331107059/scratchpad/cevap-test.mts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:43:32+03:00",
+  "durationSec": 0.73,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "cevap ok\n",
+  "role": "worker",
+  "lane": "lane-gpz14",
+  "task": "GPZ14",
+  "contributor": "zeynep",
+  "branch": "lane/gpz14",
+  "commit": "7a44b56",
+  "dirty": true
+}
