@@ -1,7 +1,7 @@
 # Güncel durum
 
-5 Aralık 2026, 11:00. Beyin dolduruldu: amaç, takvim ve iş bölümü [PROJECT](PROJECT.md) sayfasında; kararlar [S-01](decisions/S-01-takvim-ve-roller.md) (takvim, roller), [S-02](decisions/S-02-gorsel-ve-ses-araclari.md) (görsel ve ses araçları), [S-03](decisions/S-03-tanitim-filmi.md) (90 saniyelik film). Durmuş contributor olarak katıldı.
+5 Aralık 2026, ~11:40. Konsept seçildi: **Güneş Payı** ([S-07](decisions/S-07-konsept-gunes-payi.md)); diğer adaylar [arşivde](archive/konsept-adaylari.md). Repo herkese açık: https://github.com/DurmushKartci/monad-blitz-antalya ([S-06](decisions/S-06-public-repo.md)).
 
-Bekleyen: konsept seçimi (Q1) ve repo yeri (Q2) sorular panosunda. Cevaplar gelince plan yazılır, onaylanır; ardından repo açılır ve Zeynep katılır. Henüz görev veya worker yok. roku-vds mesaj tüneli henüz kurulmadı.
+Plan [P-01](plans/P-01-gunes-payi-hackathon-plani.html) onay bekliyor; içinde dört karar var (cüzdan, yayın yeri, teknoloji, isim/maskot). Onaydan sonra görevler açılır ve Zeynep katılır. Zeynep'in GitHub adı (Q6) bekleniyor. roku-vds tüneli henüz yok; planda L0.
 
 [Proje](PROJECT.md) · [Backlog](BACKLOG.md) · [Senkron](orchestration/protocols/rokuos-sync.md)

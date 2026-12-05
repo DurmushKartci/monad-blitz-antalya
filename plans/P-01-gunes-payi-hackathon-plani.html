@@ -1,0 +1,294 @@
+<!-- Plan: kabuksuz HTML parçası. Stil, gezinme ve şema çizimi panodan gelir; buraya yalnız içerik yazılır.
+     Kurallar: orchestration/protocols/planning.md. -->
+<header data-plan data-status="onay-bekliyor" data-kind="software" data-created="2026-12-05">
+<h1>Güneş Payı — hackathon planı</h1>
+<p>Bugün 16:00'ya kadar Güneş Payı'nın çalışan ilk sürümünü ve 90 saniyelik tanıtım filmini bitiriyoruz. Bir sitenin çatısındaki güneş santralinin üretimi Monad testnet'te enerji birimlerine dönüşecek, dairelere paylarıyla dağıtılacak, komşular arasında devredilip satılacak ve yeşil sertifika olarak bir kez yakılabilecek. Durmuş kontrat, sunucu, veritabanı ve Claude bağlantısını; Zeynep marka, maskot ve bütün ekranları yapacak. İki bilgisayardaki Claude oturumları ortak sunucumuz üzerinden haberleşecek. Plan bittiğinde salonda gerçek blockchain işlemleriyle çalışan bir demo, herkese açık bir repo ve bir film olacak.</p>
+</header>
+
+<section id="ozet"><h2>Yönetici özeti</h2>
+<p>Elimizde şu an yalnız fikir, kararlar ve boş bir repo var. Plan işi altı parçaya bölüyor; parçaların çoğu aynı anda yürüyor, çünkü Zeynep ile Durmuş farklı dosyalarda çalışıyor. İki tarafın buluştuğu tek yer, sunucunun ekranlara hangi veriyi hangi biçimde vereceğini anlatan kısa bir sözleşme. Bu sözleşme 12:00'de yazılmış olacak; böylece Zeynep sunucu hazır olmadan örnek veriyle ekranları kurabilecek.</p>
+<p>Gerçek sayaç yok; sayaç bir program olarak taklit edilecek. Ama enerji biriminin basılması, devredilmesi, satılması ve sertifikanın yakılması testnet'te gerçek işlemler olacak ve herkes bunları blockchain gezgininde görebilecek.</p>
+<div data-kartlar>
+<div data-kart><b>6</b><span>iş parçası</span><small>dördü aynı anda yürür</small></div>
+<div data-kart><b>16:00</b><span>her şey bitmiş ve gönderilmiş</span><small>16:30'da sunum</small></div>
+<div data-kart><b>4</b><span>senden beklenen karar</span><small>bir sonraki bölümde, hepsinde önerim var</small></div>
+<div data-kart><b>90 sn</b><span>tanıtım filmi</span><small>gerçek ekranlarla</small></div>
+</div>
+<div data-ikili>
+<div data-kutu="bugun"><h4>Şu an</h4><ul><li>Konsept seçildi, kararlar kayıtlı, repo açık.</li><li>Kod, tasarım ve film yok.</li><li>İki bilgisayar arasında haber yolu yok.</li></ul></div>
+<div data-kutu="sonra"><h4>16:00'da</h4><ul><li>Jüri telefondan siteyi açar; çatının ürettiğini, dairelerin payını, komşu devrini ve sertifika yakmayı canlı görür.</li><li>Her adımın blockchain gezgininde bağlantısı vardır.</li><li>Claude'a "bu ay dairem ne kadar üretti?" diye sorulabilir.</li><li>90 saniyelik film hazırdır.</li></ul></div>
+</div>
+</section>
+
+<section id="kararlar"><h2>Senin kararın gereken konular</h2>
+<div data-kutu="karar"><h4>Karar 1: jüri ve daireler cüzdanı nasıl kullanacak?</h4>
+<p><b>Seçenekler:</b> A: Hazır demo cüzdanları. Üç dairenin cüzdanı sunucuda durur, ekranda "Daire 3 olarak gir" düğmesiyle seçilir; isteyen ayrıca kendi MetaMask'ını bağlar. · B: E-posta ile giriş yapınca otomatik cüzdan açan bir hizmet (Privy gibi); hesap açmak ve anahtar almak gerekir. · C: Yalnız MetaMask; herkes kendi cüzdanını bağlar ve test parası alır.</p>
+<p><b>Önerim:</b> A. Salonda kimse cüzdan kurmak ya da test parası almakla uğraşmaz, demo üç saniyede başlar. Testnet olduğu için sunucuda tutulan anahtarlar gerçek para taşımaz. B güzel ama yeni hesap ve kurulum ister, zamanımız yok.</p>
+<p><b>Beklerse:</b> ekranlardaki giriş akışı ve sunucunun işlem imzalama kısmı başlayamaz.</p></div>
+<div data-kutu="karar"><h4>Karar 2: site nerede yayında olacak?</h4>
+<p><b>Seçenekler:</b> A: Kendi sunucumuz roku-vds, örneğin gunespayi.durmuskartci.com adresi. · B: Arayüz Vercel'de, sunucu roku-vds'te.</p>
+<p><b>Önerim:</b> A. Haber tüneli zaten orada olacak, sunucu ve veritabanı da orada çalışacak; tek yer, tek kurulum. Daha önce aynı sunucuda Next.js yayını yapıldı.</p>
+<p><b>Beklerse:</b> 15:30'daki yayın adımı belirsiz kalır.</p></div>
+<div data-kutu="karar"><h4>Karar 3: kullanılacak teknolojiler</h4>
+<p><b>Seçenekler:</b> A: Önerilen set. Kontrat Solidity ve Foundry; sunucu TypeScript (Hono ve viem); veritabanı SQLite; Claude bağlantısı TypeScript MCP SDK; arayüz Next.js, Tailwind ve wagmi. · B: Değişiklik istiyorum (not alanına yaz).</p>
+<p><b>Önerim:</b> A. Hepsi Monad'ın kendi örneklerinde kullanılan, kurulumu dakikalar süren araçlar. Tek dil (TypeScript) iki taraf arasında veri tiplerini paylaşmayı kolaylaştırır. SQLite ayrı veritabanı sunucusu gerektirmez.</p>
+<p><b>Beklerse:</b> hiçbir kod işi başlayamaz.</p></div>
+<div data-kutu="karar"><h4>Karar 4: isim ve maskot</h4>
+<p><b>Seçenekler:</b> A: Zeynep kendi iş parçasının ilk yarım saatinde üç isim ve üç maskot yönü çıkarır, siz ikiniz seçersiniz. · B: "Güneş Payı" adıyla devam edilir, Zeynep yalnız maskota odaklanır.</p>
+<p><b>Önerim:</b> A. İsim filmin ve sunumun merkezinde; yarım saat bunu hak ediyor. Seçim gelene kadar teknik tarafta "Güneş Payı" adıyla çalışılır, isim sonradan tek yerden değişir.</p>
+<p><b>Beklerse:</b> landing ve film metni bekler; kod işleri beklemez.</p></div>
+</section>
+
+<section id="baglam"><h2>Bağlam ve sorun</h2>
+<p>Konsept kararı: <a href="../decisions/S-07-konsept-gunes-payi.md">S-07</a>. Sunucunun ölçütü (<a href="../decisions/S-04-blockchain-temelli-ve-surdurulebilir.md">S-04</a>): blockchain çözümün kendisi olmalı. Güneş Payı'nda değer, bir enerji belgesinin aynı anda iki yerde bulunamamasıdır; çift satışı, çift iddiayı ve aynı ölçüm dilimi için ikinci basmayı kontrat engeller.</p>
+<p>Takvim (<a href="../decisions/S-01-takvim-ve-roller.md">S-01</a>): 16:00 iç hedef, 16:30 sunum. 12:00–13:00 öğle arası. Şu an 11:30 civarı; 4 saatlik net çalışma süresi var.</p>
+<p>Ağ: Monad testnet. Zincir kimliği 10143, RPC adresi testnet-rpc.monad.xyz, para birimi MON; bu değerler ilk kontrat işinde resmi belgelerden doğrulanacak. Deploy ve demo için test MON gerekiyor; etkinlik sayfasındaki faucet giriş istiyor ve bunu Durmuş kendisi yapacak.</p>
+</section>
+
+<section id="hedefler"><h2>Hedefler ve kapsam</h2>
+<h3>Hedefler</h3><ul>
+<li>Kontrat Monad testnet'te çalışıyor: site kaydı, sayaç okuması ile basma, paya göre dağıtım, devir, satış, sertifika yakma.</li>
+<li>Sayaç simülatörü demo boyunca düzenli okuma gönderiyor (gerçekte 15 dakika olan dilim demoda 10 saniye).</li>
+<li>Sunucu zincirdeki olayları okuyup veritabanına yazıyor ve ekranlara API ile veriyor.</li>
+<li>Claude, MCP üzerinden site ve daire özetini, sertifika doğrulamasını ve devir hazırlığını yapabiliyor.</li>
+<li>Landing, site paneli, daire cüzdanı, pazar ve sertifika doğrulama ekranları Zeynep'in markasıyla çalışıyor.</li>
+<li>İki Claude oturumu roku-vds tüneliyle haberleşiyor; push edildiğinde karşı tarafa bildirim gidiyor.</li>
+<li>90 saniyelik film hazır.</li></ul>
+<h3>Kapsam dışı</h3><ul>
+<li>Fiziksel elektrik ticareti: Türkiye'de komşuya doğrudan satış bugün serbest değil, ilk sürüm pay ve sertifika muhasebesi yapar.</li>
+<li>Gerçek sayaç donanımı ve imzalı sayaç doğrulaması: sayaç demoda simüle edilir.</li>
+<li>Mainnet, gerçek para, güvenlik denetimi, çoklu dil.</li>
+<li>Kullanıcı kayıt ve şifre sistemi: demo cüzdanlarıyla geçilir (Karar 1).</li></ul>
+<h3>Başarı ölçütleri</h3><ul>
+<li>Aynı ölçüm dilimi için ikinci basma isteği kontrat tarafından reddediliyor; bu bir testle ve gezginde görülebilir bir başarısız işlemle kanıtlanıyor.</li>
+<li>Yakılan sertifika ikinci kez yakılamıyor ve devredilemiyor (test).</li>
+<li>Telefondan açılan sitede devir yapıldığında bakiye 2 saniye içinde güncelleniyor.</li>
+<li>Her işlem satırında çalışan bir gezgin bağlantısı var.</li>
+<li>Claude'a MCP ile sorulan "Daire 7 bu gün ne kadar yeşil enerji kullandı?" sorusu zincirdeki veriyle aynı sayıyı veriyor.</li>
+<li>Film 85–95 saniye arası ve gerçek ekran görüntüleri içeriyor.</li></ul>
+</section>
+
+<section id="kisitlar"><h2>Varsayımlar ve kısıtlar</h2>
+<ul>
+<li>Varsayım: Monad testnet RPC ve faucet gün boyu çalışır. Çalışmazsa yedek RPC sağlayıcısı (Alchemy, QuickNode gibi ücretsiz katmanlar) denenir; tümü çökerse demo yerel Anvil zincirinde gösterilir ve bu sunumda söylenir.</li>
+<li>Varsayım: roku-vds'e bu makineden SSH ile erişilebiliyor ve alt alan adı açılabiliyor.</li>
+<li>Kısıt: ek bütçe 0. Ücretsiz araçlar ve mevcut paketler kullanılır.</li>
+<li>Kısıt: görseller yalnız Claude SVG ve Codex image_gen; ses Magnific (<a href="../decisions/S-02-gorsel-ve-ses-araclari.md">S-02</a>).</li>
+<li>Kısıt: repo herkese açık (<a href="../decisions/S-06-public-repo.md">S-06</a>). Cüzdan anahtarları ve gizli ayarlar hiçbir zaman commit edilmez; yalnız sunucudaki ortam değişkenlerinde durur.</li>
+<li>Tasarım sözleşmesi (design/DESIGN.md) bugün boş. Bu yüzden tasarım yönü Zeynep'in iş parçasının ilk işidir; ekranlar ondan sonra çizilir.</li>
+</ul>
+</section>
+
+<section id="yaklasim"><h2>Yaklaşım ve seçenekler</h2>
+<p>Önce iki tarafın buluşma noktası yazılır: kontratın olayları ve sunucunun API biçimi, ortak bir tip dosyasında. Zeynep bu biçimdeki örnek veriyle ekranları kurar, Durmuş gerçek veriyi aynı biçimde sunar. Böylece iki taraf birbirini beklemeden ilerler ve 14:30'da gerçek veriye geçilir.</p>
+<p>Enerji birimi ERC-1155 standardında tutulur: token kimliği sitenin kimliğidir. Böylece her birimin hangi çatıdan geldiği belgenin kendisinde durur. 1 birim = 1 Wh.</p>
+<table><thead><tr><th>Seçenek</th><th>Artısı</th><th>Eksisi</th><th>Sonuç</th></tr></thead>
+<tbody>
+<tr><td>ERC-1155, site başına token kimliği</td><td>Köken belgede; tek kontrat; standart cüzdanlar ve gezginler gösterir</td><td>ERC-20'ye göre biraz daha karmaşık</td><td>Seçildi</td></tr>
+<tr><td>Site başına ayrı ERC-20</td><td>En basit standart</td><td>Her site için yeni kontrat; pazar ve sertifika birden çok kontratı izlemek zorunda</td><td>Elendi: demo için gereksiz karmaşa</td></tr>
+<tr><td>Her kilovatsaat için ayrı NFT (ERC-721)</td><td>Tek tek izlenebilir</td><td>Binlerce NFT; kısmi devir yok; gas ve arayüz yükü</td><td>Elendi: ölçeklenmez</td></tr>
+<tr><td>Önce ekranlar, sonra sunucu (sıralı)</td><td>Basit koordinasyon</td><td>İki kişiden biri hep bekler; 16:00 tutmaz</td><td>Elendi: ortak sözleşme ile paralel</td></tr>
+</tbody></table>
+</section>
+
+<section id="kullanim"><h2>Kullanım durumları</h2>
+<pre data-sema="akis" data-baslik="Aktörler ve kullanım durumları">
+yon LR
+S((Sayaç)) --> U1(Üretimi bildirir)
+Y((Site yönetimi)) --> U2(Siteyi ve payları kaydeder)
+D((Daire sakini)) --> U3(Payını görür)
+D --> U4(Komşuya devreder)
+D --> U5(Pazarda satar veya alır)
+D --> U6(Sertifikayı yakar)
+J((Herkes)) --> U7(Sertifikayı doğrular)
+C((Claude)) --> U8(Özet ve devir hazırlığı)
+grup Güneş Payı: U1, U2, U3, U4, U5, U6, U7, U8
+</pre>
+<table class="stack"><thead><tr><th>Kod</th><th>Aktör</th><th>Amaç</th><th>Ön koşul</th><th>Ana akış</th><th>Hata ve alternatif</th></tr></thead>
+<tbody>
+<tr><td>U1</td><td>Sayaç (simülatör)</td><td>Dilimin üretimini zincire yazmak</td><td>Sayaç cüzdanı siteye bağlı</td><td>Okuma gönderilir → kontrat birimleri basar → paylara göre dağıtır</td><td>Aynı dilim ikinci kez gelirse kontrat reddeder; yetkisiz adres reddedilir</td></tr>
+<tr><td>U2</td><td>Site yönetimi</td><td>Siteyi, sayacı ve daire paylarını tanımlamak</td><td>—</td><td>Site oluşturulur, paylar (toplam %100) yazılır</td><td>Paylar %100 etmezse reddedilir</td></tr>
+<tr><td>U3</td><td>Daire sakini</td><td>Kendi üretim payını görmek</td><td>Demo cüzdanıyla giriş</td><td>Bakiye, bugünkü üretim, işlem geçmişi</td><td>Zincir gecikirse son bilinen veri ve "güncelleniyor" gösterilir</td></tr>
+<tr><td>U4</td><td>Daire sakini</td><td>Fazlasını komşuya vermek</td><td>Yeterli bakiye</td><td>Miktar seçilir → devir işlemi → iki bakiye güncellenir</td><td>Yetersiz bakiyede düğme kapalı ve neden yazıyor</td></tr>
+<tr><td>U5</td><td>Daire sakini</td><td>Birimini MON karşılığı satmak ya da almak</td><td>Teklif var</td><td>Teklif açılır → alıcı öder → birim ve para aynı işlemde yer değiştirir</td><td>Teklif kapanmışsa işlem geri döner, ekran yeniler</td></tr>
+<tr><td>U6</td><td>Daire sakini</td><td>"Yeşil enerji kullandım" demek</td><td>Bakiye</td><td>Yakma → sertifika numarası ve doğrulama sayfası</td><td>Yakılmış birim tekrar kullanılamaz</td></tr>
+<tr><td>U7</td><td>Herkes</td><td>Bir sertifikanın gerçek ve tek olduğunu görmek</td><td>Sertifika numarası ya da QR</td><td>Köken site, dilimler, yakan kişi, işlem bağlantısı</td><td>Bilinmeyen numara için açık "bulunamadı"</td></tr>
+<tr><td>U8</td><td>Claude</td><td>Doğal dille sorgu ve işlem hazırlığı</td><td>MCP bağlı</td><td>Özet, doğrulama, devir taslağı</td><td>İşlemi kendisi imzalamaz; demo cüzdanı ile onay ekranda verilir</td></tr>
+</tbody></table>
+</section>
+
+<section id="sistem"><h2>Sistem tasarımı</h2>
+<h3>Bağlam ve bileşenler</h3>
+<pre data-sema="akis" data-baslik="Bileşenler">
+yon LR
+Web[Web arayüzü\nNext.js] -->|HTTPS| Api[API\nHono]
+Api --> Db[(SQLite)]
+Ix[Indexer] --> Db
+Ix -->|olayları okur| Ch[Monad testnet\nGunesPayi kontratı]
+Api -->|demo cüzdanıyla imzalı işlem| Ch
+Sim[Sayaç simülatörü] -->|okuma| Ch
+Mcp[MCP sunucusu] --> Api
+Cl((Claude)) --> Mcp
+Tun[Mesaj tüneli] -.-> Api
+grup roku-vds: Api, Db, Ix, Sim, Mcp, Tun
+</pre>
+<h3>Çalışma zamanı</h3>
+<pre data-sema="sira" data-baslik="Bir ölçüm diliminden sertifikaya">
+Simülatör -> Kontrat: recordReading(site, dilim, Wh)
+Kontrat -> Kontrat: dilim daha önce yazıldı mı? yazıldıysa geri çevir
+Kontrat --> Indexer: Produced ve dağıtım olayları
+Indexer -> Veritabanı: bakiyeler ve geçmiş
+Sakin -> Web: Daire 7'ye 5 kWh devret
+Web -> API: POST /transfer
+API -> Kontrat: safeTransferFrom (demo cüzdanı)
+Kontrat --> Indexer: TransferSingle
+Sakin -> Web: sertifikayı yak
+API -> Kontrat: retire(site, miktar, not)
+Kontrat --> Indexer: Retired(sertifika no)
+Web --> Sakin: sertifika sayfası ve gezgin bağlantısı
+</pre>
+<h3>Veri modeli</h3>
+<pre data-sema="akis" data-baslik="Varlıklar">
+yon LR
+Site[Site\nid, ad, sayaç adresi] ---|1..n| Daire[Daire\nadres, pay bps]
+Site ---|1..n| Okuma[Okuma\ndilim, Wh, işlem]
+Daire ---|0..n| Hareket[Hareket\ntür, miktar, karşı taraf, işlem]
+Site ---|0..n| Teklif[Teklif\nsatıcı, miktar, birim fiyat]
+Daire ---|0..n| Sertifika[Sertifika\nno, miktar, not, işlem]
+</pre>
+<h3>Arayüzler ve sözleşmeler</h3>
+<table class="stack"><thead><tr><th>Arayüz</th><th>Girdi</th><th>Çıktı</th><th>Hata</th></tr></thead><tbody>
+<tr><td>Kontrat createSite</td><td>ad, sayaç adresi, daireler, paylar</td><td>siteId, SiteCreated olayı</td><td>paylar toplamı 10000 değil</td></tr>
+<tr><td>Kontrat recordReading</td><td>siteId, dilim, Wh</td><td>basma ve dağıtım, Produced olayı</td><td>yetkisiz sayaç, tekrar dilim</td></tr>
+<tr><td>Kontrat list / buy</td><td>siteId, miktar, fiyat / teklif no</td><td>Listed / Sold olayları</td><td>yetersiz bakiye, eksik ödeme, kapalı teklif</td></tr>
+<tr><td>Kontrat retire</td><td>siteId, miktar, not</td><td>yakma, Retired(sertifika no)</td><td>yetersiz bakiye</td></tr>
+<tr><td>GET /api/site/:id</td><td>—</td><td>site, toplam üretim, daireler, son okumalar</td><td>404</td></tr>
+<tr><td>GET /api/flat/:adres</td><td>—</td><td>bakiye, bugünkü pay, hareketler</td><td>404</td></tr>
+<tr><td>POST /api/transfer · /api/list · /api/buy · /api/retire</td><td>demo dairesi ve parametreler</td><td>işlem kodu ve gezgin bağlantısı</td><td>400 ve kontratın hata nedeni</td></tr>
+<tr><td>GET /api/certificate/:no</td><td>—</td><td>sertifika, köken site, işlem</td><td>404</td></tr>
+<tr><td>GET /api/events (SSE)</td><td>—</td><td>canlı olay akışı</td><td>yeniden bağlanır</td></tr>
+<tr><td>MCP araçları</td><td>site_summary, flat_summary, verify_certificate, prepare_transfer, market_offers</td><td>sade dil özetleri ve bağlantılar</td><td>açık hata metni</td></tr>
+</tbody></table>
+<p>Bu sözleşme 12:00'de ortak tip dosyası ve örnek JSON olarak repoya yazılır. Değişiklik yalnız Durmuş tarafından yapılır ve tünelden Zeynep'e bildirilir.</p>
+<h3>Kesişen konular</h3>
+<dl>
+<dt>Güvenlik ve gizlilik</dt><dd>Repo herkese açık. Deploy, sayaç ve demo cüzdanlarının anahtarları yalnız roku-vds'teki ortam dosyasında durur ve repoya girmez. Bu cüzdanlarda yalnız test MON bulunur. Tünel ortak bir gizli anahtar ister.</dd>
+<dt>Performans</dt><dd>Indexer yaklaşık her saniye yeni blokları okur; ekran canlı akışla (SSE) güncellenir.</dd>
+<dt>Veri taşıma</dt><dd>Yok; veritabanı zincirden yeniden kurulabilir.</dd>
+<dt>İzleme ve kayıt</dt><dd>Sunucu ve simülatör günlükleri roku-vds'te; demoda sorun olursa simülatör durdurulup yeniden başlatılabilir.</dd>
+</dl>
+</section>
+
+<section id="ekranlar"><h2>Ekran taslakları</h2>
+<p>Gri taslak: hangi ekranda ne olduğu ve nerede durduğu. Renk, yazı tipi, maskot ve metinler Zeynep'in tasarım aşamasında belirlenir.</p>
+<pre data-sema="ekran">
+ekran Landing (masaüstü)
+5: [!İsim ve tek cümle söz 6] [~Maskot ve güneşli çatı sahnesi 6]
+2: [Demoyu aç* 3] [Nasıl çalışır> 3] [_ 6]
+4: [Sorun 4] [Nasıl çalışır 4] [Neden blockchain ve Monad 4]
+3: [%Canlı sayaç: bugün basılan kWh 12]
+ekran Site paneli (masaüstü)
+2: [!Güneşli Konut Sitesi 6] [=Daire olarak gir 3] [Sayaç canlı 3]
+4: [%Gün içi üretim eğrisi 8] [Toplam basılan 4]
+5: [#Daireler ve payları 6] [#Canlı işlem akışı 6]
+ekran Daire cüzdanı (mobil)
+2: [!Daire 7 9] [~ 3]
+3: [Bakiye kWh 12]
+2: [@Devret, Pazar, Sertifika 12]
+5: [#Hareketler 12]
+2: [Devret* 12]
+ekran Sertifika doğrulama (mobil)
+2: [!Sertifika no 12]
+5: [Köken site, dilimler, yakan daire 12]
+2: [Gezginde gör> 12]
+</pre>
+</section>
+
+<section id="is"><h2>İş kırılımı</h2>
+<table class="stack"><thead><tr><th>Lane</th><th>Kapsam ve dosya sahipliği</th><th>Rol · model</th><th>Önkoşul</th><th>Teslim</th><th>Doğrulama</th></tr></thead>
+<tbody>
+<tr><td>L0 Tünel</td><td>roku-vds mesaj tüneli ve push bildirimi. Dosyalar: tunnel/ ve scripts/tunel.py</td><td>Durmuş · implementer (Claude)</td><td>roku-vds erişimi</td><td>İki makineden mesaj gönder ve dinle; push sonrası otomatik bildirim</td><td>İki yönlü deneme mesajı</td></tr>
+<tr><td>L1 Kontrat</td><td>GunesPayi kontratı, testleri, deploy betiği. contracts/</td><td>Durmuş · implementer</td><td>test MON</td><td>Testnet'te deploy edilmiş, gezginde doğrulanmış kontrat; ABI ve adres ortak tip dosyasında</td><td>Foundry testleri: çift basma, çift yakma, pay dağıtımı, pazar</td></tr>
+<tr><td>L2 Sunucu</td><td>API, indexer, SQLite, sayaç simülatörü, demo cüzdanları. apps/api/ ve packages/shared/</td><td>Durmuş · implementer</td><td>L1 ABI (sözleşme 12:00'de taslak)</td><td>roku-vds'te çalışan API ve canlı olay akışı</td><td>Uçtan uca betik: okuma → bakiye → devir → yakma</td></tr>
+<tr><td>L3 MCP</td><td>Claude bağlantısı. apps/mcp/</td><td>Durmuş · implementer</td><td>L2 API</td><td>Claude'dan çalışan beş araç</td><td>Claude Code'da canlı soru ve cevap</td></tr>
+<tr><td>L4 Marka ve arayüz</td><td>İsim, maskot, palet, tasarım sözleşmesi, bileşenler, landing ve uygulama ekranları. design/ ve apps/web/</td><td>Zeynep · designer ve ui-implementer (kendi oturumu)</td><td>Ortak sözleşme ve örnek JSON (12:00)</td><td>Yayında landing, site paneli, daire cüzdanı, sertifika sayfası</td><td>Telefonda ve masaüstünde tarayıcı kontrolü; bağımsız tasarım hakemi</td></tr>
+<tr><td>L5 Film</td><td>90 saniyelik film: senaryo, sahneler, ses. marketing/film/</td><td>Ortak · Roku VideoGen akışı; ses Magnific</td><td>L4 marka; gerçek ekranlar 15:00</td><td>Oynatılabilir video dosyası</td><td>Baştan sona izleme; süre 85–95 sn</td></tr>
+<tr><td>L6 Yayın ve prova</td><td>roku-vds'e yayın, alan adı, demo senaryosu</td><td>Durmuş</td><td>L2, L4</td><td>Herkese açık adres, demo kontrol listesi</td><td>Telefondan baştan sona demo</td></tr>
+</tbody></table>
+<pre data-sema="akis" data-baslik="Lane bağımlılıkları">
+yon LR
+L0[L0 Tünel] --> L1[L1 Kontrat]
+Soz[Ortak sözleşme 12:00] --> L2[L2 Sunucu]
+Soz --> L4[L4 Marka ve arayüz]
+L1 --> L2
+L2 --> L3[L3 MCP]
+L2 --> L6[L6 Yayın]
+L4 --> L6
+L4 --> L5[L5 Film]
+L6 --> L5
+L5 --> K{16:00}
+L6 --> K
+L3 --> K
+</pre>
+<h3>Görevler</h3>
+<table><thead><tr><th>Görev</th><th>Lane</th><th>Bağlı olduğu</th><th>Bitti ölçütü</th></tr></thead><tbody>
+<tr><td>Onaydan sonra açılır</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+</section>
+
+<section id="zaman"><h2>Zamanlama</h2>
+<pre data-sema="zaman">
+birim: yarım saat (1 = 11:30, 10 = 16:00)
+bolum Kurulum
+L0 Tünel: 1-1
+Ortak sözleşme: 1-2
+bolum Durmuş
+L1 Kontrat ve deploy: 1-4
+L2 Sunucu ve simülatör: 4-7
+L3 MCP: 7-8
+L6 Yayın: 8-9
+bolum Zeynep
+L4 Marka, isim, maskot: 1-2
+L4 Landing ve bileşenler: 3-6
+L4 Uygulama ekranları gerçek veriyle: 6-8
+bolum Ortak
+L5 Film senaryosu: 5-6
+L5 Film çekim ve kurgu: 8-10
+Prova ve teslim: 10 *
+</pre>
+<p>12:00–13:00 öğle arası; çalışan oturumlar bu sırada devam edebilir. Süreler bir günlük hackathon deneyimine dayanan tahmindir. Teslimi en çok kaydıran gecikmeler kontrat deploy'u (sunucu ve MCP ona bağlı) ve gerçek ekranlardır (film onlara bağlı). 14:30'da uçtan uca akış çalışmıyorsa MCP küçültülür (yalnız okuma araçları) ve film örnek ekranlarla değil, o anki gerçek ekranlarla devam eder.</p>
+</section>
+
+<section id="riskler"><h2>Riskler ve önlemler</h2>
+<table class="stack"><thead><tr><th>Risk</th><th>Olasılık</th><th>Etki</th><th>Önlem</th><th>Gerçekleşirse</th></tr></thead>
+<tbody>
+<tr><td>Test MON alınamaz ya da yetmez</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="yuksek">Yüksek</span></td><td>Faucet'ten şimdi alınır; tek deploy cüzdanından demo cüzdanlarına küçük miktarlar dağıtılır</td><td>Mentorlardan test MON istenir; son çare yerel zincir</td></tr>
+<tr><td>Testnet RPC yavaş ya da hız sınırı</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="orta">Orta</span></td><td>İkinci bir RPC adresi ortam ayarında hazır tutulur; indexer toplu okur</td><td>Yedek RPC'ye geçilir</td></tr>
+<tr><td>İki taraf aynı dosyaya yazar, çakışma çıkar</td><td><span data-durum="dusuk">Düşük</span></td><td><span data-durum="orta">Orta</span></td><td>Klasör sahipliği kesin; ortak tip dosyasını yalnız Durmuş değiştirir</td><td>Sahibi olan taraf birleştirir</td></tr>
+<tr><td>Film yetişmez</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="yuksek">Yüksek</span></td><td>Senaryo ve sahne iskeleti 14:00'te hazır; ekranlar geldikçe eklenir</td><td>Kısa sürüm: senaryo ve canlı ekran kaydı</td></tr>
+<tr><td>Sunumda düzenleme sorusu ("komşuya elektrik satılamaz")</td><td><span data-durum="yuksek">Yüksek</span></td><td><span data-durum="orta">Orta</span></td><td>Sınır açıkça söylenir: ilk sürüm pay ve sertifika muhasebesidir</td><td>Hazır cevap ve yol haritası slaytı</td></tr>
+<tr><td>Tünel kurulamaz</td><td><span data-durum="dusuk">Düşük</span></td><td><span data-durum="dusuk">Düşük</span></td><td>Basit HTTP servisi; 20 dakikalık zaman kutusu</td><td>Push bildirimleri geçici olarak GitHub üzerinden takip edilir</td></tr>
+</tbody></table>
+</section>
+
+<section id="dogrulama"><h2>Doğrulama ve kabul</h2>
+<ul>
+<li>Kontrat testleri (Foundry) çift basma ve çift yakma reddini, pay dağıtımını ve pazar takasını kanıtlar; test kayıt komutuyla çalışır ve panoda görünür.</li>
+<li>Sunucu için uçtan uca betik: okuma, bakiye, devir, yakma ve sertifika sorgusu; her adımın işlem kodu gezginde açılır.</li>
+<li>Arayüz telefonda ve masaüstünde gerçek tarayıcıda denenir; yazan kişiden bağımsız bir tasarım hakemi kontrol eder.</li>
+<li>MCP, Claude Code'da canlı sorularla denenir; cevaplar API ile karşılaştırılır.</li>
+<li>Film baştan sona izlenir, süresi ölçülür.</li>
+<li>Doğrulanamayacak katman: gerçek sayaç donanımı ve üretim ortamı yükü. İkisi de sunumda açıkça söylenir.</li>
+</ul>
+</section>
+
+<section id="yayin"><h2>Yayın ve geri alma</h2>
+<ul>
+<li>Sıra: kontrat deploy (adres sabitlenir) → sunucu, indexer ve simülatör roku-vds'te → arayüz roku-vds'te → alan adı → telefondan prova.</li>
+<li>Geri alma: arayüz ve sunucu bir önceki commit'e dönülerek dakikalar içinde yeniden yayınlanır. Kontrat değişmez; hatalıysa yeni adrese deploy edilir ve ortam ayarındaki adres değiştirilir. Veritabanı zincirden yeniden kurulur, veri kaybı olmaz.</li>
+</ul>
+</section>
+
+<section id="gunluk"><h2>Değişiklik günlüğü</h2>
+<ul><li>2026-12-05: plan açıldı.</li></ul>
+</section>
