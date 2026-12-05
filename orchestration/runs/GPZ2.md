@@ -11,6 +11,14 @@ Varsayımlar: 1 MON ≈ ₺8,50 temsili kur; örnek yorumlar/isimler kurgusal; h
 Doğrulanmayanlar: gerçek 390 px cihaz (headless en az 500 px; iframe ile ölçüldü); Bricolage/Inter latin-ext çevrimdışı yüklenmedi (Google Fonts bağlantısı çevrimiçi denendi, yedek yazı tipi geçerli); kontrast oranları DESIGN.md tablosundan alındı, yeniden hesaplanmadı; ekran okuyucu ve klavye turu yapılmadı; tüm bölümler 1440'ta görülmedi (tabbar, adımlar, banner, toast, profil, demo kullanıcı, SSS, CTA yalnız kodla/390'da).
 Eksik/öneri: design/README.md indeksi izinli yol dışı; mockups/README.md'ye bağlantı yöneticiden. Satır içi stil tasarim-dili.html'de çok (swatch ve yerleşim); ikinci turda yardımcı sınıflara taşınabilir. Işık topu galeride güneşle yan yana gösterildi (hakem notu).
 
+## Düzeltme turu 1 (hakem BOZUK 3 + GPZ-Q13)
+- Header: `.header` sarılır, eylemler sağa yaslı sarılır, dar ekranda küçük düğme dolgusu; logo üstüne binme yok.
+- Segment: kaydırma yerine `flex-wrap`, köşe `--r-lg`; "Fabrika" kesilmiyor.
+- Tooltip: sol hizalı, `max-width: min(240px, 100vw-64px)`; 1440, 500 ve 390 px'te kenardan taşmıyor.
+- Demo veri tek set: Ayşe Kaya, Mert Aksoy, Deniz Yıldız, Selin Arslan; Güneşli Konut Sitesi ve Akdeniz OSB; 1,24 MON/kWh ≈ ₺3,10 temsili (1 MON ≈ ₺2,50). Eski isim/pazar/kur kalmadı (test kontrol eder). Alıntılar Ayşe ve Selin'den; demo kullanıcı kartları dörde çıktı; profil kartı Selin (iki pazar).
+- İkincil düğmede sarı halka, hayalet düğmede açık mavi dolgu hover'ı korundu; DESIGN.md'ye dokunulmadı, sözleşmede tanımsız (öneri: eklensin).
+- Doğrulama: 390 px iframe ve 500 px'te yatay taşma yok (SW=IW); header, tooltip, rozet/segment bölümleri görüntüden kontrol edildi.
+
 [Kalite kapıları](../protocols/quality-gates.md) · [Şablonlar](../../templates/README.md)
 
 [İlgili görev](../../tasks/GPZ2.md)
