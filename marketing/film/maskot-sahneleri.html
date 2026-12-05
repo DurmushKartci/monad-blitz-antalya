@@ -140,6 +140,8 @@ button:focus-visible{outline:3px solid var(--gok);outline-offset:2px}
 @keyframes bl{from{transform:translateX(0)}to{transform:translateX(-192px)}}
 @media (prefers-reduced-motion:reduce){.bulut,.akis,.sw,.bl{animation:none!important}}
 
+.pano.ac.dim{opacity:.38}
+
 </style>
 </head>
 <body>
@@ -229,8 +231,8 @@ const S=[
   [2.6,c=>{c.logoya();c.yer(260,270,1.667);c.alt('Monad üzerinde sayılır ve herkese payı kadar düşer.')}],
   [3.4,c=>{c.ac('logo');c.gizleMaskot()}],[3.8,c=>c.ac('slogan')],[4.4,c=>c.ac('monad')],[5,c=>c.ac('komsu')]]},
 {id:'s4',etk:'4',no:4,ad:'Nasıl çalışır: foton → panel → zincir',bas:25,sure:16,mimik:'anlatici',g:{tur:'fade',ms:600,ad:'Çapraz geçiş + hafif zoom: önceki solar, yeni 1.04 → 1 ile gelir; maskot logodan ayrılıp sol üst köşeye süzülür',ease:E},
- yol:[{t:0,x:60,y:40,s:1.1}],
- hareket:'Güneş olarak sol üstte durur ve ışınıyla çatıyı gösterir; foton ondan kopar (0,8 sn), yay çizip Ayşe’nin panelinde söner (2,7 sn); zincir yolu çizilir, ışık topu telefona akar (5,6–7,6 sn); telefonda üretim çubuğu büyür ve işlem satırı belirir; son olarak ışık havuza, oradan Elif’e iner (10,5 sn).',
+ yol:[{t:0,x:60,y:40,s:1.1},{t:10.6,x:580,y:370,s:.8}],
+ hareket:'Güneş olarak sol üstte durur ve ışınıyla çatıyı gösterir; foton ondan kopar (0,8 sn), yay çizip Ayşe’nin panelinde söner (2,7 sn); zincir yolu çizilir, ışık topu telefona akar (5,6–7,6 sn); telefonda üretim çubuğu büyür ve işlem satırı belirir; son olarak ışık havuza, oradan Elif’e iner (10,6 sn); havuz belirince maskot havuzun üstüne süzülüp ona yönelir.',
  islev:'Senaryolu explainer: “Ayşe’nin çatısı üretir” cümlesini görsele çevirir: güneşten panele, panelden zincire, zincirden uygulamaya. Maskot güneşin kendisidir ve anlatıcıdır.',
  kare:'11-ayse-telefon-hesabim.png (yeni tasarım, Ayşe, 390 px; telefon çerçevesi içinde); vektörel gök, binalar, panel, zincir',kisiler:'Ayşe (binası etiketli), Elif (köprü: havuzdan Elif’e)',
  build:()=>{const pB=[[470,335],[600,230],[780,230],[900,330]];let blk='';[.16,.34,.5,.66,.84].forEach((t,i)=>{const p=bez(pB,t);blk+=`<g id="cb${i}" class="gizli0"><rect x="${p[0]-12}" y="${p[1]-8}" width="24" height="16" rx="4" fill="#0E1B4D" stroke="#FFC23D" stroke-width="2.5"/><path d="M${p[0]-4} ${p[1]} h8" stroke="#FFC23D" stroke-width="2.5" stroke-linecap="round"/></g>`});
@@ -263,7 +265,7 @@ const S=[
   [5.4,c=>c.git('pB','ft',2000)],
   [7.6,c=>{c.alt('<b>Uygulamada</b> görünür');c.ft0();c.ac('vg');c.ybar(36);c.bak(4,0)}],
   [8.8,c=>{c.ac('trow')}],[9.6,c=>c.dokun('d1')],
-  [10.6,c=>{c.alt('Fazlası havuza, oradan <b>Elif’e</b>');c.gizle('vg');c.ac('havuz');c.git('pC','ft',1500)}],
+  [10.6,c=>{c.alt('Fazlası havuza, oradan <b>Elif’e</b>');c.gizle('vg');c.ac('havuz');c.yer(580,370,.8);c.ok(58);c.bak(3,3);c.git('pC','ft',1500)}],
   [12.4,c=>{c.ac('el');c.git('pD','ft',1100)}],[13.6,c=>c.ft0()]]},
 {id:'s5',etk:'5',no:5,ad:'Canlı pazar demo',bas:41,sure:15,mimik:'anlatici',g:{tur:'telefon',ms:600,ad:'Telefon çerçevesi büyüyerek girer + çapraz geçiş',ease:E},
  yol:[{t:0,x:285,y:14,s:.8},{t:4,x:560,y:480,s:.8},{t:6.4,x:1130,y:-4,s:.7}],
@@ -321,34 +323,36 @@ const S=[
   [1.8,c=>c.ac('yakildi')],[2.2,c=>{c.ac('sert');c.alt('ve yeşil sertifikaya dönüşür; bir daha sayılamaz.');c.bak(4,0)}],[3.8,c=>c.ac('v1')]]},
 {id:'s7b',etk:'7b',no:8,ad:'Neden Monad',bas:70,sure:13,mimik:'anlatici',g:{tur:'fade',ms:500,ad:'Çapraz geçiş: sertifika solar, infografik 1.04 → 1 ile gelir; maskot göz kırpıp anlatıcıya döner',ease:E},
  yol:[{t:0,x:60,y:250,s:1.6}],
- hareket:'Solda büyük (192 px) durur, ışını bilgi kartlarına (sağa) doğrultur; kartlar konuşma sırasıyla belirir (0,3 / 5 / 8,5 / 10,5 sn). Konum sabit.',
+ hareket:'Solda büyük (192 px) durur, ışını bilgi kartlarına (sağa) doğrultur; sayaç 0,3 sn’de, kartlar soluk hâlde 0,9 sn’de gelir ve konuşma sırasıyla canlanır (5 / 8,5 / 10,5 sn); sınır notu dipnotu 9 sn’de. Konum sabit.',
  islev:'Neden Monad: ihtiyaç (panel × kayıt sıklığı), EVM uyumu, paralel yürütme, ~1 sn kesinlik ve düşük ücret. Marka logosu yok, “Monad” yalnız metin.',
- kare:'Vektörel infografik (kare yok); sayaç “örnek hesap / demo ayarı”',kisiler:'—',
+ kare:'Vektörel infografik (kare yok); sayaç “örnek hesap / demo ayarı”; rakamlar docs.monad.xyz (10.000 işlem/sn, 400 ms blok, 800 ms kesinlik)',kisiler:'—',
  build:()=>`<div class="acik" style="position:absolute;inset:0"></div>
  <svg class="vek" viewBox="0 0 1280 720">${bulut(160,110,1.1,34)}${bulut(1150,660,1.1,40)}</svg>
  <div class="pano gizli0" id="strip" style="left:330px;top:30px;width:900px;height:110px;background:var(--gece);color:#fff;display:flex;align-items:center;gap:22px;white-space:nowrap"><div style="font:800 54px 'Bricolage Grotesque';color:var(--gunes);flex:none"><span>100</span> <span style="font-size:24px;color:#fff">panel</span></div><div style="font:800 30px 'Bricolage Grotesque'">×</div><div style="font:800 30px 'Bricolage Grotesque'">her 30 sn bir kayıt</div><div style="font:800 30px 'Bricolage Grotesque'">=</div><div><span id="n-k" style="font:800 54px 'Bricolage Grotesque';color:var(--gunes)">0</span> <span style="font:600 18px Inter">kayıt / dk</span><div style="font:500 12px 'JetBrains Mono';color:var(--gok2)">demo ayarı · örnek hesap · alımlar ayrıca</div></div></div>
  <div class="pano gizli0" id="cA" style="left:330px;top:160px;width:440px;height:180px"><h4>EVM uyumlu</h4><div style="font:500 14px/1.5 'JetBrains Mono';background:var(--gok3);border-radius:10px;padding:8px 12px">contract GunesPayi {<br>&nbsp;&nbsp;// olduğu gibi çalışır<br>}</div><span class="hap yesil" style="margin-top:10px;font-size:14px">Solidity ✓</span></div>
- <div class="pano gizli0" id="cB" style="left:790px;top:160px;width:440px;height:180px"><h4>Paralel yürütme</h4><svg viewBox="0 0 400 80" style="width:100%">${[10,30,50,70].map((y,i)=>`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="#A9CBFF" stroke-width="2"/><circle class="sw" cx="0" cy="${y}" r="6" fill="#FFC23D" style="animation-delay:${-i*.5}s"/><circle class="sw" cx="0" cy="${y}" r="6" fill="#3D7BFF" style="animation-delay:${-i*.5-1.1}s"/>`).join('')}</svg><div style="font:600 14px Inter;color:var(--soluk)">hedef: saniyede ~10.000 işlem</div></div>
- <div class="pano gizli0" id="cC" style="left:330px;top:360px;width:440px;height:180px"><h4>Hızlı kesinlik</h4><div style="overflow:hidden;height:46px"><div class="bl" style="display:flex;gap:10px;width:max-content">${Array.from({length:14},(_,i)=>`<span style="width:38px;height:38px;border-radius:8px;background:${i%3?'#0E1B4D':'#FFC23D'};border:2px solid #FFC23D"></span>`).join('')}</div></div><div style="font:600 14px Inter;color:var(--soluk);margin-top:10px">blok süresi &lt; 1 sn · kesinlik ~1 sn</div></div>
- <div class="pano gizli0" id="cD" style="left:790px;top:360px;width:440px;height:180px"><h4>Düşük ücret</h4><svg viewBox="0 0 400 90" style="width:100%"><rect x="60" y="8" width="70" height="72" rx="8" fill="#0E1B4D"/><text x="95" y="48" text-anchor="middle" font-size="13" fill="#fff" font-family="Inter">pahalı</text><rect x="250" y="56" width="70" height="24" rx="8" fill="#FFC23D"/><text x="285" y="48" text-anchor="middle" font-size="13" fill="#0E1B4D" font-family="Inter" font-weight="600">Monad</text></svg><div style="font:600 14px Inter;color:var(--soluk)">küçük, sık kayıtlar için uygun (nitel gösterim)</div></div>`,
+ <div class="pano gizli0" id="cB" style="left:790px;top:160px;width:440px;height:180px"><h4>Paralel yürütme</h4><svg viewBox="0 0 400 80" style="width:100%">${[10,30,50,70].map((y,i)=>`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="#A9CBFF" stroke-width="2"/><circle class="sw" cx="0" cy="${y}" r="6" fill="#FFC23D" style="animation-delay:${-i*.5}s"/><circle class="sw" cx="0" cy="${y}" r="6" fill="#3D7BFF" style="animation-delay:${-i*.5-1.1}s"/>`).join('')}</svg><div style="font:600 14px Inter;color:var(--soluk)">saniyede 10.000 işlem (hedef)</div></div>
+ <div class="pano gizli0" id="cC" style="left:330px;top:360px;width:440px;height:180px"><h4>Hızlı kesinlik</h4><div style="overflow:hidden;height:46px"><div class="bl" style="display:flex;gap:10px;width:max-content">${Array.from({length:14},(_,i)=>`<span style="width:38px;height:38px;border-radius:8px;background:${i%3?'#0E1B4D':'#FFC23D'};border:2px solid #FFC23D"></span>`).join('')}</div></div><div style="font:600 14px Inter;color:var(--soluk);margin-top:10px">blok süresi 400 ms · kesinlik 800 ms</div></div>
+ <div id="dip" class="gizli0" style="position:absolute;left:330px;top:556px;font:500 14px 'JetBrains Mono';color:var(--soluk)">İlk sürüm: pay ve yeşil sertifika muhasebesi · Monad testnet</div>
+ <div class="pano gizli0" id="cD" style="left:790px;top:360px;width:440px;height:180px"><h4>Düşük ücret</h4><svg viewBox="0 0 400 90" style="width:100%"><rect x="60" y="8" width="70" height="72" rx="8" fill="#0E1B4D"/><text x="95" y="48" text-anchor="middle" font-size="13" fill="#fff" font-family="Inter">pahalı</text><rect x="250" y="56" width="70" height="24" rx="8" fill="#FFC23D"/><text x="285" y="48" text-anchor="middle" font-size="13" fill="#0E1B4D" font-family="Inter" font-weight="600">Monad</text></svg><div style="font:600 14px Inter;color:var(--soluk)">küçük, sık kayıtlar burada rahatça çalışır (nitel gösterim)</div></div>`,
  ol:[[0.3,c=>{c.alt('Neden Monad? Her panel sürekli kayıt üretiyor, her alım anında gerçekleşiyor.');c.ac('strip');c.ok(-25);c.say('n-k',0,200,1800,0)}],
-  [5,c=>{c.alt('Monad EVM uyumlu; paralel yürütmeyle saniyede on bin işlem hedefliyor');c.ac('cA');c.ac('cB');c.ok(-8)}],
-  [8.5,c=>{c.alt('ve bir saniye civarında kesinleşiyor.');c.ac('cC');c.ok(10)}],
-  [10.5,c=>{c.alt('Ücret düşük kaldığı için bu model ancak burada ayakta kalır.');c.ac('cD');c.ok(25)}]]},
-{id:'s8',etk:'8',no:9,ad:'Kapanış',bas:83,sure:7,mimik:'veda',g:{tur:'fade',ms:700,ad:'Çapraz geçiş (gökyüzü): maskot süzülerek logonun solunda yerini alır',ease:E},
- yol:[{t:0,x:150,y:250,s:1.6}],
- hareket:'Logonun solunda durur, bir ışını sallanır; göz kırpar; son karede slogan belirirken hafifçe zıplar.',
- islev:'Veda: kapanış, dürüst sınır notu ve QR yer tutucusu; dört komşu “bir çatı, bir defter” satırında.',
- kare:'01-landing-hero.png soluk arka plan; logo; vektörel bulutlar ve siluet; QR yer tutucu',kisiler:'Ayşe, Elif, Mehmet, Can avatar satırı',
- build:()=>`<div class="gok" style="position:absolute;inset:0"></div><img class="kb" src="kareler/01-landing-hero.png" style="opacity:.08;--z:1.08" alt="">
- <svg class="vek" viewBox="0 0 1280 720">${bulut(220,110,1.2,30)}${bulut(1020,100,1.0,36)}${siluet('#0E1B4D')}</svg>
- <img src="${LOGO}" alt="Güneş Payı" style="position:absolute;left:400px;top:240px;width:700px">
- <div id="slogan" class="gizli0" style="position:absolute;left:400px;top:410px;font:800 40px 'Bricolage Grotesque'">Çatının güneşi, herkesin payı.</div>
- <div id="not" class="gizli0" style="position:absolute;left:400px;top:480px;font:500 17px 'JetBrains Mono'">İlk sürüm: pay ve yeşil sertifika muhasebesi · Monad testnet</div>
- <div id="qr" class="gizli0" style="position:absolute;left:1060px;top:500px;width:150px;height:150px;border:3px dashed var(--gece);border-radius:16px;display:grid;place-items:center;text-align:center;font:600 14px Inter;background:#ffffffaa">QR<br>yayın adresi<br>gelince<br>(doldurulacak)</div>
- <div id="komsu" class="gizli0" style="position:absolute;left:60px;top:520px;display:flex;gap:10px;align-items:center;font:600 17px Inter">${ROW4}<span>Ayşe, Elif, Mehmet, Can: bir çatı, bir defter</span></div>`,
- ol:[[0.3,c=>c.alt('Güneş Payı: çift sayım yok, aracı yok.')],[1.8,c=>{c.ac('komsu');c.ac('not')}],
-  [3.4,c=>{c.alt('<b>Çatının güneşi, herkesin payı.</b>');c.ac('slogan');c.ac('qr');c.zipla()}]]}
+  [0.9,c=>['cA','cB','cC','cD'].forEach(i=>{c.ac(i);c.dim(i,1)})],
+  [5,c=>{c.alt('Monad EVM uyumlu; paralel yürütmeyle saniyede 10.000 işlem,');c.dim('cA',0);c.dim('cB',0);c.ok(-8)}],
+  [8.5,c=>{c.alt('400 ms blok, 800 ms’de kesinlik.');c.dim('cC',0);c.ok(10)}],
+  [9,c=>c.ac('dip')],
+  [10.5,c=>{c.alt('Ücret düşük kaldığı için bu model burada rahatça çalışır.');c.dim('cD',0);c.ok(25)}]]},
+{id:'s8',etk:'8',no:9,ad:'Kapanış',bas:83,sure:7,mimik:'veda',etiketsiz:true,g:{tur:'fade',ms:700,ad:'Çapraz geçiş (gökyüzü): maskot önceki sahneden süzülerek logonun güneş işaretinin tam üstüne gelir',ease:E},
+ yol:[{t:0,x:400,y:240,s:1.533}],
+ hareket:'Önceki sahneden süzülüp logonun solundaki güneş işaretinin tam üstüne (aynı merkez ve 184 px boyut) gelir, el sallayarak göz kırpar; 1,0 sn’de gülümseyip zıplar; 2,4 sn’de yüzü solar ve işarete dönüşür (gm-logoya), logo yerini alır: tek güneş kalır.',
+ islev:'Kapanış: maskot logonun güneşi olur. Yalnız mavi gök, logo, slogan ve QR yer tutucusu kalır.',
+ kare:'Kare yok (yalnız gök degradesi, logo ve QR yer tutucusu)',kisiler:'—',
+ build:()=>`<div class="gok" style="position:absolute;inset:0"></div>
+ <img id="logo" class="gizli0" src="${LOGO}" alt="Güneş Payı" style="position:absolute;left:400px;top:240px;width:700px">
+ <div id="slogan" class="gizli0" style="position:absolute;left:400px;top:420px;font:800 40px 'Bricolage Grotesque'">Çatının güneşi, herkesin payı.</div>
+ <div id="qr" class="gizli0" style="position:absolute;left:1060px;top:500px;width:150px;height:150px;border:3px dashed var(--gece);border-radius:16px;display:grid;place-items:center;text-align:center;font:600 14px Inter;background:#ffffffaa">QR<br>yayın adresi<br>gelince<br>(doldurulacak)</div>`,
+ ol:[[0.3,c=>c.alt('Güneş Payı: çift sayım yok, aracı yok.')],
+  [1.0,c=>{c.mimik('nese');c.zipla()}],
+  [2.4,c=>{c.logoya();c.alt('<b>Çatının güneşi, herkesin payı.</b>')}],
+  [3.2,c=>{c.ac('logo')}],[3.9,c=>{c.gizleMaskot();c.ac('slogan')}],[4.6,c=>c.ac('qr')]]}
 ];
 const AZALT=matchMedia('(prefers-reduced-motion: reduce)').matches;
 class Stage{
@@ -373,7 +377,7 @@ class Stage{
    setTimeout(()=>{p.classList.remove('cikis','geciktir')},s.g.ms+150)}
   L.hidden=false;L.classList.remove('aktif','cikis','geciktir');L.classList.toggle('anlik',!!anlik);L.innerHTML=s.build();L.style.setProperty('--sure',(s.sure/this.hiz)+'s');
   void L.offsetWidth;requestAnimationFrame(()=>L.classList.add('aktif'));
-  this.cur=i;const c=this.ctx(L),p0=s.yol[0];
+  this.et.style.display=s.etiketsiz?'none':'';this.cur=i;const c=this.ctx(L),p0=s.yol[0];
   this.al.classList.remove('ac');this.zp.style.removeProperty('--gm-logoya-olcek');this.mk.style.setProperty('--gm-bakis-x','0px');this.mk.style.setProperty('--gm-bakis-y','0px');this.zp.classList.remove('gm-logoya','gm-zipla');
   const ilk=onceki<0||anlik;
   if(ilk){this.mk.classList.add('anlik');this.yer(p0.x,p0.y,p0.s);this.mimik(s.mimik,false);void this.mk.offsetWidth;this.mk.classList.remove('gizli');requestAnimationFrame(()=>this.mk.classList.remove('anlik'))}
@@ -391,7 +395,7 @@ class Stage{
      const k=n=>{const u=Math.min(1,(n-t0)/(ms/st.hiz));const e2=AZALT?1:(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);e.textContent=f(a+(b-a)*e2)+(sonek||'');if(u<1)requestAnimationFrame(k)};requestAnimationFrame(k)},
    scroll:(id,y0,y1,ms)=>{const e=q(id);e.style.transition='none';e.style.transform=`translateY(${y0}px)`;void e.offsetWidth;e.style.transition=AZALT?'opacity .2s linear':`transform ${ms/st.hiz}ms ${E},opacity .5s`;e.style.transform=AZALT?'none':`translateY(${y1}px)`},
    fade:(id,v)=>{q(id).style.opacity=v},dokun:id=>{const d=q(id);d.classList.remove('ac');void d.offsetWidth;d.classList.add('ac')},
-   cubuk:()=>{q('cubuk').style.width='100%'},hiz:()=>st.hiz,
+   cubuk:()=>{q('cubuk').style.width='100%'},hiz:()=>st.hiz,dim:(id,v)=>{const e=q(id);if(e)e.classList.toggle('dim',!!v)},
    opak:(id,v)=>{const e=q(id);if(e)e.setAttribute('opacity',v)},
    ybar:h=>{const e=q('ybar');if(e)e.style.height=h+'px'},
    ft0:()=>{const e=q('ft');if(e)e.setAttribute('opacity',0)},
