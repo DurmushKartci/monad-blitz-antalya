@@ -66,6 +66,17 @@
       "format": "image/svg+xml, 120x120 viewBox, sabit width/height yok",
       "palette": "DESIGN.md Gökyüzü paleti",
       "acceptance": "pending: yönetici/inceleyici kabulü bekliyor"
+    },
+    {
+      "id": "hero-binalar",
+      "path": "design/mockups/sayfalar/sahne/hero-binalar.png",
+      "purpose": "Landing hero sahnesi: çatısında güneş panelleri olan üç bina, şeffaf alfa (hibrit hero, GPZ-Q12)",
+      "source": "Codex image_gen, asset-director üretimi, 5 Aralık 2026 (GPZ-Q12 hibrit)",
+      "taskCode": "GPZ3",
+      "createdAt": "2026-12-05",
+      "format": "image/png, 1536x1024, gerçek alfa, 1.295.366 bayt",
+      "palette": "DESIGN.md Gökyüzü paleti",
+      "acceptance": "kabul: GPZ3 tasarım hakemi (hakem-gpz23) ve yönetici"
     }
   ]
 }

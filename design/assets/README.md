@@ -4,6 +4,8 @@
 
 **Proje logosu:** `logo.svg` (veya `logo.png`, `logo.webp`, `logo.jpg`; en çok 1 MiB) bu klasöre konursa proje panosunun kenar çubuğunda gösterilir; yoksa pano proje adının baş harflerini kullanır.
 
+Raster kayıt: Landing hero sahnesi `mockups/sayfalar/sahne/hero-binalar.png` (hibrit hero, GPZ3). Klasörler: [ikon](ikon/README.md), [logo](logo/README.md), [maskot](maskot/README.md).
+
 [Üst dizin](../README.md)
 
 Yönetici ve ilgili görev sahibi bu dizini kapsam açarken veya kaydını güncellerken kullanır; [dosyalama protokolü](../../orchestration/protocols/filing.md) yer ve kayıt sınırını belirler.

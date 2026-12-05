@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giriş · Güneş Payı</title>
-<meta name="description" content="Hazır demo kullanıcılarından biriyle tek tıkla gir ya da cüzdanını bağla.">
+<meta name="description" content="E-posta ve şifrenle Güneş Payı hesabına gir.">
 <link rel="icon" href="../../assets/ikon/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,42 +16,40 @@
 <a class="skip-link" href="#icerik">İçeriğe geç</a>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 6h18l-2 12H5z"/><path d="M9 6l-1 12M15 6l1 12M4 12h16"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M2 21h20"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 4v-4l6 4V5h4v16zM7 21v-3M12 21v-3"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol></svg>
 <header class="auth-top container"><a class="header__logo" href="landing.html" aria-label="Güneş Payı, ana sayfa"><img src="../../assets/logo/gunes-payi-logo.svg" alt="Güneş Payı" width="152" height="40"></a><a class="link" href="landing.html">Ana sayfaya dön</a></header><main id="icerik" class="container auth-main">
-<div class="auth-intro">
-  <span class="badge badge--koyu">Monad testnet</span>
-  <h1 class="h1">Demoya kim olarak girmek istersin?</h1>
-  <p class="lead">Dört hazır kullanıcıdan birini seç; şifre ve cüzdan gerekmez. Her biri pazarı başka bir yönden gösterir.</p>
-</div>
-<div class="grid demo-grid" role="list">
-<article class="card demo-user" role="listitem">
-<div class="row demo-head"><span class="avatar avatar--lg avatar--gunes" aria-hidden="true">A</span><h2 class="h3">Ayşe Kaya</h2></div><div class="row demo-roles"><span class="badge badge--uretim">Üretici</span><span class="badge badge--uretim">Tüketici</span></div>
-<p class="demo-user__desc">Çatısında 2 panel, evinde sayaç var. Hem satar hem alır; en eksiksiz tur burada.</p>
-<a class="btn btn--block" href="dashboard.html">Ayşe olarak gir <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-</article>
-<article class="card demo-user" role="listitem">
-<div class="row demo-head"><span class="avatar avatar--lg avatar--gece" aria-hidden="true">M</span><h2 class="h3">Mert Aksoy</h2></div><div class="row demo-roles"><span class="badge badge--uretim">Yalnız üretici</span></div>
-<p class="demo-user__desc">Akdeniz OSB'deki fabrikasının çatı panelini satışa koyar. Satış kuralı ve geliri çekme akışını gösterir.</p>
-<a class="btn btn--secondary btn--block" href="dashboard.html">Mert olarak gir</a>
-</article>
-<article class="card demo-user" role="listitem">
-<div class="row demo-head"><span class="avatar avatar--lg " aria-hidden="true">D</span><h2 class="h3">Deniz Yıldız</h2></div><div class="row demo-roles"><span class="badge badge--bilgi">Yalnız tüketici</span></div>
-<p class="demo-user__desc">Dairesinde panel yok. Alım kuralıyla tüketimini komşunun güneşiyle karşılar.</p>
-<a class="btn btn--secondary btn--block" href="dashboard.html">Deniz olarak gir</a>
-</article>
-<article class="card demo-user" role="listitem">
-<div class="row demo-head"><span class="avatar avatar--lg avatar--yaprak" aria-hidden="true">S</span><h2 class="h3">Selin Arslan</h2></div><div class="row demo-roles"><span class="badge ">İki pazarda</span></div>
-<p class="demo-user__desc">Hem Güneşli Konut Sitesi'nde hem Akdeniz OSB'de yer alır; pazar seçiciyi gösterir.</p>
-<a class="btn btn--secondary btn--block" href="dashboard.html">Selin olarak gir</a>
-</article>
-</div>
-<div class="auth-alt">
-  <div class="divider--label divider"><span class="label-mono">ya da kendi cüzdanınla</span></div>
-  <div class="row auth-alt__row">
-    <button class="btn btn--ghost" type="button"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg>Cüzdan bağla (MetaMask)</button>
-    <span class="small muted">Cüzdan seçersen Monad testnet'e geçmeni isteriz.</span>
-  </div>
-  <div class="banner banner--bilgi" role="note"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-info"/></svg><div><div class="banner__title">Bu bir testnet demosu</div>
-    <div class="banner__body">Gerçek para harcanmaz; demo kullanıcılarının MON'u değersizdir. Sunucuda tutulan demo anahtarları yalnız bu ağda geçerlidir.</div></div></div>
-  <p class="small">Hesabın yok mu? <a class="link" href="kayit.html">Kayıt sayfasına bak</a> <span class="badge">Sonraki sürüm</span></p>
+<div class="kayit-grid">
+<section class="card form-card kayit-form" aria-labelledby="giris-b">
+  <div class="form-card__title"><h1 class="h2" id="giris-b">Giriş yap</h1><span class="badge badge--bilgi">Monad testnet</span></div>
+  <p class="small muted">E-posta ve şifrenle gir; testnet cüzdanın hesabına bağlıdır.</p>
+  <div class="durum-sec" data-durumlar role="group" aria-label="Önizleme hâli"><span class="label-mono">Hâl önizlemesi</span><div class="chips"><button class="chip" type="button" data-durum="bos" aria-pressed="false">Başlangıç</button><button class="chip" type="button" data-durum="401" aria-pressed="false">Yanlış şifre (401)</button><button class="chip" type="button" data-durum="alan" aria-pressed="false">Boş alan</button></div></div>
+  <div class="banner banner--hata" role="alert" data-goster="401" hidden><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-alert"/></svg><div><div class="banner__title">Giriş yapılamadı</div><div class="banner__body">E-posta veya şifre hatalı. Tekrar dene.</div></div></div>
+  <form class="stack--lg" novalidate onsubmit="return false">
+    <div class="field" data-gizle="alan"><label class="field__label" for="eposta">E-posta</label>
+      <input class="input" id="eposta" name="email" type="email" autocomplete="username" value="elif@example.invalid"></div>
+    <div class="field field--error" data-goster="alan" hidden><label class="field__label" for="eposta2">E-posta</label>
+      <input class="input" id="eposta2" name="email" type="email" autocomplete="username" aria-invalid="true" aria-describedby="eposta2-m">
+      <span class="field__msg" id="eposta2-m"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>E-posta adresini yaz.</span></div>
+    <div class="field" data-gizle="alan 401"><label class="field__label" for="sifre">Şifre</label>
+      <input class="input" id="sifre" name="password" type="password" autocomplete="current-password" value="gizlisifre"></div>
+    <div class="field field--error" data-goster="401" hidden><label class="field__label" for="sifre2">Şifre</label>
+      <input class="input" id="sifre2" name="password" type="password" autocomplete="current-password" value="yanlissifre" aria-invalid="true" aria-describedby="sifre2-m">
+      <span class="field__msg" id="sifre2-m"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Şifreni kontrol et.</span></div>
+    <div class="field field--error" data-goster="alan" hidden><label class="field__label" for="sifre3">Şifre</label>
+      <input class="input" id="sifre3" name="password" type="password" autocomplete="current-password" aria-invalid="true" aria-describedby="sifre3-m">
+      <span class="field__msg" id="sifre3-m"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-alert"/></svg>Şifreni yaz.</span></div>
+    <button class="btn btn--block" type="submit">Giriş yap <svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+    <p class="small">Hesabın yok mu? <a class="link" href="kayit.html">Kaydol</a></p>
+  </form>
+</section>
+<aside class="card card--data kayit-side" aria-labelledby="not-b">
+  <span class="label-mono">Demo sınırı</span>
+  <h2 class="h2" id="not-b">Bu bir testnet demosu.</h2>
+  <p>Her hesabın bir testnet cüzdanı vardır ve anahtarı bu demoda sunucuda saklanır (emanetli cüzdan). MON değersizdir; gerçek para harcanmaz.</p>
+  <ul class="check-list">
+    <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Özel anahtar hiçbir ekranda ya da cevapta görünmez.</span></li>
+    <li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-wallet"/></svg><span>Gerçek kullanımda kendi cüzdanına geçiş yol haritasındadır.</span></li>
+  </ul>
+  <img src="../../assets/maskot/gunes.svg" alt="" width="96" height="96" class="side-mascot">
+</aside>
 </div>
 </main>
 <script>
@@ -75,6 +73,17 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close(m)});});
   document.querySelectorAll('[data-chip]').forEach(function(c){c.addEventListener('click',function(){
     var on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!on);});});
+})();
+</script>
+<script>
+(function(){
+  var kap=document.querySelector('[data-durumlar]');if(!kap)return;
+  var bt=[].slice.call(kap.querySelectorAll('[data-durum]'));
+  function ayarla(d){bt.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-durum')===d)});
+    document.querySelectorAll('[data-goster]').forEach(function(e){e.hidden=e.getAttribute('data-goster').split(' ').indexOf(d)<0;});
+    document.querySelectorAll('[data-gizle]').forEach(function(e){e.hidden=e.getAttribute('data-gizle').split(' ').indexOf(d)>=0;});}
+  bt.forEach(function(b){b.addEventListener('click',function(){ayarla(b.getAttribute('data-durum'))})});
+  var m=/[?&]durum=([a-z0-9]+)/.exec(location.search);ayarla(m?m[1]:bt[0].getAttribute('data-durum'));
 })();
 </script>
 </body>
