@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PagePlaceholder } from '@/components/PagePlaceholder';
+import { KayitFormu } from '@/components/vitrin/KayitFormu';
 
-export const metadata: Metadata = { title: 'Kayıt ol' };
+export const metadata: Metadata = { title: 'Kayıt ol', description: 'Hesap oluştur; testnet cüzdanın kendiliğinden açılır.' };
 
 export default function Page() {
-  return <PagePlaceholder title="Kayıt ol" route="/kayit" />;
+  return <KayitFormu />;
 }

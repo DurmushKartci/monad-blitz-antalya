@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { MonAmount } from '@gunes-payi/shared';
 import { formatMon4, shortAddr } from '@/lib/format';
 import { useSession } from '@/lib/session';
+import '@/styles/vitrin.css';
 import { Badge } from './Badge';
 import { CopyButton } from './CopyButton';
 import { ExampleAccountMenu } from './ExampleAccountMenu';
@@ -57,6 +58,14 @@ export function Header() {
           ))}
         </ul>
       </nav>
+      {ready && user && (
+        <form className="search header-search" role="search" action="/pazarlar" method="get">
+          <span className="search__icon" aria-hidden="true"><Icon name="search" /></span>
+          <label className="sr-only" htmlFor="genel-ara">Pazar, panel, bağlantı, sertifika veya işlem ara</label>
+          <input className="input" id="genel-ara" name="q" type="search" placeholder="Bende ara: panel, bağlantı, sertifika…" autoComplete="off" />
+          <input type="hidden" name="sekme" value="bende" />
+        </form>
+      )}
       <div className="header__actions">
         <ExampleAccountMenu />
         {ready && !user && (

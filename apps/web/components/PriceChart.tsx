@@ -3,6 +3,8 @@ import { useId, useState } from 'react';
 import type { PoolSnapshot } from '@gunes-payi/shared';
 import { formatTime, kwhNum, priceNum } from '@/lib/format';
 
+const axisNum = (v: number) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+
 const W = 640, H = 300, L = 52, R = 596, T = 20, B = 262;
 
 /**
@@ -41,23 +43,22 @@ export function PriceChart({ points, title = 'Son 24 saat fiyat ve arz' }: { poi
 
   return (
     <div>
+      <p className="small chart-readout" aria-hidden="true">{formatTime(hp.at)} · <b>{priceNum(hp.price.mon)} MON/kWh</b> · arz {kwhNum(hp.supplyWh)} kWh</p>
       <div className="chart-wrap">
         <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={move} onPointerLeave={() => setHover(null)} style={{ touchAction: 'pan-y' }}>
           <title id={`${uid}-t`}>{alt}</title>
           {yTicks.map((v, k) => (
-            <g key={k}><line className="chart__grid" x1={L} x2={R} y1={yP(v)} y2={yP(v)} /><text className="chart__axis" x={L - 8} y={yP(v) + 4} textAnchor="end">{priceNum(v)}</text></g>
+            <g key={k}><line className="chart__grid" x1={L} x2={R} y1={yP(v)} y2={yP(v)} /><text className="chart__axis" x={L - 8} y={yP(v) + 4} textAnchor="end">{axisNum(v)}</text></g>
           ))}
           {xTicks.map(({ i, p }) => <text key={i} className="chart__axis" x={x(i)} y={284} textAnchor="middle">{formatTime(p.at)}</text>)}
           <text className="chart__axis" x={4} y={10}>MON/kWh</text>
-          <text className="chart__axis" x={W - 4} y={10} textAnchor="end">Arz kWh · ort. {kwhNum(Math.round(supplies.reduce((a, b) => a + b, 0) / supplies.length * 1000))}</text>
+          <text className="chart__axis" x={W - 4} y={10} textAnchor="end">Alan: arz, en çok {axisNum(Math.max(...supplies))} kWh</text>
           <path className="chart__area chart__area--gunes" d={area} />
           <path className="chart__line" d={line} />
           <line className="chart__guide" x1={x(h)} x2={x(h)} y1={T} y2={B} />
           <circle className="chart__dot" cx={x(h)} cy={yP(hp.price.mon)} r={6} />
         </svg>
-        <div className="chart-tip" style={{ left: `${Math.min(88, Math.max(12, (x(h) / W) * 100))}%`, top: `${(yP(hp.price.mon) / H) * 100}%` }} aria-hidden="true">
-          {formatTime(hp.at)} · <b>{priceNum(hp.price.mon)} MON/kWh</b> · {kwhNum(hp.supplyWh)} kWh
-        </div>
+
       </div>
       <div className="legend"><span><i className="k-gok" />Fiyat (MON/kWh)</span><span><i />Havuzdaki arz (kWh)</span></div>
     </div>

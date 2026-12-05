@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { PagePlaceholder } from '@/components/PagePlaceholder';
+import { Suspense } from 'react';
+import { GirisFormu } from '@/components/vitrin/GirisFormu';
 
-export const metadata: Metadata = { title: 'Giriş yap' };
+export const metadata: Metadata = { title: 'Giriş yap', description: 'E-posta ve şifrenle Güneş Payı hesabına gir.' };
 
 export default function Page() {
-  return <PagePlaceholder title="Giriş yap" route="/giris" />;
+  return <Suspense fallback={null}><GirisFormu /></Suspense>;
 }
