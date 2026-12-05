@@ -63,7 +63,7 @@ button:focus-visible{outline:3px solid var(--gok);outline-offset:2px}
 .maskot svg.var{display:block}
 .maskot.kapan svg.var .goz{transform-origin:60px 57px;transform:scaleY(.08);transition:transform .12s var(--ease)}
 /* altyazı */
-.altyazi{position:absolute;left:50%;bottom:34px;min-height:56px;transform:translateX(-50%);z-index:30;width:max-content;max-width:1040px;text-align:center;background:rgba(14,27,77,.9);color:#fff;font:600 27px/1.3 Inter,sans-serif;padding:10px 24px;border-radius:16px;opacity:0;transition:opacity .35s var(--ease)}
+.altyazi{position:absolute;left:50%;bottom:34px;min-height:56px;transform:translateX(-50%);z-index:30;width:max-content;max-width:900px;text-align:center;background:rgba(14,27,77,.9);color:#fff;font:600 27px/1.3 Inter,sans-serif;padding:10px 24px;border-radius:16px;opacity:0;transition:opacity .35s var(--ease)}
 .altyazi.ac{opacity:1}
 .altyazi b{color:var(--gunes)}
 /* kişi kartı */
@@ -154,7 +154,7 @@ button:focus-visible{outline:3px solid var(--gok);outline-offset:2px}
 <main>
   <div class="oynatici" id="oynatici">
     <div class="kontrol">
-      <button id="oyn" type="button">Oynat (90 sn)</button>
+      <button id="oyn" type="button">Oynat (88 sn)</button>
       <button id="dur-b" type="button" class="ikincil">Durdur</button>
       <label>Hız <select id="hiz"><option value="1">1×</option><option value="3">3× (önizleme)</option></select></label>
       <span class="durum" id="dur">hazır</span>
@@ -186,32 +186,33 @@ const foton=id=>`<g id="${id}" opacity="0" transform="translate(-60 -60)"><circl
 const siluet=(c)=>`<g fill="${c||'#fff'}" opacity=".07"><rect x="40" y="520" width="120" height="200"/><rect x="190" y="470" width="150" height="250"/><rect x="380" y="560" width="110" height="160"/><rect x="540" y="500" width="160" height="220"/><rect x="740" y="540" width="130" height="180"/><rect x="900" y="480" width="150" height="240"/><rect x="1090" y="530" width="140" height="190"/></g>`;
 const R7=(n)=>n;
 const S=[
-{id:'s1',etk:'1',no:1,ad:'Kanca',bas:0,sure:8,mimik:'uyanik',g:{tur:'fade',ms:600,ad:'Açılış: karartmadan açılır; kare yavaş yakınlaşır (Ken Burns)',ease:E},
- yol:[{t:0,x:1010,y:30,s:1.1},{t:3.4,x:1050,y:110,s:1.0}],
- hareket:'Sağ üst gökten girer; çatılara üç ışık topu bırakır; 3,2 sn’de dört komşu kartı sitenin üstünde belirir ve maskot onlara doğru süzülüp bakar. Nefes + göz kırpma sürer.',
- islev:'Kanca: “bu çatının güneşi kimin?” sorusunu açar; karakterleri (Ayşe, Elif, Mehmet, Can) tanıtır, hikâye iplerini başlatır.',
- kare:'01-landing-hero.png (yeni landing ilk ekranı; başlık ve düğmeler ekran görüntüsünde gizli, sitenin kendi güneşi yok; maskot ve alt yazı sahnede eklenir)',kisiler:'Ayşe, Elif, Mehmet, Can mini kartları',
+{id:'s1',etk:'1',no:1,ad:'Kanca: kimin?',bas:0,sure:6,mimik:'uyanik',g:{tur:'fade',ms:600,ad:'Açılış: karartmadan açılır; kare yavaş yakınlaşır (Ken Burns)',ease:E},
+ yol:[{t:0,x:1010,y:30,s:1.1},{t:2.2,x:1050,y:100,s:1.0}],
+ hareket:'Sağ üst gökten girer, çatılara üç ışık topu bırakır; 2 sn’de dört komşu kartı belirir ve hafifçe süzülür; çatılardan fotonlar gri “ortak sayaç”a akar (kim ne kadar belli değil). Maskot kartlara doğru süzülür.',
+ islev:'Kanca ve sorun tek sahnede: “bu güneş kimin?” sorusu; karakterleri tanıtır, “kim ne kadar üretti” belirsizliğini sayaç görseliyle verir.',
+ kare:'01-landing-hero.png (landing ilk ekranı; başlık ve düğmeler gizli) + vektörel ortak sayaç ve fotonlar',kisiler:'Ayşe, Elif, Mehmet, Can mini kartları',
  build:()=>`<img class="kb" src="kareler/01-landing-hero.png" style="--o:50% 78%;--z:1.2" alt="">
  <div class="top" id="b1"></div><div class="top" id="b2"></div><div class="top" id="b3"></div>
- ${kisi('ayse',60,230)}${kisi('elif',60,320)}${kisi('mehmet',960,270)}${kisi('can',960,360)}
- <div class="kine gizli0" id="sorukutu" style="position:absolute;left:0;right:0;top:170px;font-size:64px;color:var(--gece);text-shadow:0 0 18px #fff,0 0 8px #fff">Bu çatının güneşi kimin?</div>`,
- ol:[[0.2,c=>c.alt('Antalya’da bir sitenin çatısında güneş panelleri var.')],
-  [1.2,c=>c.top('b1',1076,116,560,476)],[1.7,c=>c.top('b2',1076,116,640,427)],[2.2,c=>c.top('b3',1076,116,711,498)],
-  [3.2,c=>{c.alt('Her gün enerji üretiyorlar.');['k-ayse','k-elif','k-mehmet','k-can'].forEach(c.ac)}],
-  [3.4,c=>c.yer(1050,110,1.0)],[5.5,c=>{c.alt('Peki bu güneş <b>kimin</b>?');c.ac('sorukutu')}]]},
-{id:'s2',etk:'2',no:2,ad:'Sorun',bas:8,sure:10,mimik:'endiseli',g:{tur:'zoom',ms:600,ad:'Zoom-through: önceki sahne yaklaşıp solar, yeni gökyüzü sahnesi 0.94 → 1 ile gelir',ease:E},
+ <svg class="vek" viewBox="0 0 1280 720"><path id="pq1" d="M560 476 Q 520 340 600 240" fill="none" stroke="none"/><path id="pq2" d="M640 427 Q 640 330 618 245" fill="none" stroke="none"/><path id="pq3" d="M711 498 Q 760 360 640 240" fill="none" stroke="none"/>
+  <g id="sayac" class="gizli0"><rect x="545" y="150" width="140" height="96" rx="14" fill="#4A5680"/><text x="615" y="185" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#fff">ortak sayaç</text><rect x="570" y="198" width="90" height="26" rx="6" fill="#fff" opacity=".85"/><text x="615" y="217" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#4A5680">?,?? kWh</text></g>
+  <g id="q" class="gizli0" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="42" fill="#FFC23D"><text x="560" y="135">?</text><text x="605" y="122">?</text><text x="650" y="138">?</text></g>
+  ${foton('f1')}${foton('f2')}${foton('f3')}</svg>
+ ${kisi('ayse',60,230)}${kisi('elif',60,320)}${kisi('mehmet',960,270)}${kisi('can',960,360)}`,
+ ol:[[0.2,c=>c.alt('Antalya’da bir sitenin çatısında paneller var.')],
+  [0.8,c=>c.top('b1',1076,116,560,476)],[1.1,c=>c.top('b2',1076,116,640,427)],[1.4,c=>c.top('b3',1076,116,711,498)],
+  [2,c=>{['k-ayse','k-elif','k-mehmet','k-can'].forEach(c.ac);c.yer(1050,100,1.0)}],
+  [2.7,c=>{c.ac('sayac');c.git('pq1','f1',1100);setTimeout(()=>c.git('pq2','f2',1100),200/c.hiz());setTimeout(()=>c.git('pq3','f3',1100),400/c.hiz())}],
+  [3.6,c=>{c.ac('q');c.alt('Kim ne kadar üretti, bu güneş <b>kimin</b>?')}]]},
+{id:'s2',etk:'2',no:2,ad:'Sorun: kesik yol, çift sayım',bas:6,sure:8,mimik:'endiseli',g:{tur:'zoom',ms:600,ad:'Zoom-through: önceki sahne yaklaşıp solar, yeni gökyüzü sahnesi 0.94 → 1 ile gelir',ease:E},
  yol:[{t:0,x:50,y:560,s:.6}],
- hareket:'Sol alt köşede küçük tanık; gülümsemez, nefes ve göz kırpma sürer. Yüzü vuruşlara göre yönelir: ortak sayaca (0,3 sn), yola (3,4 sn), çift sertifikaya (6,4 sn). Konum değişmez.',
- islev:'Sorunu dinleyen tanık: maskot hata veya para kaybını temsil etmez. Sorun 2D vektörel explainer ile anlatılır (Bölüm 4’ün aynı dünyası).',
- kare:'Kare yok; vektörel gök, Ayşe’nin ve Elif’in binası, çatı panelleri, gri ortak sayaç, kesik yol, iki sertifika kâğıdı',kisiler:'Ayşe ve Elif (binaları etiketli)',
+ hareket:'Sol alt köşede küçük tanık; gülümsemez. Yüzü vuruşlara göre yönelir: kesik yola (0,3 sn), çift sertifikaya (3,4 sn). Konum değişmez.',
+ islev:'Sorunun iki ayağı: fazla enerji komşuya satılamıyor (kesik yol), aynı üretim iki sertifikaya yazılıyor (çift sayım; “bir kez sayılır” fikri burada ve Bölüm 5’te).',
+ kare:'Kare yok; vektörel gök, Ayşe’nin ve Elif’in binası, kesik yol, iki sertifika kâğıdı',kisiler:'Ayşe ve Elif (binaları etiketli)',
  build:()=>`<div class="gok" style="position:absolute;inset:0"></div>
  <svg class="vek" viewBox="0 0 1280 720">${bulut(330,100,1.1,34)}${bulut(930,150,.9,40)}
   <rect x="0" y="640" width="1280" height="80" fill="#EAF2FF"/>
   ${bina(150,360,170,280)}${bina(900,400,170,240)}
   <g class="pan">${panel(160,358,3)}</g><g class="pan">${panel(912,398,3)}</g>
-  <g id="sayac" class="gizli0"><rect x="560" y="410" width="140" height="110" rx="14" fill="#4A5680"/><text x="630" y="450" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#fff">ortak sayaç</text><rect x="585" y="466" width="90" height="26" rx="6" fill="#fff" opacity=".85"/><text x="630" y="485" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#4A5680">?,?? kWh</text></g>
-  <g id="q" class="gizli0" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="46" fill="#FFC23D"><text x="575" y="395">?</text><text x="625" y="380">?</text><text x="675" y="397">?</text></g>
-  <path id="pa1" d="M235 340 Q 400 240 610 410" fill="none" stroke="none"/><path id="pa2" d="M985 380 Q 820 260 650 410" fill="none" stroke="none"/>
   <g id="yol" class="gizli0"><path d="M330 612 L890 612" stroke="#0E1B4D" stroke-width="4" stroke-dasharray="8 10" fill="none" opacity=".5"/></g>
   <path id="pr" d="M330 612 L578 612" fill="none" stroke="none"/>
   <g id="blok" class="gizli0"><rect x="584" y="578" width="16" height="68" rx="4" fill="#B3261E"/><text x="592" y="570" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="40" fill="#B3261E">✕</text></g>
@@ -224,107 +225,77 @@ const S=[
  <div class="hap" style="position:absolute;left:150px;top:312px;background:#fff;font-size:16px;display:flex;gap:8px;align-items:center;padding:3px 14px 3px 4px">${av('ayse',28)}Ayşe’nin binası</div>
  <div class="hap" style="position:absolute;left:900px;top:352px;background:#fff;font-size:16px;display:flex;gap:8px;align-items:center;padding:3px 14px 3px 4px">${av('elif',28)}Elif’in binası</div>
  <div id="uyari" class="hap gizli0" style="position:absolute;left:560px;top:96px;font-size:26px;background:var(--hata);color:#fff;padding:6px 22px">çift sayım</div>`,
- ol:[[0.3,c=>{c.alt('Ortak çatıda kim ne kadar üretti, belli değil.');c.ac('sayac');c.bak(4,-2)}],
-  [0.6,c=>c.git('pa1','f1',1400)],[1.2,c=>c.git('pa2','f2',1400)],[2,c=>c.ac('q')],[2.4,c=>c.git('pa1','f1',1000)],[2.8,c=>c.git('pa2','f2',1000)],
-  [3.4,c=>{c.gizle('q');c.gizle('sayac');c.ft0('f1');c.ft0('f2');c.alt('Fazla enerji komşuya satılamıyor.');c.ac('yol');c.bak(5,0)}],
-  [3.8,c=>c.git('pr','f3',1400)],[5.3,c=>c.ac('blok')],[5.9,c=>c.ft0('f3')],
-  [6.4,c=>{c.gizle('yol');c.gizle('blok');c.alt('Aynı üretim, iki farklı iddia.');c.bak(5,-3);c.ac('kwh')}],
-  [6.8,c=>{c.ac('dA');c.ac('dB')}],[7.4,c=>{c.git('ps1','f1',1200);c.git('ps2','f2',1200)}],[8.8,c=>c.ac('uyari')]]},
-{id:'s3',etk:'3',no:3,ad:'Güneş Payı: çatı → Monad → paylar',bas:18,sure:7,mimik:'nese',g:{tur:'maske',ms:700,ad:'Gökyüzü renk akışı: yeni gök aşağıdan yukarı açılır (maske)',ease:E},
- yol:[{t:0,x:470,y:400,s:1.2}],
- hareket:'Neşeyle belirir ve zıplar (0,2 sn), 1,2 sn’de göz kırpıp anlatıcıya döner: ışınıyla önce çatıdaki panele/fotona (200°), sonra zincir şeridine (yukarı), sonra paylara (sağ alt) işaret eder. Konum sabit, bakış fotonu izler.',
- islev:'Anlatıcı: “çatının ürettiği her kilovatsaat Monad üzerinde sayılır ve herkese payı kadar düşer” cümlesini görsele çevirir; “Güneş Payı” adı sol üstte vurgulu kalır.',
- kare:'Kare yok; 2D vektörel explainer (Ayşe’nin çatısı, zincir blok şeridi, üç bina: Ayşe %40, Elif %35, Mehmet %25 örnek paylar) + Güneş Payı logosu',kisiler:'Ayşe, Elif, Mehmet (örnek paylar)',
- build:()=>{const pC=[[345,205],[480,205],[640,205],[790,205]];let blk='';for(let i=0;i<7;i++){const x=345+i*68;blk+=`<g id="cb${i}" class="gizli0"><rect x="${x}" y="185" width="52" height="40" rx="8" fill="#0E1B4D" stroke="#FFC23D" stroke-width="3"/><path d="M${x+16} 205 h20" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/></g>`}
- const bld=[['ayse',870,470,110,170,40],['elif',1010,500,110,140,35],['mehmet',1150,525,100,115,25]];let bs='',ch='',br='';bld.forEach((b,i)=>{bs+=bina(b[1],b[2],b[3],b[4]);ch+=`<div class="hap gizli0" id="pc${i}" style="position:absolute;left:${b[1]-4}px;top:${b[2]-82}px;background:#fff;font-size:15px;display:flex;gap:6px;align-items:center;padding:3px 12px 3px 3px">${av(b[0],26)}<span id="pp${i}">%0</span></div>`;br+=`<div class="gizli0" id="pbk${i}" style="position:absolute;left:${b[1]}px;top:652px;width:${b[3]}px;height:12px;border-radius:6px;background:#fff"><div id="pb${i}" style="height:100%;width:0;border-radius:6px;background:#FFC23D;transition:width 1.2s ${E}"></div></div>`});
- return `<div class="gok" style="position:absolute;inset:0"></div>
- <svg class="vek" viewBox="0 0 1280 720">${bulut(520,90,1.1,34)}${bulut(1040,120,.9,40)}
-  <rect x="0" y="640" width="1280" height="80" fill="#EAF2FF"/>
-  ${bina(90,340,150,300)}<g id="pan" class="pan">${panel(98,338,3)}</g>${bs}
-  <path id="pA" d="M180 322 Q 220 200 335 205" fill="none" stroke="none"/><path id="pB" d="M345 205 L790 205" fill="none" stroke="none"/>
-  <path id="ps0" d="M800 215 Q 850 330 925 460" fill="none" stroke="none"/><path id="ps1" d="M800 215 Q 930 300 1065 490" fill="none" stroke="none"/><path id="ps2" d="M800 215 Q 1000 270 1200 515" fill="none" stroke="none"/>
-  ${blk}
-  <g id="lbl" class="gizli0"><rect x="140" y="270" width="112" height="30" rx="15" fill="#FFC23D"/><text x="196" y="291" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="500" font-size="16" fill="#0E1B4D">+0,31 kWh</text></g>
-  <g id="mon" class="gizli0"><text x="570" y="160" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="30" fill="#0E1B4D">Monad üzerinde sayılır</text></g>
-  ${foton('f1')}${foton('f2')}${foton('f3')}${foton('f4')}
- </svg>
- <div id="ay" class="hap gizli0" style="position:absolute;left:96px;top:296px;background:#fff;font-size:15px;display:flex;gap:6px;align-items:center;padding:3px 12px 3px 3px">${av('ayse',26)}Ayşe’nin çatısı</div>
- <img id="logo" class="gizli0" src="${LOGO}" alt="Güneş Payı" style="position:absolute;left:36px;top:20px;width:230px">
- ${ch}${br}`},
- ol:[[0.2,c=>{c.alt('<b>Çatı</b> üretir');c.ac('logo');c.ac('ay');c.zipla()}],
-  [0.8,c=>c.git('pA','f1',1100)],
-  [1.2,c=>{c.mimik('anlatici');c.ok(200)}],
-  [2,c=>{c.alt('<b>Monad’da</b> sayılır');c.ac('pan');c.ac('lbl');c.ok(-90);c.ac('mon');c.bak(0,-3);c.git('pB','f1',1400);for(let i=0;i<7;i++)setTimeout(()=>c.ac('cb'+i),i*180/c.hiz())}],
-  [3.6,c=>{c.alt('Herkese <b>payı kadar</b>');c.ft0('f1');c.ok(15);c.bak(4,2);c.git('ps0','f2',1100);setTimeout(()=>c.git('ps1','f3',1100),150/c.hiz());setTimeout(()=>c.git('ps2','f4',1200),300/c.hiz())}],
-  [4.6,c=>{[0,1,2].forEach(i=>{c.ac('pc'+i);c.ac('pbk'+i);c.pay(i,[40,35,25][i])})}]]},
-{id:'s4',etk:'4',no:4,ad:'Nasıl çalışır: foton → panel → zincir',bas:25,sure:16,mimik:'anlatici',g:{tur:'fade',ms:600,ad:'Çapraz geçiş + hafif zoom: önceki solar, yeni 1.04 → 1 ile gelir; maskot logodan ayrılıp sol üst köşeye süzülür',ease:E},
- yol:[{t:0,x:60,y:40,s:1.1},{t:10.6,x:690,y:375,s:.8}],
- hareket:'Güneş olarak sol üstte durur ve ışınıyla çatıyı gösterir; foton ondan kopar (0,8 sn), yay çizip Ayşe’nin panelinde söner (2,7 sn); zincir yolu çizilir, ışık topu telefona akar (5,6–7,6 sn); telefonda üretim çubuğu büyür ve işlem satırı belirir; son olarak ışık havuza, oradan Elif’e iner (10,6 sn); havuz belirince maskot havuzun üstüne süzülüp ona yönelir; foton havuzdan Elif’in binasının çatısındaki panele gider (12,4 sn), panel parlar ve “+5 kWh” çıkar.',
- islev:'Senaryolu explainer: “Ayşe’nin çatısı üretir” cümlesini görsele çevirir: güneşten panele, panelden zincire, zincirden uygulamaya. Maskot güneşin kendisidir ve anlatıcıdır.',
- kare:'11-ayse-telefon-hesabim.png (yeni tasarım, Ayşe, 390 px; telefon çerçevesi içinde); vektörel gök, binalar, panel, zincir',kisiler:'Ayşe (binası etiketli), Elif (köprü: havuzdan Elif’e)',
- build:()=>{const pB=[[470,335],[600,230],[780,230],[900,330]];let blk='';[.16,.34,.5,.66,.84].forEach((t,i)=>{const p=bez(pB,t);blk+=`<g id="cb${i}" class="gizli0"><rect x="${p[0]-12}" y="${p[1]-8}" width="24" height="16" rx="4" fill="#0E1B4D" stroke="#FFC23D" stroke-width="2.5"/><path d="M${p[0]-4} ${p[1]} h8" stroke="#FFC23D" stroke-width="2.5" stroke-linecap="round"/></g>`});
+ ol:[[0.3,c=>{c.alt('Fazla enerji komşuya satılamıyor.');c.ac('yol');c.bak(5,0)}],
+  [0.6,c=>c.git('pr','f3',1200)],[1.9,c=>c.ac('blok')],[2.6,c=>c.ft0('f3')],
+  [3.4,c=>{c.gizle('yol');c.gizle('blok');c.alt('Üstelik aynı üretim, <b>iki iddia</b>.');c.bak(5,-3);c.ac('kwh')}],
+  [3.8,c=>{c.ac('dA');c.ac('dB')}],[4.4,c=>{c.git('ps1','f1',1100);c.git('ps2','f2',1100)}],[5.8,c=>c.ac('uyari')]]},
+{id:'s3',etk:'3',no:3,ad:'Güneş Payı: nasıl çalışır',bas:14,sure:15,mimik:'anlatici',g:{tur:'maske',ms:700,ad:'Gökyüzü renk akışı: yeni gök aşağıdan yukarı açılır (maske)',ease:E},
+ yol:[{t:0,x:50,y:90,s:1.0}],
+ hareket:'Güneş olarak sol üstte durur (ışın çatıya, 38°); foton kopup Ayşe’nin panelinde söner (0,8–2,7 sn); zincir yolu çizilir ve ışık topu telefona akar; telefonda üretim çubuğu büyür; telefon çekilince Monad merkezinden üç binaya paylar (%40/%35/%25) dağılır. Logo sol üstte.',
+ islev:'Tek explainer: güneşten panele, panelden Monad’a, uygulamada görünür, herkese payı kadar. Önceki iki ayrı sahnenin (logo açılışı ve akış) birleşimi.',
+ kare:'11-ayse-telefon-hesabim.png (telefon çerçevesi); vektörel gök, binalar, panel, zincir, üç bina; Güneş Payı logosu',kisiler:'Ayşe (binası etiketli); Ayşe %40, Elif %35, Mehmet %25 (örnek paylar)',
+ build:()=>{const pB=[[470,335],[600,230],[760,230],[880,330]];let blk='';[.16,.34,.5,.66,.84].forEach((t,i)=>{const p=bez(pB,t);blk+=`<g id="cb${i}" class="gizli0"><rect x="${p[0]-12}" y="${p[1]-8}" width="24" height="16" rx="4" fill="#0E1B4D" stroke="#FFC23D" stroke-width="2.5"/><path d="M${p[0]-4} ${p[1]} h8" stroke="#FFC23D" stroke-width="2.5" stroke-linecap="round"/></g>`});
+ const bld=[['ayse',900,470,110,170,40],['elif',1040,500,110,140,35],['mehmet',1170,525,90,115,25]];let bs='',ch='',br='';bld.forEach((b,i)=>{bs+=bina(b[1],b[2],b[3],b[4]);ch+=`<div class="hap gizli0" id="pc${i}" style="position:absolute;left:${b[1]-4}px;top:${b[2]-52}px;background:#fff;font-size:15px;display:flex;gap:6px;align-items:center;padding:3px 12px 3px 3px">${av(b[0],26)}<span id="pp${i}">%0</span></div>`;br+=`<div class="gizli0" id="pbk${i}" style="position:absolute;left:${b[1]}px;top:652px;width:${b[3]}px;height:12px;border-radius:6px;background:#fff"><div id="pb${i}" style="height:100%;width:0;border-radius:6px;background:#FFC23D;transition:width 1.2s ${E}"></div></div>`});
  return `<div class="gok" style="position:absolute;inset:0"></div>
  <svg class="vek" viewBox="0 0 1280 720">${bulut(560,90,1.1,34)}${bulut(760,170,.8,40)}
-  <circle id="gl" cx="126" cy="106" r="72" fill="#FFC23D" opacity="0" style="transition:opacity .5s"/>
+  <circle id="gl" cx="110" cy="150" r="72" fill="#FFC23D" opacity="0" style="transition:opacity .5s"/>
   <rect x="0" y="640" width="1280" height="80" fill="#EAF2FF"/>
-  ${bina(130,420,150,220,'#fff')}${bina(340,330,190,310,'#fff')}${bina(540,450,120,190,'#fff')}
-  <g id="pan2" class="pan">${panel(548,448,2)}</g>
+  ${bina(130,420,150,220,'#fff')}${bina(340,330,190,310,'#fff')}${bina(540,470,110,170,'#fff')}
   <g id="pan" class="pan">${panel(352,332,3)}</g>
-  <path id="pA" d="M130 120 Q300 50 435 322" fill="none" stroke="none"/>
-  <path id="pB" d="M470 335 C 600 230 780 230 900 330" fill="none" stroke="#FFC23D" stroke-width="3" stroke-dasharray="6 9" opacity="0" style="transition:opacity .6s"/>
-  <path id="pC" d="M905 500 Q 820 570 735 548" fill="none" stroke="none"/><path id="pD" d="M705 518 Q 650 500 615 454" fill="none" stroke="none"/>
-  <g id="lbl2" class="gizli0"><rect x="552" y="344" width="96" height="30" rx="15" fill="#FFC23D"/><text x="600" y="365" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="500" font-size="16" fill="#0E1B4D">+5 kWh</text></g>
+  <path id="pA" d="M118 150 Q 300 70 435 322" fill="none" stroke="none"/>
+  <path id="pB" d="M470 335 C 600 230 760 230 880 330" fill="none" stroke="#FFC23D" stroke-width="3" stroke-dasharray="6 9" opacity="0" style="transition:opacity .6s"/>
   ${blk}
   <g id="lbl" class="gizli0"><rect x="380" y="272" width="108" height="30" rx="15" fill="#FFC23D"/><text x="434" y="293" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="500" font-size="16" fill="#0E1B4D">+0,31 kWh</text></g>
-  <g id="etiketA" class="gizli0"><rect x="335" y="285" width="0" height="0"/></g>
-  <g id="havuz" class="gizli0"><circle cx="735" cy="548" r="44" fill="#0E1B4D"/><path d="M700 552 q 17 -12 35 0 t 35 0" fill="none" stroke="#FFC23D" stroke-width="3"/><text x="735" y="534" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#A9CBFF">HAVUZ</text></g>
-  ${foton('ft')}
+  <g id="pay" class="gizli0">${bs}<circle cx="880" cy="330" r="34" fill="#0E1B4D"/><text x="880" y="335" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="15" fill="#FFC23D">Monad</text></g>
+  <path id="ps0" d="M880 330 Q 900 400 955 465" fill="none" stroke="none"/><path id="ps1" d="M880 330 Q 990 400 1095 495" fill="none" stroke="none"/><path id="ps2" d="M880 330 Q 1070 380 1215 520" fill="none" stroke="none"/>
+  ${foton('ft')}${foton('f2')}${foton('f3')}
  </svg>
+ <img id="logo" class="gizli0" src="${LOGO}" alt="Güneş Payı" style="position:absolute;left:36px;top:18px;width:210px">
  <div id="ay" class="hap gizli0" style="position:absolute;left:140px;top:366px;background:#fff;font-size:16px;display:flex;gap:8px;align-items:center;padding:3px 14px 3px 4px">${av('ayse',28)}Ayşe’nin binası</div>
- <div class="hap gizli0" id="el" style="position:absolute;left:520px;top:386px;background:#fff;font-size:16px;display:flex;gap:8px;align-items:center;padding:3px 14px 3px 4px">${av('elif',28)}Elif’in binası</div>
- <div class="telefon ac" style="left:900px;top:30px;transform:none;opacity:1"><div class="ekran"><img src="kareler/11-ayse-telefon-hesabim.png" alt="">
+ <div class="telefon ac" id="tel" style="left:900px;top:30px;transform:none;opacity:1;transition:opacity .6s var(--ease)"><div class="ekran"><img src="kareler/11-ayse-telefon-hesabim.png" alt="">
   <div id="ybar" style="position:absolute;left:158px;bottom:178px;width:5px;height:0;background:#FFC23D;border-radius:2px;transition:height 1s ${E}"></div>
   <div class="vurgu" id="vg" style="left:10px;top:385px;width:280px;height:95px"></div>
-  <div id="trow" class="gizli0" style="position:absolute;left:12px;top:520px;width:276px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(14,27,77,.18);display:flex;gap:10px;align-items:center;z-index:5"><span style="width:34px;height:34px;border-radius:10px;background:#FFC23D;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque'">☀</span><div style="font:600 12px/1.25 Inter">Güney çatı üretim bastı<br><b style="color:#157A4E">Zincire yazıldı</b> · <u style="color:#1F4FC4">Gezginde gör ↗</u></div><b style="margin-left:auto;font:800 14px 'Bricolage Grotesque'">+0,31</b></div>
-  <div class="dokun" id="d1" style="left:226px;top:546px"></div></div></div>`},
- ol:[[0.2,c=>{c.alt('<b>Güneşten</b> panele');c.ok(38);c.ac('ay');c.opak('gl',.35)}],
+  <div id="trow" class="gizli0" style="position:absolute;left:12px;top:520px;width:276px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(14,27,77,.18);display:flex;gap:10px;align-items:center;z-index:5"><span style="width:34px;height:34px;border-radius:10px;background:#FFC23D;display:grid;place-items:center;font:800 16px 'Bricolage Grotesque'">☀</span><div style="font:600 12px/1.25 Inter">Güney çatı üretim bastı<br><b style="color:#157A4E">Monad’da sayıldı</b></div><b style="margin-left:auto;font:800 14px 'Bricolage Grotesque'">+0,31</b></div></div></div>
+ ${ch}${br}`},
+ ol:[[0.2,c=>{c.alt('<b>Güneşten</b> panele');c.ok(38);c.ac('ay');c.ac('logo');c.opak('gl',.35)}],
   [0.8,c=>c.git('pA','ft',1900)],
   [2.7,c=>{c.ac('pan');c.ac('lbl');c.opak('gl',0);c.ft0()}],
-  [3.8,c=>{c.alt('Panelden <b>zincire</b>');c.ok(12);c.opak('pB',.7);['cb0','cb1','cb2','cb3','cb4'].forEach((id,i)=>setTimeout(()=>c.ac(id),i*260/ c.hiz()))}],
-  [5.4,c=>c.git('pB','ft',2000)],
-  [7.6,c=>{c.alt('<b>Uygulamada</b> görünür');c.ft0();c.ac('vg');c.ybar(36);c.bak(4,0)}],
-  [8.8,c=>{c.ac('trow')}],[9.6,c=>c.dokun('d1')],
-  [10.6,c=>{c.alt('Fazlası havuza, oradan <b>Elif’in binasına</b>');c.gizle('vg');c.ac('havuz');c.yer(690,375,.8);c.ok(90);c.bak(2,3);c.git('pC','ft',1500)}],
-  [12.4,c=>{c.ac('el');c.ok(165);c.bak(-3,2);c.git('pD','ft',1200)}],[13.7,c=>{c.ft0();c.ac('pan2');c.ac('lbl2')}]]},
-{id:'s5',etk:'5',no:5,ad:'Canlı pazar demo',bas:41,sure:15,mimik:'anlatici',g:{tur:'telefon',ms:600,ad:'Telefon çerçevesi büyüyerek girer + çapraz geçiş',ease:E},
- yol:[{t:0,x:285,y:14,s:.8},{t:4,x:560,y:480,s:.8},{t:6.4,x:1130,y:-4,s:.7}],
- hareket:'Anlatıcı: önce Ayşe’nin kartının yanında ışınıyla ona işaret eder (0–4 sn); ışık topu havuza giderken havuzun soluna süzülüp havuzu gösterir (4 sn); Elif belirince telefonun sağ üst köşesine süzülür ve telefona işaret eder (6,4 sn); “Zincire yazıldı” çıkınca heyecanlanır (mimik göz kırpmayla heyecan olur) ve zıplar (11,2 sn).',
- islev:'Anlatıcıdan heyecana: hikâyenin doruğu. Kimin ne yaptığı ekranda: Ayşe sayacından satar, havuz, Elif alır, Monad’a yazılır.',
- kare:'07-hesabim-ayse.png (Ayşe, yeni dashboard, 1440; vurgu: Bugün üretilen ve Cüzdan ve gelir/Elden sat); 03-pazar-telefon-uzun.png, 03b-pazar-hemen-al.png, 04-pazar-onay.png, 05-pazar-toast.png (/pazar/gunesli, Elif, 5 kWh)',kisiler:'Ayşe kartı (Güney çatı, Garaj çatısı), Elif kartı (Teras paneli, Elif’in evi)',
+  [3.8,c=>{c.alt('Panel ürettiğini <b>Monad’a</b> yazar');c.ok(12);c.opak('pB',.7);['cb0','cb1','cb2','cb3','cb4'].forEach((id,i)=>setTimeout(()=>c.ac(id),i*260/c.hiz()))}],
+  [5.4,c=>c.git('pB','ft',1900)],
+  [7.4,c=>{c.alt('Uygulamada <b>anında</b> görünür');c.ft0();c.ac('vg');c.ybar(36);c.bak(4,0)}],
+  [8.8,c=>c.ac('trow')],
+  [10.4,c=>{c.gizle('vg');c.fade('tel',0);c.ac('pay');c.alt('Herkese <b>payı kadar</b> düşer');c.ok(0);c.bak(5,2)}],
+  [11.2,c=>{c.git('ps0','ft',1100);setTimeout(()=>c.git('ps1','f2',1100),150/c.hiz());setTimeout(()=>c.git('ps2','f3',1200),300/c.hiz())}],
+  [12.6,c=>{[0,1,2].forEach(i=>{c.ac('pc'+i);c.ac('pbk'+i);c.pay(i,[40,35,25][i])})}]]},
+{id:'s4',etk:'4',no:4,ad:'Canlı pazar demo',bas:29,sure:18,mimik:'anlatici',g:{tur:'telefon',ms:600,ad:'Telefon çerçevesi büyüyerek girer + çapraz geçiş',ease:E},
+ yol:[{t:0,x:285,y:28,s:.8},{t:1.2,x:210,y:440,s:.8},{t:3.8,x:1130,y:-4,s:.7},{t:10.6,x:560,y:470,s:.8}],
+ hareket:'Anlatıcı: Ayşe’nin kartına işaret eder (0–1,2 sn), ışık topu havuza giderken havuzun yanına süzülür; Elif belirince telefonun sağ üst köşesine geçer; toast’ta heyecan mimiğine dönüp zıplar (9,6 sn); sonra gezgin kartının altına inip yukarı işaret eder.',
+ islev:'Hikâyenin doruğu: Ayşe tek vuruşla satışa koyar, havuz, Elif tek dokunuşla alır (Hemen al → onay → “Zincire yazıldı”), işlem gezginde görünür, fiyat güneşe göre oluşur. “Zincire yazıldı” bildirimi yalnız burada.',
+ kare:'03-pazar-telefon-uzun.png, 03b-pazar-hemen-al.png, 04-pazar-onay.png, 05-pazar-toast.png (/pazar/gunesli, Elif, 5 kWh); vektörel havuz, gezgin kartı ve fiyat eğrisi',kisiler:'Ayşe kartı (tek “satışa koydu” vuruşu), Elif kartı',
  build:()=>`<div class="acik" style="position:absolute;inset:0"></div>
- <svg class="vek" viewBox="0 0 1280 720"><path d="M630 270 C 680 280 690 330 700 360" fill="none" stroke="#3D7BFF" stroke-width="3" stroke-dasharray="6 9" class="akis"/><path d="M775 300 L775 128" fill="none" stroke="#22A06B" stroke-width="3" stroke-dasharray="6 9" class="akis"/></svg>
+ <svg class="vek" viewBox="0 0 1280 720"><path id="pAy" d="M170 125 Q 190 260 345 340" fill="none" stroke="none"/><path id="pEx" d="M980 560 Q 800 560 730 420" fill="none" stroke="none"/>${foton('ft')}${foton('f2')}</svg>
  ${kisi('ayse',40,28)}
- <div class="pencere gizli0" id="ay" style="left:30px;top:118px;width:600px;height:337px"><img src="kareler/07-hesabim-ayse.png" alt="">
-  <div class="vurgu" id="v1" style="left:230px;top:55px;width:122px;height:50px"></div><div class="vurgu" id="v2" style="left:415px;top:105px;width:183px;height:110px"></div>
-  <div class="dokun" id="d0" style="left:530px;top:153px"></div>
-  <span class="hap" id="rozet" style="position:absolute;left:400px;top:262px;opacity:0;transition:opacity .4s;font-size:15px">Satışa koydu · 2 kWh</span></div>
- <div class="pano gizli0" id="havuz" style="left:680px;top:300px;width:190px;height:190px;border-radius:50%;background:var(--gece);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px"><div style="font:500 12px 'JetBrains Mono';color:var(--gok2)">HAVUZ<br>GÜNEŞLİ KONUT SİTESİ</div><div style="font:800 34px 'Bricolage Grotesque';color:var(--gunes)" id="n-havuz">100,0</div><div style="font:600 14px Inter">kWh</div></div>
- ${kisi('elif',650,36)}
- <div class="top" id="b1" style="left:560px;top:270px"></div><div class="top" id="b2" style="left:860px;top:380px"></div>
+ <span class="hap gizli0" id="rozet" style="position:absolute;left:300px;top:46px;font-size:15px">Satışa koydu · 2 kWh</span>
+ <div class="pano gizli0" id="havuz" style="left:330px;top:280px;width:200px;height:200px;border-radius:50%;background:var(--gece);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px"><div style="font:500 12px 'JetBrains Mono';color:var(--gok2)">HAVUZ<br>GÜNEŞLİ KONUT SİTESİ</div><div style="font:800 34px 'Bricolage Grotesque';color:var(--gunes)" id="n-havuz">100,0</div><div style="font:600 14px Inter">kWh</div></div>
+ ${kisi('elif',590,28)}
+ <div class="pano gizli0" id="gez" style="left:570px;top:170px;width:330px"><div style="font:500 12px 'JetBrains Mono';color:var(--soluk)">GEZGİN · MONAD TESTNET (örnek)</div><div style="font:800 20px 'Bricolage Grotesque';margin:4px 0 6px">İşlem 0xabc0…0003</div><div class="satir" style="font-size:15px"><span>Alan</span><b style="font-size:16px">Elif Kaya</b></div><div class="satir" style="font-size:15px"><span>Miktar</span><b style="font-size:16px">5,00 kWh</b></div><div class="satir" style="font-size:15px"><span>Tutar</span><b style="font-size:16px">5,00 MON</b></div><span class="hap yesil" style="margin-top:8px;font-size:14px">onaylandı ✓</span></div>
+ <div class="pano gizli0" id="fiy" style="left:40px;top:500px;width:440px;height:120px"><div style="font:600 14px Inter;color:var(--soluk)">Fiyat · güneş çokken ucuz, akşam pahalı</div><svg viewBox="0 0 400 60" style="width:100%"><path d="M0 8 C 60 8 80 50 200 50 S 340 8 400 8" fill="none" stroke="#3D7BFF" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="50" r="6" fill="#FFC23D"/></svg></div>
  <div class="telefon" id="tel" style="left:930px;top:28px"><div class="ekran"><img id="f1" src="kareler/03-pazar-telefon-uzun.png" alt=""><img id="f2" src="kareler/03b-pazar-hemen-al.png" alt="" style="opacity:0"><img id="f3" src="kareler/04-pazar-onay.png" alt="" style="opacity:0"><img id="f4" src="kareler/05-pazar-toast.png" alt="" style="opacity:0"></div></div>
  <div class="dokun" id="d1" style="left:1090px;top:362px"></div><div class="dokun" id="d2" style="left:1090px;top:497px"></div>`,
- ol:[[0.3,c=>{c.ac('ay');c.ac('k-ayse');c.ac('v1');c.ok(180);c.bak(-4,0);c.alt('Ayşe’nin çatısı öğlen <b>fazlasını</b> üretti')}],
-  [0.6,c=>{c.ac('tel');c.scroll('f1',0,-700,5000)}],
-  [2.4,c=>{c.gizle('v1');c.ac('v2')}],[3,c=>{c.dokun('d0');c.ac('rozet')}],
-  [4,c=>{c.ac('havuz');c.alt('Havuza düştü');c.yer(560,480,.8);c.ok(0);c.bak(4,0);c.top('b1',560,270,700,462)}],[5.2,c=>{c.say('n-havuz',100,102,800,1);c.gizle('v2')}],
-  [6.4,c=>{c.ac('k-elif');c.alt('Elif aldı · 5 kWh · 1,00 MON/kWh');c.yer(1130,-4,.7);c.ok(135);c.bak(-3,2);c.fade('f1',0);c.fade('f2',1)}],
-  [8.4,c=>c.dokun('d1')],[9,c=>{c.fade('f2',0);c.fade('f3',1)}],[10.6,c=>c.dokun('d2')],
-  [11.2,c=>{c.fade('f3',0);c.fade('f4',1);c.mimik('heyecan');c.bak(0,0);c.zipla();c.alt('<b>Monad’a yazıldı</b> · Zincire yazıldı');c.say('n-havuz',102,97,900,1);c.top('b2',860,380,800,150)}]]},
-{id:'s6',etk:'6',no:6,ad:'Otomatik kural',bas:56,sure:8,mimik:'kararli',g:{tur:'zoom',ms:600,ad:'Zoom-through: eski sahne yaklaşıp solar, yeni 0.94 → 1 ile gelir',ease:E},
- yol:[{t:0,x:760,y:120,s:1.1}],
- hareket:'Gerçek ekranın sağında durur; yüzü önce sol üstteki Mehmet kartına döner, kural alanları sırayla vurgulanırken ve “Kaydet” dokunuşunda kilit tıklar (küçük zıplama), fiyat satırı belirince sağa bakar. Konum sabit, nefes sürer.',
- islev:'Güven: Mehmet’in hangi kuralı koyduğu açıkça görünür (Tüketimimi karşıla · tavan 2,00 MON/kWh · günlük bütçe 10 MON); fiyat tavanın altına inince sistem onun yerine alır; kural kontrattadır.',
- kare:'08-baglanti-alim-kurali.png (Mehmet, /baglanti/ev-mehmet; tavan 2,00 MON/kWh, günlük bütçe 10 MON gerçek mock değerleri)',kisiler:'Mehmet kartı (Mehmet’in evi)',
+ ol:[[0.3,c=>{c.ac('k-ayse');c.ok(180);c.bak(-4,0);c.alt('Ayşe öğlen fazlasını <b>havuza</b> koyuyor')}],
+  [0.8,c=>c.ac('rozet')],
+  [1.0,c=>{c.ac('havuz');c.git('pAy','ft',1000);c.yer(210,440,.8);c.ok(10);c.bak(4,0)}],[2.2,c=>{c.ft0();c.say('n-havuz',100,102,700,1)}],
+  [3.8,c=>{c.ac('k-elif');c.alt('Elif tek dokunuşla <b>alıyor</b>');c.ac('tel');c.scroll('f1',0,-650,2200);c.yer(1130,-4,.7);c.ok(135);c.bak(-3,2)}],
+  [6,c=>{c.fade('f1',0);c.fade('f2',1)}],[6.8,c=>c.dokun('d1')],[7.4,c=>{c.fade('f2',0);c.fade('f3',1)}],[9,c=>c.dokun('d2')],
+  [9.6,c=>{c.fade('f3',0);c.fade('f4',1);c.mimik('heyecan');c.bak(0,0);c.zipla();c.alt('İşlem saniyeler içinde <b>Monad’a</b> yazılıyor');c.say('n-havuz',102,97,800,1)}],
+  [10.8,c=>{c.mimik('anlatici');c.yer(560,470,.8);c.ok(-70);c.bak(0,-3);c.ac('gez');c.git('pEx','f2',1000);c.alt('Herkes <b>gezginde</b> görebilir')}],
+  [12.2,c=>c.ft0('f2')],
+  [13,c=>{c.alt('Fiyatı kimse belirlemez: güneş çokken ucuzlar, akşam <b>pahalanır</b>');c.ac('fiy');c.ok(-135)}]]},
+{id:'s5',etk:'5',no:5,ad:'Mehmet: kural ve sertifika',bas:47,sure:11,mimik:'kararli',g:{tur:'zoom',ms:600,ad:'Zoom-through: eski sahne yaklaşıp solar, yeni 0.94 → 1 ile gelir',ease:E},
+ yol:[{t:0,x:760,y:120,s:1.1},{t:5.4,x:485,y:330,s:.8}],
+ hareket:'Gerçek kural ekranının sağında durur, yüzü Mehmet kartına döner; alanlar vurgulanırken ve “Kaydet” dokunuşunda kilit tıklar; 5,4 sn’de sertifikaya geçerken göz kırpıp yaprak takar (gurur) ve sertifika penceresinin yanına süzülür.',
+ islev:'Tek sahnede Mehmet: hangi kuralı koyduğu (Tüketimimi karşıla, tavan 2,00 MON/kWh, günlük bütçe 10 MON), sistem onun yerine alır; tüketilen enerji yakılır, yeşil sertifika olur, “bir kez sayılır” (yalnız alt yazıda).',
+ kare:'08-baglanti-alim-kurali.png (Mehmet, /baglanti/ev-mehmet) ve 09-sertifika.png (GP-2026-0001; kart üstündeki aynı cümle kırpılarak kalktı)',kisiler:'Mehmet kartı',
  build:()=>`<div class="acik" style="position:absolute;inset:0"></div>
  <svg class="vek" viewBox="0 0 1280 720">${bulut(1180,640,1.2,36)}</svg>
  ${kisi('mehmet',30,14)}
@@ -334,56 +305,67 @@ const S=[
  <div class="pano gizli0" id="ozet" style="left:920px;top:96px;width:320px"><div style="font:600 14px Inter;color:var(--soluk)">Mehmet’in alım kuralı</div><div style="font:800 22px 'Bricolage Grotesque';margin-top:4px">Tüketimimi karşıla</div><div style="font:600 16px/1.5 Inter;margin-top:6px">Tavan fiyat <b>2,00 MON/kWh</b><br>Günlük bütçe <b>10 MON</b></div></div>
  <div class="pano gizli0" id="fiyat" style="left:920px;top:290px;width:320px"><div style="font:600 14px Inter;color:var(--soluk)">Pazar fiyatı (örnek)</div><div style="font:800 38px 'Bricolage Grotesque'">1,00 <span style="font:600 16px Inter">MON/kWh</span></div><div style="font:600 16px Inter;color:var(--yaprak-koyu)">tavanın (2,00) altında</div></div>
  <div class="pano gizli0" id="satir" style="left:920px;top:440px;width:320px;display:flex;gap:12px;align-items:center;background:var(--gece);color:#fff">${av('mehmet')}<div><div style="font:800 20px 'Bricolage Grotesque'">Otomatik alım</div><div style="font:500 13px 'JetBrains Mono';color:var(--gok2)">Mehmet’in evi · 1,00 MON/kWh</div></div></div>
- <div id="kilitler" class="gizli0" style="position:absolute;left:770px;top:540px;width:470px;font:800 30px/1.15 'Bricolage Grotesque';color:var(--gece)">Kural kontratta: sunucu bile aşamaz.</div>`,
+ <div class="pano gizli0" id="tuket" style="left:40px;top:140px;width:500px"><div style="font:600 15px Inter;color:var(--soluk)">Mehmet’in evi · tüketilen enerji</div><div style="height:22px;border-radius:999px;background:var(--gok3);margin-top:10px;overflow:hidden"><div id="cubuk" style="height:100%;width:0;background:var(--gunes);transition:width 1.4s ${E}"></div></div><div style="margin-top:8px;font:800 24px 'Bricolage Grotesque'"><span id="n-yak">0,0</span> kWh <span class="hap yesil" id="yakildi" style="opacity:0;font-size:14px;transition:opacity .4s">yakıldı</span></div></div>
+ <div class="pencere gizli0" id="sert" style="left:600px;top:130px;width:640px;height:290px"><img src="kareler/09-sertifika.png" alt="" style="width:1181px;left:-271px;top:-176px"></div>`,
  ol:[[0.3,c=>{c.ac('k-mehmet');c.ac('kural');c.ac('ozet');c.bak(-4,-3);c.alt('Mehmet alım kuralını koydu: tavan <b>2,00 MON/kWh</b>, günlük bütçe <b>10 MON</b>')}],
   [0.9,c=>c.ac('v1')],[1.5,c=>{c.gizle('v1');c.ac('v2')}],[2.1,c=>{c.gizle('v2');c.ac('v3')}],[2.7,c=>{c.gizle('v3');c.dokun('d1')}],[3,c=>c.zipla()],
   [3.6,c=>{c.ac('fiyat');c.bak(4,-1);c.alt('Fiyat tavanın altına inince sistem onun yerine <b>aldı</b>')}],
-  [5,c=>c.ac('satir')],[6,c=>c.ac('kilitler')]]},
-{id:'s7a',etk:'7a',no:7,ad:'Sertifika',bas:64,sure:6,mimik:'gurur',g:{tur:'fade',ms:500,ad:'Çapraz geçiş: önceki solar, yeni 1.04 → 1 ile gelir',ease:E},
- yol:[{t:0,x:490,y:330,s:.8}],
- hareket:'Gerçek sertifikanın solunda yaprak takarak belirir, zıplar; sertifika görününce ona bakar.',
- islev:'Gurur: Mehmet’in tüketimi yakılır, yeşil sertifika olur; gerçek sertifika ekranı “bir kez kullanıldı ve tekrar sayılamaz” der.',
- kare:'09-sertifika.png (/sertifika/GP-2026-0001, Mehmet Demir, 0,50 kWh; yeni tasarım, kırpılmış)',kisiler:'Mehmet kartı',
- build:()=>`<div class="acik" style="position:absolute;inset:0"></div>
- <svg class="vek" viewBox="0 0 1280 720">${bulut(1150,640,1.2,36)}<path d="M450 250 C 520 250 540 260 600 280" fill="none" stroke="#22A06B" stroke-width="3" stroke-dasharray="6 9" class="akis"/></svg>
- ${kisi('mehmet',40,28)}
- <div class="pano gizli0" id="tuket" style="left:40px;top:140px;width:500px"><div style="font:600 15px Inter;color:var(--soluk)">Mehmet’in evi · tüketilen enerji</div><div style="height:22px;border-radius:999px;background:var(--gok3);margin-top:10px;overflow:hidden"><div id="cubuk" style="height:100%;width:0;background:var(--gunes);transition:width 1.4s ${E}"></div></div><div style="margin-top:8px;font:800 24px 'Bricolage Grotesque'"><span id="n-yak">0,0</span> kWh <span class="hap yesil" id="yakildi" style="opacity:0;font-size:14px;transition:opacity .4s">yakıldı</span></div></div>
- <div class="pencere gizli0" id="sert" style="left:600px;top:110px;width:640px;height:400px"><img src="kareler/09-sertifika.png" alt="" style="width:1181px;left:-271px;top:-176px">
-  <div class="vurgu" id="v1" style="left:30px;top:300px;width:565px;height:70px"></div></div>`,
- ol:[[0.3,c=>{c.ac('k-mehmet');c.ac('tuket');c.alt('Mehmet’in kullandığı enerji <b>yakılır</b>');c.zipla()}],[0.6,c=>{c.say('n-yak',0,.5,1100,1);c.cubuk()}],
-  [1.8,c=>c.ac('yakildi')],[2.2,c=>{c.ac('sert');c.alt('ve yeşil sertifikaya dönüşür; bir daha sayılamaz.');c.bak(4,0)}],[3.8,c=>c.ac('v1')]]},
-{id:'s7b',etk:'7b',no:8,ad:'Neden Monad',bas:70,sure:13,mimik:'anlatici',g:{tur:'fade',ms:500,ad:'Çapraz geçiş: sertifika solar, infografik 1.04 → 1 ile gelir; maskot göz kırpıp anlatıcıya döner',ease:E},
+  [4.6,c=>c.ac('satir')],
+  [5.4,c=>{['kural','ozet','fiyat','satir'].forEach(c.gizle);c.mimik('gurur');c.bak(4,0);c.yer(485,330,.8);c.ac('tuket');c.say('n-yak',0,.5,1000,1);c.cubuk();c.alt('Kullandığı enerji <b>yakılır</b>')}],
+  [6.6,c=>c.ac('yakildi')],[7,c=>{c.ac('sert');c.zipla();c.alt('Yeşil sertifika olur; <b>bir kez sayılır</b>')}]]},
+{id:'s6',etk:'6',no:6,ad:'Neden Monad',bas:58,sure:14,mimik:'uyanik',g:{tur:'inme',ms:700,ad:'Gökten renk akışı: katman yukarıdan aşağı iner',ease:E},
  yol:[{t:0,x:60,y:250,s:1.6}],
- hareket:'Solda büyük (192 px) durur, ışını bilgi kartlarına (sağa) doğrultur; sayaç 0,3 sn’de, kartlar soluk hâlde 0,9 sn’de gelir ve konuşma sırasıyla canlanır (5 / 8,5 / 10,5 sn); sınır notu dipnotu 9 sn’de. Konum sabit.',
- islev:'Neden Monad: ihtiyaç (panel × kayıt sıklığı), EVM uyumu, paralel yürütme, ~1 sn kesinlik ve düşük ücret. Marka logosu yok, “Monad” yalnız metin.',
- kare:'Vektörel infografik (kare yok); sayaç “örnek hesap / demo ayarı”; rakamlar docs.monad.xyz (10.000 işlem/sn, 400 ms blok, 800 ms kesinlik)',kisiler:'—',
+ hareket:'Solda büyük (192 px) merakla durur (uyanık mimik), bakışı kartlara (sağ) kayar; sayaç 0,3 sn’de, kartlar soluk hâlde 0,9 sn’de gelir ve konuşma sırasıyla canlanır (5 / 6,5 / 8 / 10,8 sn); sınır notu dipnotu 9,5 sn’de. Konum sabit.',
+ islev:'Neden Monad: ihtiyaç (panel × kayıt sıklığı), EVM uyumu, 10.000 işlem/sn, 400 ms blok, 800 ms kesinlik, düşük ücret (docs.monad.xyz). Marka logosu yok.',
+ kare:'Vektörel infografik (kare yok); sayaç “örnek hesap / demo ayarı”',kisiler:'—',
  build:()=>`<div class="acik" style="position:absolute;inset:0"></div>
  <svg class="vek" viewBox="0 0 1280 720">${bulut(160,110,1.1,34)}${bulut(1150,660,1.1,40)}</svg>
- <div class="pano gizli0" id="strip" style="left:330px;top:30px;width:900px;height:110px;background:var(--gece);color:#fff;display:flex;align-items:center;gap:22px;white-space:nowrap"><div style="font:800 54px 'Bricolage Grotesque';color:var(--gunes);flex:none"><span>100</span> <span style="font-size:24px;color:#fff">panel</span></div><div style="font:800 30px 'Bricolage Grotesque'">×</div><div style="font:800 30px 'Bricolage Grotesque'">her 30 sn bir kayıt</div><div style="font:800 30px 'Bricolage Grotesque'">=</div><div><span id="n-k" style="font:800 54px 'Bricolage Grotesque';color:var(--gunes)">0</span> <span style="font:600 18px Inter">kayıt / dk</span><div style="font:500 12px 'JetBrains Mono';color:var(--gok2)">demo ayarı · örnek hesap · alımlar ayrıca</div></div></div>
+ <div class="pano gizli0" id="strip" style="left:330px;top:30px;width:900px;height:110px;background:var(--gece);color:#fff;display:flex;align-items:center;gap:22px;white-space:nowrap"><div style="font:800 54px 'Bricolage Grotesque';color:var(--gunes);flex:none"><span>100</span> <span style="font-size:24px;color:#fff">panel</span></div><div style="font:800 30px 'Bricolage Grotesque'">×</div><div style="font:800 30px 'Bricolage Grotesque'">her 30 sn bir kayıt</div><div style="font:800 30px 'Bricolage Grotesque'">=</div><div><span id="n-k" style="font:800 54px 'Bricolage Grotesque';color:var(--gunes)">0</span> <span style="font:600 18px Inter">kayıt / dk</span><div style="font:500 12px 'JetBrains Mono',monospace;color:var(--gok2)">demo ayarı · örnek hesap · alımlar ayrıca</div></div></div>
  <div class="pano gizli0" id="cA" style="left:330px;top:160px;width:440px;height:180px"><h4>EVM uyumlu</h4><div style="font:500 14px/1.5 'JetBrains Mono';background:var(--gok3);border-radius:10px;padding:8px 12px">contract GunesPayi {<br>&nbsp;&nbsp;// olduğu gibi çalışır<br>}</div><span class="hap yesil" style="margin-top:10px;font-size:14px">Solidity ✓</span></div>
  <div class="pano gizli0" id="cB" style="left:790px;top:160px;width:440px;height:180px"><h4>Paralel yürütme</h4><svg viewBox="0 0 400 80" style="width:100%">${[10,30,50,70].map((y,i)=>`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="#A9CBFF" stroke-width="2"/><circle class="sw" cx="0" cy="${y}" r="6" fill="#FFC23D" style="animation-delay:${-i*.5}s"/><circle class="sw" cx="0" cy="${y}" r="6" fill="#3D7BFF" style="animation-delay:${-i*.5-1.1}s"/>`).join('')}</svg><div style="font:600 14px Inter;color:var(--soluk)">saniyede 10.000 işlem (hedef)</div></div>
  <div class="pano gizli0" id="cC" style="left:330px;top:360px;width:440px;height:180px"><h4>Hızlı kesinlik</h4><div style="overflow:hidden;height:46px"><div class="bl" style="display:flex;gap:10px;width:max-content">${Array.from({length:14},(_,i)=>`<span style="width:38px;height:38px;border-radius:8px;background:${i%3?'#0E1B4D':'#FFC23D'};border:2px solid #FFC23D"></span>`).join('')}</div></div><div style="font:600 14px Inter;color:var(--soluk);margin-top:10px">blok süresi 400 ms · kesinlik 800 ms</div></div>
  <div id="dip" class="gizli0" style="position:absolute;left:330px;top:556px;font:500 14px 'JetBrains Mono';color:var(--soluk)">İlk sürüm: pay ve yeşil sertifika muhasebesi · Monad testnet</div>
  <div class="pano gizli0" id="cD" style="left:790px;top:360px;width:440px;height:180px"><h4>Düşük ücret</h4><svg viewBox="0 0 400 90" style="width:100%"><rect x="60" y="8" width="70" height="72" rx="8" fill="#0E1B4D"/><text x="95" y="48" text-anchor="middle" font-size="13" fill="#fff" font-family="Inter">pahalı</text><rect x="250" y="56" width="70" height="24" rx="8" fill="#FFC23D"/><text x="285" y="48" text-anchor="middle" font-size="13" fill="#0E1B4D" font-family="Inter" font-weight="600">Monad</text></svg><div style="font:600 14px Inter;color:var(--soluk)">küçük, sık kayıtlar burada rahatça çalışır (nitel gösterim)</div></div>`,
- ol:[[0.3,c=>{c.alt('Neden Monad? Her panel sürekli kayıt üretiyor, her alım anında gerçekleşiyor.');c.ac('strip');c.ok(-25);c.say('n-k',0,200,1800,0)}],
+ ol:[[0.3,c=>{c.alt('Neden Monad? Her panel sürekli kayıt üretiyor, her alım anında gerçekleşiyor.');c.ac('strip');c.bak(4,-1);c.say('n-k',0,200,1800,0)}],
   [0.9,c=>['cA','cB','cC','cD'].forEach(i=>{c.ac(i);c.dim(i,1)})],
-  [5,c=>{c.alt('Monad EVM uyumlu; paralel yürütmeyle saniyede 10.000 işlem,');c.dim('cA',0);c.dim('cB',0);c.ok(-8)}],
-  [8.5,c=>{c.alt('400 ms blok, 800 ms’de kesinlik.');c.dim('cC',0);c.ok(10)}],
-  [9,c=>c.ac('dip')],
-  [10.5,c=>{c.alt('Ücret düşük kaldığı için bu model burada rahatça çalışır.');c.dim('cD',0);c.ok(25)}]]},
-{id:'s8',etk:'8',no:9,ad:'Kapanış',bas:83,sure:7,mimik:'veda',etiketsiz:true,g:{tur:'fade',ms:700,ad:'Çapraz geçiş (gökyüzü): maskot önceki sahneden süzülerek logonun güneş işaretinin tam üstüne gelir',ease:E},
+  [5,c=>{c.alt('Monad EVM uyumlu; saniyede 10.000 işlem,');c.dim('cA',0);c.bak(4,-3)}],[6.5,c=>{c.dim('cB',0)}],
+  [8,c=>{c.alt('400 ms blok, 800 ms’de kesinlik.');c.dim('cC',0);c.bak(4,2)}],
+  [9.5,c=>c.ac('dip')],
+  [10.8,c=>{c.alt('Ücret düşük kaldığı için model burada rahatça çalışır.');c.dim('cD',0);c.bak(4,4)}]]},
+{id:'s7',etk:'7',no:7,ad:'Asistan: sohbet balonu',bas:72,sure:8,mimik:'uyanik',g:{tur:'fade',ms:600,ad:'Çapraz geçiş: önceki sahne solar, yeni 1.04 → 1 ile gelir; maskot sağ alta süzülür',ease:E},
+ yol:[{t:0,x:1170,y:585,s:.62}],
+ hareket:'Sitenin sağ altına süzülüp küçülür (74 px); gözleri imleci izler (uyanık mimik); imleç yaklaşınca gülümser ve zıplar (nese, 2,2 sn); tıklanınca sohbet kutusu açılır; “Neden Monad?” çipi seçilir, cevap yazılır.',
+ islev:'Katılımcı yönlendirme: “Sorun mu var? Maskota sor.” Sitedeki maskotlu sohbet balonu (GPZ14) ve örnek soru/cevap; gerçek ekran değil, vektörel temsil.',
+ kare:'06-pazarlar.png (gerçek site arka planı) + vektörel sohbet arayüzü (GPZ14 dili) ve imleç',kisiler:'—',
+ build:()=>`<img class="kb" src="kareler/06-pazarlar.png" style="--o:60% 60%;--z:1.05" alt=""><div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(0deg,#EAF2FF 55%,rgba(234,242,255,0));z-index:5"></div>
+ <div id="selam" class="gizli0" style="position:absolute;left:910px;top:530px;width:240px;background:#fff;border:2px solid #A9CBFF;border-radius:16px;padding:10px 14px;font:600 15px/1.3 Inter;box-shadow:0 8px 24px rgba(14,27,77,.14);z-index:10">Sorun mu var? <b>Maskota sor.</b></div>
+ <div id="panelS" style="position:absolute;left:880px;top:130px;width:360px;height:430px;border-radius:24px;background:#fff;border:2px solid #A9CBFF;box-shadow:0 8px 24px rgba(14,27,77,.16);transform-origin:100% 100%;transform:scale(.5);opacity:0;transition:transform .4s ${E},opacity .3s;overflow:hidden;z-index:12;font-family:Inter,sans-serif">
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#EAF2FF;border-bottom:2px solid #A9CBFF"><svg viewBox="0 0 120 120" style="width:36px;height:36px">${MIMIK.nese}</svg><div><div style="font:800 16px 'Bricolage Grotesque'">Güneş Payı asistanı</div><div style="font-size:12px;color:#4A5680">Örnek yanıtlar · vektörel temsil</div></div></div>
+  <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+   <div id="g1" class="gizli0" style="max-width:86%;background:#EAF2FF;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13.5px;line-height:1.4">Merhaba, ben Güneş Payı asistanıyım. Projeyi, fiyatı, sertifikayı ya da Monad’ı bana sorabilirsin.</div>
+   <div id="cp" class="gizli0" style="display:flex;flex-wrap:wrap;gap:6px">${['Güneş Payı nedir?','Fiyat nasıl oluşur?','Neden Monad?','Sertifika nedir?'].map((t,i)=>`<span class="cip" id="cp${i}" style="border:2px solid #A9CBFF;border-radius:999px;padding:5px 12px;font:600 12.5px Inter;color:#1F4FC4;background:#fff;transition:background .3s,border-color .3s">${t}</span>`).join('')}</div>
+   <div id="ku" class="gizli0" style="align-self:flex-end;max-width:70%;background:#FFC23D;border-radius:14px 14px 4px 14px;padding:8px 12px;font:600 13.5px Inter">Neden Monad?</div>
+   <div id="ty" class="gizli0" style="background:#EAF2FF;border-radius:14px 14px 14px 4px;padding:10px 14px;width:max-content;font:800 18px/0.6 Inter;letter-spacing:3px;color:#1F4FC4">•••</div>
+   <div id="ya" class="gizli0" style="max-width:90%;background:#EAF2FF;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13.5px;line-height:1.4;min-height:20px"></div></div></div>
+ <div id="im" style="position:absolute;left:0;top:0;transform:translate(520px,250px);transition:transform 1.8s ${E};z-index:30"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M4 2l16 9-7 2 4 8-3 1-4-8-6 5z" fill="#0E1B4D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+ <div class="dokun" id="d1" style="left:1207px;top:622px"></div>`,
+ ol:[[0.2,c=>{c.alt('Aklına takılan bir şey mi var?');c.bak(-4,-3);c.tasi('im',1190,610)}],
+  [0.7,c=>c.bak(-4,-2)],[1.2,c=>{c.ac('selam');c.bak(-3,-2)}],[1.7,c=>c.bak(-2,-1)],
+  [2.2,c=>{c.mimik('nese');c.zipla();c.alt('Maskotumuza <b>sor</b>;')}],
+  [2.5,c=>c.dokun('d1')],[2.7,c=>{c.gizle('selam');c.panel(1);c.ac('g1')}],
+  [3.4,c=>c.ac('cp')],[4,c=>c.sec('cp2')],[4.4,c=>c.ac('ku')],[4.8,c=>c.ac('ty')],
+  [5.2,c=>{c.gizle('ty');c.ac('ya');c.yaz('ya','Monad EVM uyumlu, saniyede 10.000 işlem ve 800 ms kesinlik sunar; her panelin kaydı için ideal.',2200);c.alt('Güneş Payı hakkındaki her soruyu <b>yanıtlıyor</b>')}]]},
+{id:'s8',etk:'8',no:8,ad:'Kapanış',bas:80,sure:8,mimik:'veda',etiketsiz:true,g:{tur:'fade',ms:700,ad:'Çapraz geçiş (gökyüzü): maskot süzülerek ortalı logonun güneş işaretinin tam üstüne gelir',ease:E},
  yol:[{t:0,x:290,y:228,s:1.533}],
- hareket:'Önceki sahneden süzülüp ekranın ortasındaki logonun güneş işaretinin tam üstüne (aynı merkez ve 184 px boyut) gelir, el sallayarak göz kırpar; 1,0 sn’de gülümseyip zıplar; 2,4 sn’de yüzü solar ve işarete dönüşür (gm-logoya), logo yerini alır: tek güneş kalır.',
- islev:'Kapanış: maskot logonun güneşi olur. Yalnız mavi gök, yatay ve dikey ortalı logo ile slogan ve sağ altta QR yer tutucusu kalır.',
- kare:'Kare yok (yalnız gök degradesi, logo ve QR yer tutucusu)',kisiler:'—',
+ hareket:'Önceki sahneden süzülüp ekranın ortasındaki logonun güneş işaretinin tam üstüne (aynı merkez ve 184 px) gelir, el sallayarak göz kırpar; 1,0 sn’de gülümseyip zıplar; 2,4 sn’de yüzü solar ve işarete dönüşür; logo ve tek slogan belirir.',
+ islev:'Kapanış: slogan tek kez (büyük başlık; alt yazı çubuğu kapalı), QR yer tutucusu, künye. “Bir kez sayılır” kapanışta tekrarlanmaz.',
+ kare:'Kare yok (yalnız gök degradesi, ortalı logo, slogan, QR yer tutucusu)',kisiler:'—',
  build:()=>`<div class="gok" style="position:absolute;inset:0"></div>
  <img id="logo" class="gizli0" src="${LOGO}" alt="Güneş Payı" style="position:absolute;left:290px;top:228px;width:700px">
  <div id="slogan" class="gizli0" style="position:absolute;left:0;right:0;text-align:center;top:426px;font:800 40px 'Bricolage Grotesque'">Çatının güneşi, herkesin payı.</div>
  <div id="qr" class="gizli0" style="position:absolute;left:1060px;top:500px;width:150px;height:150px;border:3px dashed var(--gece);border-radius:16px;display:grid;place-items:center;text-align:center;font:600 14px Inter;background:#ffffffaa">QR<br>yayın adresi<br>gelince<br>(doldurulacak)</div>`,
- ol:[[0.3,c=>c.alt('Güneş Payı: çift sayım yok, aracı yok.')],
-  [1.0,c=>{c.mimik('nese');c.zipla()}],
-  [2.4,c=>{c.logoya();c.alt('<b>Çatının güneşi, herkesin payı.</b>')}],
-  [3.2,c=>{c.ac('logo')}],[3.9,c=>{c.gizleMaskot();c.ac('slogan')}],[4.6,c=>c.ac('qr')]]}
+ ol:[[1.0,c=>{c.mimik('nese');c.zipla()}],
+  [2.4,c=>c.logoya()],[3.2,c=>c.ac('logo')],[3.9,c=>{c.gizleMaskot();c.ac('slogan')}],[4.6,c=>c.ac('qr')]]}
 ];
 const AZALT=matchMedia('(prefers-reduced-motion: reduce)').matches;
 class Stage{
@@ -427,7 +409,7 @@ class Stage{
      const k=n=>{const u=Math.min(1,(n-t0)/(ms/st.hiz));const e2=AZALT?1:(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);e.textContent=f(a+(b-a)*e2)+(sonek||'');if(u<1)requestAnimationFrame(k)};requestAnimationFrame(k)},
    scroll:(id,y0,y1,ms)=>{const e=q(id);e.style.transition='none';e.style.transform=`translateY(${y0}px)`;void e.offsetWidth;e.style.transition=AZALT?'opacity .2s linear':`transform ${ms/st.hiz}ms ${E},opacity .5s`;e.style.transform=AZALT?'none':`translateY(${y1}px)`},
    fade:(id,v)=>{q(id).style.opacity=v},dokun:id=>{const d=q(id);d.classList.remove('ac');void d.offsetWidth;d.classList.add('ac')},
-   cubuk:()=>{q('cubuk').style.width='100%'},hiz:()=>st.hiz,pay:(i,v)=>{const b=q('pb'+i),t=q('pp'+i);if(b)b.style.width=v+'%';if(t)t.textContent='%'+v},dim:(id,v)=>{const e=q(id);if(e)e.classList.toggle('dim',!!v)},
+   cubuk:()=>{q('cubuk').style.width='100%'},hiz:()=>st.hiz,tasi:(id,x,y)=>{const e=q(id);if(e)e.style.transform=`translate(${x}px,${y}px)`},panel:v=>{const e=q('panelS');if(e){e.style.transform=v?'scale(1)':'scale(.5)';e.style.opacity=v?1:0}},sec:id=>{const e=q(id);if(e){e.style.background='#EAF2FF';e.style.borderColor='#3D7BFF'}},yaz:(id,t,ms)=>{const e=q(id);if(!e)return;const t0=performance.now();const k=n=>{const u=Math.min(1,(n-t0)/(ms/st.hiz));e.textContent=t.slice(0,Math.ceil(t.length*(AZALT?1:u)));if(u<1)requestAnimationFrame(k)};requestAnimationFrame(k)},pay:(i,v)=>{const b=q('pb'+i),t=q('pp'+i);if(b)b.style.width=v+'%';if(t)t.textContent='%'+v},dim:(id,v)=>{const e=q(id);if(e)e.classList.toggle('dim',!!v)},
    opak:(id,v)=>{const e=q(id);if(e)e.setAttribute('opacity',v)},
    ybar:h=>{const e=q('ybar');if(e)e.style.height=h+'px'},
    ft0:(id)=>{const e=q(id||'ft');if(e)e.setAttribute('opacity',0)},
@@ -435,14 +417,15 @@ class Stage{
      const t0=performance.now();const k=n=>{const u=Math.min(1,(n-t0)/(ms/st.hiz));const e=AZALT?1:(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);
       cs.forEach((c,i)=>{const pt=P.getPointAtLength(len*Math.max(0,e-lag[i]));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});if(u<1)requestAnimationFrame(k)};requestAnimationFrame(k)}}}
 }
+const TOP=S.reduce((a,s)=>a+s.sure,0);
 const main=new Stage(document.getElementById('ana'),null);
 const serit=document.getElementById('serit'),kafa=document.getElementById('kafa'),dur=document.getElementById('dur');
 let oyn=false,t0=0,hiz=1,rafid=0,zam=[];
-S.forEach(s=>{const a=document.createElement('a');a.style.flex=s.sure;a.style.background=['#A9CBFF','#FBE7E6','#FFC23D','#FFE7A8','#D6E4FF','#D6E4FF','#CFEFDF','#CFEFDF','#0E1B4D'][s.no-1];if(s.no===9)a.style.color='#fff';a.innerHTML=`<b>${s.bas}–${s.bas+s.sure}</b>${s.etk} ${s.ad.split(':')[0]}`;a.tabIndex=0;a.onclick=()=>oynat(s.no-1);a.onkeydown=e=>{if(e.key==='Enter')oynat(s.no-1)};serit.insertBefore(a,kafa)});
+S.forEach(s=>{const a=document.createElement('a');a.style.flex=s.sure;a.style.background=['#A9CBFF','#FBE7E6','#FFE7A8','#D6E4FF','#CFEFDF','#D6E4FF','#FFC23D','#0E1B4D'][s.no-1];if(s.no===8)a.style.color='#fff';a.innerHTML=`<b>${s.bas}–${s.bas+s.sure}</b>${s.etk} ${s.ad.split(':')[0]}`;a.tabIndex=0;a.onclick=()=>oynat(s.no-1);a.onkeydown=e=>{if(e.key==='Enter')oynat(s.no-1)};serit.insertBefore(a,kafa)});
 function oynat(bas){stop();oyn=true;hiz=+document.getElementById('hiz').value;main.hiz=hiz;const b0=S[bas].bas;t0=performance.now()-b0*1000/hiz;
   S.forEach((s,i)=>{if(i>=bas)zam.push(setTimeout(()=>{if(oyn)main.go(i)},(s.bas-b0)*1000/hiz))});
-  zam.push(setTimeout(()=>{dur.textContent='bitti';oyn=false;cancelAnimationFrame(rafid)},(90-b0)*1000/hiz+500));
-  const tick=()=>{if(!oyn)return;const sn=(performance.now()-t0)/1000*hiz;kafa.style.left=Math.min(100,sn/90*100)+'%';dur.textContent=`${Math.min(90,sn).toFixed(0).padStart(2,'0')} / 90 sn · hız ${hiz}×`;
+  zam.push(setTimeout(()=>{dur.textContent='bitti';oyn=false;cancelAnimationFrame(rafid)},(TOP-b0)*1000/hiz+500));
+  const tick=()=>{if(!oyn)return;const sn=(performance.now()-t0)/1000*hiz;kafa.style.left=Math.min(100,sn/TOP*100)+'%';dur.textContent=`${Math.min(TOP,sn).toFixed(0).padStart(2,'0')} / ${TOP} sn · hız ${hiz}×`;
    const i=S.findIndex(s=>sn>=s.bas&&sn<s.bas+s.sure);$$(serit,'a').forEach((a,k)=>a.classList.toggle('simdi',k===i));rafid=requestAnimationFrame(tick)};tick()}
 function stop(){oyn=false;zam.forEach(clearTimeout);zam=[];main.temizle();cancelAnimationFrame(rafid)}
 document.getElementById('oyn').onclick=()=>oynat(0);
