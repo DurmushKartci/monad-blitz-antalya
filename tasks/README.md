@@ -4,5 +4,6 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 
 | Kod | Görev | Boyut | Durum | Öncelik | Yöneten |
 |---|---|---|---|---|---|
+| GPD1 | [roku-vds mesaj tüneli ve push bildirimi (L0)](GPD1.md) | normal | BACKLOG | 90 | durmus |
 
 [Katılım](../CONTRIBUTING.md) · [Senkron](../orchestration/protocols/rokuos-sync.md) · [Backlog](../BACKLOG.md)
