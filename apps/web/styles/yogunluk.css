@@ -327,3 +327,7 @@
 .hero__float--bos > * { opacity: 0; }
 .hero__float--bos::after { content: ""; position: absolute; inset: var(--s-4); border-radius: var(--r-md); background: linear-gradient(90deg, var(--gok-3) 0%, color-mix(in srgb, var(--bulut) 80%, var(--gok-2)) 50%, var(--gok-3) 100%); background-size: 220% 100%; animation: parilti 1.8s ease-in-out infinite; opacity: .55; -webkit-mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; }
 @media (prefers-reduced-motion: reduce) { .hero__float--bos::after { animation: none; } .hero__float > * { transition: none; } }
+
+/* GPZ14: sağ alt köşe maskotlu sohbete ayrıldı; örnek hesap hapı GPD8 ile zaten solda; toast'lar maskotun üstüne. */
+.toast-stack { bottom: 108px; }
+@media (max-width: 860px) { .toast-stack { bottom: 170px; } }

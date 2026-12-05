@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144901-0207",
+  "purpose": "GPZ15: 8 sahne, toplam süre ≤ 89, HTML ayrışma/yollar, künye, asistan sahnesi",
+  "command": "python3 /private/tmp/claude-501/s/167331107059/scratchpad/gpz15/dogrula.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:49:01+03:00",
+  "durationSec": 0.16,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "süreler [6, 8, 15, 18, 11, 14, 8, 8] toplam 88\ntamam\n",
+  "role": "worker",
+  "lane": "lane-gpz15",
+  "task": "GPZ15",
+  "contributor": "zeynep",
+  "branch": "lane/gpz15",
+  "commit": "c3edb7b",
+  "dirty": true
+}
