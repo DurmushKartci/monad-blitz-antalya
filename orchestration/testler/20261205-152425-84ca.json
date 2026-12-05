@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-152425-84ca",
+  "purpose": "GPD19 landing eğrisi birim testi (kapı)",
+  "command": "apps/web/node_modules/.bin/tsx --test apps/web/components/vitrin/landingCurve.test.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:24:25+03:00",
+  "durationSec": 0.72,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "✔ sparse and almost constant history use an honest solar-day fallback (22.507583ms)\n✔ moving average suppresses alternating spikes and resamples without mutating input (2.88575ms)\n✔ monotone cubic uses finite controls, preserves endpoints and flattens extrema (0.269958ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 163.297833\n",
+  "role": "yönetici",
+  "lane": "lane-gpd19",
+  "task": "GPD19",
+  "contributor": "durmus",
+  "branch": "lane/gpd19",
+  "commit": "5a66f94",
+  "dirty": false,
+  "gate": true,
+  "productTree": "fdd1cdc50f93947c229a"
+}
