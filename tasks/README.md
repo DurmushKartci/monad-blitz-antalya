@@ -11,6 +11,6 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](GPZ3.md) | normal | COMPLETED | 84 | zeynep |
-| GPZ4 | [GPZ4 Mockup'ları veri sözleşmesi ve S-13 girişle hizala; tasarım dizini belgeleri](GPZ4.md) | normal | BACKLOG | 88 | zeynep |
+| GPZ4 | [GPZ4 Mockup'ları veri sözleşmesi ve S-13 girişle hizala; tasarım dizini belgeleri](GPZ4.md) | normal | COMPLETED | 88 | zeynep |
 
 [Katılım](../CONTRIBUTING.md) · [Senkron](../orchestration/protocols/rokuos-sync.md) · [Backlog](../BACKLOG.md)
