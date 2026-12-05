@@ -58,3 +58,15 @@ export const SELL_MODE_LABEL = { auto: 'Tam otomatik', manual: 'Elle' } as const
 
 /** Pazarın anlık fiyatı (arzdan, MON/kWh). */
 export const marketPrice = (m: Market): number => priceAt(m.supplyWh, m);
+
+/** On-chain shares are integers of arbitrary size; supply is Wh, displayed as kWh. */
+export function formatPoolShare(shares: string, totalShares: string, supplyWh?: number): string {
+  try {
+    const own = BigInt(shares), total = BigInt(totalShares);
+    if (own <= 0n || total <= 0n) return 'Bu pazarda havuz payın yok';
+    const ratio = Number(own * 10n ** 15n / total) / 1e15;
+    const percent = formatPercent(ratio * 100);
+    const energy = supplyWh === undefined ? '' : ` · ≈ ${nf(0, 1).format(ratio * supplyWh / 1000)} kWh`;
+    return `Havuz payın: ${percent}${energy}`;
+  } catch { return 'Bu pazarda havuz payın yok'; }
+}

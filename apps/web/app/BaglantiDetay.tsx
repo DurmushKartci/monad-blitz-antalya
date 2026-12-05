@@ -23,9 +23,9 @@ export async function BaglantiDetay({ id }: { id: string }) {
 
   return (
     <div className="uyg-sayfa">
-      <nav className="breadcrumb" aria-label="Konum"><a className="link" href="/hesabim/baglantilar">Bağlantılarım</a> / <span aria-current="page">{conn.name}</span></nav>
+      <nav className="breadcrumb" aria-label="Konum"><a className="link" href="/hesabim/baglantilar">Tüketim noktalarım</a> / <span aria-current="page">{conn.name}</span></nav>
       <div className="page-head">
-        <div><span className="label-mono">Bağlantı noktası · {CONNECTION_LABEL[conn.kind]}</span><h1 className="h1">{conn.name}</h1>
+        <div><span className="label-mono">Tüketim noktası · {CONNECTION_LABEL[conn.kind]}</span><h1 className="h1">{conn.name}</h1>
           <div className="row" style={{ marginTop: 'var(--s-2)' }}><Badge tone="bilgi">{marketName(conn.marketId)}</Badge><Badge tone={conn.approved ? 'basari' : 'uyari'}>{conn.approved ? 'Onaylı' : 'Onay bekliyor'}</Badge><Badge tone="uretim">{buyModeLabel(conn.rule.mode)}</Badge></div>
         </div>
       </div>
@@ -35,7 +35,7 @@ export async function BaglantiDetay({ id }: { id: string }) {
             <CardHead id="tuketim-b" title="Bugünkü tüketim" hint={series.day ? `${series.isToday ? 'Bugün' : dayLabel(series.day)} · toplam ${kwhNum(series.totalWh)} kWh · 15 dakikalık dilimler` : 'kWh · 15 dakikalık dilimler'} />
             {series.data.length
               ? <SlotChart series={series} title={`${conn.name} tüketimi`} soft />
-              : <EmptyState title="Veri yok">Bu bağlantı için henüz tüketim okuması gelmedi.</EmptyState>}
+              : <EmptyState title="Veri yok">Bu tüketim noktası için henüz tüketim okuması gelmedi.</EmptyState>}
           </Card>
           <Card as="section" aria-labelledby="alim-b">
             <CardHead id="alim-b" title="Alım kuralı" hint={market?.name} />

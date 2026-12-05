@@ -39,7 +39,7 @@ export function ButceKarti({ connection, onChange }: { connection: Connection; o
     <Card variant="data" className={s.butce} aria-labelledby="butce-b">
       <CardHead id="butce-b" title="Otomasyon bütçesi" hint="Sistemin senin yerine alım yaparken harcayabileceği MON" />
       <p className="balance">{left.mon.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}<span className="unit">MON</span></p>
-      <span className="small">{tlHint(left)} · temsili</span>
+      <span className="small">Otomatik alım bütçen</span>
       {left.mon <= 0 && <Banner tone="uyari" title="Otomatik alım için bütçe yatır">Bütçe 0 iken sistem senin yerine alım yapamaz.</Banner>}
       <div className="row" style={{ marginTop: 'var(--s-3)' }}>
         <Button variant="primary" onClick={() => setOp('deposit')}>Yatır</Button>

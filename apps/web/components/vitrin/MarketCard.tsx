@@ -21,7 +21,7 @@ export function MarketCard({ market, panels, connections, history }: { market: M
       <div className="market-card__stats">
         <span className="muted">Havuzdaki arz</span><b>{kwhNum(market.supplyWh)} kWh</b>
         {panels !== undefined && <><span className="muted">Paneller</span><b>{panels}</b></>}
-        {connections !== undefined && <><span className="muted">Bağlantı noktaları</span><b>{connections}</b></>}
+        {connections !== undefined && <><span className="muted">Tüketim noktaları</span><b>{connections}</b></>}
       </div>
       {history && <Sparkline points={history} />}
       <Badge>{KIND_LABEL[market.kind]}</Badge>

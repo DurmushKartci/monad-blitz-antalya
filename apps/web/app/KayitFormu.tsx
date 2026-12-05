@@ -105,7 +105,7 @@ export function KayitFormu() {
           <ol className="steps">
             <li className="steps__item is-done"><span className="steps__dot">1</span><div><div className="steps__title">Hesabını aç</div><p className="small">Ad, e-posta ve şifre yeter.</p></div></li>
             <li className="steps__item is-current"><span className="steps__dot">2</span><div><div className="steps__title">Cüzdanın kendiliğinden açılır</div><p className="small">Testnet cüzdanı ve gaz için 0,05 MON.</p></div></li>
-            <li className="steps__item"><span className="steps__dot">3</span><div><div className="steps__title">Panelini ve bağlantını ekle</div><p className="small">Üretici ve tüketici tanımlarını ekle.</p></div></li>
+            <li className="steps__item"><span className="steps__dot">3</span><div><div className="steps__title">Panelini ve tüketim noktanı ekle</div><p className="small">Üretici ve tüketici tanımlarını ekle.</p></div></li>
             <li className="steps__item"><span className="steps__dot">4</span><div><div className="steps__title">Kuralını kur</div><p className="small">Satış ve alım kurallarını belirle.</p></div></li>
           </ol>
           {/* eslint-disable-next-line @next/next/no-img-element */}

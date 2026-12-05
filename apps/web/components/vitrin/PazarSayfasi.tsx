@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import type { MarketResponse, PoolSnapshot, ServerEvent, TxRef, UserResponse } from '@gunes-payi/shared';
 import { api, errorMessage, ApiException } from '@/lib/api';
 import { subscribeEvents } from '@/lib/events';
-import { BUY_MODE_LABEL, CONNECTION_LABEL, KIND_ICON, KIND_LABEL, formatMon4, formatTime, kwhNum, monNum, parseKwhToWh, priceNum, tlHint } from '@/lib/format';
+import { BUY_MODE_LABEL, CONNECTION_LABEL, KIND_ICON, KIND_LABEL, formatMon4, formatTime, formatPoolShare, kwhNum, monNum, parseKwhToWh, priceNum, tlHint } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { Badge, LiveDot } from '../Badge';
 import { Banner } from '../Banner';
@@ -91,7 +91,7 @@ export function PazarSayfasi({ id }: { id: string }) {
   }), [id]);
 
   const panelName = useCallback((pid: string) => data?.panels.find((p) => p.id === pid)?.name ?? 'Bir panel', [data]);
-  const connName = useCallback((cid: string) => data?.connections.find((c) => c.id === cid)?.name ?? 'Bir bağlantı noktası', [data]);
+  const connName = useCallback((cid: string) => data?.connections.find((c) => c.id === cid)?.name ?? 'Bir tüketim noktası', [data]);
 
   const feed: FeedItem[] = useMemo(() => events.map((e): FeedItem | null => {
     const base = { key: e.id, time: formatTime(e.at), hash: undefined as string | undefined, isNew: e.id === fresh };
@@ -177,7 +177,7 @@ export function PazarSayfasi({ id }: { id: string }) {
           <span className="icon-tile icon-tile--gunes"><Icon name={KIND_ICON[m.kind]} size="lg" /></span>
           <div>
             <h1 className="h1">{m.name}</h1>
-            <div className="row"><Badge>{KIND_LABEL[m.kind]}</Badge><span className="small muted">Yönetici {m.manager.name} · {data.panels.length} panel · {data.connections.length} bağlantı noktası</span><LiveDot online={online} /></div>
+            <div className="row"><Badge>{KIND_LABEL[m.kind]}</Badge><span className="small muted">Yönetici {m.manager.name} · {data.panels.length} panel · {data.connections.length} tüketim noktası</span><LiveDot online={online} /></div>
           </div>
         </div>
       </div>
@@ -244,7 +244,7 @@ export function PazarSayfasi({ id }: { id: string }) {
             <Card variant="data" as="section" aria-labelledby="pay-b">
               <div className="card__head"><h2 className="h3" id="pay-b">Havuz payım</h2><span className="label-mono">{user.name}</span></div>
               <div className="balance-card__row">
-                <div><span className="label-mono">Payım</span><p className="balance-card__sub">%{new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(sharePercent(share.shares, share.totalShares))}</p></div>
+                <div><span className="label-mono">Payım</span><p className="balance-card__sub">{formatPoolShare(share.shares, share.totalShares, m.supplyWh)}</p></div>
                 <div><span className="label-mono">Çekilebilir gelir</span><p className="balance-card__sub">{monNum(share.claimableIncome)}<span className="unit">MON</span></p></div>
               </div>
               <div className="small">Cüzdandaki enerji: <b>{kwhNum(walletWh)} kWh</b> · {tlHint(share.claimableIncome)} gelir</div>
@@ -259,8 +259,8 @@ export function PazarSayfasi({ id }: { id: string }) {
               <Button size="sm" variant="ghost" onClick={() => { setSellText(kwhNum(walletWh)); setSellOpen(true); }}>Elden sat</Button></Card>
           )}
           <Card as="section" aria-labelledby="liste">
-            <h2 className="h3" id="liste">Paneller ve bağlantı noktaları</h2>
-            <Tabs idBase={tabBase} label="Liste türü" value={tab} onChange={setTab} items={[{ id: 'paneller', label: 'Paneller', count: data.panels.length }, { id: 'baglantilar', label: 'Bağlantı noktaları', count: data.connections.length }]} />
+            <h2 className="h3" id="liste">Paneller ve tüketim noktaları</h2>
+            <Tabs idBase={tabBase} label="Liste türü" value={tab} onChange={setTab} items={[{ id: 'paneller', label: 'Paneller', count: data.panels.length }, { id: 'baglantilar', label: 'Tüketim noktaları', count: data.connections.length }]} />
             <TabPanel idBase={tabBase} id="paneller" value={tab}>
               {data.panels.length ? (
                 <div className="table-wrap"><table className="table"><thead><tr><th scope="col">Panel</th><th scope="col" className="num-cell">Kapasite</th><th scope="col">Satış kuralı</th></tr></thead><tbody>
@@ -271,11 +271,11 @@ export function PazarSayfasi({ id }: { id: string }) {
             </TabPanel>
             <TabPanel idBase={tabBase} id="baglantilar" value={tab}>
               {data.connections.length ? (
-                <div className="table-wrap"><table className="table"><thead><tr><th scope="col">Bağlantı</th><th scope="col">Tür</th><th scope="col">Alım kuralı</th></tr></thead><tbody>
+                <div className="table-wrap"><table className="table"><thead><tr><th scope="col">Tüketim noktası</th><th scope="col">Tür</th><th scope="col">Alım kuralı</th></tr></thead><tbody>
                   {data.connections.map((c) => (
                     <tr key={c.id}><td>{c.name}</td><td>{CONNECTION_LABEL[c.kind]}</td><td><Badge tone={c.rule.mode === 'off' ? 'nötr' : 'bilgi'}>{BUY_MODE_LABEL[c.rule.mode]}</Badge></td></tr>
                   ))}</tbody></table></div>
-              ) : <p className="small muted">Bu pazarda henüz bağlantı noktası yok.</p>}
+              ) : <p className="small muted">Bu pazarda henüz tüketim noktası yok.</p>}
             </TabPanel>
           </Card>
         </div>

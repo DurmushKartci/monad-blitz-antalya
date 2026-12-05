@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144529-1bb6",
+  "purpose": "GPD14 havuz payı ve rota koruması",
+  "command": "apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/pool-share.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:45:29+03:00",
+  "durationSec": 1.81,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS GPD14: pool share percentage/kWh, huge integers, empty pool/share, protected routes and next query\n",
+  "role": "worker",
+  "lane": "lane-gpd14",
+  "task": "GPD14",
+  "contributor": "durmus",
+  "branch": "lane/gpd14",
+  "commit": "24dc5b3",
+  "dirty": true
+}

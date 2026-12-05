@@ -17,7 +17,7 @@ export interface SearchResult {
   badge?: string;
 }
 export const GROUP_LABEL: Record<ResultGroupKey, string> = {
-  pazar: 'Pazarlar', panel: 'Panellerim', baglanti: 'Bağlantı noktalarım', sertifika: 'Sertifikalarım', islem: 'İşlemlerim',
+  pazar: 'Pazarlar', panel: 'Panellerim', baglanti: 'Tüketim noktalarım', sertifika: 'Sertifikalarım', islem: 'İşlemlerim',
 };
 export const GROUP_ORDER: ResultGroupKey[] = ['pazar', 'panel', 'baglanti', 'sertifika', 'islem'];
 
@@ -47,7 +47,7 @@ export function searchAccount(q: string, markets: Market[], account: UserRespons
       out.push({ id: `pn-${p.id}`, group: 'panel', title: p.name, sub: `${mname(p.marketId)} · ${p.capacityKwp} kWp`, href: `/panel/${encodeURIComponent(p.id)}`, badge: 'Panel' });
   }
   for (const c of account.connections) {
-    if (hit(q, c.name, mname(c.marketId), CONNECTION_LABEL[c.kind], 'bağlantı'))
+    if (hit(q, c.name, mname(c.marketId), CONNECTION_LABEL[c.kind], 'tüketim noktası', 'bağlantı'))
       out.push({ id: `bg-${c.id}`, group: 'baglanti', title: c.name, sub: `${mname(c.marketId)} · ${CONNECTION_LABEL[c.kind]}`, href: `/baglanti/${encodeURIComponent(c.id)}`, badge: CONNECTION_LABEL[c.kind] });
   }
   for (const c of account.certificates) {

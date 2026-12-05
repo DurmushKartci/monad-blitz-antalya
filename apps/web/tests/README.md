@@ -14,3 +14,5 @@ Kayıt: `python3 scripts/core/test_kaydi.py --amac "GPD8 sayfalar gerçek veride
 `npm run test:mock`: backend olmadan mevcut örnek hesap/okuma/yazma akışı.
 
 `apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/price-chart.mjs` (repo kökünden): fiyat ekseni basamakları, mutabakat tekilleştirmesi, demo/gerçek zaman etiketleri ve zincir/öngörülen çizgi yolları (backend gerektirmez).
+
+`apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/pool-share.mjs`: GPD14 havuz payı yüzde/kWh, büyük tamsayı ve boş durumlar; oturumsuz korumalı rota yönlendirmeleri.

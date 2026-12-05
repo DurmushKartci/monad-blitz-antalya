@@ -35,7 +35,7 @@ export function AppTopbar() {
       </Link>
       <form className="search topbar__search" role="search" action="/pazarlar" method="get">
         <span className="search__icon" aria-hidden="true"><Icon name="search" /></span>
-        <label className="sr-only" htmlFor="genel-ara">Pazar, panel, bağlantı, sertifika veya işlem ara</label>
+        <label className="sr-only" htmlFor="genel-ara">Pazar, panel, tüketim noktası, sertifika veya işlem ara</label>
         <input className="input" id="genel-ara" name="q" type="search" placeholder="Ara" autoComplete="off" />
         <input type="hidden" name="sekme" value="bende" />
       </form>

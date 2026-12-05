@@ -99,9 +99,9 @@ export function PazarlarSayfasi() {
 
       <form className="search-bar" role="search" onSubmit={(e) => { e.preventDefault(); sync(q, tab); }}>
         <span className="search__icon" aria-hidden="true"><Icon name="search" size="lg" /></span>
-        <label className="sr-only" htmlFor={inputId}>{user ? 'Pazar, panel, bağlantı, sertifika veya işlem ara' : 'Pazar adı ya da türü ara'}</label>
+        <label className="sr-only" htmlFor={inputId}>{user ? 'Pazar, panel, tüketim noktası, sertifika veya işlem ara' : 'Pazar adı ya da türü ara'}</label>
         <input className="input" id={inputId} type="search" value={q} autoComplete="off" onChange={(e) => setQ(e.target.value)} onBlur={() => sync(q, tab)}
-          placeholder={user ? 'Pazar, panel, bağlantı, sertifika veya işlem ara' : 'Pazar adı ya da türü ara (örn. Güneşli, OSB)'} />
+          placeholder={user ? 'Pazar, panel, tüketim noktası, sertifika veya işlem ara' : 'Pazar adı ya da türü ara (örn. Güneşli, OSB)'} />
         <Button type="submit">Ara</Button>
       </form>
 
@@ -109,7 +109,7 @@ export function PazarlarSayfasi() {
         <Tabs idBase={base} label="Arama kapsamı" value={tab} onChange={(t) => { setTab(t); sync(q, t); }}
           items={[{ id: 'pazarlar', label: 'Pazarlar', count: shown.length }, { id: 'bende', label: 'Bende ara', count: mine.length }]} />
       )}
-      {ready && !user && tab === 'bende' && <Banner tone="bilgi" title="Bende ara için giriş yap">Panellerini, bağlantı noktalarını, sertifikalarını ve işlemlerini aramak için <Link className="link" href="/giris?next=/pazarlar%3Fsekme%3Dbende">giriş yap</Link>. Şimdilik yalnız pazarlar aranıyor.</Banner>}
+      {ready && !user && tab === 'bende' && <Banner tone="bilgi" title="Bende ara için giriş yap">Panellerini, tüketim noktalarını, sertifikalarını ve işlemlerini aramak için <Link className="link" href="/giris?next=/pazarlar%3Fsekme%3Dbende">giriş yap</Link>. Şimdilik yalnız pazarlar aranıyor.</Banner>}
 
       {(!user || tab === 'pazarlar') && (
         <div className="toolbar">
@@ -148,7 +148,7 @@ export function PazarlarSayfasi() {
               ))}
             </div>
           ) : (
-            <Card><EmptyState title={hasQ ? `“${q.trim()}” için sonuç yok` : 'Henüz kaydın yok'} action={hasQ ? <Button variant="secondary" onClick={() => { setQ(''); sync('', 'bende'); }}>Aramayı temizle</Button> : <Button href="/hesabim">Hesabıma git</Button>}>{hasQ ? 'Panel adı, bağlantı adı, sertifika numarası ya da işlem kodu (0x…) deneyebilirsin.' : 'Panel ya da bağlantı noktası ekleyince burada aranabilir.'}</EmptyState></Card>
+            <Card><EmptyState title={hasQ ? `“${q.trim()}” için sonuç yok` : 'Henüz kaydın yok'} action={hasQ ? <Button variant="secondary" onClick={() => { setQ(''); sync('', 'bende'); }}>Aramayı temizle</Button> : <Button href="/hesabim">Hesabıma git</Button>}>{hasQ ? 'Panel adı, tüketim noktası adı, sertifika numarası ya da işlem kodu (0x…) deneyebilirsin.' : 'Panel ya da tüketim noktası ekleyince burada aranabilir.'}</EmptyState></Card>
           )}
         </TabPanel>
       )}

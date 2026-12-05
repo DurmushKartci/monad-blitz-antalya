@@ -58,7 +58,7 @@ export function SertifikaGorunum({ no }: { no: string }) {
               <div><dt>Pazar</dt><dd>{market}</dd></div>
               <div><dt>Düzenlenme</dt><dd>{formatDateTime(c.issuedAt)}</dd></div>
               <div><dt>Yakma işlemi</dt><dd><span className={`mono ${s.plain}`}>{shortHash(c.tx.hash)}</span> <a className="link link--ext" href={c.tx.explorerUrl} target="_blank" rel="noopener">Gezginde gör<span className="sr-only"> (yeni sekme)</span></a></dd></div>
-              <div><dt>Yakılan bağlantı</dt><dd>{c.connectionId ?? 'Bağlantı belirtilmedi'}</dd></div>
+              <div><dt>Yakılan tüketim noktası</dt><dd>{c.connectionId ?? 'Tüketim noktası belirtilmedi'}</dd></div>
             </dl>
             <div style={{ marginTop: 'var(--s-5)' }}><Banner tone="bilgi" title="Bu enerji bir kez kullanıldı ve tekrar sayılamaz">Sertifikadaki kWh zincirde yakıldı; aynı enerji bir daha sertifikaya çevrilemez.</Banner></div>
           </div>

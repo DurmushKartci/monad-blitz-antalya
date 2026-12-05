@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { Certificate, MarketBalance, PoolShare, UserResponse } from '@gunes-payi/shared';
 import { api } from '@/lib/api';
-import { formatKwh2, formatMon4, parseKwhToWh, tlHint } from '@/lib/format';
+import { formatPoolShare, formatKwh2, formatMon4, parseKwhToWh, tlHint } from '@/lib/format';
 import { Button } from '../Button';
 import { Card, CardHead } from '../Card';
 import { Input, Select } from '../Field';
@@ -17,8 +17,8 @@ type Op = { kind: 'sell' | 'retire'; marketId: string } | null;
  * Cüzdan: pazar başına enerji bakiyesi (Elden sat / Sertifika al) ve çekilebilir gelir (Gelirimi çek).
  * Birden çok pazarda her satır pazar adıyla ayrı görünür.
  */
-export function Cuzdan({ data, marketName, patch, showIncome, showWallet }: {
-  data: UserResponse; marketName: (id: string) => string; patch: (fn: (d: UserResponse) => UserResponse) => void; showIncome: boolean; showWallet: boolean;
+export function Cuzdan({ data, marketName, patch, showIncome, showWallet, marketSupply }: {
+  marketSupply?: (id: string) => number | undefined; data: UserResponse; marketName: (id: string) => string; patch: (fn: (d: UserResponse) => UserResponse) => void; showIncome: boolean; showWallet: boolean;
 }) {
   const toast = useToast();
   const [op, setOp] = useState<Op>(null);
@@ -80,7 +80,7 @@ export function Cuzdan({ data, marketName, patch, showIncome, showWallet }: {
             <div>
               <span className="label-mono">Gelir · {marketName(p.marketId)}</span>
               <div className="balance balance--sm">{formatMon4(p.claimableIncome)}</div>
-              <span className="small">{tlHint(p.claimableIncome)} · temsili · pay {Number(p.shares).toLocaleString('tr-TR')} / {Number(p.totalShares).toLocaleString('tr-TR')}</span>
+              <span className="small">{formatPoolShare(p.shares, p.totalShares, marketSupply?.(p.marketId))}</span>
             </div>
             <Button size="sm" loading={claiming === p.marketId} disabled={p.claimableIncome.mon <= 0} onClick={() => claim(p.marketId)} iconAfter="wallet">Gelirimi çek</Button>
           </div>
@@ -92,7 +92,7 @@ export function Cuzdan({ data, marketName, patch, showIncome, showWallet }: {
         <Input label="Miktar" unit="kWh" inputMode="decimal" value={val} error={err} data-autofocus onChange={(e) => setVal(e.target.value)}
           hint={op?.kind === 'retire' ? 'Bu enerji bir kez kullanıldı sayılır ve tekrar sayılamaz.' : 'Satılan enerji havuza girer, gelirin payına göre birikir.'} />
         {op?.kind === 'retire' && connsIn(op.marketId).length > 0 && (
-          <Select label="Hangi bağlantı için?" value={conn} onChange={(e) => setConn(e.target.value)}>
+          <Select label="Hangi tüketim noktası için?" value={conn} onChange={(e) => setConn(e.target.value)}>
             <option value="">Seçme (genel)</option>
             {connsIn(op.marketId).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </Select>

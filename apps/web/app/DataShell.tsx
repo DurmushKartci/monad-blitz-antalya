@@ -16,7 +16,7 @@ function useItems() {
   return [
     { href: '/hesabim', label: 'Genel bakış', tab: 'Genel', icon: 'home', exact: true, match: [] as string[] },
     { href: '/hesabim/paneller', label: 'Panellerim', tab: 'Paneller', icon: 'panel', match: ['/hesabim/paneller', '/panel'] },
-    { href: '/hesabim/baglantilar', label: 'Bağlantılarım', tab: 'Bağlantılar', icon: 'plug', match: ['/hesabim/baglantilar', '/baglanti'] },
+    { href: '/hesabim/baglantilar', label: 'Tüketim noktalarım', tab: 'Tüketim noktaları', icon: 'plug', match: ['/hesabim/baglantilar', '/baglanti'] },
     { href: '/hesabim/pazar', label: 'Pazar', tab: 'Pazar', icon: 'store', match: ['/hesabim/pazar', '/pazar'], mk },
     { href: '/hesabim/sertifikalar', label: 'Sertifikalar', tab: 'Sertifika', icon: 'leaf', match: ['/hesabim/sertifikalar', '/sertifika'] },
     { href: '/hesabim/otomasyon', label: 'Otomasyon', icon: 'bolt', match: ['/hesabim/otomasyon'] },

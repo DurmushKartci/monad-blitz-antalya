@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144422-8c95",
+  "purpose": "GPD14 arayüz düzeltmeleri",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:44:22+03:00",
+  "durationSec": 9.51,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd14",
+  "task": "GPD14",
+  "contributor": "durmus",
+  "branch": "lane/gpd14",
+  "commit": "24dc5b3",
+  "dirty": true
+}
