@@ -6,14 +6,32 @@ globalThis.window = {
   localStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k) },
   location: { pathname: '/pazar/1', search: '', hash: '', replace: url => { redirected = url; } },
 };
-const { api, ApiException } = await import('../lib/api.ts');
+const { api, getClock, ApiException } = await import('../lib/api.ts');
 const session = await import('../lib/session.ts');
-const { subscribeEvents } = await import('../lib/events.ts');
+const { subscribeEvents, readDemoTick } = await import('../lib/events.ts');
 const user = { id: 'test', name: 'Test', email: 'test@example.invalid', walletAddress: '0x0' };
 const active = { token: 'sentetik-jwt', user, expiresAt: Date.now() + 60_000 };
 session.setSession(active);
 const requests = [];
 const tx = { hash: '0x123', explorerUrl: 'https://testnet.monadvision.com/tx/0x123' };
+globalThis.fetch = async (url, options) => {
+  requests.push({ url, ...options });
+  return Response.json({ tx });
+};
+const clock = { demoTime: '2026-12-05T12:00:00.000Z', slot: 48, dayIndex: 0, secondsPerSlot: 1, running: true, nextSettlementInSec: 20 };
+const projectedMarket = { id: '1', chainPrice: { mon: 1, wei: '1000000000000000000' }, projectedPrice: { mon: 2, wei: '2000000000000000000' }, chainSupplyWh: 10, projectedSupplyWh: 5 };
+const tick = { id: '9:2', type: 'tick', at: clock.demoTime, marketId: 'global', data: { clock, markets: [projectedMarket] } };
+const demoStopped = { id: '9:3', type: 'demoStopped', at: clock.demoTime, marketId: 'global', data: { reason: 'SPEND_LIMIT' } };
+globalThis.fetch = async (url, options) => {
+  requests.push({ url, ...options });
+  return Response.json(clock);
+};
+assert.deepEqual(await getClock(), clock);
+assert.equal(requests.at(-1).url, 'http://localhost:4101/clock');
+assert.equal(requests.at(-1).method, 'GET');
+assert.equal(requests.at(-1).body, undefined);
+assert.deepEqual(readDemoTick(tick, '1'), { clock, market: projectedMarket });
+assert.equal(readDemoTick(tick, 'missing').market, undefined);
 globalThis.fetch = async (url, options) => {
   requests.push({ url, ...options });
   return Response.json({ tx });
@@ -62,12 +80,12 @@ for (const p of ['/', '/pazarlar', '/pazar/1', '/sertifika/1', '/giris', '/kayit
 // SSE: parçalı/multiline çerçeve, tick ayrımı, yanlış pazar filtresi, Last-Event-ID ve kapanış.
 let connections = 0;
 let cancelCount = 0;
-const seen = [], ticks = [], statuses = [];
+const seen = [], ticks = [], stops = [], statuses = [];
 const encode = new TextEncoder();
 globalThis.fetch = async (url, opts) => {
   connections++;
   assert.equal(url, 'http://localhost:4101/events?marketId=1');
-  if (connections === 2) assert.equal(opts.headers['Last-Event-ID'], '9:2');
+  if (connections === 2) assert.equal(opts.headers['Last-Event-ID'], '9:3');
   return new Response(new ReadableStream({
     start(c) {
       if (connections === 1) {
@@ -75,18 +93,20 @@ globalThis.fetch = async (url, opts) => {
         c.enqueue(encode.encode(`id: 9:1\r\ndata: ${event.slice(0, 10)}`));
         c.enqueue(encode.encode(`${event.slice(10)}\r\n\r\ndata: broken\n\n`));
         c.enqueue(encode.encode('data: {"id":"other","type":"trade","marketId":"2","data":{}}\n\n'));
-        c.enqueue(encode.encode('id: 9:2\ndata: {"id":"9:2","type":"tick",\ndata: "data":{}}\n\n'));
+        c.enqueue(encode.encode(`id: 9:2\ndata: ${JSON.stringify(tick)}\n\n`));
+        c.enqueue(encode.encode(`id: 9:3\ndata: ${JSON.stringify(demoStopped)}\n\n`));
         c.close();
       } else opts.signal.addEventListener('abort', () => c.error(new DOMException('Aborted', 'AbortError')), { once: true });
     }, cancel() { cancelCount++; },
   }), { headers: { 'Content-Type': 'text/event-stream' } });
 };
-const stop = subscribeEvents({ marketId: '1', onEvent: e => seen.push(e), onTick: e => ticks.push(e), onStatus: s => statuses.push(s) });
+const stop = subscribeEvents({ marketId: '1', onEvent: e => seen.push(e), onTick: e => ticks.push(e), onDemoStopped: e => stops.push(e), onStatus: s => statuses.push(s) });
 await new Promise(resolve => setTimeout(resolve, 3150));
 stop();
 await new Promise(resolve => setTimeout(resolve, 10));
 assert.equal(connections, 2);
-assert.deepEqual(seen.map(e => e.id), ['9:1']);
-assert.equal(ticks.length, 1);
+assert.deepEqual(seen.map(e => e.id), ['9:1', '9:2', '9:3']);
+assert.deepEqual(ticks, [tick]);
+assert.deepEqual(stops, [demoStopped]);
 assert.deepEqual(statuses, ['live', 'off', 'live']);
 console.log('PASS istemci: 10 yazma ucu, rule zarfı, tx bağlantısı, SSR/bellek/süre, 401, koruma, SSE parçalama/tick/filtre/yeniden bağlanma/iptal');

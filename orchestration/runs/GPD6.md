@@ -16,3 +16,7 @@ Zincirde başarılı yazma, canlı üretim olayı/tick ve tarayıcı/görsel kat
 Başlatılan backend PTY kapatıldı; Next sunucusu açılmadı. lsof -t kontrollerinde 4101 ve 4621 boş.
 Sır dosyaları okunmadı/değişmedi; canlı RokuOS yazımı worker protokolü gereği yöneticiye ait; push yapılmadı.
 [Görev](../../tasks/GPD6.md) · [Brief](../briefs/GPD6.md)
+
+Düzeltme: /clock rotası, opsiyonel sözleşmeye dayanıklı istemci tipleri, getClock/readDemoTick ve tipli tick/demoStopped iletimi eklendi; görünüm değişmedi.
+Kanıt: web typecheck 20261205-134630-4b18, build 20261205-134638-2afa ve istemci 20261205-134700-b1ed geçti; sunucu başlatılmadı.
+BLOCKED: shared check 20261205-134637-c66d "Uç doğrulaması eksik: clock"; packages/shared/test/check.mjs ve clock fixture güncellemesi izinli kapsam dışında, yöneticiye aktarılmalı.

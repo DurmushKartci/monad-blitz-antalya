@@ -54,6 +54,7 @@ export interface EventsRequest { marketId?: Id; lastEventId?: string }
 /** Her SSE çerçevesi tek ServerEvent taşır; dizi yalnız fixture'dadır. */
 export type EventsResponse = ServerEvent;
 export const API_ROUTES = {
+  clock: { method: 'GET', path: '/clock' },
   register: { method: 'POST', path: '/auth/register' }, login: { method: 'POST', path: '/auth/login' },
   me: { method: 'GET', path: '/me' }, markets: { method: 'GET', path: '/markets' },
   market: { method: 'GET', path: '/markets/:id' },

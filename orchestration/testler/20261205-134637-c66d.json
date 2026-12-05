@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134637-c66d",
+  "purpose": "GPD6 düzeltme: shared sözleşme kontrolü",
+  "command": "node packages/shared/test/check.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:46:37+03:00",
+  "durationSec": 0.55,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Uç doğrulaması eksik: clock\n    at file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd6/packages/shared/test/check.mjs:68:10 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "d38bede",
+  "dirty": true
+}

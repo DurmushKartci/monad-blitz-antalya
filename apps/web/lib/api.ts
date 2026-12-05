@@ -29,9 +29,9 @@ import { getSession, getToken, setSession, storeAuthSession, handleUnauthorized,
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
 export const IS_MOCK = API_URL === '';
 
-export type ApiKey = keyof ApiContract;
-type Req<K extends ApiKey> = ApiContract[K]['request'];
-type Res<K extends ApiKey> = ApiContract[K]['response'];
+export type ApiKey = Extract<keyof ApiContract, keyof typeof API_ROUTES>;
+type Req<K extends ApiKey> = NonNullable<ApiContract[K]>['request'];
+type Res<K extends ApiKey> = NonNullable<ApiContract[K]>['response'];
 
 /** Backend (ya da mock) hatası; message Türkçe. */
 export class ApiException extends Error {
@@ -179,7 +179,10 @@ export function call<K extends ApiKey>(key: K, req: Req<K>): Promise<Res<K>> {
 
 /* ------------------------------- adlı uçlar ------------------------------- */
 
+export const getClock = () => call('clock', {});
+
 export const api = {
+  getClock,
   register: (req: Req<'register'>) => call('register', req),
   login: (req: Req<'login'>) => call('login', req),
   me: () => call('me', {}),

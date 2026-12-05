@@ -5,8 +5,13 @@ import sample from '@gunes-payi/shared/mocks/events.sample.json';
 import { API_URL, IS_MOCK } from './api';
 import { getToken } from './session';
 
-// GPD5 tick'i henüz shared sözleşmesinde yok; mevcut iş olaylarından ayrı tutulur.
-export interface TickEvent { id: string; type: 'tick'; at: string; marketId?: string; data: unknown }
+export type TickEvent = Extract<ServerEvent, { type: 'tick' }>;
+export type DemoStoppedEvent = Extract<ServerEvent, { type: 'demoStopped' }>;
+
+/** Tick içindeki demo saati ve seçilen pazarın zincir/öngörü değerleri. */
+export function readDemoTick(event: TickEvent, marketId: string) {
+  return { clock: event.data.clock, market: event.data.markets.find((market) => market.id === marketId) };
+}
 export type StreamStatus = 'live' | 'off';
 
 /**
@@ -18,6 +23,7 @@ export function subscribeEvents(opts: {
   marketId?: string;
   onEvent: (e: ServerEvent) => void;
   onTick?: (e: TickEvent) => void;
+  onDemoStopped?: (e: DemoStoppedEvent) => void;
   onStatus?: (s: StreamStatus) => void;
 }): () => void {
   return IS_MOCK ? playSample(opts) : streamReal(opts);
@@ -38,7 +44,7 @@ function playSample({ marketId, onEvent, onStatus }: Parameters<typeof subscribe
   return () => { stopped = true; clearInterval(timer); };
 }
 
-function streamReal({ marketId, onEvent, onTick, onStatus }: Parameters<typeof subscribeEvents>[0]) {
+function streamReal({ marketId, onEvent, onTick, onDemoStopped, onStatus }: Parameters<typeof subscribeEvents>[0]) {
   const ctrl = new AbortController();
   let lastId: string | undefined;
   let stopped = false;
@@ -74,12 +80,13 @@ function streamReal({ marketId, onEvent, onTick, onStatus }: Parameters<typeof s
             }
             if (id !== undefined && !id.includes('\0')) lastId = id;
             if (lines.length) {
-              let event: ServerEvent | TickEvent;
-              try { event = JSON.parse(lines.join('\n')) as ServerEvent | TickEvent; }
+              let event: ServerEvent;
+              try { event = JSON.parse(lines.join('\n')) as ServerEvent; }
               catch { continue; }
               if (!event || typeof event.type !== 'string' || typeof event.id !== 'string') continue;
-              if (marketId && event.marketId && event.marketId !== marketId) continue;
-              if (event.type === 'tick') { onTick?.(event); continue; }
+              if (marketId && event.marketId && event.marketId !== marketId && event.type !== 'tick' && event.type !== 'demoStopped') continue;
+              if (event.type === 'tick') { onTick?.(event); onEvent(event); continue; }
+              if (event.type === 'demoStopped') { onDemoStopped?.(event); onEvent(event); continue; }
               if (['production', 'consumption', 'poolDeposit', 'priceChanged', 'trade', 'certificate', 'claim'].includes(event.type)) onEvent(event);
             }
           }
