@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-133714-7bdb",
+  "purpose": "GPD5 backend testleri (kapı)",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:37:14+03:00",
+  "durationSec": 7.28,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 30
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (5.497 s)\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 7 passed, 7 total\nTests:       30 passed, 30 total\nSnapshots:   0 total\nTime:        6.764 s, estimated 24 s\nRan all test suites.\n",
+  "role": "yönetici",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": null,
+  "commit": "72ac2de",
+  "dirty": true,
+  "gate": true,
+  "productTree": "ed5b48be0712a9736243"
+}
