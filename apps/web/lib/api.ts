@@ -50,7 +50,14 @@ export const api = {
   market: (id: string) => call('market', { id }),
   priceHistory: (id: string) => call('priceHistory', { id, range: '24h' }),
   user: (id: string) => call('user', { id }),
-  createPanel: (req: Req<'createPanel'>) => call('createPanel', req),
+  createPanel: async (req: Req<'createPanel'>) => {
+    const result = await call('createPanel', req);
+    // Only the panel-creation screen navigates; background API callers keep their context.
+    if (typeof window !== 'undefined' && window.location.pathname === '/panel/yeni') {
+      window.location.assign('/hesabim/paneller');
+    }
+    return result;
+  },
   createConnection: (req: Req<'createConnection'>) => call('createConnection', req),
   panelRule: (req: Req<'panelRule'>) => call('panelRule', req),
   connectionRule: (req: Req<'connectionRule'>) => call('connectionRule', req),

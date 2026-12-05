@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-160628-5368",
+  "purpose": "GPD22 arayüz düzeltmeleri",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T16:06:28+03:00",
+  "durationSec": 3.29,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd22",
+  "task": "GPD22",
+  "contributor": "durmus",
+  "branch": "lane/gpd22",
+  "commit": "4be5e71",
+  "dirty": true
+}
