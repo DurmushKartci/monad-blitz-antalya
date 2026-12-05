@@ -6,6 +6,8 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 |---|---|---|---|---|---|
 | GPD1 | [roku-vds mesaj tüneli ve push bildirimi (L0)](tasks/GPD1.md) | normal | BACKLOG | 90 | durmus |
 | GPD2 | [Veri sözleşmesi: paylaşılan tipler ve örnek JSON (packages/shared)](tasks/GPD2.md) | normal | BACKLOG | 95 | durmus |
+| GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](tasks/GPD3.md) | normal | BACKLOG | 90 | durmus |
+| GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](tasks/GPD4.md) | normal | BACKLOG | 85 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](tasks/GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](tasks/GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](tasks/GPZ3.md) | normal | COMPLETED | 84 | zeynep |
