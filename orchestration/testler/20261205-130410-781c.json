@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-130410-781c",
+  "purpose": "Backend onion: birim + auth e2e",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:04:10+03:00",
+  "durationSec": 3.62,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 16,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 16
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/unit/usecases.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/e2e/auth.spec.ts\nPASS test/e2e/projection.spec.ts\n\nTest Suites: 4 passed, 4 total\nTests:       16 passed, 16 total\nSnapshots:   0 total\nTime:        3.088 s, estimated 10 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

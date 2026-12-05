@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-131155-757e",
+  "purpose": "Backend onion TypeScript son derlemesi",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:11:55+03:00",
+  "durationSec": 5.4,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

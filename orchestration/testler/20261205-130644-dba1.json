@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-130644-dba1",
+  "purpose": "Gerçek testnet: üç dilim HTTP, sayaç, havuz, otomatik alım ve sertifika",
+  "command": "npm --prefix apps/api run verify:testnet",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:06:44+03:00",
+  "durationSec": 9.52,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:testnet\n> ts-node src/cli/verify-testnet.ts\n\nTestnet doğrulaması başarısız; evidence/testnet.json ve test kaydını inceleyin.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "a3a2182",
+  "dirty": true
+}

@@ -22,3 +22,27 @@ Güvenlik: anahtar dosyası okunmadı; ortam şablonu anahtarsız; test değerle
 Sonraki adım: GPD3 ABI/adresiyle getter/event uyumunu ve seed → sayaç → otomasyon akışını yönetici entegrasyonda doğrular.
 
 [Uygulama](../../apps/api/README.md) · [Görev](../../tasks/GPD4.md)
+
+## Mimari ve entegrasyon
+Bu bölüm, önceki teslimin düz yapı/fallback ABI notlarının yerine geçer. Mimari READY_FOR_REVIEW; canlı kabul BLOCKED.
+İstenen: gpt-6.1-sol/high; oturumun doğruladığı: GPT-6 ailesi, kesin alt model UNKNOWN. Alt ajan açılmadı.
+Ağaç: `src/{main,app.module}.ts`; `shared/{kernel,config,persistence,chain,http}`; `modules/{identity,wallet,market,asset,trading,certificate,account,indexer,simulator,automation,realtime}`.
+Katmanlar: modül içinde `domain/application/infrastructure/presentation` + `*.module.ts`; `cli/{seed,verify-testnet}`; `test/{unit,e2e}`.
+Use case constructor’ları port arayüzlerine bağlı; repository, zincir ve dışa açılan application portları Symbol DI ile bağlanır. Domain/application çerçevesizdir.
+Hedef ağaçtan fark: küçük repository işlemleri bağlam başına tek portta; ortak DTO shared/http içinde; global Nest modülleri yalnız dar application yüzeylerini export eder (import döngüsünü önler).
+Atomik olay/cursor ve kalıcı SSE korunur; ABI/adres yalnız shared ABI/deployment kaynağından; Türkçe DomainError filtresi, nonce sırası ve işlem öncesi MON sınırı eklendi.
+Kanıt: [19/19 birim + auth/projeksiyon e2e](../testler/20261205-131116-9358.json); [son build](../testler/20261205-131155-757e.json).
+Seed: [gerçek testnet koşusu](../testler/20261205-130542-c106.json), dört mevcut kullanıcı/kural/deposit korundu, 0 işlem, 0 MON; idempotent tekrar kanıtlandı.
+Deneme: [3 tamamlanmış dilim, 15 sn, 4101](../testler/20261205-130734-0f62.json); [açık veri kanıtı](../../apps/api/evidence/testnet.json). Kendi sunucusu kapatıldı, port kaydı kaldırıldı.
+Penceredeki projeksiyonlar: Produced 5, PoolDeposit 5, PriceChanged 5, Consumed 8, CertificateIssued 3; Bought 0. Ortak süreç nedeniyle bu sayılar yalnız bu koşuya atfedilemez.
+HTTP /markets/1 arzı 98372 → 100500 Wh; fiyat 0,0004 MON/kWh tabanında kaldı. Otomatik alım ve fiyat değişimi kabulü sağlanmadı.
+Bu süreçte doğrulanan 5 işlem gazı: 0,0837025 MON; seed dahil doğrulanan tutar < 1 MON. Gönderim hatalarındaki belirsiz işlemler için tam maliyet iddiası yok.
+Hash (recordProduction): `0xf54a598fbcaeb56c57db9900c48a1d55e0507e11da134ebc45de9281ee535148`; gaz 0.0183020 MON.
+Hash (recordConsumption): `0x71f869e0baff05d3c2580658fee127fead38a64be4385f3420c95fcd69a5acd7`; gaz 0.0181420 MON.
+Hash (recordConsumption): `0x9404c7bc9793c40641610e6fc8655ff15c0cbdda232e75d8bd0b5eb18851ec45`; gaz 0.0106521 MON.
+Hash (recordProduction): `0x4153bc6e51babf89a8c5219895d326cd0a83c630341e5b6e3dddebd08c37e542`; gaz 0.0183032 MON.
+Hash (recordProduction): `0x5cdcd05e3c836ed366c2823b7496de86ffdd6930c721b8a75d7827c9200058a8`; gaz 0.0183032 MON.
+Engel: önceden açık 4100/PID 92627 aynı lane DB/imzacıyla çalışıyor; filtreli /tmp/gpd4-e2e.log, 13:08:40’ta 374 sistem işlemi / 5,982136188 MON gösterdi (bu oturumun harcaması değildir).
+Yöneticiye panodan bildirildi; yalnız kendi süreçlerini kapatma kuralı gereği eski süreç durdurulmadı. Yeni zincir denemesi başlatılmadı.
+Sonraki: yönetici eski süreci kapatmalı; tek imzacıyla günlük bütçe/deposit ve taban fiyattaki yüksek arz dikkate alınarak sınırlı canlı kabul yeniden koşulmalı.
+Güvenlik: .env okunmadı/yazdırılmadı/değiştirilmedi; Git dışında; kayıtlarda yalnız açık zincir verisi. Push yok; bağımsız kabul bekleniyor.

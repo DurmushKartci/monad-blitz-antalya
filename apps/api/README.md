@@ -4,6 +4,29 @@ NestJS 10, PostgreSQL + TypeORM, viem. Geliştirme portu **4100**, geliştirme D
 
 [Uygulamalar](../README.md) · [Ortak sözleşme](../../packages/shared/README.md)
 
+## Mimari (S-14)
+
+`presentation → application → domain`. Domain ve application içinde Nest, TypeORM veya viem bağımlılığı yoktur. Saf domain varlıkları/kural fonksiyonları, repository ve dış servis portları içeridedir; infrastructure portları uygular. Controller yalnız doğrulanmış DTO'yu kullanım durumuna verir; cevaplar `packages/shared` tipleriyle derlenir.
+
+```text
+src/main.ts, app.module.ts
+src/shared/{kernel,config,persistence,chain,http}
+src/modules/{identity,wallet,market,asset,trading,certificate,account,indexer,simulator,automation,realtime}
+  domain/          modeller, kurallar, repository portları
+  application/     tek işlemli use case'ler, dışa açılan *.port.ts
+  infrastructure/  ORM ve dış servis adaptörleri
+  presentation/    controller'lar
+  <ad>.module.ts   Symbol port → adaptör bağları
+src/cli/{seed,verify-testnet}.ts
+test/unit, test/e2e
+```
+
+Identity kayıt/giriş/JWT; wallet AES-GCM/gaz/imza; market fiyat/pazar; asset panel/bağlantı/kurallar; trading alım/satım/bütçe/gelir/yakma; certificate doğrulama; account kullanıcı okuma modeli; indexer atomik projeksiyon/cursor; simulator sayaç; automation zincir kurallarına uygun ön kontrol; realtime kalıcı SSE tekrar oynatmasıdır.
+
+Modüller yalnız dışa açılan application portlarını kullanır; repository'leri dışarı açılmaz. Composition için Nest modülleri `@Global` ve dar `exports` kullanır: modüller arası import döngüsü oluşmaz, use case'ler somut sınıfa bağlanmaz. Aynı tabloyu farklı modüllerin okuması gereken projeksiyon adaptörleri `shared/persistence` kayıt haritasını kullanır. `shared/kernel/projections.ts` bu okuma modelinin saf tip sözleşmesidir. Aynı bağlamın küçük repository işlemleri tek portta tutulur (ör. pazar + fiyat geçmişi); ortak HTTP DTO'ları `shared/http/dto.ts` içindedir.
+
+Yeni modül: saf domain + Symbol repository portunu oluştur; application'da yalnız port arayüzleri alan bir use case yaz; infrastructure adaptörünü ekle; ince controller/DTO'yu bağla; `<ad>.module.ts` factory provider'larında Symbol → adaptör bağını kur ve yalnız gereken application portlarını export et; `AppModule` imports'a ekle. Ağsız bir port sahtesi testi yaz. `test/unit/architecture.spec.ts` çerçeve ve katman ihlalini denetler.
+
 ## Çalıştırma
 
 ```sh
@@ -12,12 +35,13 @@ createdb gunes_payi_dev   # yalnız veritabanı mevcut değilse
 createdb gunes_payi_test  # yalnız veritabanı mevcut değilse
 cp apps/api/.env.example apps/api/.env
 # .env alanlarını yerel olarak doldur; anahtarları terminale veya Git'e yazdırma.
+npm --prefix apps/api run seed
 npm --prefix apps/api run start:dev
 ```
 
 `JWT_SECRET` en az 32 karakter; `WALLET_ENC_KEY` tam 32 bayt hex olmalı. Anahtar üretimi için işletim sisteminin güvenli rastgele kaynağını kullan ve çıktıyı doğrudan ortam dosyasına aktar. Her kullanıcı için viem cüzdanı, bcrypt şifre özeti ve rastgele IV kullanan AES-256-GCM şifreli özel anahtar saklanır. Özel alanlar varsayılan DB seçimlerine ve hiçbir HTTP cevabına girmez. Şifreler bcrypt'in 72 bayt sınırını aşamaz.
 
-Tüm bayraklar kapalıyken kontrat, RPC veya fonlayıcı gerekmeksizin `GET http://localhost:4100/markets` veritabanından `{ "markets": [] }` döner. Gerçek zincir akışı için GPD3 ABI/deployment dosyalarını yerleştir, adres ve anahtarları ortamda tanımla. Uygulama herkese açık demo sunucusuna bu lane'den yayınlanmaz.
+Tüm bayraklar kapalıyken kontrat, RPC veya fonlayıcı gerekmeksizin `GET http://localhost:4100/markets` veritabanından `{ "markets": [] }` döner. Gerçek zincir akışı GPD3 ABI/deployment dosyalarını doğrudan kullanır; imzacıları yerel ortamda tanımla. Uygulama herkese açık demo sunucusuna bu lane'den yayınlanmaz.
 
 ```sh
 npm --prefix apps/api run build
@@ -41,6 +65,7 @@ npm --prefix apps/api run seed
 | CORS_ORIGIN | İzinli web origin; virgülle birden fazla origin, varsayılan localhost:3000 |
 | SEED_PASSWORD | Dört demo kullanıcısının şifresi; yalnız seed için, en az 8 karakter |
 | PORT | Varsayılan 4100 |
+| MON_SPEND_LIMIT | Süreçteki bütün imzacılar için transfer + gaz üst sınırı; varsayılan 1 MON, işlem öncesi ayrılır |
 
 `.env` yoksa süreç ortamı kullanılabilir. Testler `.env` yüklemez; `NODE_ENV=test` altında uzak sunucu veya `gunes_payi_dev` URL'si reddedilir. Şifreli anahtarların çözülmesi için aynı WALLET_ENC_KEY korunmalıdır.
 
@@ -88,7 +113,7 @@ Gaz (Monad gaz limitini ücretlendirir, ~102 gwei ile ölçüldü): sayaç/otoma
 ## Entegrasyon notları
 
 - ABI yalnız `packages/shared/abi/GunesPayi.json` dosyasından okunur (elle yazılmış yedek ABI kaldırıldı). Adres `CONTRACT_ADDRESS`, ilk blok `DEPLOY_BLOCK` (boş veya 0 ise) yoksa `deployment.json`'dan gelir.
-- Kontrat custom error'ları (`Unauthorized`, `PriceLimit`, `BudgetLimit`, `ModeLimit`, `InsufficientDeposit`, `InsufficientPool`, `DuplicateReading`, `NothingToClaim`, `ERC1155InsufficientBalance` …) [errors.ts](src/errors.ts) içinde Türkçe `{error:{code,message}}`'a çevrilir; gaz yetersizliği `INSUFFICIENT_GAS`.
+- Kontrat custom error'ları (`Unauthorized`, `PriceLimit`, `BudgetLimit`, `ModeLimit`, `InsufficientDeposit`, `InsufficientPool`, `DuplicateReading`, `NothingToClaim`, `ERC1155InsufficientBalance` …) [contract-errors.ts](src/shared/chain/contract-errors.ts) içinde Türkçe `{error:{code,message}}`'a çevrilir; gaz yetersizliği `INSUFFICIENT_GAS`.
 - Otomasyon zincirdeki sınırları okur: consumption modunda `outstandingShortfall` (aşan istek `ModeLimit`), UTC gününe göre `dailySpent`/`dailyBoughtWh`, `deposits`, havuz arzı ve fiyat. Havuz payı `positions` + `pools` epoch'u ile hesaplanır; boşalmış epoch'taki pay 0 gösterilir.
 - Aynı adresten gönderimler yerel nonce sayacıyla sıralanır (RPC'nin pending sayısı gecikebiliyor).
 - Shared RegisterResponse başarılı fonlamayı varsayar: başarısız topup'ta `tx.hash`/`explorerUrl` boş, `gasFunding` sıfırdır; ek `gasTopup.status=failed` alanı nedeni belirtir. Başarılı işlem uydurulmaz. Shared sözleşmesinde bu durumun açık tipi eksiktir.
@@ -96,3 +121,9 @@ Gaz (Monad gaz limitini ücretlendirir, ~102 gwei ile ölçüldü): sayaç/otoma
 - Elle retire kontratı connectionId almaz; verilen bağlantı sahiplik/pazar için doğrulanır, zincirin döndürdüğü sertifika bağlantısı null korunur.
 - ERC-1155 değiştirilebilir birimlerinin belirli üretim okumasına köken bağı kontratta yoktur; `originReadings` boş kalır. Sahte köken eklenmez.
 - Varlıkların para ve kural alanları JSONB'de ortak tiplerin kesin wei değerleriyle saklanır; okuma/trade iç alanları HTTP'ye çıkarılmaz. Ek `server_events` tablosu SSE tekrarını, `wallet_budgets` tablosu ortak otomasyon bakiyesini sağlar.
+
+## Sınırlı canlı doğrulama
+
+`npm --prefix apps/api run verify:testnet` gerçek API'yi açar, `SLOT_SECONDS=15` ile üç tamamlanmış dilimi bekler, `/markets/1` fiyat/arz örneklerini ve altı olay türünün yeni projeksiyonlarını doğrular; en az bir otomatik alım ve sertifika arar. Sistem gönderim sınırı 0,5 MON'dur; en fazla 105 saniye bekler ve kendi sunucusunu kapatır. 4100 kullanımdaysa `PORT=4101` gibi boş, kaydedilmiş bir port seçilir. Başka API sürecinin aynı imzacıyla sayaç/otomasyon göndermediğinden emin olun.
+
+`evidence/seed.json` ve `evidence/testnet.json` yalnız açık zincir verisini, işlem hash'lerini, gazı ve HTTP örneklerini saklar; sır veya ortam çıktısı içermez. Seed tekrarında işlem sayısı sıfır olmalıdır. Harcama muhasebesi transferleri ve alıcı cüzdandaki sonraki gazı birlikte saydığı için muhafazakârdır. Monad'da ücretlendirilen gönderim gaz limiti kullanılır.
