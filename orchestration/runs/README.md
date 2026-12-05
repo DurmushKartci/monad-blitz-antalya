@@ -34,3 +34,4 @@ Worker her teslimde testleri, hataları ve doğrulanmayan katmanları burada kay
 | [GPD8](GPD8.md) | run | GPD8 |
 | [GPD12](GPD12.md) | run | GPD12 |
 | [GPD11](GPD11.md) | run | GPD11 |
+| [GPD13](GPD13.md) | run | GPD13 |
