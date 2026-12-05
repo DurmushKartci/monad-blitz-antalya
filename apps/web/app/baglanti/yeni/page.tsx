@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PagePlaceholder } from '@/components/PagePlaceholder';
+import { BaglantiYeni } from '@/components/hesap/BaglantiYeni';
 
-export const metadata: Metadata = { title: 'Bağlantı noktası ekle' };
+export const metadata: Metadata = { title: 'Bağlantı ekle' };
 
 export default function Page() {
-  return <PagePlaceholder title="Bağlantı noktası ekle" route="/baglanti/yeni" />;
+  return <BaglantiYeni />;
 }
