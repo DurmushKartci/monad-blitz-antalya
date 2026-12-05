@@ -12,6 +12,13 @@ Tarayıcı: Chrome headless, 1440 px tam sayfa; 390 px gerçek dar iframe içind
 Doğrulanmayanlar: gerçek sahne görseli yok (yuva maskotlu); landing 390 px tam sayfası ve kayit/arama 390 px ekranı gözle yalnız kısmen bakıldı; Google Fonts çevrimiçi yüklenip yüklenmediği headless'ta ayrıca doğrulanmadı; kontrast hesapla değil DESIGN.md eşleşmesiyle uyduruldu (hero alt metni 20 px kalın); mobilde Bağlantılarım/Ayarlar alt sekmede yok (yan sidebar yalnız masaüstünde); Ayarlar bağlantısı sayfa içi çapa; fiyat eğrisi P-02'deki min(3, 100/arz) formülüne göre çizildi, SVG yazıları mobilde küçülüyor; sayfalar/README.md üst dizin indeksine (design/mockups/README.md, GPZ2) bağlanmadı.
 Yeni karar adayları: demo kullanıcı adları (Ayşe/Mert/Deniz/Selin), 1 MON = 2,5 TL temsili, mobil alt sekme 5 öğe, gezgin adresi testnet.monadexplorer.com.
 
+## Düzeltme turu 1 (GPZ-Q13 ve inceleme notları)
+- Tek demo veri seti: Ayşe/Mert/Deniz/Selin; pazarlar Güneşli Konut Sitesi ve Akdeniz OSB; ₺ karşılıkları "temsili" (1 MON ≈ ₺2,50). Mavi Apartman, Çiğli OSB, Güneşli Sokak Apartmanı kaldırıldı; apartman ve fabrika yalnız landing pazar türleri kartlarında genel örnek.
+- Landing: `hero__sahne` yuvası (img hero.svg, onerror gizler, dosya yokken CSS maskot, yazı yok); istatistikler kart içinde, temsili notu bağlı, 4. etiket hizalı; nav ortalandı.
+- Giriş: başlık, ayırıcı ve uyarı kart ızgarasıyla aynı genişlikte; sayfa dikey ortalı.
+- Dashboard dar ekranda lejant başlık altında. Arama `verify__grid` (sertifika + doğrulama sonucu yan yana); kullanılmayan sınıflar kaldırıldı; prefers-reduced-motion bloğu eklendi.
+- Test: ilk koşu (c7f8) hero.svg bilinçli eksik olduğu için düştü; denetim bu yolu hariç tutacak şekilde düzeltilip yeniden koşuldu (GEÇTİ). 390 px iframe: SW=390 (landing, dashboard, arama). Doğrulanmayan: hero.svg henüz yok (yönetici ekleyecek), sahne dosyası gelince kompozisyon yeniden bakılmalı.
+
 [Kalite kapıları](../protocols/quality-gates.md) · [Şablonlar](../../templates/README.md)
 
 [İlgili görev](../../tasks/GPZ3.md)

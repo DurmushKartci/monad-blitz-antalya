@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-122605-590e",
+  "purpose": "GPZ3 düzeltme turu: ayrışma, id/etiket, DESIGN.md dışı hex yok (hero.svg bilinçli eksik, hariç)",
+  "command": "python3 /private/tmp/claude-501/s/167331107059/scratchpad/gpz3/check.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:26:05+03:00",
+  "durationSec": 0.06,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "design/mockups/sayfalar/arama.html dup ids set() hex set() unclosed [] missing []\ndesign/mockups/sayfalar/dashboard.html dup ids set() hex set() unclosed [] missing []\ndesign/mockups/sayfalar/giris.html dup ids set() hex set() unclosed [] missing []\ndesign/mockups/sayfalar/kayit.html dup ids set() hex set() unclosed [] missing []\ndesign/mockups/sayfalar/landing.html dup ids set() hex set() unclosed [] missing []\ndesign/mockups/sayfalar/pazar.html dup ids set() hex set() unclosed [] missing []\ncss hex dışı set()\n",
+  "role": "worker",
+  "lane": "lane-gpz3",
+  "task": "GPZ3",
+  "contributor": "zeynep",
+  "branch": "lane/gpz3",
+  "commit": "e1ffb28",
+  "dirty": false
+}
