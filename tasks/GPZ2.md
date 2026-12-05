@@ -1,7 +1,7 @@
-<!-- roku-task {"schemaVersion": 2, "id": "4c21d37d-d6db-46b1-9614-6279c60875ea", "code": "GPZ2", "title": "GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)", "status": "IN_PROGRESS", "priority": 85, "managedBy": ["zeynep"], "revision": 2, "size": "normal", "descriptionHash": "ea91a3d5f7c22645100974b4221570168da9742ab73ff31a735d0db46a3fbc00"} -->
+<!-- roku-task {"schemaVersion": 2, "id": "4c21d37d-d6db-46b1-9614-6279c60875ea", "code": "GPZ2", "title": "GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)", "status": "COMPLETED", "priority": 85, "managedBy": ["zeynep"], "revision": 3, "size": "normal", "descriptionHash": "ea91a3d5f7c22645100974b4221570168da9742ab73ff31a735d0db46a3fbc00"} -->
 # GPZ2 — GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)
 
-Yöneten: zeynep · Revizyon: 2 · Durum: IN_PROGRESS · Boyut: normal
+Yöneten: zeynep · Revizyon: 3 · Durum: COMPLETED · Boyut: normal
 
 <!-- rokuos:start -->
 ## Amaç
