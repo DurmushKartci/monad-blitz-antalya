@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Güneş Payı maskotu: gülümseyen sade güneş</title>
+  <g fill="none" stroke="#FFC23D" stroke-width="7" stroke-linecap="round"><path d="M60 6v12M60 102v12M6 60h12M102 60h12M21.8 21.8l8.5 8.5M89.7 89.7l8.5 8.5M98.2 21.8l-8.5 8.5M30.3 89.7l-8.5 8.5"/></g>
+  <circle cx="60" cy="60" r="32" fill="#FFC23D"/>
+  <circle cx="51" cy="57" r="3.8" fill="#0E1B4D"/><circle cx="69" cy="57" r="3.8" fill="#0E1B4D"/><path d="M52 67q8 6.5 16 0" fill="none" stroke="#0E1B4D" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

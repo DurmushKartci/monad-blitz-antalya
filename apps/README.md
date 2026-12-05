@@ -8,7 +8,6 @@ Kod ayrı bir depodaysa klasör açılmaz; tabloya deponun yolu, dalı ve komutl
 
 | Uygulama | Yer | Çalıştırma | Kontrol komutu |
 |---|---|---|---|
-
-Henüz uygulama yok.
+| [Güneş Payı web](web/README.md) | `apps/web/` | `cd apps/web && npm install && npm run dev` (port 4620) | `npm --prefix apps/web run build` |
 
 [Proje haritası](../README.md) · [Ne nereye gider](../orchestration/protocols/filing.md)
