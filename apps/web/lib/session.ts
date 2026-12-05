@@ -31,9 +31,20 @@ export function clearSession() {
   if (typeof window !== 'undefined') void fetch('/api/oturum/logout', { method: 'POST' }).then(() => window.location.assign('/'));
 }
 export function handleUnauthorized() { current = null; emit(); redirectToSignIn(); }
+/** Keep post-login navigation independent of prefetched RSC/router state. */
+export function authDestination(search: string): string {
+  const next = new URLSearchParams(search).get('next');
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\') || /[\u0000-\u001f]/.test(next)) return '/hesabim';
+  const path = new URL(next, 'https://local.invalid').pathname;
+  return /^\/(giris|kayit)(\/|$)/.test(path) ? '/hesabim' : next;
+}
 export function storeAuthSession(res: { user: User; expiresIn?: number }): Session {
   const session = { user: res.user, expiresAt: res.expiresIn ? Date.now() + res.expiresIn * 1000 : undefined };
-  setSession(session); return session;
+  setSession(session);
+  if (typeof window !== 'undefined' && window.location.pathname === '/giris') {
+    window.location.assign(authDestination(window.location.search));
+  }
+  return session;
 }
 export async function signIn(req: LoginRequest) { const { api } = await import('./api'); return storeAuthSession(await api.login(req)); }
 export async function registerAccount(req: RegisterRequest) { const { api } = await import('./api'); return storeAuthSession(await api.register(req)); }

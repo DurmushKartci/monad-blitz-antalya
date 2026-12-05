@@ -24,3 +24,36 @@ assert.deepEqual(marketSnapshot({ supplyWh: 5, currentPrice: chain, projectedPri
 globalThis.fetch = async () => Response.json({ error: { code: 'UNAUTHORIZED', message: 'Oturumun sona erdi.' } }, { status: 401 });
 await assert.rejects(api.me(), e => e instanceof ApiException && e.status === 401); assert.equal(session.getSession(), null);
 console.log('PASS: çerezli vekil taşıması, JS içinde JWT/storage yok, URI kodlama, kesin wei tavanı, zincir/öngörü ayrımı, 401');
+
+// GPD20: auth success performs a document navigation, independent of the RSC cache.
+const navigations = [];
+window.location = { pathname: '/giris', search: '?next=%2Fpanel%2Fyeni%3Fpazar%3D1', assign: path => navigations.push(path) };
+globalThis.fetch = async () => Response.json({ user: { id: 'u', name: 'Test' } });
+session.storeAuthSession(await api.login({ email: 'test@example.invalid', password: 'test' }));
+assert.deepEqual(navigations, ['/panel/yeni?pazar=1']);
+for (const next of ['', '//evil.invalid', '/\\evil.invalid', '/giris?next=/giris', '/kayit', '/x/../giris', '/\nother']) {
+  assert.equal(session.authDestination(`?next=${encodeURIComponent(next)}`), '/hesabim');
+}
+window.location.pathname = '/pazarlar';
+session.storeAuthSession({ user: { id: 'u' } });
+assert.equal(navigations.length, 1, 'Refreshing another page must not navigate');
+for (const key of ['login', 'register']) {
+  globalThis.fetch = async () => Response.json({ error: { code: 'BAD_CREDENTIALS', message: 'Hatalı bilgi.' } }, { status: 401 });
+  await assert.rejects(api[key]({}), e => e.status === 401 && e.message === 'Hatalı bilgi.');
+  const originalSetTimeout = globalThis.setTimeout;
+  const originalClearTimeout = globalThis.clearTimeout;
+  let cleared = false;
+  try {
+    globalThis.setTimeout = (callback, ms) => { assert.equal(ms, 30_000); queueMicrotask(callback); return 123; };
+    globalThis.clearTimeout = timer => { assert.equal(timer, 123); cleared = true; };
+    globalThis.fetch = async (_url, options) => new Promise((_resolve, reject) => {
+      options.signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+    });
+    await assert.rejects(api[key]({}), e => e instanceof ApiException && e.code === 'TIMEOUT' && /Tekrar dene|tekrar dene/.test(e.message));
+    assert.equal(cleared, true);
+  } finally {
+    globalThis.setTimeout = originalSetTimeout;
+    globalThis.clearTimeout = originalClearTimeout;
+  }
+}
+console.log('PASS: GPD20 tam sayfa giriş, güvenli next, giriş/kayıt hatası ve 30 sn zaman aşımı');

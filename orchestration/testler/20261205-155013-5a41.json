@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-155013-5a41",
+  "purpose": "Web üretim derlemesi giriş düzeltmesiyle tamamlanır",
+  "command": "npm --prefix apps/web run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:50:13+03:00",
+  "durationSec": 8.45,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 build\n> next build\n\n   ▲ Next.js 15.5.29\n   - Experiments (use with caution):\n     ✓ externalDir\n\n   Creating an optimized production build ...\nFailed to compile.\n\n./components/sohbet/MaskotSohbet.tsx\nModule not found: Can't resolve 'react-markdown'\n\nhttps://nextjs.org/docs/messages/module-not-found\n\n./components/sohbet/MaskotSohbet.tsx\nModule not found: Can't resolve 'remark-gfm'\n\nhttps://nextjs.org/docs/messages/module-not-found\n\n./app/api/sohbet/route.ts\nModule not found: Can't resolve '@anthropic-ai/sdk'\n\nhttps://nextjs.org/docs/messages/module-not-found\n\n\n> Build failed because of webpack errors\n",
+  "role": "worker",
+  "lane": "lane-gpd20",
+  "task": "GPD20",
+  "contributor": "durmus",
+  "branch": "lane/gpd20",
+  "commit": "3bcd5c3",
+  "dirty": true
+}
