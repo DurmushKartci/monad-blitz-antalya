@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-142107-f82e",
+  "purpose": "GPZ11 kapı: araç testleri",
+  "command": "python3 -m unittest tests.core.test_kisiler tests.izleme.test_lakap tests.core.test_hook",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:21:07+03:00",
+  "durationSec": 11.64,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 11.471s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpz11",
+  "task": "GPZ11",
+  "contributor": "zeynep",
+  "branch": "lane/gpz11",
+  "commit": "547d71b",
+  "dirty": false,
+  "gate": true,
+  "productTree": "b3ffcd32cfecdf2a666a"
+}
