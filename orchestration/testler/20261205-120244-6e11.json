@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "20261205-120244-6e11",
+  "purpose": "GPZ1 kapı: proje araçlarının testleri lane üzerinde geçiyor",
+  "command": "python3 -m unittest discover -s tests",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:02:44+03:00",
+  "durationSec": 80.02,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "unittest",
+  "counts": {
+    "total": 190,
+    "passed": 182,
+    "failed": 3,
+    "errors": 5,
+    "skipped": 0
+  },
+  "failures": [
+    "test_files_reach_the_manager_by_path_locally_and_by_upload_remotely",
+    "test_remote_access_is_off_until_configured_and_then_needs_a_login",
+    "test_remote_login_has_a_total_ceiling_and_can_require_access",
+    "test_remote_preview_opens_only_through_a_pass_from_the_board",
+    "test_with_an_owner_password_answers_need_login_and_carry_a_signature_only_the_board_can_make",
+    "test_test_folders_named_after_python_modules_are_reported",
+    "test_slow_body_has_absolute_deadline_and_closes",
+    "test_tls_sabitleme"
+  ],
+  "tail": "AssertionError: Lists differ: [] != [\"Test klasörü adı Python'un kendi modülüy[61 chars]ri)\"]\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n\"Test klasörü adı Python'un kendi modülüyle çakışıyor: tests/site (başka ad ver, ör. tests/site_testleri)\"\n\n- []\n+ [\"Test klasörü adı Python'un kendi modülüyle çakışıyor: tests/site (başka ad \"\n+  'ver, ör. tests/site_testleri)']\n\n======================================================================\nFAIL: test_slow_body_has_absolute_deadline_and_closes (izleme.test_izleme.IzlemeTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/tests/izleme/test_izleme.py\", line 703, in test_slow_body_has_absolute_deadline_and_closes\n    self.assertIn(b' 408 ', response)\nAssertionError: b' 408 ' not found in b'HTTP/1.0 500 Internal Server Error\\r\\nServer: BaseHTTP/0.6 Python/3.9.6\\r\\nDate: Sat, 05 Dec 2026 09:03:49 GMT\\r\\nContent-Type: application/json; charset=utf-8\\r\\nContent-Length: 32\\r\\nCache-Control: no-store\\r\\nX-Content-Type-Options: nosniff\\r\\nContent-Security-Policy: default-src \\'self\\'; img-src \\'self\\' data:; frame-src \\'self\\' http://127.0.0.1:* http://localhost:*; style-src \\'self\\' \\'unsafe-inline\\'; script-src \\'self\\'; frame-ancestors \\'none\\'; base-uri \\'none\\'; form-action \\'self\\'\\r\\n\\r\\n{\"error\": \"Kay\\xc4\\xb1t yaz\\xc4\\xb1lamad\\xc4\\xb1\"}'\n\n======================================================================\nFAIL: test_tls_sabitleme (tunel.test_tunel.TunelTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/tests/tunel/test_tunel.py\", line 275, in test_tls_sabitleme\n    self.assertEqual(r.returncode, 0, r.stderr)\nAssertionError: 1 != 0 : Traceback (most recent call last):\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/scripts/tunel/tunel.py\", line 257, in <module>\n    raise SystemExit(main())\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/scripts/tunel/tunel.py\", line 236, in main\n    gonder(ayar, a.kime, a.metin, a.tur)\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/scripts/tunel/tunel.py\", line 108, in gonder\n    return istek(ayar, \"/v1/mesaj\", veri)\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/scripts/tunel/tunel.py\", line 84, in istek\n    baglam.hostname_checks_common_name = False\nAttributeError: can't set attribute\n\n\n----------------------------------------------------------------------\nRan 190 tests in 79.804s\n\nFAILED (failures=3, errors=5)\n",
+  "role": "yönetici",
+  "lane": "lane-gpz1",
+  "task": "GPZ1",
+  "contributor": "zeynep",
+  "branch": "lane/gpz1",
+  "commit": "3fa6b3e",
+  "dirty": false,
+  "gate": true,
+  "productTree": "d6aa6fbc6df814babddd"
+}

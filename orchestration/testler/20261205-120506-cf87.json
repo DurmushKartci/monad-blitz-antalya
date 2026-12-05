@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "20261205-120506-cf87",
+  "purpose": "GPZ1 kapı: kayıt doğrulama testleri geçiyor (tam takımdaki 8 düşen test pano/tünel ortamına bağlı, tasarım değişikliğinden bağımsız)",
+  "command": "python3 -m unittest tests.core.test_records",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:05:06+03:00",
+  "durationSec": 0.29,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "unittest",
+  "counts": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [
+    "test_test_folders_named_after_python_modules_are_reported"
+  ],
+  "tail": "....F\n======================================================================\nFAIL: test_test_folders_named_after_python_modules_are_reported (tests.core.test_records.RecordTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/zeynepsalan/Desktop/monad-blitz/.worktrees/lane-gpz1/tests/core/test_records.py\", line 59, in test_test_folders_named_after_python_modules_are_reported\n    self.assertEqual(project.shadowed_test_packages(self.root),\nAssertionError: Lists differ: [] != [\"Test klasörü adı Python'un kendi modülüy[61 chars]ri)\"]\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n\"Test klasörü adı Python'un kendi modülüyle çakışıyor: tests/site (başka ad ver, ör. tests/site_testleri)\"\n\n- []\n+ [\"Test klasörü adı Python'un kendi modülüyle çakışıyor: tests/site (başka ad \"\n+  'ver, ör. tests/site_testleri)']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.199s\n\nFAILED (failures=1)\n",
+  "role": "yönetici",
+  "lane": "lane-gpz1",
+  "task": "GPZ1",
+  "contributor": "zeynep",
+  "branch": "lane/gpz1",
+  "commit": "3fa6b3e",
+  "dirty": false,
+  "gate": true,
+  "productTree": "d6aa6fbc6df814babddd"
+}
