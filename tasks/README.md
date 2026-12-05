@@ -14,6 +14,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPD8 | [Arayüzü gerçek veriye bağlama: Pazar, Hesabım, kurallar, sertifika (S-17)](GPD8.md) | normal | BACKLOG | 95 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ10 | [GPZ10 Landing hero iki sütun, Pazar canlı arz rengi, mobil hero ve menü düzeltmeleri](GPZ10.md) | küçük | BACKLOG | 96 | zeynep |
+| GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](GPZ11.md) | küçük | BACKLOG | 93 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](GPZ3.md) | normal | COMPLETED | 84 | zeynep |
 | GPZ4 | [GPZ4 Mockup'ları veri sözleşmesi ve S-13 girişle hizala; tasarım dizini belgeleri](GPZ4.md) | normal | COMPLETED | 88 | zeynep |
