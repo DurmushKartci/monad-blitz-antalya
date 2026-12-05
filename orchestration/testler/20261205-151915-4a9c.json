@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261205-151915-4a9c",
+  "purpose": "Kayıt onboarding'i beklemez",
+  "command": "npm --prefix apps/api test -- --runInBand test/unit",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:19:15+03:00",
+  "durationSec": 5.54,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 29,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 29
+  },
+  "failures": [
+    "test/unit/onboarding.spec.ts",
+    "Test suite failed to run"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand test/unit\n\nFAIL test/unit/onboarding.spec.ts\n  ● Test suite failed to run\n\n    test/unit/onboarding.spec.ts:45:42 - error TS2345: Argument of type '{ execute: jest.Mock<Promise<{ tx: TxRef; gasFunding: MonAmount; gasTopup: { status: \"pending\"; }; accessToken: string; tokenType: \"Bearer\"; expiresIn: number; user: User; } | { tx: TxRef; ... 5 more ...; user: User; }>, [input: ...], any>; fund: jest.Mock<...>; }' is not assignable to parameter of type 'Pick<RegisterUser, \"execute\" | \"fund\">'.\n      The types returned by 'fund(...)' are incompatible between these types.\n        Type 'Promise<{ gasTopup: { status: \"success\" | \"failed\"; }; }>' is not assignable to type 'Promise<Funding>'.\n          Type '{ gasTopup: { status: \"success\" | \"failed\"; }; }' is missing the following properties from type 'Funding': tx, gasFunding\n\n    45         const run = new RegisterDemoUser(register, { get: async () => market, list: async () => [market] } as any, panels as any, connections as any, deposit,\n                                                ~~~~~~~~\n\nPASS test/unit/demo.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 1 failed, 6 passed, 7 total\nTests:       29 passed, 29 total\nSnapshots:   0 total\nTime:        4.336 s\nRan all test suites matching /test\\/unit/i.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "5c40f83",
+  "dirty": true
+}

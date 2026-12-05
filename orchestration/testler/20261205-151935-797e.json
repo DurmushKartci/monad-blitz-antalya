@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-151935-797e",
+  "purpose": "Kayıt onboarding'i beklemez",
+  "command": "npm --prefix apps/api test -- --runInBand test/unit",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:19:35+03:00",
+  "durationSec": 7.08,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 35,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 35
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand test/unit\n\nPASS test/unit/demo.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/onboarding.spec.ts\n\nTest Suites: 7 passed, 7 total\nTests:       35 passed, 35 total\nSnapshots:   0 total\nTime:        5.246 s\nRan all test suites matching /test\\/unit/i.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "5c40f83",
+  "dirty": true
+}

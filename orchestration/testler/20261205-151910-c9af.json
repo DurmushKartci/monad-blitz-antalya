@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-151910-c9af",
+  "purpose": "Kayıt onboarding'i beklemez",
+  "command": "npm test --workspace @gunes-payi/api -- --runInBand test/unit",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:19:10+03:00",
+  "durationSec": 0.54,
+  "exitCode": 254,
+  "result": "failed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "npm error code ENOENT\nnpm error syscall open\nnpm error path /Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd17/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd17/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: /Users/durmuskartci/.npm/_logs/2026-12-05T12_19_11_226Z-debug-0.log\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "5c40f83",
+  "dirty": true
+}

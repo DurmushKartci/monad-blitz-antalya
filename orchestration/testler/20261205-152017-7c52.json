@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "20261205-152017-7c52",
+  "purpose": "Kayıt onboarding'i beklemez",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:20:17+03:00",
+  "durationSec": 23.51,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 48,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "total": 50
+  },
+  "failures": [
+    "test/e2e/auth.spec.ts (12.766 s)",
+    "PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets",
+    "test/unit/onboarding.spec.ts",
+    "GPD10 demo onboarding › reads the persisted month before any chain assets exist"
+  ],
+  "tail": "      at Object.<anonymous> (test/e2e/auth.spec.ts:87:12)\n      ----\n      at Test._assertStatus (node_modules/supertest/lib/test.js:535:14)\n      at node_modules/supertest/lib/test.js:591:13\n      at Test._assertFunction (node_modules/supertest/lib/test.js:568:13)\n      at Test.assert (node_modules/supertest/lib/test.js:432:23)\n      at localAssert (node_modules/supertest/lib/test.js:382:38)\n      at Server.<anonymous> (node_modules/supertest/lib/test.js:126:7)\n\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nFAIL test/unit/onboarding.spec.ts\n  ● GPD10 demo onboarding › reads the persisted month before any chain assets exist\n\n    TypeError: Cannot read properties of undefined (reading 'toISOString')\n\n      5 | });\n      6 | export const userDto = (user: User): UserDto => ({\n    > 7 |     ...publicUser(user), email: user.email, createdAt: user.createdAt.toISOString()\n        |                                                                       ^\n      8 | });\n      9 |\n\n      at userDto (src/modules/identity/domain/user-mapper.ts:7:71)\n      at GetUserAccount.execute (src/modules/account/application/get-user-account.usecase.ts:37:26)\n      at Object.<anonymous> (test/unit/onboarding.spec.ts:81:9)\n\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/price-dynamics.spec.ts\n\nTest Suites: 2 failed, 9 passed, 11 total\nTests:       2 failed, 48 passed, 50 total\nSnapshots:   0 total\nTime:        20.637 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "5c40f83",
+  "dirty": true
+}

@@ -19,10 +19,11 @@ export class GetUserAccount {
             }), this.assets.connections({
                 userId: id
             }), this.markets.list()]);
-        const sourceIds = [...panels, ...connections].map(item => item.id);
-        const readings = sourceIds.length ? await this.repo.readings(panels.map(p => p.id), connections.map(c => c.id)) : [];
+        const panelIds = [...panels.map(p => p.id), `sim:${id}:panel`];
+        const connectionIds = [...connections.map(c => c.id), `sim:${id}:connection`];
+        const readings = await this.repo.readings(panelIds, connectionIds);
         const recentTrades = await this.repo.trades(id), certificates = await this.repo.certificates(id);
-        const dailySummaries = await this.repo.dailySummaries(id, panels.map(p => p.id), connections.map(c => c.id));
+        const dailySummaries = await this.repo.dailySummaries(id, panelIds, connectionIds);
         const simulatedReadings = readings.filter(r => r.simulated).map(({ tx: _tx, blockNumber: _block, shortfallWh: _s, handled: _h, ...r }) => ({ ...r, simulated: true as const }));
         const simulatedTrades = recentTrades.filter(r => r.simulated).map(({ tx: _tx, connectionId: _c, ...r }) => ({ ...r, simulated: true as const }));
         const simulatedCertificates = certificates.filter(r => r.simulated).map(({ tx: _tx, ...r }) => ({ ...r, simulated: true as const }));
