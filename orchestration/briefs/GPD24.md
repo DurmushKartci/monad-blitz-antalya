@@ -1,0 +1,6 @@
+<!-- roku-record type=brief id=GPD24 -->
+# Lane brief
+Görev: GPD24 (ACİL, 4 dk) — Sohbet penceresi genişletilemiyor: CSS `resize: both` tutamacı sağ altta, pencere ekranın sağ altına sabit olduğu için çalışmıyor.
+Model codex gpt-6.1-sol, low. Workspace .worktrees/lane-gpd24. İzinli YALNIZ: apps/web/components/sohbet/MaskotSohbet.tsx, apps/web/components/sohbet/sohbet.module.css. Commit izni var (proje sahibi, 16:20'den önce). Push yapma.
+Yap: `.panel`'den `resize: both` kaldır. Panelin SOL ÜST köşesine görünür bir sürükleme tutamacı (küçük çapraz çizgili kare, aria-label "Pencereyi boyutlandır", cursor: nwse-resize). Pointer events ile sürükleyince genişlik = başlangıç genişliği + (başlangıç x − güncel x), yükseklik = başlangıç yüksekliği + (başlangıç y − güncel y); sınırlar mevcut min/max (min 320×360, max %90 ekran). Mevcut localStorage kaydını kullan. Başlıktaki kapat düğmesinin yanına "Büyüt/Küçült" düğmesi: büyükte 640×min(80vh,760px), küçükte varsayılan 340×460. Mobilde (≤560px) tutamaç gizli. Renk/tipografi aynı.
+Test: npm --prefix apps/web run typecheck (test_kaydi.py ile, amaç "Sohbet penceresi boyutlandırma"). Commit "GPD24: sohbet penceresi sol üstten boyutlanır" + Co-Authored-By. 4 dk. İzleme worker gpd24-sohbet.

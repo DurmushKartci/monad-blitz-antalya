@@ -20,6 +20,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPD21 | [ACİL: panel oluşturma başarılı ama hata görünüyor](GPD21.md) | küçük | BACKLOG | 100 | durmus |
 | GPD22 | [Panel yönlendirme, tahmini üretim eğrisi, sohbet penceresi](GPD22.md) | normal | BACKLOG | 100 | durmus |
 | GPD23 | [ACİL: kullanıcı panelleri ve tüketim noktaları ölçülmüyor](GPD23.md) | normal | BACKLOG | 100 | durmus |
+| GPD24 | [Sohbet penceresi sol üstten boyutlanır](GPD24.md) | küçük | BACKLOG | 100 | durmus |
 | GPD3 | [Kontrat: GunesPayi (ERC-1155 enerji, pazar, havuz, kurallar, sertifika), testler, deploy](GPD3.md) | normal | BACKLOG | 90 | durmus |
 | GPD4 | [NestJS backend: auth, emanetli cüzdan, zincir, indeksleyici, simülatör, otomasyon, API](GPD4.md) | normal | BACKLOG | 85 | durmus |
 | GPD5 | [Hibrit demo saati: hızlı akış, toplu zincir kaydı, demo modu, harcama sınırı](GPD5.md) | normal | BACKLOG | 95 | durmus |
