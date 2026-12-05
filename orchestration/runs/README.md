@@ -6,3 +6,9 @@ Worker her teslimde testleri, hataları ve doğrulanmayan katmanları burada kay
 |---|---|
 
 [Dosyalama ve kullanım](../../orchestration/protocols/filing.md) · [Proje haritası](../../README.md)
+
+## Yeni kayıtlar
+
+| Kimlik | Tür | Görev |
+|---|---|---|
+| [GPD1](GPD1.md) | run | GPD1 |

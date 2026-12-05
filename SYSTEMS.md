@@ -4,6 +4,7 @@ Yönetici kapsam açarken, worker entegrasyon yaparken bu envanteri kullanır. D
 
 | Sistem / durum | Giriş komutu veya tetik | Klasör | Akış adımı / son kullanım kanıtı |
 |---|---|---|---|
+| Mesaj tüneli · koşullu | `python3 scripts/tunel/tunel.py dinle` / `push origin main` | [tunel](scripts/tunel/README.md) | İki makinede Claude oturumları; sahibi Durmuş; localhost sözleşme testleri `tests/tunel/` (GPD1), canlı yayın yöneticiye ait |
 | Proje çekirdeği · çekirdek | `python3 scripts/core/roku_project.py --help` | [core](scripts/core/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
 | Contributor · çekirdek | `python3 scripts/core/contributions.py onboard --help` | [contributions](contributions/README.md) | Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
 | Kişi rehberi · çekirdek | `python3 scripts/core/kisiler.py liste` | [people](people/README.md) | Ekip, müşteri ve dış kişiler; Henüz proje kullanım kanıtı yok; ilgili adımda pilotla doğrulanacak |
