@@ -1,0 +1,171 @@
+<!-- Plan: kabuksuz HTML parçası. Stil, gezinme ve şema çizimi panodan gelir. Kurallar: orchestration/protocols/planning.md. -->
+<header data-plan data-status="onay-bekliyor" data-kind="general" data-created="2026-12-05">
+<h1>Güneş Payı — arayüz ekran şablonu</h1>
+<p>Zeynep'in Next.js'e geçerken kullanacağı ekran şablonu: hangi sayfalar var, nasıl birbirine bağlanıyor, her sayfada hangi bölüm nerede duruyor, hangi veriyi nereden alıyor ve kullanıcının durumuna göre (yeni kullanıcı, yalnız üretici, yalnız tüketici, ikisi birden) ne görünüyor. Onaylı tasarım P-02'nin ekran bölümünü ayrıntılandırır; ürünü değiştirmez. Renk, yazı tipi, maskot ve bileşen görünümü Zeynep'in tasarım dilindedir (design/DESIGN.md, design/mockups); bu şablon yalnız yerleşimi, içeriği ve durumları söyler.</p>
+</header>
+
+<section id="ozet"><h2>Yönetici özeti</h2>
+<p>Uygulamada 10 sayfa var. Kullanıcı kayıt olduğunda ne üretici ne tüketicidir; panel ekleyince üretici, bağlantı noktası (ev, dükkân) ekleyince tüketici olur, ikisini birden ekleyen ikisidir. Bu yüzden "Hesabım" sayfası kullanıcının durumuna göre dört farklı görünür; hiçbir şeyi yoksa onu ilk adıma yönlendirir. Pazar sayfası herkese açıktır ve uygulamanın vitrinidir: anlık fiyat, gün içi fiyat ve arz grafiği, canlı işlem akışı ve "Hemen al". Her işlemden sonra kullanıcı işlemin zincirdeki bağlantısını görür.</p>
+<div data-kartlar>
+<div data-kart><b>10</b><span>sayfa</span><small>4'ü herkese açık</small></div>
+<div data-kart><b>4</b><span>kullanıcı durumu</span><small>yeni, üretici, tüketici, ikisi</small></div>
+<div data-kart><b>6</b><span>mockup zaten var</span><small>landing, giriş, kayıt, dashboard, pazar, arama</small></div>
+<div data-kart><b>14:45</b><span>mock veriyle hazır</span><small>15:30 gerçek backend</small></div>
+</div>
+<div data-ikili>
+<div data-kutu="bugun"><h4>Şu an</h4><ul><li>Tasarım dili, bileşenler ve 6 statik mockup hazır.</li><li>Panel, bağlantı noktası, kural ve sertifika ekranları yok; kullanıcı durumlarına göre görünüm tanımlı değil.</li></ul></div>
+<div data-kutu="sonra"><h4>Şablonla</h4><ul><li>Her sayfanın adresi, bölümleri, verisi ve durumları tek yerde.</li><li>Zeynep'in agent'ı tahmin etmeden Next.js sayfalarını kurar.</li></ul></div>
+</div>
+</section>
+
+<section id="kararlar"><h2>Senin kararın gereken konular</h2>
+<div data-kutu="karar"><h4>Karar 1: Pazar sayfası girişsiz görülebilsin mi?</h4>
+<p><b>Seçenekler:</b> A: Evet; pazar ve sertifika sayfaları herkese açık, "Hemen al" girişe yönlendirir. · B: Her şey giriş ister.</p>
+<p><b>Önerim:</b> A. Jüri telefondan açtığı an canlı fiyatı ve işlemleri görür; ürünün vitrini o sayfa.</p>
+<p><b>Beklerse:</b> sayfa koruma kuralları bekler.</p></div>
+<div data-kutu="karar"><h4>Karar 2: "Arama" mockup'ı ne olsun?</h4>
+<p><b>Seçenekler:</b> A: "Pazarlar" sayfasına dönüşsün (pazar listesi, türe göre filtre ve ada göre arama). · B: Sonraya kalsın.</p>
+<p><b>Önerim:</b> A. Bir kullanıcı panel ya da bağlantı eklerken pazar seçmek zorunda; liste ve arama zaten gerekiyor, mockup boşa gitmez.</p>
+<p><b>Beklerse:</b> pazar seçimi bekler.</p></div>
+</section>
+
+<section id="baglam"><h2>Bağlam ve sorun</h2>
+<p>Onaylı tasarım: <a href="P-02-gunes-payi-urun-ve-sistem-tasarimi.html">P-02</a> (ekran taslakları, arayüz sözleşmeleri), kararlar <a href="../decisions/S-12-urun-tasarim-kararlari.md">S-12</a> ve <a href="../decisions/S-13-kendi-giris-sistemi.md">S-13</a>. Veri sözleşmesi ve örnek veriler: <a href="../packages/shared/README.md">packages/shared</a>. Zeynep'in tasarım dili ve mockup'ları: design/DESIGN.md, design/mockups (GPZ2, GPZ3).</p>
+<p>Ürün kavramları kısaca: <b>Pazar</b> (site, apartman, fabrika, OSB) kendi enerji pazarıdır. <b>Panel</b> bir pazara bağlı güneş panelidir, üretir. <b>Bağlantı noktası</b> kullanıcının elektrik kullandığı yerdir (ev, dükkân, tesis), bir pazara bağlıdır, tüketir. Bir kullanıcının farklı pazarlarda birden çok paneli ve bağlantı noktası olabilir. Enerji birimi zincirde Wh, ekranda kWh; ödeme MON, yanında temsili TL.</p>
+</section>
+
+<section id="hedefler"><h2>Hedefler ve kapsam</h2>
+<h3>Site haritası</h3>
+<pre data-sema="akis" data-baslik="Sayfalar ve geçişler">
+yon LR
+L[Landing /] --> PZ[Pazarlar /pazarlar]
+L --> G[Giriş /giris]
+L --> K[Kayıt /kayit]
+PZ --> PD[Pazar /pazar/id]
+K --> H[Hesabım /hesabim]
+G --> H
+H --> PY[Panel ekle /panel/yeni]
+H --> PK[Panel ve satış kuralı /panel/id]
+H --> BY[Bağlantı ekle /baglanti/yeni]
+H --> BK[Bağlantı ve alım kuralı /baglanti/id]
+H --> PD
+H --> S[Sertifika /sertifika/no]
+PD --> S
+grup Herkese açık: L, PZ, PD, S, G, K
+</pre>
+<h3>Ortak iskelet (her sayfada)</h3>
+<ul>
+<li><b>Üst çubuk:</b> solda logo ve "Güneş Payı"; ortada Pazarlar, Hesabım; sağda girişsizken "Giriş yap" ve "Kayıt ol", girişliyken ad, kısa cüzdan adresi (0x84…E981, kopyala düğmesi) ve MON bakiyesi, menüde Çıkış.</li>
+<li><b>Alt bilgi:</b> "Monad testnet üzerinde çalışır · gerçek para yoktur", kontrat adresi gezgin bağlantısıyla.</li>
+<li><b>İşlem bildirimi (toast):</b> her yazma işleminden sonra "İşlem gönderildi" → "Zincire yazıldı" ve "Gezginde gör" bağlantısı (tx.explorerUrl); hata olursa backend'in Türkçe mesajı.</li>
+<li><b>Birimler:</b> enerji "12,40 kWh" (2 ondalık), fiyat "0,0012 MON/kWh" ve altında küçük "≈ 0,05 ₺", para "0,0153 MON". Formatlar packages/shared/src/price.ts içindeki yardımcılarla.</li>
+<li><b>Canlı veri:</b> pazar ve hesap sayfaları /events (SSE) akışını dinler; yeni olayda ilgili kart yumuşakça güncellenir.</li>
+</ul>
+<h3>Kullanıcı durumları ve Hesabım görünümü</h3>
+<table><thead><tr><th>Durum</th><th>Nasıl anlaşılır</th><th>Hesabım'da ne görünür</th></tr></thead><tbody>
+<tr><td>Yeni kullanıcı</td><td>panel yok, bağlantı yok</td><td>Karşılama kartı (maskotla): "Cüzdanın hazır, ilk adımını seç". İki büyük seçenek: "Güneş panelim var → Panel ekle" ve "Elektrik kullanıyorum → Bağlantı noktası ekle". Altında "Pazarlara göz at".</td></tr>
+<tr><td>Yalnız üretici</td><td>panel var, bağlantı yok</td><td>Üretim özeti (bugün üretilen kWh, havuza giden kWh, çekilebilir gelir + "Gelirimi çek"), Panellerim kartları, cüzdandaki kWh ("Elden sat"). İnce bir öneri kartı: "Kendi tüketimini de bağla".</td></tr>
+<tr><td>Yalnız tüketici</td><td>bağlantı var, panel yok</td><td>Tüketim özeti (bugün tüketilen kWh, satın alınan kWh, harcanan MON, otomasyon bütçesi + "Bütçe yatır"), Bağlantı noktalarım kartları, sertifikalar. Öneri kartı: "Panelin varsa ekle, üret ve sat".</td></tr>
+<tr><td>İkisi birden</td><td>ikisi de var</td><td>Üstte iki özet yan yana (Üretim / Tüketim), net denge (üretilen − tüketilen), altında sekmeler: Panellerim, Bağlantılarım, İşlemler, Sertifikalar.</td></tr>
+</tbody></table>
+<p>Birden çok pazar: kullanıcının paneli ya da bağlantısı birden çok pazardaysa bakiye ve gelir pazar başına ayrı gösterilir (pazar adı etiketiyle). Örnek veride Can iki pazarda.</p>
+
+<h3>Sayfalar</h3>
+<table><thead><tr><th>Sayfa ve adres</th><th>Amaç</th><th>Veri (uç · örnek dosya)</th><th>Bölümler (yukarıdan aşağı)</th><th>Durumlar</th></tr></thead><tbody>
+<tr><td>Landing /</td><td>Ürünü 10 saniyede anlatmak, pazara ya da kayda götürmek</td><td>GET /markets · markets.json (canlı fiyat şeridi için)</td><td>Hero (maskot, "Güneşini komşunla paylaş" tarzı tek cümle, "Pazarı gör" ve "Kayıt ol"); canlı fiyat şeridi (iki pazarın anlık fiyatı); nasıl çalışır (Üret → Havuza düşer → Fiyat kendiliğinden oluşur → Otomatik al → Sertifika); neden blockchain ve neden Monad; alt çağrı</td><td>Fiyat yüklenemezse şerit gizlenir</td></tr>
+<tr><td>Kayıt /kayit</td><td>Hesap ve cüzdan açmak</td><td>POST /auth/register · register.json</td><td>Ad, e-posta, şifre (en az 8), gönder. Başarıda kart: "Cüzdanın hazır: 0x…, gaz için 0,05 MON yüklendi" → Hesabım</td><td>409 kayıtlı e-posta, 400 alan hataları; gaz yüklemesi başarısızsa uyarı ama devam</td></tr>
+<tr><td>Giriş /giris</td><td>Oturum açmak</td><td>POST /auth/login · login.json</td><td>E-posta, şifre, gönder; "Hesabın yok mu? Kayıt ol"</td><td>401 "E-posta ya da şifre hatalı"</td></tr>
+<tr><td>Hesabım /hesabim</td><td>Kullanıcının bütün durumu</td><td>GET /me, GET /users/:id · me.json, user.ayse/mehmet/elif/can.json</td><td>Yukarıdaki dört durum tablosuna göre</td><td>Yükleniyor iskeleti; giriş yoksa /giris</td></tr>
+<tr><td>Panel ekle /panel/yeni</td><td>Panel kaydetmek</td><td>GET /markets, POST /panels · createPanel.json</td><td>Pazar seç (kart listesi, arama), panel adı, kapasite (kWp); sonra satış kuralı adımı (varsayılan: Tam otomatik, %70, en düşük fiyat taban)</td><td>İşlem bildirimi; başarıda panel sayfası</td></tr>
+<tr><td>Panel /panel/:id</td><td>Üretimi görmek, satış kuralını değiştirmek</td><td>GET /users/:id (panel), PUT /panels/:id/rule · panelRule.json</td><td>Üst: panel adı, pazar etiketi, kapasite. Bugünkü üretim grafiği (çubuk, 15 dk). Satış kuralı formu: Tam otomatik / Elle; satış yüzdesi kaydırıcı (0–100); en düşük fiyat; Kaydet. Açıklama: "Üretiminin %70'i fiyat en az X iken havuza düşer, kalanı cüzdanında kalır."</td><td>Elle modda yüzde alanı kapalı</td></tr>
+<tr><td>Bağlantı ekle /baglanti/yeni</td><td>Elektrik kullandığı yeri kaydetmek</td><td>GET /markets, POST /connections · createConnection.json</td><td>Pazar seç, ad ("Ev", "Dükkân"), tür (ev/dükkân/tesis); sonra alım kuralı adımı</td><td>İşlem bildirimi</td></tr>
+<tr><td>Bağlantı /baglanti/:id</td><td>Tüketimi görmek, alım kuralını ve bütçeyi yönetmek</td><td>GET /users/:id, PUT /connections/:id/rule, POST /deposit, /withdraw · connectionRule.json, deposit.json, withdraw.json</td><td>Bugünkü tüketim grafiği; alım kuralı: mod seçimi (Tüketimimi karşıla / Günlük hedef / Kapalı), tavan fiyat, günlük bütçe, günlük hedef kWh (yalnız hedef modunda); otomasyon bütçesi kartı (kalan MON, Yatır, Çek). Açıklama: "Fiyat X'in altındayken ve günlük bütçen dolmadıysa sistem senin yerine alır; bu kuralı sunucu bile aşamaz."</td><td>Bütçe 0 ise uyarı: "Otomatik alım için bütçe yatır"</td></tr>
+<tr><td>Pazarlar /pazarlar</td><td>Pazarları bulmak (arama mockup'ı)</td><td>GET /markets · markets.json</td><td>Arama kutusu, tür filtresi (Site, Apartman, Fabrika, OSB); pazar kartları: ad, tür, anlık fiyat, havuzdaki arz, panel ve bağlantı sayısı, küçük gün içi fiyat çizgisi</td><td>Boş arama sonucu</td></tr>
+<tr><td>Pazar /pazar/:id</td><td>Vitrin: fiyat, arz, canlı işlemler, alım</td><td>GET /markets/:id, /markets/:id/price-history, /events · market.gunesli.json, price-history.gunesli.json, events.sample.json</td><td>Üst: pazar adı ve türü; büyük anlık fiyat (ve son değişim oku), havuzdaki arz kWh. Ana grafik: 24 saat fiyat (çizgi) ve arz (alan), sabah pahalı/öğlen ucuz okunur. Sağda "Hemen al" kartı: kWh girişi, anlık fiyat, tahmini toplam, tavan fiyat (kayma), Al düğmesi (girişsizse Giriş'e). Altta canlı işlem akışı (üretim, alım, sertifika satırları, her biri gezgin bağlantılı). Kullanıcı bu pazardaysa: havuz payım, çekilebilir gelir, Gelirimi çek, cüzdandaki kWh ve Elden sat.</td><td>Havuz boşken "Şu an satılık enerji yok, fiyat tavanda"</td></tr>
+<tr><td>Sertifika /sertifika/:no</td><td>Herkesin doğrulayabileceği yeşil enerji belgesi</td><td>GET /certificates/:no · certificate.json</td><td>Belge görünümü: no, sahip (kısa adres), pazar, kWh, tarih; köken (hangi pazar, satın alma mı öz tüketim mi); yakma işlemi bağlantısı; "Bu enerji bir kez kullanıldı ve tekrar sayılamaz"; QR (sayfanın adresi)</td><td>Bulunamadı: "Böyle bir sertifika yok"</td></tr>
+</tbody></table>
+<h3>Kapsam dışı</h3><ul>
+<li>Pazar oluşturma ekranı (iki pazar tohumla gelir), yönetici onayı, profil ayarları, şifre sıfırlama.</li>
+<li>Kendi MetaMask cüzdanını bağlama.</li></ul>
+<h3>Başarı ölçütleri</h3><ul>
+<li>Dört örnek kullanıcının her biriyle (mock) Hesabım doğru görünümü gösteriyor.</li>
+<li>Pazar sayfası telefonda tek elle okunuyor; fiyat, grafik ve "Hemen al" ilk ekranda.</li>
+<li>Her yazma işleminde gezgin bağlantısı görünüyor.</li>
+<li>NEXT_PUBLIC_API_URL verildiğinde mock yerine gerçek backend'den aynı ekranlar çalışıyor.</li></ul>
+</section>
+
+<section id="kisitlar"><h2>Varsayımlar ve kısıtlar</h2>
+<ul>
+<li>Yalnız apps/web ve design altına Zeynep yazar; packages/shared'i yalnız Durmuş değiştirir (RULES).</li>
+<li>Next.js (App Router, TypeScript); tasarım dili ve bileşenler GPZ2'den.</li>
+<li>Blitz modu: kısa kontroller, tek tur inceleme ve tasarım hakemi.</li>
+<li>Backend 15:00 civarı hazır olur; adres tünelden gelir. O zamana kadar mock modu.</li>
+</ul>
+</section>
+
+<section id="yaklasim"><h2>Yaklaşım ve seçenekler</h2>
+<p>Tek veri katmanı: NEXT_PUBLIC_API_URL boşsa packages/shared/mocks'tan okur, doluysa backend'e gider; sayfalar farkı bilmez. Mock modunda giriş, dört örnek kullanıcıdan birini seçtiren küçük bir "örnek hesap" menüsü sunabilir (yalnız mock modunda görünür) ki dört durum hızla gösterilsin.</p>
+<h3>Yerleşim taslakları</h3>
+<pre data-sema="ekran">
+ekran Pazar (masaüstü)
+2: [!Güneşli Konut Sitesi · Site 6] [Anlık fiyat ve değişim 3] [Havuz arzı 3]
+6: [%24 saat fiyat ve arz 8] [=Hemen al: kWh, toplam, tavan 4]
+4: [#Canlı işlem akışı 8] [Havuz payım ve gelirim 4]
+ekran Pazar (mobil)
+2: [!Pazar adı 12]
+2: [Anlık fiyat 6] [Havuz arzı 6]
+4: [%24 saat grafik 12]
+3: [=Hemen al 12]
+4: [#Canlı akış 12]
+ekran Hesabım yeni kullanıcı (mobil)
+2: [!Merhaba Ayşe 9] [~Maskot 3]
+3: [Cüzdanın hazır 12]
+3: [Panel ekle* 6] [Bağlantı noktası ekle* 6]
+2: [Pazarlara göz at> 12]
+ekran Hesabım ikisi birden (masaüstü)
+3: [Üretim özeti ve gelirim 6] [Tüketim özeti ve bütçem 6]
+2: [@Panellerim, Bağlantılarım, İşlemler, Sertifikalar 12]
+5: [#Seçili sekmenin kartları 12]
+ekran Bağlantı ve alım kuralı (mobil)
+2: [!Ev · Güneşli Konut 12]
+3: [%Bugünkü tüketim 12]
+2: [@Tüketimimi karşıla, Günlük hedef, Kapalı 12]
+2: [=Tavan fiyat 6] [=Günlük bütçe 6]
+2: [Otomasyon bütçesi 8] [Yatır> 4]
+2: [Kaydet* 12]
+</pre>
+</section>
+
+<section id="is"><h2>İş kırılımı</h2>
+<table><thead><tr><th>Lane</th><th>Kapsam</th><th>Rol</th><th>Önkoşul</th><th>Teslim</th><th>Doğrulama</th></tr></thead><tbody>
+<tr><td>GPZ4</td><td>apps/web: iskelet, veri katmanı, 10 sayfa</td><td>Zeynep (kendi yöneticisi)</td><td>Bu şablon, packages/shared</td><td>Mock veriyle çalışan uygulama</td><td>Tarayıcıda dört kullanıcı durumu ve pazar sayfası</td></tr>
+<tr><td>GPZ5</td><td>Gerçek backend'e bağlama</td><td>Zeynep</td><td>GPD4 yayında</td><td>Gerçek veriyle demo</td><td>Kayıt → panel → alım → sertifika uçtan uca</td></tr>
+</tbody></table>
+</section>
+
+<section id="zaman"><h2>Zamanlama</h2>
+<pre data-sema="zaman">
+birim: yarım saat (1 = 12:45, 7 = 15:45)
+bolum Zeynep
+GPZ4 iskelet ve veri katmanı: 1-1
+GPZ4 Pazar ve Hesabım: 2-3
+GPZ4 Panel, Bağlantı, Sertifika, Pazarlar: 3-4
+GPZ5 gerçek backend: 5-6
+Ekran görüntüleri filme: 6-7 *
+</pre>
+</section>
+
+<section id="riskler"><h2>Riskler ve önlemler</h2>
+<table><thead><tr><th>Risk</th><th>Olasılık</th><th>Etki</th><th>Önlem</th><th>Gerçekleşirse</th></tr></thead><tbody>
+<tr><td>10 sayfa yetişmez</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="yuksek">Yüksek</span></td><td>Sıra: Pazar, Hesabım, Kayıt/Giriş, Bağlantı, Panel, Sertifika, Landing, Pazarlar</td><td>Pazarlar ve ekleme sayfaları sadeleşir</td></tr>
+<tr><td>Mock ile gerçek API arasında fark</td><td><span data-durum="orta">Orta</span></td><td><span data-durum="orta">Orta</span></td><td>Tek veri katmanı ve paylaşılan tipler</td><td>Fark tünelden Durmuş'a</td></tr>
+</tbody></table>
+</section>
+
+<section id="dogrulama"><h2>Doğrulama ve kabul</h2>
+<ul><li>Gerçek tarayıcıda masaüstü ve telefon genişliğinde dört kullanıcı durumu ve pazar sayfası; tasarım hakemi tek tur.</li><li>Doğrulanamayacak: gerçek backend bağlanana kadar canlı işlem.</li></ul>
+</section>
+
+<section id="gunluk"><h2>Değişiklik günlüğü</h2>
+<ul><li>2026-12-05 12:40: şablon açıldı (Durmuş'un isteği: Zeynep'in Next.js sayfaları için ne nerede, nasıl görünsün).</li></ul>
+</section>
