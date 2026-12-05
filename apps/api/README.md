@@ -33,10 +33,10 @@ npm --prefix apps/api run seed
 | DATABASE_URL | PostgreSQL URL; varsayılan `postgresql://localhost:5432/gunes_payi_dev` |
 | JWT_SECRET / WALLET_ENC_KEY | JWT imzası / emanetli anahtar şifrelemesi; boş bırakılamaz |
 | RPC_URL / CHAIN_ID | Monad testnet RPC / varsayılan 10143 |
-| CONTRACT_ADDRESS / DEPLOY_BLOCK | İndekslenecek kontrat / ilk blok; deployment.json varsa oradan da alınır |
+| CONTRACT_ADDRESS / DEPLOY_BLOCK | İndekslenecek kontrat / ilk blok; boşsa `packages/shared/abi/deployment.json` |
 | FUNDER_PRIVATE_KEY / GAS_TOPUP_MON | Yeni cüzdana fon gönderici / varsayılan 0.05 MON |
 | METER_PRIVATE_KEY / AUTOMATION_PRIVATE_KEY | Yetkili sayaç ve otomasyon imzacıları |
-| SLOT_SECONDS / DEMO_DAY_MINUTES | Varsayılan 10 saniye/dilim ve 16 dakika/demo günü (96 dilim) |
+| SLOT_SECONDS / DEMO_DAY_MINUTES | Varsayılan 10 saniye/dilim ve 16 dakika/demo günü; testnet demosu için 15 önerilir (64 dilim) |
 | INDEXER_ENABLED / SIMULATOR_ENABLED / AUTOMATION_ENABLED | Yalnız `true` açar; varsayılan kapalı |
 | CORS_ORIGIN | İzinli web origin; virgülle birden fazla origin, varsayılan localhost:3000 |
 | SEED_PASSWORD | Dört demo kullanıcısının şifresi; yalnız seed için, en az 8 karakter |
@@ -71,11 +71,26 @@ Girdi ve çıktılar [`packages/shared/src/api.ts`](../../packages/shared/src/ap
 
 Simülatör her dilimde 06–20 güneş eğrisi + bulut katsayısı, sabah/akşam tüketim tepesi kullanır. Simülasyon dilimi DB'de korunur; varsayılan her dilim 15 sanal dakikadır. Tek imzacı işlemleri adres bazında sıraya alınır ve receipt beklenir. Bu nonce garantisi tek API süreci içindir; aynı anahtarla ikinci bir süreç başlatılmaz. Otomasyon eksik tüketim veya günlük hedef için arz/fiyat/bütçe kontrolünden sonra gönderir; son otorite kontrat kurallarıdır. Reddedilen işlem sır açığa çıkarmadan loglanır.
 
-Seed zincir olaylarından iki pazarı yükler; Ayşe (2 panel), Mehmet (tüketici), Elif (panel + bağlantı), Can (iki pazarda bağlantı), kurallar ve küçük deposit oluşturur. Tekrar çalıştırmada mevcut email ve varlıklar korunur. Gaz aktarımı başarısızsa seed durur; auth kaydı korunur.
+Seed zincir olaylarından iki pazarı yükler; Ayşe (2 panel), Mehmet (tüketici), Elif (panel + bağlantı), Can (iki pazarda bağlantı), satış kuralı (otomatik %80, taban fiyat), alım kuralı (consumption, tavan fiyat, günlük 0,002 MON) ve cüzdan başına 0,005 MON deposit oluşturur. Kullanıcı başına gereken gaz (işlem × 150k gas × gaz fiyatı × 1,2) funder'dan tamamlanır. Tekrar çalıştırmada mevcut kullanıcı, panel, bağlantı, kural ve deposit atlanır; hiç işlem gönderilmez. Simülatör yalnız bu dört tohum kullanıcısının panel/bağlantılarını ölçer (gaz sınırı); otomasyon kuralı açık tüm bağlantılara uygulanır.
+
+### Gerçek testnet çalıştırma sırası
+
+```sh
+npm --prefix apps/api run build
+npm --prefix apps/api run seed      # bir kez; tekrar güvenli
+SIMULATOR_ENABLED=true AUTOMATION_ENABLED=true INDEXER_ENABLED=true SLOT_SECONDS=15 npm --prefix apps/api start
+```
+
+Komut satırı değişkenleri `.env` değerlerinin önüne geçer. Demo için **SLOT_SECONDS=15** önerilir: bir dilimde 7 sayaç işlemi + 0–3 otomatik alım sıralı gönderilir (~8–12 sn); 10 sn dilim taşar ve atlanır. İlk dilim yeni bir demo gününün 07:00'sinden başlar.
+
+Gaz (Monad gaz limitini ücretlendirir, ~102 gwei ile ölçüldü): sayaç/otomasyon işlemi başına ~0,01 MON, dilim başına ~0,07–0,1 MON, yani dakikada ~0,3–0,4 MON (SLOT_SECONDS=15). Seed bir kez ~0,33 MON (4 kullanıcı gazı + 0,015 MON deposit). Funder = meter = automation (deployer) olduğu için demo süresini bakiyeye göre sınırlayın; simülatörü demo dışında kapalı tutun. Her dilimden sonra log toplam işlem ve gaz harcamasını yazar.
 
 ## Entegrasyon notları
 
-- Resmî `packages/shared/abi/GunesPayi.json` varsa kullanılır; yoksa [`abi.fallback.ts`](src/chain/abi.fallback.ts) GPD3 brief imzalarını sağlar. Gerçek ABI/getter alanları GPD3 teslimiyle birlikte doğrulanmalıdır.
+- ABI yalnız `packages/shared/abi/GunesPayi.json` dosyasından okunur (elle yazılmış yedek ABI kaldırıldı). Adres `CONTRACT_ADDRESS`, ilk blok `DEPLOY_BLOCK` (boş veya 0 ise) yoksa `deployment.json`'dan gelir.
+- Kontrat custom error'ları (`Unauthorized`, `PriceLimit`, `BudgetLimit`, `ModeLimit`, `InsufficientDeposit`, `InsufficientPool`, `DuplicateReading`, `NothingToClaim`, `ERC1155InsufficientBalance` …) [errors.ts](src/errors.ts) içinde Türkçe `{error:{code,message}}`'a çevrilir; gaz yetersizliği `INSUFFICIENT_GAS`.
+- Otomasyon zincirdeki sınırları okur: consumption modunda `outstandingShortfall` (aşan istek `ModeLimit`), UTC gününe göre `dailySpent`/`dailyBoughtWh`, `deposits`, havuz arzı ve fiyat. Havuz payı `positions` + `pools` epoch'u ile hesaplanır; boşalmış epoch'taki pay 0 gösterilir.
+- Aynı adresten gönderimler yerel nonce sayacıyla sıralanır (RPC'nin pending sayısı gecikebiliyor).
 - Shared RegisterResponse başarılı fonlamayı varsayar: başarısız topup'ta `tx.hash`/`explorerUrl` boş, `gasFunding` sıfırdır; ek `gasTopup.status=failed` alanı nedeni belirtir. Başarılı işlem uydurulmaz. Shared sözleşmesinde bu durumun açık tipi eksiktir.
 - Kontrat deposit'i bağlantı başına değil kullanıcı başına tutar. Her bağlantıda aynı ortak bakiye gösterilir; kural gövdesindeki deposit bir yatırma talimatı değildir. Yatırma/çekme ayrı uçlardandır.
 - Elle retire kontratı connectionId almaz; verilen bağlantı sahiplik/pazar için doğrulanır, zincirin döndürdüğü sertifika bağlantısı null korunur.

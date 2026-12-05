@@ -26,7 +26,7 @@ describe('Transactional chain projection and SSE replay (local PostgreSQL)', () 
       event('MarketCreated', { marketId: base, manager: owner, name: 'Synthetic projection market', kind: 0, refPricePerKwh: 1000n, refSupplyWh: 20000n, floorPerKwh: 400n, capPerKwh: 3000n }, 0),
       event('PanelRegistered', { panelId: BigInt(panelId), marketId: base, owner, capacityW: 6000n }, 1),
       event('ConnectionRegistered', { connId: BigInt(connectionId), marketId: base, owner, kind: 0 }, 2),
-      event('SellRuleSet', { panelId: BigInt(panelId), autoSell: true, sellBps: 7000n, minPricePerKwh: 400n }, 3),
+      event('SellRuleSet', { panelId: BigInt(panelId), automatic: true, sellBps: 7000n, minPricePerKwh: 400n }, 3),
       event('BuyRuleSet', { connId: BigInt(connectionId), mode: 1, maxPricePerKwh: 3000n, dailyBudgetWei: 10000n, dailyTargetWh: 0n }, 4),
       event('Deposited', { user: owner, amount: 10000n }, 5),
       event('Withdrawn', { user: owner, amount: 1000n }, 6),

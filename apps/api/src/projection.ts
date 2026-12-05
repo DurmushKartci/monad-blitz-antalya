@@ -104,7 +104,7 @@ export class ProjectionService implements OnModuleInit, OnModuleDestroy {
       }
       case 'SellRuleSet': {
         const panel = await db.findOneByOrFail(PanelEntity, { chainId: String(a.panelId) });
-        panel.rule = { mode: (a.autoSell ?? a.auto ?? a.enabled) ? 'auto' : 'manual', sellPercent: Number(a.sellBps) / 100, minPrice: amount(a.minPricePerKwh) };
+        panel.rule = { mode: a.automatic ? 'auto' : 'manual', sellPercent: Number(a.sellBps) / 100, minPrice: amount(a.minPricePerKwh) };
         await db.save(panel); break;
       }
       case 'BuyRuleSet': {
@@ -170,6 +170,8 @@ export class ProjectionService implements OnModuleInit, OnModuleDestroy {
         const poolShare = await this.share(user.id, a.user, marketId, event.blockNumber);
         return envelope('poolDeposit', { userId: user.id, wh: safeNumber(a.wh), poolShare, tx });
       }
+      // Shortfall duplicates Consumed.shortfallWh; automation reads outstandingShortfall from chain.
+      case 'Shortfall': case 'MeterSet': case 'AutomationSet': return undefined;
       case 'Claimed': {
         const user = await this.identity(db, a.user);
         return envelope('claim', { userId: user.id, amount: amount(a.amount), tx });
@@ -184,14 +186,14 @@ export class ProjectionService implements OnModuleInit, OnModuleDestroy {
     if (outputs.length === 1 && outputs[0].components) return Object.fromEntries(outputs[0].components.map((field: any, i: number) => [field.name, result[i]]));
     return Object.fromEntries(outputs.map((field: any, i: number) => [field.name, result[i]]));
   }
+  /** Pool share from positions/pools; a position from an emptied pool epoch holds no live shares. */
   async share(userId: string, wallet: Address, marketId: string, block?: bigint): Promise<PoolShare> {
-    const has = (name: string) => this.chain.abi.some((entry: any) => entry.type === 'function' && entry.name === name);
-    const shareName = ['poolShares', 'shares'].find(has) || 'poolShares';
-    const claimName = ['claimable', 'pendingIncome', 'claimableIncome'].find(has) || 'claimable';
-    const shares = await this.chain.read(shareName, [BigInt(marketId), wallet], block);
-    const claimable = await this.chain.read(claimName, [BigInt(marketId), wallet], block);
-    const market = await this.marketFields(BigInt(marketId), block);
-    return { userId, marketId, shares: String(shares), totalShares: String(market.totalShares), claimableIncome: amount(claimable) };
+    const id = BigInt(marketId);
+    const [position, pool, claimable] = await Promise.all([
+      this.chain.read('positions', [id, wallet], block), this.chain.read('pools', [id], block), this.chain.read('claimable', [id, wallet], block),
+    ]) as [readonly bigint[], readonly bigint[], bigint];
+    const [posEpoch, shares] = position, [, totalShares, poolEpoch] = pool;
+    return { userId, marketId, shares: String(posEpoch === poolEpoch ? shares : 0n), totalShares: String(totalShares), claimableIncome: amount(claimable) };
   }
   events(marketId?: string, lastId?: string): Observable<MessageEvent> {
     return new Observable((subscriber: Subscriber<MessageEvent>) => {

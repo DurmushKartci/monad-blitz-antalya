@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-124947-9b4f",
+  "purpose": "Backend testleri (entegrasyon)",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:49:47+03:00",
+  "durationSec": 5.32,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 8
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/backend.spec.ts\nPASS test/projection.spec.ts\n\nTest Suites: 2 passed, 2 total\nTests:       8 passed, 8 total\nSnapshots:   0 total\nTime:        4.832 s, estimated 6 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "f058e9f",
+  "dirty": true
+}
