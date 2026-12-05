@@ -7,7 +7,7 @@ Bağımsız inceleyen / model / effort / oturum / karar: inceleyici-gpz15 (verif
 Worker SHA / test edilen SHA / birleşen SHA / ağaç eşitliği: 391ae45 (main üzerine rebase) / lane/gpz15 HEAD / merge commit / eşit.
 Kapı komutu / çıkış kodu / sonuç / başarısız kontroller: lane içinden test_kaydi.py --kapi · HTML/yol/künye/toplam süre ≤ 89 kontrolü GEÇTİ (20261205-145439-968a) · araç testleri 45/45 GEÇTİ (20261205-145440-24c0).
 Proje sahibinin kabul sözü / tarih / arşiv etiketi: Zeynep 5 Aralık 2026 GPZ-Q24 "Önerilen yapıyı uygula" + "tanıtım videosuna … chatbot için de bir part ekleyeceğiz … total süre, chatbot partıyla beraber, 88-89 maks olsun." · archive/gpz15-20261205.
-Doğrulanmayan katmanlar / açık takipler: reduced-motion tarayıcıda denenmedi; asistan bölümünde göz takibi durağan karelerde net okunmuyor (canlı izlenmeli); yeni seslendirme metinleri proje sahibinin onayına sunuldu.
+Doğrulanmayan katmanlar / açık takipler: reduced-motion tarayıcıda denenmedi; asistan bölümünde göz takibi durağan karelerde net okunmuyor (canlı izlenmeli); yeni seslendirme metinleri proje sahibi tarafından onaylandı (5 Aralık 2026, Zeynep: "onaylıyorum ve ilettim."); proxy 403 notu ve sohbet ucu sözleşmesi Durmuş'a iletildi.
 
 [Entegrasyon protokolü](../protocols/integration.md) · [Şablonlar](../../templates/README.md)
 
