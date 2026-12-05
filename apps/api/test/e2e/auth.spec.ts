@@ -8,12 +8,15 @@ import { privateKeyToAccount } from 'viem/accounts';
 import type { LoginResponse, MeResponse, RegisterResponse } from '../../../../packages/shared/src/api';
 import { priceAt as sharedPrice } from '../../../../packages/shared/src/price.ts';
 import { AppModule } from '../../src/app.module';
+import { RegisterDemoUser } from '../../src/modules/onboarding/application/register-demo-user.usecase';
 import { UserEntity } from '../../src/modules/identity/infrastructure/user.orm-entity';
 import { priceAt as backendPrice } from '../../src/modules/market/domain/pricing';
 import { consumptionWh } from '../../src/modules/simulator/domain/consumption-profile';
 import { productionWh } from '../../src/modules/simulator/domain/solar-curve';
 import { decryptKey, encryptKey } from '../../src/modules/wallet/infrastructure/aes-gcm-wallet-vault';
 import { CHAIN_GATEWAY } from '../../src/shared/chain/chain-gateway.port';
+import { MARKET_READER } from '../../src/shared/kernel/market.port';
+import { ReadingEntity, TradeEntity, CertificateEntity } from '../../src/shared/persistence/entities';
 import { amount, txRef } from '../../src/shared/kernel/units';
 import { databaseOptions } from '../../src/shared/persistence/database.module';
 const secret = '11'.repeat(32), anotherSecret = '22'.repeat(32);
@@ -66,31 +69,58 @@ describe('PostgreSQL auth e2e (only gunes_payi_test)', () => {
             imports: [AppModule]
         }).overrideProvider(CHAIN_GATEWAY).useValue({
             fund
+        }).overrideProvider(MARKET_READER).useValue({
+            get: async () => ({ id: '3', floor: amount(400000000000000n), cap: amount(3000000000000000n) })
         }).compile();
         app = module.createNestApplication();
         await app.init();
         db = app.get(DataSource);
     });
     afterAll(async () => {
-        if (db && emails.length)
-            await db.getRepository(UserEntity).delete({
-                email: In(emails)
-            });
+        if (db && emails.length) {
+            const users = await db.getRepository(UserEntity).findBy({ email: In(emails) });
+            for (const user of users) {
+                const connectionId = `sim:${user.id}:connection`;
+                await db.getRepository(ReadingEntity).delete({ sourceId: In([`sim:${user.id}:panel`, connectionId]) });
+                await db.getRepository(TradeEntity).delete({ connectionId });
+                await db.getRepository(CertificateEntity).delete({ connectionId });
+            }
+            await db.getRepository(UserEntity).delete({ email: In(emails) });
+        }
         if (app)
             await app.close();
     });
     it('registers despite failed gas topup, logs in, serves /me, and never leaks secrets', async () => {
         const email = `gpd4-${randomUUID()}@example.invalid`;
         emails.push(email);
+        let releaseFunding!: () => void;
+        const fundingGate = new Promise<void>(resolve => { releaseFunding = resolve; });
+        fund.mockImplementationOnce(async () => {
+            await fundingGate;
+            return { tx: txRef(''), gasFunding: amount(0n), gasTopup: { status: 'failed' as const } };
+        });
         const registered = await request(app.getHttpServer()).post('/auth/register').send({
             email, name: 'Test Kullanıcısı', password
-        }).expect(201);
+        }).expect(201).catch(error => {
+            releaseFunding();
+            throw error;
+        });
         const body: RegisterResponse & {
             gasTopup: {
                 status: string;
             };
+            onboarding: { status: 'pending' | 'done' | 'failed' };
         } = registered.body;
-        expect(body.gasTopup.status).toBe('failed');
+        try {
+            expect(body.gasTopup.status).toBe('pending');
+            expect(body.onboarding.status).toBe('pending');
+            expect(app.get(RegisterDemoUser).status(body.user.id)).toEqual({ status: 'pending' });
+        } finally {
+            releaseFunding();
+        }
+        // Drain the controlled funding failure and its background catch handler.
+        await new Promise<void>(resolve => setImmediate(resolve));
+        expect(app.get(RegisterDemoUser).status(body.user.id)).toEqual({ status: 'failed' });
         expect(body.gasFunding.wei).toBe('0');
         expect(body.user.email).toBe(email);
         expect(body.user.walletAddress).toMatch(/^0x[a-f\d]{40}$/);

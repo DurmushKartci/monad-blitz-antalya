@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-153303-bfb3",
+  "purpose": "Hesap DB sorgularını dolu 30 günlük fixture ile ölçer",
+  "command": "npm --prefix apps/api test -- --runInBand test/e2e/onboarding-history.spec.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:33:03+03:00",
+  "durationSec": 5.89,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 3
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand test/e2e/onboarding-history.spec.ts\n\n  console.log\n    [account.db fixture: 5760 readings/30 days] certificates: 6.6ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 2)\n\n  console.log\n    [account.db fixture: 5760 readings/30 days] dailySummaries: 18.7ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 3)\n\n  console.log\n    [account.db fixture: 5760 readings/30 days] trades: 20.1ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 1)\n\n  console.log\n    [account.db fixture: 5760 readings/30 days] readings: 236.0ms\n\n      at timed (test/e2e/onboarding-history.spec.ts:42:21)\n          at async Promise.all (index 0)\n\nPASS test/e2e/onboarding-history.spec.ts\n  GPD10 history persistence (local test DB)\n    ✓ inserts a full month atomically under 2 seconds and keeps reruns idempotent (624 ms)\n    ✓ returns 96 slots, 30 daily totals, 50 trades and 30 certificates without simulated tx fields (438 ms)\n    ✓ rolls back readings when a later bulk insert fails (105 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       3 passed, 3 total\nSnapshots:   0 total\nTime:        4.515 s\nRan all test suites matching /test\\/e2e\\/onboarding-history.spec.ts/i.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "f7f50eb",
+  "dirty": true
+}

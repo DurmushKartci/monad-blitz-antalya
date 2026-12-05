@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-153134-4584",
+  "purpose": "Hesap ucu zincir beklemez",
+  "command": "npm --prefix apps/api test -- --runInBand test/unit",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:31:34+03:00",
+  "durationSec": 11.18,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 38,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 38
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand test/unit\n\nPASS test/unit/account-latency.spec.ts (6.663 s)\nPASS test/unit/onboarding.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/price-dynamics.spec.ts\n\nTest Suites: 8 passed, 8 total\nTests:       38 passed, 38 total\nSnapshots:   0 total\nTime:        9.921 s\nRan all test suites matching /test\\/unit/i.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "f7f50eb",
+  "dirty": true
+}

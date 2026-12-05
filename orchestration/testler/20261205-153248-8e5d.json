@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-153248-8e5d",
+  "purpose": "Yerel test DB hesap sorgusu süreleri (derlenmiş kod)",
+  "command": "node",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:32:48+03:00",
+  "durationSec": 0.9,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "LOCAL TEST DB ONLY [ { readings: '0', trades: '0', certificates: '0' } ]\nreadings 3.5ms rows=0\ntrades 0.8ms rows=0\ncertificates 0.3ms rows=0\ndailySummaries 0.8ms rows=0\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "f7f50eb",
+  "dirty": true
+}

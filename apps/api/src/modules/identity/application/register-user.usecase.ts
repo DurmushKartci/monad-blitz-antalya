@@ -1,3 +1,4 @@
+import { amount, txRef } from '../../../shared/kernel/units';
 import { fail } from '../../../shared/kernel/errors';
 import { GasFunder } from '../../../shared/kernel/gas-funder.port';
 import type { WalletCreator as CreateWallet } from '../../../shared/kernel/wallet.port';
@@ -12,7 +13,7 @@ export class RegisterUser {
         email: string;
         password: string;
         name: string;
-    }) {
+    }, deferFunding = false) {
         const email = input.email.trim().toLowerCase();
         if (Buffer.byteLength(input.password, 'utf8') > 72)
             fail('PASSWORD_TOO_LONG', 'Şifre en fazla 72 bayt olmalı.');
@@ -25,7 +26,8 @@ export class RegisterUser {
             email, name: input.name.trim(), passwordHash: await this.passwords.hash(input.password), wallet: wallet.address.toLowerCase(), encryptedKey: wallet.encryptedKey
         });
         return {
-            accessToken: this.tokens.issue(user.id), tokenType: 'Bearer' as const, expiresIn: 3600, user: userDto(user), ...await this.funder.fund(wallet.address)
+            accessToken: this.tokens.issue(user.id), tokenType: 'Bearer' as const, expiresIn: 3600, user: userDto(user), ...(deferFunding ? { tx: txRef(''), gasFunding: amount(0n), gasTopup: { status: 'pending' as const } } : await this.funder.fund(wallet.address))
         };
     }
+    fund(address: string) { return this.funder.fund(address as `0x${string}`); }
 }

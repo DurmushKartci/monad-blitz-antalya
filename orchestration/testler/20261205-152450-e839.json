@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261205-152450-e839",
+  "purpose": "Kayıt e2e yeni sözleşme",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:24:50+03:00",
+  "durationSec": 13.21,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 49,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "total": 50
+  },
+  "failures": [
+    "test/e2e/auth.spec.ts (6.908 s)",
+    "PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets"
+  ],
+  "tail": "> jest --runInBand\n\nFAIL test/e2e/auth.spec.ts (6.908 s)\n  ● PostgreSQL auth e2e (only gunes_payi_test) › registers despite failed gas topup, logs in, serves /me, and never leaks secrets\n\n    expected 201 \"Created\", got 404 \"Not Found\"\n\n      92 |         const registered = await request(app.getHttpServer()).post('/auth/register').send({\n      93 |             email, name: 'Test Kullanıcısı', password\n    > 94 |         }).timeout({ response: 2000 }).expect(201).catch(error => {\n         |                                        ^\n      95 |             releaseFunding();\n      96 |             throw error;\n      97 |         });\n\n      at Object.<anonymous> (test/e2e/auth.spec.ts:94:40)\n      ----\n      at Test._assertStatus (node_modules/supertest/lib/test.js:535:14)\n      at node_modules/supertest/lib/test.js:591:13\n      at Test._assertFunction (node_modules/supertest/lib/test.js:568:13)\n      at Test.assert (node_modules/supertest/lib/test.js:432:23)\n      at localAssert (node_modules/supertest/lib/test.js:382:38)\n      at Server.<anonymous> (node_modules/supertest/lib/test.js:126:7)\n\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 1 failed, 10 passed, 11 total\nTests:       1 failed, 49 passed, 50 total\nSnapshots:   0 total\nTime:        11.472 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "97433f2",
+  "dirty": true
+}

@@ -1,3 +1,7 @@
+import { performance } from 'node:perf_hooks';
+import { GetUserAccount } from '../../src/modules/account/application/get-user-account.usecase';
+import { RegisterUser } from '../../src/modules/identity/application/register-user.usecase';
+import { UsersController } from '../../src/modules/account/presentation/users.controller';
 import { buildHistory, demoCapacity } from '../../src/modules/onboarding/domain/demo-history';
 import { RegisterDemoUser } from '../../src/modules/onboarding/application/register-demo-user.usecase';
 import { GetPriceHistory } from '../../src/modules/market/application/get-price-history.usecase';
@@ -33,28 +37,66 @@ describe('GPD10 demo onboarding', () => {
         expect(buildHistory({ ...user, id: 'another' }, panel, connection, market, now).readings.map(r => r.wh)).not.toEqual(h.readings.map(r => r.wh));
     });
     function setup(status: 'success' | 'failed' = 'success') {
-        const register = { execute: jest.fn(async () => ({ user, gasTopup: { status } })) } as any;
+        const fund = jest.fn(async () => ({ gasTopup: { status } }));
+        const identity = new RegisterUser({ byEmail: async () => null, save: async (u: any) => ({ ...u, id: user.id, createdAt: now }) } as any,
+            { hash: async () => 'digest' } as any, { issue: () => 'token' } as any,
+            { execute: () => ({ address: user.walletAddress, encryptedKey: 'encrypted' }) } as any, { fund } as any);
+        const register = { execute: jest.fn(identity.execute.bind(identity)), fund };
         const panels = { execute: jest.fn(async (_user: unknown, _input: unknown) => ({ panel })) }, connections = { execute: jest.fn(async (_user: unknown, _input: unknown) => ({ connection })) };
         const deposit = { execute: jest.fn(async () => ({})) } as any, history = { save: jest.fn(async () => {}) };
-        const run = new RegisterDemoUser(register, { get: async () => market, list: async () => [market] } as any, panels as any, connections as any, deposit,
+        const run = new RegisterDemoUser(register as any, { get: async () => market, list: async () => [market] } as any, panels as any, connections as any, deposit,
             { panels: async () => [{ ...panel, id: 'legacy', marketId: '1' }, panel], connections: async () => [{ ...connection, marketId: '1' }, connection] } as any, history, { now: () => now });
         return { run, register, panels, connections, deposit, history };
     }
-    it('creates real assets and rules before history, and registration survives chain failure', async () => {
-        const s = setup();
-        expect((await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' })).onboarding.status).toBe('success');
-        expect(s.panels.execute.mock.calls[0][1]).toMatchObject({ marketId: '3', rule: { sellPercent: 70 } });
-        expect(s.connections.execute.mock.calls[0][1]).toMatchObject({ name: 'Ev', kind: 'home', rule: { dailyBudget: { wei: '50000000000000000' } } });
-        expect(s.deposit.execute).toHaveBeenCalled(); expect(s.history.save).toHaveBeenCalledTimes(1);
-        s.panels.execute.mockRejectedValueOnce(new Error('synthetic chain failure'));
-        expect((await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' })).onboarding.status).toBe('failed');
+    it('returns in under 1s with persisted history while funding takes 5s, once per user', async () => {
+        jest.useFakeTimers();
+        try {
+            const s = setup();
+            s.register.fund.mockImplementationOnce(() => new Promise(resolve => setTimeout(() => resolve({ gasTopup: { status: 'success' } }), 5000)));
+            const started = performance.now();
+            const result = await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' });
+            expect(performance.now() - started).toBeLessThan(1000);
+            expect(result.accessToken).toBe('token'); expect(result.onboarding?.status).toBe('pending');
+            expect(s.history.save).toHaveBeenCalledTimes(1); expect(s.panels.execute).not.toHaveBeenCalled();
+            const saved = (s.history.save.mock.calls as any)[0][1];
+            expect(saved.certificates).toHaveLength(30);
+            expect(saved.readings[0].sourceId).toBe(`sim:${user.id}:panel`);
+            const controller = new UsersController({ execute: async () => ({ user }) } as any, s.run);
+            expect((await controller.get({ id: user.id } as any, user.id)).onboarding?.status).toBe('pending');
+            await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' });
+            expect(s.register.fund).toHaveBeenCalledTimes(1);
+            await jest.advanceTimersByTimeAsync(5000);
+            expect((await controller.get({ id: user.id } as any, user.id)).onboarding?.status).toBe('done');
+            expect(s.panels.execute.mock.calls[0][1]).toMatchObject({ marketId: '3', rule: { sellPercent: 70 } });
+            expect(s.connections.execute.mock.calls[0][1]).toMatchObject({ name: 'Ev', rule: { dailyBudget: { wei: '50000000000000000' } } });
+            expect(s.deposit.execute).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ amount: { wei: '20000000000000000', mon: 0.02 } }));
+            expect(s.panels.execute.mock.invocationCallOrder[0]).toBeLessThan(s.connections.execute.mock.invocationCallOrder[0]);
+            expect(s.connections.execute.mock.invocationCallOrder[0]).toBeLessThan(s.deposit.execute.mock.invocationCallOrder[0]);
+        } finally { jest.useRealTimers(); }
     });
-    it('skips unfunded accounts and backfills without chain calls', async () => {
-        const s = setup('failed');
-        expect((await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' })).onboarding.status).toBe('skipped');
-        expect(s.panels.execute).not.toHaveBeenCalled();
-        await s.run.backfill(user);
-        expect(s.history.save).toHaveBeenCalledTimes(1); expect(s.deposit.execute).not.toHaveBeenCalled(); expect(s.connections.execute).not.toHaveBeenCalled();
+    it('reads the persisted month before any chain assets exist', async () => {
+        const repo = { readings: jest.fn(async () => []), trades: async () => [], certificates: async () => [], dailySummaries: jest.fn(async () => []) };
+        const account = new GetUserAccount(repo as any, { panels: async () => [], connections: async () => [] } as any,
+            { list: async () => [] } as any, {} as any, {} as any);
+        await account.execute(user.id, { id: user.id, createdAt: now } as any);
+        const ids = [[`sim:${user.id}:panel`], [`sim:${user.id}:connection`]];
+        expect(repo.readings).toHaveBeenCalledWith(...ids);
+        expect(repo.dailySummaries).toHaveBeenCalledWith(user.id, ...ids);
+    });
+    it('catches and logs chain failures without rejecting registration or retrying funding', async () => {
+        const log = jest.spyOn(console, 'warn').mockImplementation(() => {});
+        try {
+            for (const gas of ['failed', 'success'] as const) {
+                const s = setup(gas);
+                s.panels.execute.mockRejectedValueOnce(new Error('synthetic chain failure'));
+                await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' });
+                await new Promise(resolve => setImmediate(resolve));
+                expect(s.run.status(user.id)?.status).toBe('failed'); expect(log).toHaveBeenCalled();
+                expect(s.deposit.execute).not.toHaveBeenCalled();
+                await s.run.execute({ email: 'a@b.c', name: 'Demo', password: 'synthetic' });
+                expect(s.register.fund).toHaveBeenCalledTimes(1);
+            }
+        } finally { log.mockRestore(); }
     });
 });
 describe('GPD10 demo clock history and load', () => {
