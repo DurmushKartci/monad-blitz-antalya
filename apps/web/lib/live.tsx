@@ -19,7 +19,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     }).catch(() => {});
     const stop = subscribeEvents({
       onStatus: status => setState(s => ({ ...s, online: status === 'live' })),
-      onTick: e => { tickReceived = true; setState(s => ({ ...s, clock: e.data.clock })); },
+      onTick: e => { tickReceived = true; setState(s => ({ ...s, clock: e.data.clock, stopped: e.data.clock.running ? false : s.stopped })); },
       onDemoStopped: () => setState(s => ({ ...s, stopped: true, clock: s.clock ? { ...s.clock, running: false, nextSettlementInSec: 0 } : null })),
       onEvent: event => setState(s => ({ ...s, event })),
     });

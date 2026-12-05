@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-142348-9223",
+  "purpose": "GPD8 JWT/SSR teşhisi; mevcut sentetik hesap, zincir yazımı yok",
+  "command": "node apps/web/tests/pages-integration.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:23:48+03:00",
+  "durationSec": 20.7,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(account.panels.some(p => p.id === panel.id && p.rule.sellPercent === 70))\n\n    at file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd8/apps/web/tests/pages-integration.mjs:42:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true,
+  "diagnostic": true
+}

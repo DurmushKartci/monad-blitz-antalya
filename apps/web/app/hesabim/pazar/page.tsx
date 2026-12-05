@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { PazarSayfasiHesap } from '@/app/AccountMarketData';
+import { PazarSayfasiHesap } from '@/app/AccountLists';
 
 export const metadata: Metadata = { title: 'Pazarım' };
 
-export default function Page() {
+export default async function Page() {
   return <PazarSayfasiHesap />;
 }

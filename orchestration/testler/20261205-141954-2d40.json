@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-141954-2d40",
+  "purpose": "GPD8 gerçek backend ve çerezli SSR hesap akışı",
+  "command": "node apps/web/tests/pages-integration.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:19:54+03:00",
+  "durationSec": 49.04,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: JWT HTML içine sızmamalı\n    at file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd8/apps/web/tests/pages-integration.mjs:53:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}

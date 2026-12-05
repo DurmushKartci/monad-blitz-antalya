@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143040-dbf6",
+  "purpose": "GPD8 üretim sunucusu gerçek backend: çerez ve dokuz SSR rota",
+  "command": "node apps/web/tests/pages-integration.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:30:40+03:00",
+  "durationSec": 43.3,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: mevcut/tek sentetik hesap, giriş, httpOnly çerez, /me, panel+bağlantı+kural, kullanıcı hesabı, 9 SSR rota, JWT sızıntısı ve CSRF kontrolü. Al/sat/deposit yok; kayıtta 0,05 MON gaz üst sınırı.\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}

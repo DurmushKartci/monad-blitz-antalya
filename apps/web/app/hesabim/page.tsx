@@ -3,6 +3,6 @@ import { GenelBakis } from '@/app/AccountData';
 
 export const metadata: Metadata = { title: 'Genel bakış' };
 
-export default function Page() {
+export default async function Page() {
   return <GenelBakis />;
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { BaglantilarSayfasi } from '@/components/hesap/Sayfalar';
+import { BaglantilarSayfasi } from '@/app/AccountLists';
 
 export const metadata: Metadata = { title: 'Bağlantılarım' };
 
-export default function Page() {
+export default async function Page() {
   return <BaglantilarSayfasi />;
 }

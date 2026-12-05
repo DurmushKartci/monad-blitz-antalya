@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-142656-6564",
+  "purpose": "GPD8 çerezli SSR: yalnız public sonucu await eden veri katmanı",
+  "command": "node apps/web/tests/pages-integration.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:26:56+03:00",
+  "durationSec": 15.12,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "JWT leak context: /./lib/server-api.ts\\\",70,80,70,73,false]]\\n64:[\\\"gp_session\\\",{\\\"name\\\":\\\"gp_session\\\",\\\"value\\\":\\\"[REDACTED]\\\"}]\\n52:[\\\"$64\\\"]\\n66:[\\\"connection\\\",\\\"keep-alive\\\"]\\n67:[\\\"content-length\\\",\\\"226\\\"]\\n68:[\\\"conte\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: JWT HTML içine sızmamalı\n    at file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd8/apps/web/tests/pages-integration.mjs:59:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}

@@ -1,53 +1,26 @@
-'use client';
-import { useLive } from '@/lib/live';
+import { buttonClass } from '@/components/Button';
+import { LiveBadge } from './LiveStatus';
+import { requireAccount } from '@/lib/server-api';
+import { AccountChart } from './AccountChart';
+import { WalletActions } from './AccountActions';
 import Link from 'next/link';
-import { useMemo, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { Market, UserResponse } from '@gunes-payi/shared';
-import { Banner } from '@/components/Banner';
-import { Badge, LiveDot } from '@/components/Badge';
-import { Button, buttonClass } from '@/components/Button';
+import { Badge } from '@/components/Badge';
 import { Card } from '@/components/Card';
 import { Icon } from '@/components/Icon';
-import { Segment } from '@/components/Segment';
-import { Skeleton } from '@/components/Skeleton';
 import { TxRow } from '@/components/TxRow';
 import { formatKwh2, formatMon4, formatPrice, kwhNum, formatTime, tlHint } from '@/lib/format';
-import { Cuzdan } from '@/components/hesap/Cuzdan';
-import { SlotChart } from '@/components/hesap/SlotChart';
-import { buyModeLabel } from '@/components/hesap/AlimKurali';
-import { sellRuleSummary } from '@/components/hesap/SatisKurali';
+import { buyModeLabel } from '@/lib/rule-labels';
+import { sellRuleSummary } from '@/lib/rule-labels';
 import { dayLabel, slotSeries } from '@/components/hesap/util';
-import { useHesap } from '@/components/hesap/HesapContext';
+
 
 export type Role = 'new' | 'producer' | 'consumer' | 'both';
 export const roleOf = (d: UserResponse): Role => (d.panels.length && d.connections.length ? 'both' : d.panels.length ? 'producer' : d.connections.length ? 'consumer' : 'new');
 
-/** Yükleme / hata kapısı: alt sayfalar yalnız hazır veriyle çizilir. */
-export function HesapKapi({ children, title }: { title: string; children: (c: ReturnType<typeof useHesap> & { data: UserResponse }) => ReactNode }) {
-  const c = useHesap();
-  if (c.loading && !c.data) {
-    return (
-      <div aria-busy="true" style={{ display: 'grid', gap: 'var(--s-4)' }}>
-        <Skeleton variant="title" style={{ width: 220 }} />
-        <div className="kpi-grid">{[0, 1, 2, 3].map((i) => <Skeleton key={i} style={{ height: 96, width: '100%' }} />)}</div>
-        <Skeleton style={{ width: '100%', height: 200 }} />
-      </div>
-    );
-  }
-  if (c.error || !c.data || !c.user) {
-    return (
-      <>
-        <h1 className="h1">{title}</h1>
-        <Banner tone="hata" title="Hesabın yüklenemedi">{c.error ?? 'Giriş yapmalısın.'}</Banner>
-        <div><Button onClick={() => void c.reload()}>Tekrar dene</Button></div>
-      </>
-    );
-  }
-  return <>{children({ ...c, data: c.data })}</>;
-}
-
-export function useSummary(d: UserResponse) {
-  return useMemo(() => {
+export function summaryOf(d: UserResponse) {
+  return (() => {
     const prod = slotSeries(d.readings, 'production', d.panels.map((p) => p.id));
     const cons = slotSeries(d.readings, 'consumption', d.connections.map((c) => c.id));
     return {
@@ -56,7 +29,7 @@ export function useSummary(d: UserResponse) {
       walletWh: d.balances.reduce((a, b) => a + b.wh, 0),
       budget: d.connections.reduce((a, c) => a + c.rule.deposit.mon, 0),
     };
-  }, [d]);
+  })();
 }
 const mon2 = (n: number) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
@@ -70,20 +43,17 @@ export function SayfaBasi({ label, title, children }: { label: string; title: st
 }
 
 /* --------------------------------- Genel bakış -------------------------------- */
-export function GenelBakis() {
-  return <HesapKapi title="Genel bakış">{(c) => <Genel {...c} />}</HesapKapi>;
+export async function GenelBakis() {
+  const { data, markets } = await requireAccount();
+  return <Genel data={data} user={data.user} markets={markets} marketName={id => markets.find(m => m.id === id)?.name ?? id} />;
 }
 
-function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof useHesap> & { data: UserResponse }) {
-  const { online } = useLive();
+function Genel({ user, data, marketName, markets }: { user: UserResponse['user']; data: UserResponse; markets: Market[]; marketName: (id: string) => string }) {
   const role = roleOf(data);
-  const m = useSummary(data);
-  const [seri, setSeri] = useState<'uretim' | 'tuketim'>(role === 'consumer' ? 'tuketim' : 'uretim');
-  const patch = (fn: (d: UserResponse) => UserResponse) => setData((d) => (d ? fn(d) : d));
+  const m = summaryOf(data);
   const first = user!.name.split(' ')[0];
   const day = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }).format(new Date());
   const mk: Market | undefined = markets.find((x) => x.id === (data.panels[0]?.marketId ?? data.connections[0]?.marketId ?? data.balances[0]?.marketId));
-  const activeSeries = seri === 'uretim' ? m.prod : m.cons;
   const prodTxt = m.prod.day ? kwhNum(m.prod.totalWh) : '–';
   const consTxt = m.cons.day ? kwhNum(m.cons.totalWh) : '–';
   const gunluk = role === 'consumer' ? ['Bugün tüketilen', consTxt] : role === 'both' ? ['Üretim / tüketim', m.prod.day || m.cons.day ? `${prodTxt} / ${consTxt}` : '–'] : ['Bugün üretilen', prodTxt];
@@ -118,17 +88,7 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
 
       <div className="dash-grid">
         <div className="dash-col">
-          {role !== 'new' && (
-            <section className="card" aria-labelledby="gunluk">
-              <div className="card__head card__head--stack">
-                <div><h2 className="h3" id="gunluk">{seri === 'uretim' ? 'Üretim' : 'Tüketim'} · 15 dakikalık dilimler</h2><p className="small muted">kWh · İstanbul saati{activeSeries.day && !activeSeries.isToday ? ` · son okuma günü ${dayLabel(activeSeries.day)}` : ''}</p></div>
-                {role === 'both' ? <Segment label="Seri" value={seri} onChange={setSeri} options={[{ value: 'uretim', label: 'Üretim' }, { value: 'tuketim', label: 'Tüketim' }]} /> : <LiveDot online={online} />}
-              </div>
-              {activeSeries.day
-                ? <SlotChart series={activeSeries} title={seri === 'uretim' ? 'Üretim' : 'Tüketim'} soft={seri === 'tuketim'} />
-                : <div className="chart-empty"><Icon name={seri === 'uretim' ? 'sun' : 'plug'} /><p className="body-strong">Bugün henüz {seri === 'uretim' ? 'üretim' : 'tüketim'} okuması yok</p><p className="small muted">Sayaç ilk okumayı gönderince grafik burada çizilir.</p></div>}
-            </section>
-          )}
+          {role !== 'new' && <AccountChart data={data} role={role} />}
           <div className="pair">
             <section className="card" aria-labelledby="pn-o">
               <div className="card__head"><h2 className="h3" id="pn-o">Panellerim</h2><Link className="link" href="/hesabim/paneller">Tümünü gör</Link></div>
@@ -159,7 +119,7 @@ function Genel({ user, data, setData, marketName, markets }: ReturnType<typeof u
         </div>
 
         <div className="dash-col">
-          <Cuzdan data={data} marketName={marketName} patch={patch} showIncome={role !== 'consumer'} showWallet />
+          <WalletActions initial={data} markets={markets} />
           <section className="card" aria-labelledby="islemler">
             <div className="card__head"><div><h2 className="h3" id="islemler">Son işlemler</h2></div><Link className="link" href="/hesabim/pazar">Tümünü gör</Link></div>
             {data.recentTrades.length ? (

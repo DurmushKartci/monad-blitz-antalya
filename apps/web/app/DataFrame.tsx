@@ -2,7 +2,10 @@
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { LiveProvider } from '@/lib/live';
-import { useSession } from '@/lib/session';
+import { useSession, SessionContext, type Session } from '@/lib/session';
+import { AccountProvider } from '@/lib/account-context';
+import type { UserResponse, Market } from '@gunes-payi/shared';
+import { configureMode } from '@/lib/api';
 import { DashboardShell } from './DataShell';
 import { ExampleAccountMenu } from '@/components/ExampleAccountMenu';
 import { Footer } from '@/components/Footer';
@@ -18,15 +21,9 @@ function FrameContent({ children }: { children: ReactNode }) {
   const { user, ready } = useSession();
   const appOnly = /^\/(hesabim|panel|baglanti)(\/|$)/.test(pathname);
   const appIfUser = /^\/pazar(lar)?(\/|$)/.test(pathname);
-  const dash = appOnly || (appIfUser && ready && !!user);
+  const dash = appOnly || (appIfUser && !!user);
   const landing = pathname === '/';
-  if (appIfUser && !ready) {
-    return (
-      <div className="app-shell"><main id="icerik" aria-busy="true" style={{ flex: 1 }}>
-        <div className="page-wrap"><Skeleton variant="title" style={{ width: 240 }} /><Skeleton style={{ width: '100%', height: 320 }} /></div>
-      </main></div>
-    );
-  }
+
   return (
     <>
       {dash ? <DashboardShell>{children}</DashboardShell> : (
@@ -41,6 +38,7 @@ function FrameContent({ children }: { children: ReactNode }) {
   );
 }
 
-export function Frame({ children }: { children: ReactNode }) {
-  return <LiveProvider><FrameContent>{children}</FrameContent></LiveProvider>;
+export function Frame({ children, session, data, markets, mock }: { children: ReactNode; session: Session | null; data: UserResponse | null; markets: Market[]; mock: boolean }) {
+  configureMode(mock);
+  return <SessionContext.Provider value={session}><AccountProvider data={data} markets={markets}><LiveProvider><FrameContent>{children}</FrameContent></LiveProvider></AccountProvider></SessionContext.Provider>;
 }

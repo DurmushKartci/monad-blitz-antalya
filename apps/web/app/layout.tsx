@@ -4,6 +4,7 @@ import { Frame } from './DataFrame';
 import { Sprite } from '@/components/Sprite';
 import { ToastProvider } from '@/components/Toast';
 import './globals.css';
+import { currentUser, accountData, marketData, isMockServer } from '@/lib/server-api';
 
 const baslik = Bricolage_Grotesque({ subsets: ['latin', 'latin-ext'], weight: ['600', '800'], variable: '--nf-baslik', display: 'swap' });
 const metin = Inter({ subsets: ['latin', 'latin-ext'], weight: ['400', '600'], variable: '--nf-metin', display: 'swap' });
@@ -14,14 +15,16 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#3D7BFF' };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const user = await currentUser().catch(() => null);
+  const [data, { markets }] = await Promise.all([user ? accountData().catch(() => null) : Promise.resolve(null), marketData().catch(() => ({ markets: [] }))]);
   return (
     <html lang="tr" className={`${baslik.variable} ${metin.variable}`}>
       <body>
         <a className="skip-link" href="#icerik">İçeriğe geç</a>
         <Sprite />
         <ToastProvider>
-          <Frame>{children}</Frame>
+          <Frame session={user ? { user } : null} data={data} markets={markets} mock={isMockServer()}>{children}</Frame>
         </ToastProvider>
       </body>
     </html>

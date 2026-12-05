@@ -2,8 +2,8 @@
 import { useLive } from '@/lib/live';
 import { marketSnapshot, buyCeiling } from '@/lib/market-state';
 import Link from 'next/link';
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
-import type { MarketResponse, PoolSnapshot, ServerEvent, TxRef, UserResponse } from '@gunes-payi/shared';
+import { useCallback, useEffect, useId, useMemo, useState, useRef } from 'react';
+import type { ClockResponse, MarketResponse, PoolSnapshot, ServerEvent, TxRef, UserResponse } from '@gunes-payi/shared';
 import { api, errorMessage, ApiException } from '@/lib/api';
 import { subscribeEvents } from '@/lib/events';
 import { BUY_MODE_LABEL, CONNECTION_LABEL, KIND_ICON, KIND_LABEL, formatMon4, formatTime, kwhNum, monNum, parseKwhToWh, priceNum, tlHint } from '@/lib/format';
@@ -31,21 +31,23 @@ function sharePercent(shares: string, total: string): number {
 }
 
 /** /pazar/[id]: herkese açık vitrin (GPZ-Q15). Anlık fiyat, 24 s grafik, Hemen al, canlı akış, havuz payım. */
-export function PazarSayfasi({ id }: { id: string }) {
+export function PazarSayfasi({ id, initial, history, initialAccount, initialClock }: { id: string; initial: MarketResponse; history: PoolSnapshot[]; initialAccount: UserResponse | null; initialClock: ClockResponse }) {
   const { user, ready } = useSession();
   const toast = useToast();
-  const { clock, stopped } = useLive();
-  const [data, setData] = useState<MarketResponse | null>(null);
-  const [points, setPoints] = useState<PoolSnapshot[]>([]);
-  const [snap, setSnap] = useState<{ supplyWh: number; price: number } | null>(null);
+  const { clock: liveClock, stopped } = useLive();
+  const clock = liveClock ?? initialClock;
+  const [data, setData] = useState<MarketResponse | null>(initial);
+  const [points, setPoints] = useState<PoolSnapshot[]>(history);
+  const [snap, setSnap] = useState<{ supplyWh: number; price: number } | null>(marketSnapshot(initial.market));
   const [prevPrice, setPrevPrice] = useState<number | null>(null);
   const [error, setError] = useState<{ notFound: boolean; message: string } | null>(null);
-  const [account, setAccount] = useState<UserResponse | null>(null);
-  const [events, setEvents] = useState<ServerEvent[]>([]);
+  const [account, setAccount] = useState<UserResponse | null>(initialAccount);
+  const [events, setEvents] = useState<ServerEvent[]>(initial.recentTrades.map(t => ({ id: `t-${t.id}`, type: 'trade', at: t.at, marketId: id, data: t })));
   const [fresh, setFresh] = useState<string | null>(null);
   const [online, setOnline] = useState(false);
   const [tab, setTab] = useState('paneller');
   const tabBase = useId();
+  const lastAccountRefresh = useRef(0);
 
   // buy
   const [kwhText, setKwhText] = useState('1');
@@ -75,7 +77,7 @@ export function PazarSayfasi({ id }: { id: string }) {
     try { setAccount(await api.user(user.id)); } catch { setAccount(null); }
   }, [user]);
 
-  useEffect(() => { void load(); }, [load]);
+
   useEffect(() => { if (ready) void loadAccount(); }, [ready, loadAccount]);
 
   useEffect(() => subscribeEvents({
@@ -98,7 +100,7 @@ export function PazarSayfasi({ id }: { id: string }) {
       }
       setEvents((l) => [e, ...l.filter((x) => x.id !== e.id)].slice(0, 20));
       setFresh(e.id);
-      void loadAccount();
+      if (Date.now() - lastAccountRefresh.current > 2000) { lastAccountRefresh.current = Date.now(); void loadAccount(); }
     },
   }), [id, loadAccount]);
 
@@ -184,18 +186,7 @@ export function PazarSayfasi({ id }: { id: string }) {
   const chg = points.length > 1 && points[0].price.mon > 0 ? ((points[points.length - 1].price.mon - points[0].price.mon) / points[0].price.mon) * 100 : null;
 
   return (
-    <div className="page-wrap">
-      <nav aria-label="Konum"><ol className="breadcrumb"><li><Link href="/pazarlar">Pazarlar</Link></li><li aria-current="page">{m.name}</li></ol></nav>
-      <div className="page-head">
-        <div className="row pazar-title">
-          <span className="icon-tile icon-tile--gunes"><Icon name={KIND_ICON[m.kind]} size="lg" /></span>
-          <div>
-            <h1 className="h1">{m.name}</h1>
-            <div className="row"><Badge>{KIND_LABEL[m.kind]}</Badge><span className="small muted">Yönetici {m.manager.name} · {data.panels.length} panel · {data.connections.length} bağlantı noktası</span><LiveDot online={online} /></div>
-          </div>
-        </div>
-      </div>
-
+    <>
       <div className="row row--between" role="status">
         <span className="small">Demo saati: {clock ? formatTime(clock.demoTime) : 'yükleniyor…'}{clock && !clock.running ? ' · duraklatıldı' : ''}</span>
         <span className="small">{stopped ? 'Harcama sınırı: demo durduruldu' : clock?.running ? `Sonraki zincir kaydı: ${Math.ceil(clock.nextSettlementInSec)} sn` : 'Sonraki zincir kaydı: bekleniyor'}</span>
@@ -309,6 +300,6 @@ export function PazarSayfasi({ id }: { id: string }) {
         <p className="muted">Cüzdanındaki enerjiyi {m.name} havuzuna bırakırsın; gelir payına göre dağılır.</p>
         <div style={{ marginTop: 'var(--s-4)' }}><Input label="Miktar" unit="kWh" inputMode="decimal" value={sellText} onChange={(e) => setSellText(e.target.value)} error={sellError || undefined} hint={`Cüzdanda ${kwhNum(walletWh)} kWh`} /></div>
       </Modal>
-    </div>
+    </>
   );
 }

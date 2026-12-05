@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-142051-c8f7",
+  "purpose": "GPD8 çerezli taşıma ve mock saat/SSE",
+  "command": "npm --prefix apps/web run test:client",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:20:51+03:00",
+  "durationSec": 1.6,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 test:client\n> tsx --tsconfig tsconfig.json tests/client.mjs\n\nPASS: çerezli vekil taşıması, JS içinde JWT/storage yok, URI kodlama, kesin wei tavanı, zincir/öngörü ayrımı, 401\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}

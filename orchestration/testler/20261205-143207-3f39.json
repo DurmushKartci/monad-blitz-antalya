@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143207-3f39",
+  "purpose": "GPD8 mock üretim sunucusunda dört hesap durumu, yeni hesap, pazar ve sertifika SSR",
+  "command": "node apps/web/tests/mock-ssr.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:32:07+03:00",
+  "durationSec": 5.65,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: mock SSR dört örnek hesap + yeni hesap, pazarlar, pazar ve sertifika; yalnız mock kayıt\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "5fc2757",
+  "dirty": true
+}

@@ -7,7 +7,7 @@ import { shortAddr } from '@/lib/format';
 import { useSession } from '@/lib/session';
 import { AppTopbar } from './DataTopbar';
 import { Icon } from '@/components/Icon';
-import { HesapProvider, useHesap } from '@/components/hesap/HesapContext';
+import { useHesap } from '@/lib/account-context';
 
 /** Sidebar ve alt sekme rotaları: her öğe ayrı sayfa. match: etkin sayılacak yol önekleri. */
 function useItems() {
@@ -82,7 +82,7 @@ function Tabbar() {
 /** Girişli uygulama kabuğu (dashboard.html): sol sidebar, hap üst bar, içerik; mobilde alt sekme çubuğu. */
 export function DashboardShell({ children }: { children: ReactNode }) {
   return (
-    <HesapProvider>
+    <>
       <AccountSync />
       <div className="app">
         <Sidebar />
@@ -92,6 +92,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         </div>
       </div>
       <Tabbar />
-    </HesapProvider>
+    </>
   );
 }
