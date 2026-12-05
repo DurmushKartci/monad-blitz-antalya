@@ -311,3 +311,20 @@
   .header--landing > nav .header__nav a { display: flex; width: 100%; padding: 0 var(--s-4); box-sizing: border-box; overflow: visible; }
   .header--landing .header__actions { flex-wrap: nowrap; }
 }
+
+/* ---------- GPZ13: hero giriş koreografisi ----------
+   Başlangıç gizliliğini (opacity 0 + translate) yalnız hareket serbestken HeroKoreografi'nin satır içi betiği ekler;
+   JS kapalı / prefers-reduced-motion'da hiçbiri uygulanmaz ve içerik doğrudan görünür.
+   Sıra (--i): rozet 0, başlık 1, alt cümle 2, CTA 3, notlar 4, sol kart 5, sağ kart 6, sahne 7, güneş 8, ışık 9. Kademe 80 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hg { --hg-gec: max(0ms, calc((var(--i, 0) - var(--hg-ofs, 0)) * 80ms)); transition: opacity 520ms cubic-bezier(.4, 0, .2, 1) var(--hg-gec), translate 520ms cubic-bezier(.4, 0, .2, 1) var(--hg-gec), scale 600ms cubic-bezier(.4, 0, .2, 1) var(--hg-gec); }
+  .hero.hg-in .hg:not(.hg-sahne) { opacity: 1; translate: 0 0; }
+  .hero.hg-sahne-in .hg-sahne { opacity: 1; translate: 0 0; scale: 1; }
+  .hero .hg--rozet { display: flex; }
+}
+/* Kartlar yer tutar: veri gelene kadar aynı boyutta iskelet; veri gelince içerik yumuşakça belirir. */
+.hero__float { position: relative; }
+.hero__float > * { transition: opacity 400ms cubic-bezier(.4, 0, .2, 1); }
+.hero__float--bos > * { opacity: 0; }
+.hero__float--bos::after { content: ""; position: absolute; inset: var(--s-4); border-radius: var(--r-md); background: linear-gradient(90deg, var(--gok-3) 0%, color-mix(in srgb, var(--bulut) 80%, var(--gok-2)) 50%, var(--gok-3) 100%); background-size: 220% 100%; animation: parilti 1.8s ease-in-out infinite; opacity: .55; -webkit-mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; mask: linear-gradient(#000 0 0) top / 100% 18% no-repeat, linear-gradient(#000 0 0) 0 38% / 60% 24% no-repeat, linear-gradient(#000 0 0) bottom / 100% 30% no-repeat; }
+@media (prefers-reduced-motion: reduce) { .hero__float--bos::after { animation: none; } .hero__float > * { transition: none; } }
