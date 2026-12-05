@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-134611-48f1",
+  "purpose": "GPZ7 kapı: proje araçlarının etkilenmeyen testleri",
+  "command": "python3 -m unittest tests.core.test_kisiler tests.izleme.test_lakap tests.core.test_hook",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:46:11+03:00",
+  "durationSec": 11.02,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 10.864s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpz7",
+  "task": "GPZ7",
+  "contributor": "zeynep",
+  "branch": "lane/gpz7",
+  "commit": "d4b399f",
+  "dirty": false,
+  "gate": true,
+  "productTree": "e6fdd28c3815fd82831e"
+}

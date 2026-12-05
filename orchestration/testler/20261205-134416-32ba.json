@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-134416-32ba",
+  "purpose": "GPZ9 kapı: proje araçlarının etkilenmeyen testleri",
+  "command": "python3 -m unittest tests.core.test_kisiler tests.izleme.test_lakap tests.core.test_hook",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:44:16+03:00",
+  "durationSec": 11.97,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 11.801s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpz9",
+  "task": "GPZ9",
+  "contributor": "zeynep",
+  "branch": null,
+  "commit": "bc1a570",
+  "dirty": true,
+  "gate": true,
+  "productTree": "f957e9cf696ab73f14b1"
+}
