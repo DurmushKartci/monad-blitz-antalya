@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-122940-fff1",
+  "purpose": "GPZ3 kapı: etkilenmeyen araç testleri (rebase sonrası)",
+  "command": "python3 -m unittest tests.core.test_kisiler tests.izleme.test_lakap tests.core.test_hook",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:29:40+03:00",
+  "durationSec": 10.27,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 10.170s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpz3",
+  "task": "GPZ3",
+  "contributor": "zeynep",
+  "branch": "lane/gpz3",
+  "commit": "14062b8",
+  "dirty": false,
+  "gate": true,
+  "productTree": "23435af32f7d56e8a0c0"
+}

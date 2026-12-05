@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-122743-0ee6",
+  "purpose": "GPZ2 kapı: etkilenmeyen araç testleri",
+  "command": "python3 -m unittest tests.core.test_kisiler tests.izleme.test_lakap tests.core.test_hook",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:27:43+03:00",
+  "durationSec": 12.43,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 45,
+    "passed": 45,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 12.271s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpz2",
+  "task": "GPZ2",
+  "contributor": "zeynep",
+  "branch": "lane/gpz2",
+  "commit": "b16b3c6",
+  "dirty": false,
+  "gate": true,
+  "productTree": "5fd33050928aa1b55a48"
+}
