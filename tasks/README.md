@@ -12,6 +12,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPD6 | [Next.js'i gerçek backend'e bağlama: API istemcisi, giriş/oturum, SSE (S-17)](GPD6.md) | normal | BACKLOG | 95 | durmus |
 | GPD7 | [Fiyat dinamiği: otomatik alım, demo pazarları, tüketim dengesi (S-18)](GPD7.md) | normal | BACKLOG | 95 | durmus |
 | GPD8 | [Arayüzü gerçek veriye bağlama: Pazar, Hesabım, kurallar, sertifika (S-17)](GPD8.md) | normal | BACKLOG | 95 | durmus |
+| GPD9 | [MCP sunucusu: pazar, fiyat, saat, kullanıcı ve sertifika araçları (L3)](GPD9.md) | normal | BACKLOG | 80 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](GPZ3.md) | normal | COMPLETED | 84 | zeynep |
