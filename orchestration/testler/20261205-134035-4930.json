@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134035-4930",
+  "purpose": "İstemci yazma sözleşmesi, oturum ve SSE",
+  "command": "npm --prefix apps/web run test:client",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:40:35+03:00",
+  "durationSec": 4.93,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 test:client\n> tsx --tsconfig tsconfig.json tests/client.mjs\n\nPASS istemci: 10 yazma ucu, rule zarfı, tx bağlantısı, SSR/bellek/süre, 401, koruma, SSE parçalama/tick/filtre/yeniden bağlanma/iptal\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "0cdf76d",
+  "dirty": true
+}

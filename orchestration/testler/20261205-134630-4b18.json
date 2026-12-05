@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134630-4b18",
+  "purpose": "GPD6 düzeltme: web typecheck/build",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:46:30+03:00",
+  "durationSec": 8.8,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "d38bede",
+  "dirty": true
+}

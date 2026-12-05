@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-134829-78ab",
+  "purpose": "Shared sözleşme kontrolü (clock)",
+  "command": "node --test packages/shared/test/check.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:48:29+03:00",
+  "durationSec": 0.82,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "PASS: 20 uç, 26 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n✔ packages/shared/test/check.mjs (272.987792ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 286.536417\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "6728eba",
+  "dirty": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134050-97dd",
+  "purpose": "Mock modu örnek hesap ve veri akışı",
+  "command": "npm --prefix apps/web run test:mock",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:40:50+03:00",
+  "durationSec": 3.13,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 test:mock\n> tsx --tsconfig tsconfig.json tests/mock.mjs\n\nPASS mock: örnek hesap, pazar, yazma tx, giriş, kayıt ve boş hesap\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "0cdf76d",
+  "dirty": true
+}

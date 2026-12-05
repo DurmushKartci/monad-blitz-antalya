@@ -13,6 +13,18 @@ npm run dev        # http://localhost:4620
 - **Mock modu** (varsayılan): `NEXT_PUBLIC_API_URL` boş; veri `packages/shared/mocks` içinden. Sağ altta yüzen "Örnek hesap" hapı (Ayşe/Mehmet/Elif/Can) görünür.
 - **Gerçek mod**: `.env.local` içine `NEXT_PUBLIC_API_URL=http://<backend>` yaz (bkz. `.env.example`); aynı sayfalar backend'e gider, örnek hesap menüsü gizlenir.
 
+## Gerçek backend ve oturum
+
+`NEXT_PUBLIC_API_URL=http://localhost:4101` ile Next'i yeniden başlat; bu değer istemci paketine build sırasında gömülür. Lane için `npm exec -- next dev -p 4621` kullanılır. Backend'in `CORS_ORIGIN` ayarı web origin'ini içermelidir; backend kurulumu [API rehberindedir](../api/README.md). Yerel gizli ortam dosyaları Git'e eklenmez.
+
+- Giriş/kayıt `POST /auth/login` ve `/auth/register` uçlarına gider. Başarılı gerçek kayıt `/hesabim` yoluna geçer; giriş, varsa uygulama içi `next` adresine döner.
+- JWT/kullanıcı `gp.session` localStorage kaydında ve bellekte tutulur; depolama engelliyse yalnız bellekte kalır. SSR oturumu okumaz. Yenilenen sayfada `/me` ile doğrulanır; süre dolması, çıkış ve korumalı isteğin 401 cevabı oturumu temizler.
+- `/hesabim` ve altı, `/panel/*`, `/baglanti/*` istemcide oturum ister; eksik/geçersiz oturum `/giris?next=…` yoluna gider. Yetki kontrolünü backend JWT guard'ı yapar. `/`, `/pazarlar`, `/pazar/[id]`, `/sertifika/[no]`, `/giris`, `/kayit` herkese açıktır.
+- Yazma uçları shared sözleşmesini aynen kullanır; kural PUT gövdesi `{ rule }` olur. Türkçe API hataları mevcut banner/toast'a, `tx.explorerUrl` mevcut işlem bağlantılarına iletilir. Lane'de gaz fonlaması kapalıdır; zincir yazımı hata verebilir ve başarı gösterilmez.
+- SSE `/events` üzerinden akar; kopunca 3 saniyede tekrar bağlanır, `Last-Event-ID` gönderir. İsteğe bağlı `onTick` GPD5 tick'ini dinler; mevcut iş olayı abonelikleri tick'i yok sayar. Abonelik kapatılınca istek ve tekrar deneme iptal edilir.
+
+[Testler](tests/README.md): `npm run test:integration` gerçek 4101 backend'ini ister; `npm run test:client` taşıma/oturum/SSE sözleşmesini, `npm run test:mock` örnek modu doğrular. Entegrasyon hesabı yalnız lane veritabanında sentetik olarak oluşturulur.
+
 ## Kontrol komutu
 
 `npm run build` (tip kontrolü dahil) · `npm run typecheck` · port 4620 · veritabanı yok.
