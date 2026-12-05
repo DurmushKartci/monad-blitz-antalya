@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ara · Güneş Payı</title>
+<meta name="description" content="Güneş Payı arama: pazar, kullanıcı, sertifika numarası ve işlem kodu; sertifika doğrulama.">
+<link rel="icon" href="../../assets/ikon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=Inter:wght@400;600&amp;display=swap&amp;subset=latin-ext">
+<link rel="stylesheet" href="../ortak/gunes-payi.css">
+<link rel="stylesheet" href="sayfalar.css">
+</head>
+<body class="app-page">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 6h18l-2 12H5z"/><path d="M9 6l-1 12M15 6l1 12M4 12h16"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18v1a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v8h14v-8"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M8 8h2M8 12h2M8 16h2M2 21h20"/></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l6 4v-4l6 4V5h4v16zM7 21v-3M12 21v-3"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol></svg>
+<div class="app">
+<aside class="sidebar" aria-label="Uygulama menüsü"><a class="sidebar__logo" href="landing.html"><img src="../../assets/logo/gunes-payi-logo.svg" alt="Güneş Payı" width="137" height="36"></a><div class="field side-market"><label class="label-mono" for="pazar-sec">Pazar</label><select class="select" id="pazar-sec"><option>Güneşli Konut Sitesi</option><option>Akdeniz OSB</option></select></div><nav aria-label="Panel gezinmesi" class="side-nav"><a class="sidebar__item" href="dashboard.html"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="sidebar__text">Genel bakış</span></a><a class="sidebar__item" href="dashboard.html#paneller"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-panel"/></svg><span class="sidebar__text">Panellerim</span></a><a class="sidebar__item" href="dashboard.html#baglantilar"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plug"/></svg><span class="sidebar__text">Bağlantılarım</span></a><a class="sidebar__item" href="pazar.html"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-store"/></svg><span class="sidebar__text">Pazar</span></a><a class="sidebar__item" href="dashboard.html#sertifikalar"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg><span class="sidebar__text">Sertifikalar</span></a><a class="sidebar__item" href="dashboard.html#otomasyon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span class="sidebar__text">Otomasyon</span></a><a class="sidebar__item" href="dashboard.html#ayarlar"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span class="sidebar__text">Ayarlar</span></a></nav><div class="side-user"><span class="avatar avatar--gunes" aria-hidden="true">A</span><div><div class="body-strong">Ayşe Kaya</div><div class="small muted">Üretici ve tüketici</div><div class="mono muted side-addr">0x7a3f…c21d</div></div></div></aside>
+<div class="app__main">
+<div class="topbar"><a class="topbar__logo" href="landing.html" aria-label="Güneş Payı"><img src="../../assets/logo/gunes-payi-isaret.svg" alt="" width="36" height="36"></a><form class="search topbar__search" role="search" action="arama.html"><span class="search__icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span><label class="sr-only" for="ara">Pazar, kullanıcı, sertifika no veya işlem kodu ara</label><input class="input" id="ara" name="q" type="search" placeholder="Pazar, sertifika no veya işlem kodu ara" value=""></form><span class="live topbar__live">Canlı</span><button class="btn btn--ghost btn--icon btn--sm" type="button" aria-label="Bildirimler, 2 yeni"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><span class="topbar__dot" aria-hidden="true"></span></button><span class="avatar avatar--gunes" role="img" aria-label="Ayşe Kaya">A</span></div>
+<main id="icerik" class="app__content">
+
+<div class="page-head">
+  <h1 class="h1">Ara ve doğrula</h1>
+</div>
+<form class="search search-big" role="search" onsubmit="return false">
+  <span class="search__icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span>
+  <label class="sr-only" for="q">Pazar, kullanıcı, sertifika numarası veya işlem kodu</label>
+  <input class="input" id="q" name="q" type="search" value="Güneşli" placeholder="Pazar, kullanıcı, sertifika no veya işlem kodu">
+  <button class="btn" type="submit">Ara</button>
+</form>
+<div class="chips" role="group" aria-label="Hızlı filtreler">
+  <button class="chip" type="button" data-chip aria-pressed="true">Tümü</button>
+  <button class="chip" type="button" data-chip aria-pressed="false">Yalnız canlı pazarlar</button>
+  <button class="chip" type="button" data-chip aria-pressed="false">Bu hafta</button>
+  <button class="chip" type="button" data-chip aria-pressed="false">Sertifikalı</button>
+</div>
+
+<div class="search-grid">
+  <aside class="card filter-card" aria-labelledby="filtre-b">
+    <h2 class="h3" id="filtre-b">Filtreler</h2>
+    <fieldset class="form-group"><legend>Pazar türü</legend>
+      <label class="check"><input type="checkbox" checked><span>Site</span></label>
+      <label class="check"><input type="checkbox"><span>Sanayi (OSB)</span></label>
+    </fieldset>
+    <fieldset class="form-group"><legend>Zaman</legend>
+      <label class="radio"><input type="radio" name="z" checked><span>Tümü</span></label>
+      <label class="radio"><input type="radio" name="z"><span>Son 24 saat</span></label>
+      <label class="radio"><input type="radio" name="z"><span>Son 7 gün</span></label>
+    </fieldset>
+    <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Yalnız doğrulanmış</span></label>
+  </aside>
+
+  <div class="search-results stack--lg">
+    <div class="tabs" role="tablist" aria-label="Sonuç türleri">
+      <button class="tabs__tab" role="tab" id="s-pazar" aria-selected="true" aria-controls="r-pazar" type="button">Pazarlar <span class="badge">1</span></button>
+      <button class="tabs__tab" role="tab" id="s-kul" aria-selected="false" tabindex="-1" aria-controls="r-kul" type="button">Kullanıcılar <span class="badge">3</span></button>
+      <button class="tabs__tab" role="tab" id="s-ser" aria-selected="false" tabindex="-1" aria-controls="r-ser" type="button">Sertifikalar <span class="badge">1</span></button>
+      <button class="tabs__tab" role="tab" id="s-isl" aria-selected="false" tabindex="-1" aria-controls="r-isl" type="button">İşlemler <span class="badge">0</span></button>
+    </div>
+    <p class="small muted" role="status">“Güneşli” için 5 sonuç</p>
+
+    <div role="tabpanel" id="r-pazar" aria-labelledby="s-pazar" class="grid grid--2">
+      <a class="card market-card market-link" href="pazar.html"><div class="row row--between"><span class="icon-tile icon-tile--gunes"><svg class="icon icon--lg" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></span><span class="live">Canlı</span></div>
+        <h3 class="h3">Güneşli Konut Sitesi</h3><div class="market-card__price"><span class="balance">1,24</span><span class="unit">MON/kWh</span></div>
+        <div class="market-card__stats"><span class="muted">Üye</span><b>48</b><span class="muted">Arz</span><b>80,6 kWh</b></div><span class="badge">Site</span></a>
+    </div>
+    <div role="tabpanel" id="r-kul" aria-labelledby="s-kul" hidden>
+      <ul class="card result-list">
+        <li class="result-row"><span class="avatar avatar--gunes" aria-hidden="true">A</span><div class="result-row__body"><div class="body-strong">Ayşe Kaya</div><div class="small muted">Güneşli Konut Sitesi · Üretici ve tüketici</div></div><span class="badge badge--uretim">Üretici</span></li><li class="result-row"><span class="avatar " aria-hidden="true">D</span><div class="result-row__body"><div class="body-strong">Deniz Yıldız</div><div class="small muted">Güneşli Konut Sitesi · Tüketici</div></div><span class="badge badge--bilgi">Tüketici</span></li><li class="result-row"><span class="avatar avatar--yaprak" aria-hidden="true">S</span><div class="result-row__body"><div class="body-strong">Selin Arslan</div><div class="small muted">Güneşli Konut Sitesi, Akdeniz OSB · İki pazarda</div></div><span class="badge">2 pazar</span></li>
+      </ul>
+    </div>
+    <div role="tabpanel" id="r-ser" aria-labelledby="s-ser" hidden>
+      <article class="card cert"><div><span class="badge badge--sertifika">Yeşil sertifika</span><div class="cert__id cert-id">GP-2026-000121</div>
+        <dl class="cert__facts"><div><dt>Miktar</dt><dd>25 kWh yakıldı</dd></div><div><dt>Pazar</dt><dd>Güneşli Konut Sitesi</dd></div><div><dt>Sahibi</dt><dd>Daire 7</dd></div></dl></div>
+        <div class="cert__qr" aria-hidden="true">QR<br>temsili</div></article>
+    </div>
+    <div role="tabpanel" id="r-isl" aria-labelledby="s-isl" hidden>
+      <div class="card empty"><img src="../../assets/maskot/gunes.svg" alt="" width="96" height="96">
+        <h3 class="empty__title">“Güneşli” için işlem bulunamadı</h3>
+        <p>İşlemleri 0x ile başlayan koduyla ara; örneğin 0x12ab…f9.</p>
+        <button class="btn btn--secondary" type="button">Aramayı temizle</button></div>
+    </div>
+
+    <section class="card verify" aria-labelledby="dogrula">
+      <div class="row row--between"><h2 class="h3" id="dogrula">Sertifika doğrulama</h2><span class="badge badge--basari"><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Doğrulandı</span></div>
+      <div class="verify__grid">
+        <div class="cert verify__cert"><div><div class="label-mono">Sertifika no</div><div class="cert__id cert-id">GP-2026-000184</div>
+          <dl class="cert__facts"><div><dt>Durum</dt><dd>Yakıldı, bir daha kullanılamaz</dd></div><div><dt>Miktar</dt><dd>40 kWh</dd></div><div><dt>Köken</dt><dd>Güneşli Konut Sitesi · Çatı paneli 1</dd></div><div><dt>Sahibi</dt><dd>Ayşe Kaya</dd></div><div><dt>Yakma tarihi</dt><dd>4 Aralık 2026, 18:20</dd></div></dl>
+          <a class="tx__link link link--ext" href="https://testnet.monadexplorer.com/" target="_blank" rel="noopener">Gezginde gör <span class="tx__hash">0xa4e1…77</span><span class="sr-only"> (yeni sekme)</span></a></div>
+          <img class="cert__mascot" src="../../assets/maskot/gunes-yaprak.svg" alt="" width="96" height="96"></div>
+        <div class="verify__result card--soft" role="status"><h3 class="h3">Doğrulama sonucu</h3>
+          <ol class="steps">
+            <li class="steps__item is-done"><span class="steps__dot">1</span><div><div class="steps__title">Zincirde bulundu</div><p class="small muted">Kayıt Monad testnet'te var.</p></div></li>
+            <li class="steps__item is-done"><span class="steps__dot">2</span><div><div class="steps__title">Köken eşleşti</div><p class="small muted">Güneşli Konut Sitesi, Çatı paneli 1.</p></div></li>
+            <li class="steps__item is-done"><span class="steps__dot">3</span><div><div class="steps__title">Bir kez yakıldı</div><p class="small muted">Aynı birimler yeniden kullanılamaz.</p></div></li>
+          </ol></div>
+      </div>
+      <p class="small muted">Sertifika numarasını yukarıdaki arama kutusuna yazarak kendi sertifikanı da doğrulayabilirsin. Veriler temsilidir.</p>
+    </section>
+  </div>
+</div>
+
+</main>
+</div>
+</div>
+<nav class="tabbar" aria-label="Alt sekmeler"><a class="tabbar__item" href="dashboard.html"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span>Genel</span></a><a class="tabbar__item" href="dashboard.html#paneller"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-panel"/></svg><span>Paneller</span></a><a class="tabbar__item" href="pazar.html"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-store"/></svg><span>Pazar</span></a><a class="tabbar__item" href="dashboard.html#sertifikalar"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg><span>Sertifika</span></a><a class="tabbar__item" href="dashboard.html#otomasyon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>Otomasyon</span></a></nav>
+<script>
+(function(){
+  document.querySelectorAll('[role="tablist"]').forEach(function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+    function sec(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){sec(t)});
+      t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+        if(n){var k=tabs[(i+n+tabs.length)%tabs.length];k.focus();sec(k);}});});
+  });
+  var last;
+  document.querySelectorAll('[data-modal-open]').forEach(function(b){b.addEventListener('click',function(){
+    var m=document.getElementById(b.getAttribute('data-modal-open'));last=b;m.hidden=false;
+    var f=m.querySelector('button,a,input');if(f)f.focus();});});
+  function close(m){m.hidden=true;if(last)last.focus();}
+  document.querySelectorAll('.backdrop').forEach(function(m){
+    m.addEventListener('click',function(e){if(e.target===m)close(m)});
+    m.querySelectorAll('[data-modal-close]').forEach(function(c){c.addEventListener('click',function(){close(m)})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close(m)});});
+  document.querySelectorAll('[data-chip]').forEach(function(c){c.addEventListener('click',function(){
+    var on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!on);});});
+})();
+</script>
+</body>
+</html>
