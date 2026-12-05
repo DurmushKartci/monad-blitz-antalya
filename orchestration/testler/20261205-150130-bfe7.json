@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-150130-bfe7",
+  "purpose": "GPD10 backend testleri (kapı)",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:01:30+03:00",
+  "durationSec": 13.26,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 49,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 49
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (7.747 s)\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 11 passed, 11 total\nTests:       49 passed, 49 total\nSnapshots:   0 total\nTime:        11.912 s\nRan all test suites.\n",
+  "role": "yönetici",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "5d190e0",
+  "dirty": false,
+  "gate": true,
+  "productTree": "b4c92338f87f14d5f86d"
+}
