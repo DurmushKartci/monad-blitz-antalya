@@ -23,7 +23,7 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 | GPZ11 | [GPZ11 Film: Bölüm 2 vektörel explainer, Bölüm 4 havuzdan Elif'in binasına foton](GPZ11.md) | normal | COMPLETED | 93 | zeynep |
 | GPZ12 | [GPZ12 Favicon: dört ışın daha (toplam 8)](GPZ12.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ13 | [GPZ13 Landing hero giriş animasyonu (eşgüdümlü, kademeli; kartlar yer tutar)](GPZ13.md) | normal | COMPLETED | 96 | zeynep |
-| GPZ14 | [GPZ14 Maskotlu sohbet balonu (göz takibi, hover gülümseme, SSS sohbet kutusu)](GPZ14.md) | normal | BACKLOG | 95 | zeynep |
+| GPZ14 | [GPZ14 Maskotlu sohbet balonu (göz takibi, hover gülümseme, SSS sohbet kutusu)](GPZ14.md) | normal | COMPLETED | 95 | zeynep |
 | GPZ15 | [GPZ15 Film yeniden yapı: tekrarsız 7 sahne + sohbet balonu bölümü, ≤ 89 sn](GPZ15.md) | normal | BACKLOG | 94 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](GPZ3.md) | normal | COMPLETED | 84 | zeynep |
