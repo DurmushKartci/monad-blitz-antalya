@@ -22,10 +22,10 @@ export function PanelDetay({ id }: { id: string }) {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
 
-  if (loading && !panel) return <div className="container page-main" aria-busy="true"><Skeleton variant="title" style={{ width: 260 }} /><Skeleton style={{ width: '100%', height: 260 }} /></div>;
-  if (error && !panel) return <div className="container page-main"><h1 className="h1">Panel</h1><Banner tone="hata" title="Panel yüklenemedi">{error}</Banner><div><Button onClick={() => void reload()}>Tekrar dene</Button></div></div>;
+  if (loading && !panel) return <div className="uyg-sayfa" aria-busy="true"><Skeleton variant="title" style={{ width: 260 }} /><Skeleton style={{ width: '100%', height: 260 }} /></div>;
+  if (error && !panel) return <div className="uyg-sayfa"><h1 className="h1">Panel</h1><Banner tone="hata" title="Panel yüklenemedi">{error}</Banner><div><Button onClick={() => void reload()}>Tekrar dene</Button></div></div>;
   if (!panel || !data) {
-    return <div className="container page-main"><EmptyState title="Böyle bir panelin yok" action={<Button href="/hesabim">Hesabıma dön</Button>}>Bu panel hesabında bulunamadı.</EmptyState></div>;
+    return <div className="uyg-sayfa"><EmptyState title="Böyle bir panelin yok" action={<Button href="/hesabim">Hesabıma dön</Button>}>Bu panel hesabında bulunamadı.</EmptyState></div>;
   }
 
   const series = slotSeries(data.readings, 'production', [panel.id]);
@@ -39,8 +39,8 @@ export function PanelDetay({ id }: { id: string }) {
   }
 
   return (
-    <div className="container page-main">
-      <nav className="breadcrumb" aria-label="Konum"><a className="link" href="/hesabim">Hesabım</a> / <span aria-current="page">{panel.name}</span></nav>
+    <div className="uyg-sayfa">
+      <nav className="breadcrumb" aria-label="Konum"><a className="link" href="/hesabim/paneller">Panellerim</a> / <span aria-current="page">{panel.name}</span></nav>
       <div className="page-head">
         <div><span className="label-mono">Panel</span><h1 className="h1">{panel.name}</h1>
           <div className="row" style={{ marginTop: 'var(--s-2)' }}><Badge tone="bilgi">{marketName(panel.marketId)}</Badge><Badge tone={panel.approved ? 'basari' : 'uyari'}>{panel.approved ? 'Onaylı' : 'Onay bekliyor'}</Badge><Badge tone="uretim">{sellRuleSummary(panel.rule)}</Badge></div>

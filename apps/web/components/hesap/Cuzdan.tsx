@@ -3,10 +3,10 @@ import { useState } from 'react';
 import type { Certificate, MarketBalance, PoolShare, UserResponse } from '@gunes-payi/shared';
 import { api } from '@/lib/api';
 import { formatKwh2, formatMon4, parseKwhToWh, tlHint } from '@/lib/format';
-import { Badge } from '../Badge';
 import { Button } from '../Button';
 import { Card, CardHead } from '../Card';
 import { Input, Select } from '../Field';
+import { Icon } from '../Icon';
 import { Modal } from '../Modal';
 import { useToast } from '../Toast';
 import s from './hesap.module.css';
@@ -60,39 +60,32 @@ export function Cuzdan({ data, marketName, patch, showIncome, showWallet }: {
   }
   const close = () => { setOp(null); setVal(''); setErr(undefined); setConn(''); };
 
+  const empty = (!showWallet || balances.length === 0) && (!showIncome || incomes.length === 0);
   return (
     <div className={s.stack}>
-      {showWallet && (
-        <Card aria-labelledby="cuzdan-b">
-          <CardHead id="cuzdan-b" title="Cüzdandaki enerji" hint={multi ? 'Pazar başına ayrı bakiye' : 'Elden satabilir ya da yeşil sertifikaya çevirebilirsin'} />
-          {balances.length === 0 && <p className="small muted">Cüzdanında henüz enerji yok. Üretim ya da alım olunca burada görünür.</p>}
-          {balances.map((b) => (
-            <div className={s.row} key={b.marketId}>
-              <div><Badge tone="bilgi">{marketName(b.marketId)}</Badge><p className="balance balance--sm" style={{ marginTop: 'var(--s-1)' }}>{formatKwh2(b.wh)}</p></div>
-              <div className={s.actions}>
-                {data.panels.some((p) => p.marketId === b.marketId) && <Button variant="secondary" size="sm" disabled={b.wh <= 0} onClick={() => setOp({ kind: 'sell', marketId: b.marketId })}>Elden sat</Button>}
-                <Button variant="ghost" size="sm" disabled={b.wh <= 0} onClick={() => setOp({ kind: 'retire', marketId: b.marketId })}>Sertifika al</Button>
-              </div>
+      <Card variant="data" aria-labelledby="cuzdan-b">
+        <CardHead id="cuzdan-b" title="Cüzdan ve gelir" hint={multi ? 'Pazar başına ayrı bakiye ve gelir' : 'Enerjini sat, sertifikaya çevir, gelirini çek'} action={<Icon name="wallet" />} />
+        {empty && <p className="small">Cüzdanında henüz enerji ya da gelir yok. Üretim ya da alım olunca burada görünür.</p>}
+        {showWallet && balances.map((b) => (
+          <div className="wallet-row" key={`b${b.marketId}`}>
+            <div><span className="label-mono">Enerji · {marketName(b.marketId)}</span><div className="balance balance--sm">{formatKwh2(b.wh)}</div></div>
+            <div className={s.actions}>
+              {data.panels.some((p) => p.marketId === b.marketId) && <Button variant="primary" size="sm" disabled={b.wh <= 0} onClick={() => setOp({ kind: 'sell', marketId: b.marketId })}>Elden sat</Button>}
+              <Button variant="ghost" size="sm" disabled={b.wh <= 0} onClick={() => setOp({ kind: 'retire', marketId: b.marketId })}>Sertifika al</Button>
             </div>
-          ))}
-        </Card>
-      )}
-      {showIncome && (
-        <Card aria-labelledby="gelir-b">
-          <CardHead id="gelir-b" title="Çekilebilir gelir" hint={multi ? 'Pazar başına ayrı gelir' : 'Havuz payından biriken MON'} />
-          {incomes.length === 0 && <p className="small muted">Henüz çekilebilir gelirin yok.</p>}
-          {incomes.map((p) => (
-            <div className={s.row} key={p.marketId}>
-              <div>
-                <Badge tone="bilgi">{marketName(p.marketId)}</Badge>
-                <p className="balance balance--sm" style={{ marginTop: 'var(--s-1)' }}>{formatMon4(p.claimableIncome)}</p>
-                <span className="small muted">{tlHint(p.claimableIncome)} · temsili · havuz payın {Number(p.shares).toLocaleString('tr-TR')} / {Number(p.totalShares).toLocaleString('tr-TR')}</span>
-              </div>
-              <Button size="sm" loading={claiming === p.marketId} disabled={p.claimableIncome.mon <= 0} onClick={() => claim(p.marketId)} iconAfter="wallet">Gelirimi çek</Button>
+          </div>
+        ))}
+        {showIncome && incomes.map((p) => (
+          <div className="wallet-row" key={`i${p.marketId}`}>
+            <div>
+              <span className="label-mono">Gelir · {marketName(p.marketId)}</span>
+              <div className="balance balance--sm">{formatMon4(p.claimableIncome)}</div>
+              <span className="small">{tlHint(p.claimableIncome)} · temsili · pay {Number(p.shares).toLocaleString('tr-TR')} / {Number(p.totalShares).toLocaleString('tr-TR')}</span>
             </div>
-          ))}
-        </Card>
-      )}
+            <Button size="sm" loading={claiming === p.marketId} disabled={p.claimableIncome.mon <= 0} onClick={() => claim(p.marketId)} iconAfter="wallet">Gelirimi çek</Button>
+          </div>
+        ))}
+      </Card>
       <Modal open={op !== null} onClose={close} title={op?.kind === 'sell' ? 'Elden sat' : 'Sertifika al'}
         actions={<><Button variant="ghost" onClick={close}>Vazgeç</Button><Button loading={busy} onClick={submit}>{op?.kind === 'sell' ? 'Havuza sat' : 'Yak ve sertifika al'}</Button></>}>
         {op && <p className="small muted">{marketName(op.marketId)} · cüzdanında {formatKwh2(data.balances.find((b) => b.marketId === op.marketId)?.wh ?? 0)} var.</p>}

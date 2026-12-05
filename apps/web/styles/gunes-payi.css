@@ -58,7 +58,8 @@ a { color: var(--gok-koyu); text-underline-offset: 3px; }
 .small { font-size: 14px; line-height: 22px; }
 .lead { font-size: 18px; line-height: 28px; color: var(--soluk); }
 .muted { color: var(--soluk); }
-.mono, .label-mono { font: 500 12px/16px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.mono { font: 500 12px/16px var(--font-mono); letter-spacing: .04em; }
+.label-mono { font: 500 12px/16px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
 .label-mono { color: var(--soluk); }
 .num { font-variant-numeric: tabular-nums; }
 .balance { font: 800 48px/52px var(--font-baslik); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -435,7 +436,7 @@ a { color: var(--gok-koyu); text-underline-offset: 3px; }
 .banner--full { border-radius: 0; border-width: 0 0 1px; justify-content: center; align-items: center; }
 .announce { display: flex; justify-content: center; align-items: center; gap: var(--s-3); flex-wrap: wrap; min-height: 44px; padding: var(--s-2) var(--s-5); background: var(--gece); color: var(--bulut); font-size: 14px; text-align: center; }
 .announce a { color: var(--gunes); font-weight: 600; }
-.toast { display: flex; gap: var(--s-3); align-items: center; width: min(100%, 380px); padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--gece); color: var(--bulut); box-shadow: var(--golge-kart); }
+.toast { display: flex; gap: var(--s-3); align-items: center; width: min(100%, 380px); padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--gece); color: var(--bulut); box-shadow: 0 0 0 1.5px var(--gok-2), 0 12px 32px rgba(14, 27, 77, 0.35); }
 .toast .icon { color: var(--gunes); } .toast--basari .icon { color: var(--yaprak); } .toast--hata .icon { color: var(--bulut); }
 .toast--hata { background: var(--hata); }
 .toast a { color: var(--gunes); font-weight: 600; font-size: 14px; }

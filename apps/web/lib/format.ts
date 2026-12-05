@@ -31,8 +31,10 @@ export const formatPercent = (v: number): string => `%${new Intl.NumberFormat('t
 
 /** Kullanıcının yazdığı "1,5" ya da "1.5" kWh değerini Wh tam sayısına çevirir; geçersizse null. */
 export function parseKwhToWh(input: string): Wh | null {
-  const v = Number(input.trim().replace(',', '.'));
-  if (!Number.isFinite(v) || v <= 0) return null;
+  const t = input.trim();
+  if (!/^(\d+([.,]\d*)?|[.,]\d+)$/.test(t)) return null;
+  const v = Number(t.replace(',', '.'));
+  if (!Number.isFinite(v) || v <= 0 || v > 1e9) return null;
   const wh = Math.round(v * 1000);
   return Number.isSafeInteger(wh) && wh > 0 ? wh : null;
 }

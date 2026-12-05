@@ -3,14 +3,14 @@ import { Banner } from '@/components/Banner';
 import { Badge } from '@/components/Badge';
 import { buttonClass } from '@/components/Button';
 import { Icon } from '@/components/Icon';
-import { CanliBolum, HeroKartlari } from '@/components/vitrin/LandingCanli';
+import { Header } from '@/components/Header';
+import { HesapVeCanli, HeroKartlari, IstatistikSeridi } from '@/components/vitrin/LandingCanli';
 import '@/styles/vitrin.css';
 
 const ADIMLAR = [
-  ['Üret', 'Çatıdaki panelin sayacı her 15 dakikada kaç kWh ürettiğini bildirir; her kWh zincirde bir enerji birimi olarak basılır.'],
-  ['Havuza düş', 'Satış kuralına göre, örneğin üretimin %70\'i pazarın havuzuna girer; kalanı sende durur.'],
-  ['Fiyat oluşur', 'Havuzda arz arttıkça fiyat düşer, azaldıkça yükselir. Herkes aynı eğriyi görür.'],
-  ['Al ya da yak', 'Komşundan al, ya da kendi tüketimin kadar yak; yakılan her kWh bir kez kullanılır ve sertifikaya dönüşür.'],
+  ['Üret', 'Panelin sayacı her 15 dakikada ürettiğin kWh\'i bildirir; her kWh zincirde bir enerji birimi olur.', '15 dk'],
+  ['Havuza düş, fiyat oluşsun', 'Satış kuralına göre üretimin bir kısmı havuza girer; arz arttıkça fiyat düşer, azaldıkça yükselir.', 'Eğri'],
+  ['Al ya da yak', 'Komşundan al ya da tüketimin kadar yak; yakılan her kWh bir kez kullanılır ve sertifikaya dönüşür.', 'Sertifika'],
 ] as const;
 
 const TURLER = [
@@ -33,14 +33,16 @@ export default function Home() {
     <div className="landing">
       <div className="container hero-wrap">
         <section className="hero" aria-labelledby="baslik">
+          <Header />
           <div className="hero__inner">
             <Badge tone="uretim">Ortak çatı güneş santrali</Badge>
             <h1 className="display hero__title" id="baslik">Çatının güneşi, herkesin payı.</h1>
-            <p className="hero__sub">Sitenin çatısında üretilen her kWh zincirde sayılır; payını havuza bırak, fiyat kendiliğinden oluşsun, yeşil sertifikaya çevir.</p>
+            <p className="hero__sub">Çatıda üretilen her kWh zincirde sayılır; payını havuza bırak, fiyat kendiliğinden oluşsun, yeşil sertifikaya çevir.</p>
             <div className="row cta-row">
-              <Link className={buttonClass({ size: 'lg' })} href="/pazarlar">Pazarı gör</Link>
-              <Link className={buttonClass({ variant: 'secondary', size: 'lg' })} href="/kayit">Kayıt ol</Link>
+              <Link className={buttonClass({ size: 'lg' })} href="/kayit">Payımı gör</Link>
+              <Link className={buttonClass({ variant: 'secondary', size: 'lg' })} href="/pazarlar">Pazarı gör</Link>
             </div>
+            <div className="hero-checks"><span>Cüzdan kendiliğinden açılır</span><span>Gerçek para yok</span><span>Zincirde doğrulanır</span></div>
           </div>
           <div className="hero__sahne">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,35 +60,50 @@ export default function Home() {
         </section>
       </div>
 
-      <CanliBolum />
+      <IstatistikSeridi />
 
-      <section className="section" aria-labelledby="sorun">
+      <HesapVeCanli />
+
+      <section className="section section--tight" aria-labelledby="neden-b">
         <div className="container">
-          <div className="section__head">
-            <span className="label-mono">Sorun</span>
-            <h2 className="h1" id="sorun">Ortak çatıda kimse kimin payını bilmiyor.</h2>
-            <p className="lead">Üretim tek sayaçta toplanır, paylaşım yıl sonunda tahmini bir tabloyla yapılır. Kimse neyin kime ait olduğunu kanıtlayamaz.</p>
-          </div>
-          <div className="grid grid--3">
-            {[['copy', 'Çift sayım', 'Aynı kWh hem siteye hem daireye, hem de yeşil enerji beyanına yazılabilir. Birimi bir kez sayan bir kayıt yok.'],
-              ['search', 'Şeffaf olmayan paylaşım', 'Yönetici tablosu "güven bana" der. Payının nasıl hesaplandığını görmek ve itiraz etmek için elinde veri yok.'],
-              ['leaf', 'Kanıtlanamayan "yeşil"', 'Bir kurum "yeşil enerji kullandım" dese bile, hangi kWh\'in, ne zaman, kimin için yakıldığını kimse doğrulayamaz.']].map(([ik, b, m]) => (
-              <article key={b} className="card card--soft feature">
-                <span className="icon-tile icon-tile--gece"><Icon name={ik} size="lg" /></span>
-                <h3 className="h3">{b}</h3><p>{m}</p>
-              </article>
-            ))}
+          <div className="section__head"><span className="badge">Neden Güneş Payı</span><h2 className="h1" id="neden-b">Ortak çatıda herkesin payı kanıtlı.</h2></div>
+          <div className="feat-grid">
+            <article className="card feat-card">
+              <div className="feat-top"><span className="icon-tile icon-tile--gece"><Icon name="copy" /></span><Icon name="arrow" size="sm" /></div>
+              <h3 className="h3">Çift sayım yok</h3><p className="small muted">Her kWh tek bir kayıttır; yakıldığında bir daha sayılamaz.</p>
+              <div className="feat-vis"><div className="row row--between"><span>Üretilen</span><b>12,0 kWh</b></div><div className="meter"><span style={{ ['--p' as string]: '100%' }} /></div><div className="row row--between"><span>Yakılan</span><b>4,5 kWh</b></div><div className="meter meter--yaprak"><span style={{ ['--p' as string]: '38%' }} /></div></div>
+            </article>
+            <article className="card feat-card">
+              <div className="feat-top"><span className="icon-tile icon-tile--gunes"><Icon name="shield" /></span><Icon name="arrow" size="sm" /></div>
+              <h3 className="h3">Kural kontratta</h3><p className="small muted">Satış ve alım kuralların zincire yazılır; yönetici değiştiremez.</p>
+              <div className="feat-vis"><div className="chips"><span className="badge badge--uretim">Sat %70</span><span className="badge">En az 0,40 MON</span><span className="badge badge--basari">Onaylı</span></div><span className="small muted">Kuralı sen değiştirirsin, işlem zincirde görünür.</span></div>
+            </article>
+            <article className="card feat-card">
+              <div className="feat-top"><span className="icon-tile icon-tile--yaprak"><Icon name="leaf" /></span><Icon name="arrow" size="sm" /></div>
+              <h3 className="h3">Yeşil sertifika</h3><p className="small muted">Yaktığın her kWh herkesin doğrulayabildiği bir sertifikaya dönüşür.</p>
+              <div className="feat-vis"><div className="row row--between"><span className="badge badge--sertifika">Yeşil sertifika</span><span className="mono">GP-2026-0001</span></div><span className="small muted">Köken pazar, paneller ve yakma kaydı zincirden okunur.</span></div>
+            </article>
           </div>
         </div>
       </section>
 
       <section className="section section--tight" id="nasil" aria-labelledby="nasil-b">
         <div className="container">
-          <div className="card card--data how-panel">
-            <span className="label-mono">Nasıl çalışır</span>
-            <h2 className="h1 how-panel__title" id="nasil-b">Dört adımda güneşten sertifikaya.</h2>
-            <ol className="how how-list">
-              {ADIMLAR.map(([b, m], i) => <li key={b} className="how__step"><span className="how__no">{i + 1}</span><h3 className="h3">{b}</h3><p>{m}</p></li>)}
+          <div className="how-big">
+            <div className="how-big__top">
+              <div style={{ display: 'grid', gap: 'var(--s-3)', justifyItems: 'start' }}>
+                <span className="badge badge--uretim">Nasıl çalışır</span>
+                <h2 className="h1 how-big__title" id="nasil-b">Güneşten sertifikaya üç adım.</h2>
+                <p>Sayaçtan zincire, havuzdan cüzdana: sen yalnız kuralını koyarsın, gerisini sistem yürütür.</p>
+                <Link className={buttonClass({})} href="/kayit">Payımı gör</Link>
+              </div>
+              <div className="how-app" aria-hidden="true">
+                <div><span className="label-mono">Üretim · bugün</span><div className="balance balance--sm">4,2<span className="unit">kWh</span></div><div className="minibar">{[8, 20, 38, 58, 80, 100, 92, 70, 44, 22, 8].map((v, i) => <i key={i} style={{ height: `${v}%` }} className={i === 5 ? 'is-now' : undefined} />)}</div></div>
+                <div><span className="label-mono">Çekilebilir gelir</span><div className="balance balance--sm">3,00<span className="unit">MON</span></div><p className="small">≈ ₺7,50 · temsili</p><span className="badge badge--sertifika">Sertifika hazır</span></div>
+              </div>
+            </div>
+            <ol className="how-steps how-list">
+              {ADIMLAR.map(([b, m, t], i) => <li key={b} className="how__step"><div className="row row--between"><span className="how__no">{i + 1}</span><span className="label-mono" style={{ color: 'var(--gok-2)' }}>{t}</span></div><h3 className="h3">{b}</h3><p>{m}</p></li>)}
             </ol>
           </div>
         </div>
@@ -98,32 +115,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--soft" aria-labelledby="neden">
+      <section className="section section--tight" id="pazarlar" aria-labelledby="pazarlar-b">
         <div className="container">
-          <div className="section__head">
-            <span className="label-mono">Neden blockchain ve Monad</span>
-            <h2 className="h1" id="neden">Herkesin baktığı tek defter.</h2>
-            <p className="lead">Defteri bir kişi tutarsa güven o kişidedir. Zincirde kayıt herkesin elindedir ve sonradan değiştirilemez.</p>
-          </div>
-          <div className="grid grid--3">
-            {[['shield', 'Bir kWh, bir kez', 'Her birim tek bir kayıttır; yakıldığında bir daha kullanılamaz. Çift sayım teknik olarak mümkün olmaz.'],
-              ['cube', 'Saniyeler içinde kesinleşir', 'Monad hızlı kesinleşme ve düşük işlem ücreti için seçildi; küçük, sık işlemler (günlük kWh) buna uygun. Demo testnet\'tedir.'],
-              ['wallet', 'Cüzdan seni beklemez', 'Kaydolunca sana otomatik bir testnet cüzdanı açılır; cüzdan kurmadan başlarsın. Demoda anahtar sunucuda saklanır (emanetli).']].map(([ik, b, m]) => (
-              <article key={b} className="card feature"><span className="icon-tile icon-tile--gunes"><Icon name={ik} size="lg" /></span><h3 className="h3">{b}</h3><p>{m}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="pazarlar" aria-labelledby="pazarlar-b">
-        <div className="container">
-          <div className="section__head">
-            <span className="label-mono">Pazar türleri</span>
-            <h2 className="h1" id="pazarlar-b">Her ortak çatıya bir pazar.</h2>
-          </div>
+          <div className="section__head"><span className="label-mono">Pazar türleri</span><h2 className="h1" id="pazarlar-b">Her ortak çatıya bir pazar.</h2></div>
           <div className="grid grid--4">
             {TURLER.map((t) => {
-              const inner = (<><span className={`icon-tile${'gunes' in t ? ' icon-tile--gunes' : ''}`}><Icon name={t.ikon} size="lg" /></span><h3 className="h3">{t.ad}</h3><p className="small muted">{t.metin}</p><span className="badge">{t.rozet}</span></>);
+              const inner = (<><span className={`icon-tile${'gunes' in t ? ' icon-tile--gunes' : ''}`}><Icon name={t.ikon} /></span><h3 className="h3">{t.ad}</h3><p className="small muted">{t.metin}</p><span className="badge">{t.rozet}</span></>);
               return 'href' in t
                 ? <Link key={t.ad} className="card market-card market-link" href={t.href}>{inner}</Link>
                 : <article key={t.ad} className="card market-card">{inner}</article>;
@@ -134,7 +131,7 @@ export default function Home() {
 
       <section className="section section--soft" id="sss" aria-labelledby="sss-b">
         <div className="container">
-          <h2 className="h1" id="sss-b" style={{ marginBottom: 'var(--s-6)' }}>Sık sorulanlar</h2>
+          <h2 className="h1" id="sss-b" style={{ marginBottom: 'var(--s-4)' }}>Sık sorulanlar</h2>
           <div className="faq">
             {SSS.map(([s, c], i) => <details key={s} open={i === 0}><summary>{s}</summary><p>{c}</p></details>)}
           </div>
@@ -145,7 +142,7 @@ export default function Home() {
         <div className="container">
           <div className="cta">
             <div><h2 className="h1">Payını üç saniyede gör.</h2><p>E-postanla kaydol, cüzdanın kendiliğinden açılsın.</p></div>
-            <Link className={buttonClass({ size: 'lg' })} href="/kayit">Kayıt ol</Link>
+            <Link className={buttonClass({ size: 'lg' })} href="/kayit">Payımı gör</Link>
           </div>
         </div>
       </section>

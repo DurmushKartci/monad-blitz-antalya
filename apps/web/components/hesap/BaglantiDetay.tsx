@@ -22,10 +22,10 @@ export function BaglantiDetay({ id }: { id: string }) {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
 
-  if (loading && !conn) return <div className="container page-main" aria-busy="true"><Skeleton variant="title" style={{ width: 260 }} /><Skeleton style={{ width: '100%', height: 260 }} /></div>;
-  if (error && !conn) return <div className="container page-main"><h1 className="h1">Bağlantı</h1><Banner tone="hata" title="Bağlantı yüklenemedi">{error}</Banner><div><Button onClick={() => void reload()}>Tekrar dene</Button></div></div>;
+  if (loading && !conn) return <div className="uyg-sayfa" aria-busy="true"><Skeleton variant="title" style={{ width: 260 }} /><Skeleton style={{ width: '100%', height: 260 }} /></div>;
+  if (error && !conn) return <div className="uyg-sayfa"><h1 className="h1">Bağlantı</h1><Banner tone="hata" title="Bağlantı yüklenemedi">{error}</Banner><div><Button onClick={() => void reload()}>Tekrar dene</Button></div></div>;
   if (!conn || !data) {
-    return <div className="container page-main"><EmptyState title="Böyle bir bağlantı noktan yok" action={<Button href="/hesabim">Hesabıma dön</Button>}>Bu bağlantı hesabında bulunamadı.</EmptyState></div>;
+    return <div className="uyg-sayfa"><EmptyState title="Böyle bir bağlantı noktan yok" action={<Button href="/hesabim">Hesabıma dön</Button>}>Bu bağlantı hesabında bulunamadı.</EmptyState></div>;
   }
 
   const series = slotSeries(data.readings, 'consumption', [conn.id]);
@@ -39,8 +39,8 @@ export function BaglantiDetay({ id }: { id: string }) {
   }
 
   return (
-    <div className="container page-main">
-      <nav className="breadcrumb" aria-label="Konum"><a className="link" href="/hesabim">Hesabım</a> / <span aria-current="page">{conn.name}</span></nav>
+    <div className="uyg-sayfa">
+      <nav className="breadcrumb" aria-label="Konum"><a className="link" href="/hesabim/baglantilar">Bağlantılarım</a> / <span aria-current="page">{conn.name}</span></nav>
       <div className="page-head">
         <div><span className="label-mono">Bağlantı noktası · {CONNECTION_LABEL[conn.kind]}</span><h1 className="h1">{conn.name}</h1>
           <div className="row" style={{ marginTop: 'var(--s-2)' }}><Badge tone="bilgi">{marketName(conn.marketId)}</Badge><Badge tone={conn.approved ? 'basari' : 'uyari'}>{conn.approved ? 'Onaylı' : 'Onay bekliyor'}</Badge><Badge tone="uretim">{buyModeLabel(conn.rule.mode)}</Badge></div>

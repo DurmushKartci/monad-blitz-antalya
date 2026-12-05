@@ -42,7 +42,7 @@ export function PanelYeni() {
   }
 
   return (
-    <div className="container page-main">
+    <div className="uyg-sayfa">
       <div className="page-head"><div><span className="label-mono">Üretici ol</span><h1 className="h1">Panel ekle</h1></div></div>
       <ol className={s.steps} aria-label="Adımlar">
         <li className={s.step} aria-current={step === 1 && !done ? 'step' : undefined}>1 · Panel</li>

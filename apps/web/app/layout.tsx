@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Inter } from 'next/font/google';
-import { Footer } from '@/components/Footer';
-import { Header } from '@/components/Header';
+import { Frame } from '@/components/Frame';
 import { Sprite } from '@/components/Sprite';
 import { ToastProvider } from '@/components/Toast';
 import './globals.css';
@@ -22,11 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#icerik">İçeriğe geç</a>
         <Sprite />
         <ToastProvider>
-          <div className="app-shell">
-            <Header />
-            <main id="icerik" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>{children}</main>
-            <Footer />
-          </div>
+          <Frame>{children}</Frame>
         </ToastProvider>
       </body>
     </html>

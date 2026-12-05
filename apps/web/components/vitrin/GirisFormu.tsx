@@ -56,7 +56,7 @@ export function GirisFormu() {
             {IS_MOCK && <p className="demo-note">Örnek mod: <code>ayse@example.invalid</code>, <code>mehmet@…</code>, <code>elif@…</code>, <code>can@…</code> ile herhangi bir şifre girer; şifre olarak <code>hatali</code> yazarsan hata görürsün. Üstteki “Örnek hesap” menüsü tek tıkla geçer.</p>}
           </form>
         </Card>
-        <Card variant="data" as="aside" className="kayit-side" aria-labelledby="not-b">
+        <Card as="aside" className="kayit-side sky-panel" aria-labelledby="not-b">
           <span className="label-mono">Demo sınırı</span>
           <h2 className="h2" id="not-b">Bu bir testnet demosu.</h2>
           <p>Her hesabın bir testnet cüzdanı vardır ve anahtarı bu demoda sunucuda saklanır (emanetli cüzdan). MON değersizdir; gerçek para harcanmaz.</p>
