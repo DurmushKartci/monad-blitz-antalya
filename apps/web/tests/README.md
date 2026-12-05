@@ -10,3 +10,7 @@
 Kayıt: `python3 scripts/core/test_kaydi.py --amac "GPD8 sayfalar gerçek veride" -- node apps/web/tests/pages-integration.mjs`.
 
 `node apps/web/tests/mock-ssr.mjs`: `API_URL= NEXT_PUBLIC_API_URL= npm exec -- next start -p 4622` ile açılan aynı üretim build'inde dört örnek hesap, yeni hesap ve herkese açık sayfaların görünen SSR gövdesini kontrol eder; gerçek backend'e kayıt açmaz.
+`npm run test:client`: HTTP taşıma sözleşmesi, oturum ve SSE yeniden bağlanma kontrolleri (sentetik fetch).
+`npm run test:mock`: backend olmadan mevcut örnek hesap/okuma/yazma akışı.
+
+`apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/price-chart.mjs` (repo kökünden): fiyat ekseni basamakları, mutabakat tekilleştirmesi, demo/gerçek zaman etiketleri ve zincir/öngörülen çizgi yolları (backend gerektirmez).

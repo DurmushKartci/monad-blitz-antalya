@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-143814-bd24",
+  "purpose": "PriceChart düzeltmeleri",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:38:14+03:00",
+  "durationSec": 6.68,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd12",
+  "task": "GPD12",
+  "contributor": "durmus",
+  "branch": "lane/gpd12",
+  "commit": "ae94e2f",
+  "dirty": true
+}
