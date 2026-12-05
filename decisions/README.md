@@ -28,3 +28,4 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-14-backend-onion-mimari](S-14-backend-onion-mimari.md) | decision | — |
 | [S-15-tunelden-vazgecildi](S-15-tunelden-vazgecildi.md) | decision | — |
 | [S-16-hibrit-demo-saati](S-16-hibrit-demo-saati.md) | decision | — |
+| [S-17-web-api-entegrasyonu-sirasi](S-17-web-api-entegrasyonu-sirasi.md) | decision | — |
