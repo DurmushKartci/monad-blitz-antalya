@@ -29,15 +29,18 @@ export function subscribeEvents(opts: {
   return IS_MOCK ? playSample(opts) : streamReal(opts);
 }
 
-function playSample({ marketId, onEvent, onStatus }: Parameters<typeof subscribeEvents>[0]) {
-  const list = (sample.events as unknown as ServerEvent[]).filter((e) => !marketId || e.marketId === marketId);
+function playSample({ marketId, onEvent, onTick, onDemoStopped, onStatus }: Parameters<typeof subscribeEvents>[0]) {
+  const list = (sample.events as unknown as ServerEvent[]).filter((e) => !marketId || e.marketId === marketId || e.type === 'tick' || e.type === 'demoStopped');
   let i = 0, round = 0, stopped = false;
   onStatus?.('live');
   if (!list.length) return () => {};
   const timer = setInterval(() => {
     if (stopped) return;
     const base = list[i % list.length];
-    onEvent({ ...base, id: `${base.id}-${round}`, at: new Date().toISOString() } as ServerEvent);
+    const event = { ...base, id: `${base.id}-${round}`, at: new Date().toISOString() } as ServerEvent;
+    if (event.type === 'tick') onTick?.(event);
+    if (event.type === 'demoStopped') onDemoStopped?.(event);
+    onEvent(event);
     i++;
     if (i % list.length === 0) round++;
   }, 6000);

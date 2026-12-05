@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Inter } from 'next/font/google';
-import { Frame } from '@/components/Frame';
+import { Frame } from './DataFrame';
 import { Sprite } from '@/components/Sprite';
 import { ToastProvider } from '@/components/Toast';
 import './globals.css';

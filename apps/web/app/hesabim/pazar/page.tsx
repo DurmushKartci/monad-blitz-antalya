@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PazarSayfasiHesap } from '@/components/hesap/Sayfalar';
+import { PazarSayfasiHesap } from '@/app/AccountMarketData';
 
 export const metadata: Metadata = { title: 'Pazarım' };
 

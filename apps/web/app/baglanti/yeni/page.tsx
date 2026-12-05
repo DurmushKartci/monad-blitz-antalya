@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BaglantiYeni } from '@/components/hesap/BaglantiYeni';
+import { BaglantiYeni } from '@/app/ConnectionCreateData';
 
 export const metadata: Metadata = { title: 'Bağlantı ekle' };
 

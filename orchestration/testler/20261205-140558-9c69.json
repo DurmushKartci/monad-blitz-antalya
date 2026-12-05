@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-140558-9c69",
+  "purpose": "GPD8 veri adaptörleri tip sözleşmesini korur",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:05:58+03:00",
+  "durationSec": 15.67,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "77a2cc4",
+  "dirty": true
+}

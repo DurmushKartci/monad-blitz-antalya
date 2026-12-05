@@ -1,5 +1,6 @@
 import { API_ROUTES } from '@gunes-payi/shared';
 import type { ApiContract, ApiError, UserResponse, MarketResponse } from '@gunes-payi/shared';
+import clockMock from '@gunes-payi/shared/mocks/clock.json';
 import marketsMock from '@gunes-payi/shared/mocks/markets.json';
 import marketGunesli from '@gunes-payi/shared/mocks/market.gunesli.json';
 import marketAntalya from '@gunes-payi/shared/mocks/market.antalya-osb.json';
@@ -73,6 +74,7 @@ async function mockCall<K extends ApiKey>(key: K, req: Req<K>): Promise<Res<K>> 
   const r = req as Record<string, unknown>;
   const out = (v: unknown) => clone(v) as Res<K>;
   switch (key) {
+    case 'clock': return out(clockMock);
     case 'markets': return out(marketsMock);
     case 'market': {
       const d = MARKET_DETAIL[String(r.id)];
