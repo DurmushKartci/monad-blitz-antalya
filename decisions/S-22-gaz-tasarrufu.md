@@ -12,6 +12,7 @@ Sonuç / gerekçe / etkilenen kayıtlar:
 - 0 Wh'lik kayıt zincire gönderilmez.
 - Kayıt onboarding'inde deposit kayıtta değil, kullanıcı alım kuralını açınca; gaz yüklemesi buna göre düşürülür.
 - Hedef: dakikada ≤ 0,04 MON.
+- Güncelleme (14:17): Durmuş grup yardımcısından 50 MON aldı (kasa 51,9 MON); Durmuş'un sözü aynen: “50 mon aldım biterse zeynepten de alırız”. Mutabakat aralığı 60 sn'ye döner, saatlik sınır 5 MON, zincire yazılan katılımcı sınırı pazar başına 10 panel + 10 tüketim noktası. Kasa biterse Zeynep kendi faucet hakkını kasaya transfer eder (kişisel anahtar sunucuya konmaz).
 Yerine geçtiği karar: S-16'daki 30 sn mutabakat aralığı (180 sn'ye çıkar)
 Yerine geçen karar: yok
 
