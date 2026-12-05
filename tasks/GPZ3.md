@@ -1,7 +1,7 @@
-<!-- roku-task {"schemaVersion": 2, "id": "6f12d594-eee4-4ee9-b2b4-226164014a7c", "code": "GPZ3", "title": "GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama", "status": "BACKLOG", "priority": 84, "managedBy": ["zeynep"], "revision": 1, "size": "normal", "descriptionHash": "6dd8360be320a2ab74af846d4093407d2295c032dd1a5d2efa09193200cee5f4"} -->
+<!-- roku-task {"schemaVersion": 2, "id": "6f12d594-eee4-4ee9-b2b4-226164014a7c", "code": "GPZ3", "title": "GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama", "status": "COMPLETED", "priority": 84, "managedBy": ["zeynep"], "revision": 2, "size": "normal", "descriptionHash": "6dd8360be320a2ab74af846d4093407d2295c032dd1a5d2efa09193200cee5f4"} -->
 # GPZ3 — GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama
 
-Yöneten: zeynep · Revizyon: 1 · Durum: BACKLOG · Boyut: normal
+Yöneten: zeynep · Revizyon: 2 · Durum: COMPLETED · Boyut: normal
 
 <!-- rokuos:start -->
 ## Amaç
