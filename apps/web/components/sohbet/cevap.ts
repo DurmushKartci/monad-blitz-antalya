@@ -1,13 +1,6 @@
-/**
- * GPZ14 / GPZ-Q23: Güneş Payı asistanının cevap kaynağı. Cevaplar Claude ile canlı verilecek; sunucu tarafını Durmuş yazar.
- *
- * Durmuş'a önerilen uç: NEXT_PUBLIC_CHAT_URL doluysa
- *   POST {url}  Content-Type: application/json
- *   gövde: { soru: string, gecmis: { rol: 'kullanici' | 'asistan', metin: string }[] }
- *   cevap: { metin: string }
- * Hata ya da 15 sn zaman aşımında cevapla() fırlatır; arayüz kibar hata + "Tekrar dene" gösterir.
- * NEXT_PUBLIC_CHAT_URL boşken (mock/önizleme) yalnız aşağıdaki hazır sorulara örnek cevap verilir.
- */
+import { IS_MOCK } from '@/lib/api';
+
+/** Sunucu anahtarı yalnız /api/sohbet ucunda kullanılır; mock modunda örnekler korunur. */
 export type Mesaj = { rol: 'kullanici' | 'asistan'; metin: string };
 export type Cevap = { metin: string; kaynak?: string };
 
@@ -47,14 +40,14 @@ export function yerelCevap(soru: string): Cevap {
   return en ? { metin: en.metin, kaynak: en.kaynak } : { metin: YAKINDA_METNI };
 }
 
-/** Canlı uç tanımlıysa ona sorar (hatada fırlatır); değilse örnek cevap verir. */
+/** Gerçek modda aynı origin sohbet ucuna, mock modunda yerel örneklere gider. */
 export async function cevapla(soru: string, gecmis: Mesaj[] = []): Promise<Cevap> {
-  const url = process.env.NEXT_PUBLIC_CHAT_URL;
+  const url = process.env.NEXT_PUBLIC_CHAT_URL || (IS_MOCK ? '' : '/api/sohbet');
   if (!url) return yerelCevap(soru);
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ZAMAN_ASIMI_MS);
   try {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ soru, gecmis }), signal: ctl.signal });
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ soru, gecmis: gecmis.slice(-8).map(m => ({ ...m, metin: m.metin.slice(0, 2000) })) }), signal: ctl.signal });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const j = (await r.json()) as { metin?: unknown };
     if (typeof j.metin !== 'string' || !j.metin.trim()) throw new Error('boş cevap');

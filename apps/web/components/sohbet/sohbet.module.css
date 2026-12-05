@@ -94,3 +94,18 @@
 /* Alt sekme çubuğu yalnız ≤860 px'te görünür; maskot onun üstünde durur. */
 @media (max-width: 860px) { :global(body:has(.tabbar)) .kok { bottom: 92px; } }
 @media (max-width: 560px) { :global(body:has(.tabbar)) .kok.acik { bottom: 0; } }
+
+/* Yanıt içeriği: sohbetin mevcut renk ve ölçüleriyle Markdown tipografisi. */
+.markdown { min-width: 0; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown :is(p, ul, ol, pre, table, blockquote) { margin: 0 0 var(--s-2); }
+.markdown :is(h1, h2, h3, h4, h5, h6) { font: 600 15px/21px var(--font-baslik); margin: var(--s-3) 0 var(--s-1); }
+.markdown :is(ul, ol) { padding-left: 20px; }
+.markdown li + li { margin-top: var(--s-1); }
+.markdown a { color: var(--gok-koyu); text-decoration: underline; text-underline-offset: 2px; }
+.markdown pre { max-width: 100%; overflow-x: auto; padding: var(--s-2); background: var(--bulut); border-radius: var(--r-sm); }
+.markdown code { font-family: var(--font-mono); font-size: 12px; }
+.markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.markdown :is(th, td) { padding: var(--s-1); border: 1px solid var(--gok-2); text-align: left; }
+.markdown blockquote { border-left: 2px solid var(--gok-2); padding-left: var(--s-2); }

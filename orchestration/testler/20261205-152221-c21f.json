@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-152221-c21f",
+  "purpose": "Sohbet ucu ağsız birim testleri",
+  "command": "apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/sohbet.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:22:21+03:00",
+  "durationSec": 3.97,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: sohbet validation, origin, missing key, rate limit and message normalization; no Claude call\n",
+  "role": "worker",
+  "lane": "lane-gpd18",
+  "task": null,
+  "contributor": "durmus",
+  "branch": "lane/gpd18",
+  "commit": "5c40f83",
+  "dirty": true
+}

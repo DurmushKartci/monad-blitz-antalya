@@ -16,3 +16,5 @@ Kayıt: `python3 scripts/core/test_kaydi.py --amac "GPD8 sayfalar gerçek veride
 `apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/price-chart.mjs` (repo kökünden): fiyat ekseni basamakları, mutabakat tekilleştirmesi, demo/gerçek zaman etiketleri ve zincir/öngörülen çizgi yolları (backend gerektirmez).
 
 `apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/pool-share.mjs`: GPD14 havuz payı yüzde/kWh, büyük tamsayı ve boş durumlar; oturumsuz korumalı rota yönlendirmeleri.
+
+`apps/web/node_modules/.bin/tsx --tsconfig apps/web/tsconfig.json apps/web/tests/sohbet.mjs`: gerçek Claude çağrısı olmadan eksik anahtar (503), uzun soru/geçersiz geçmiş (400), cross-site (403), hız sınırı (429) ve mesaj dönüşümü. [Sohbet bilgi tabanı](../lib/sohbet/README.md) · [Sohbet ucu](../app/api/sohbet/README.md).
