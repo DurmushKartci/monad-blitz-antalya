@@ -14,17 +14,19 @@ export interface ProjectionTables {
     Market: Market;
     Panel: Panel;
     Connection: Connection;
-    Reading: Reading & {
+    Reading: Omit<Reading, 'tx' | 'blockNumber'> & {
+        tx: Reading['tx'] | null; blockNumber: string | null;
         shortfallWh: number;
         handled: boolean;
     };
-    Trade: Trade & {
+    Trade: Omit<Trade, 'tx'> & {
+        tx: Trade['tx'] | null;
         connectionId: string | null;
     };
     Snapshot: PoolSnapshot & {
         id: string;
     };
-    Certificate: Certificate;
+    Certificate: Omit<Certificate, 'tx'> & { tx: Certificate['tx'] | null };
     IndexerState: {
         id: string;
         lastBlock: string;

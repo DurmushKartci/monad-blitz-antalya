@@ -8,7 +8,7 @@ import { GetMarket } from './application/get-market.usecase.ts';
 import { GetPriceHistory } from './application/get-price-history.usecase.ts';
 import { ListMarkets } from './application/list-markets.usecase.ts';
 import { MarketReader } from './application/market-reader.ts';
-import { MARKET_READER, PRICE_HISTORY_READER } from './application/market.port';
+import { MARKET_READER, PRICE_HISTORY_READER } from '../../shared/kernel/market.port';
 import { MARKET_REPOSITORY } from './domain/market.repository.port.ts';
 import { TypeOrmMarketRepository } from './infrastructure/typeorm-market.repository.ts';
 import { MarketsController } from './presentation/markets.controller.ts';

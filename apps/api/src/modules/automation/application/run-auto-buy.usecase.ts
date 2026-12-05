@@ -2,8 +2,8 @@ import { Address, ChainGateway } from '../../../shared/chain/chain-gateway.port'
 import { Clock } from '../../../shared/kernel/clock';
 import type { AssetReaderPort as AssetReader } from '../../asset/application/asset.port';
 import { UserDirectory } from '../../identity/application/user-directory.port';
-import type { MarketReaderPort as MarketReader } from '../../market/application/market.port';
-import type { SystemWriterPort as SystemWriter } from '../../simulator/application/simulator.port';
+import type { MarketReaderPort as MarketReader } from '../../../shared/kernel/market.port';
+import type { SystemWriterPort as SystemWriter } from '../../../shared/kernel/system-writer.port';
 import { autoBuyQuantity } from '../domain/auto-buy-policy';
 export class RunAutoBuy {
     constructor(private readonly chain: ChainGateway, private readonly clock: Clock, private readonly users: UserDirectory, private readonly assets: AssetReader, private readonly markets: MarketReader, private readonly writer: SystemWriter) {

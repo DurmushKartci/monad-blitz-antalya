@@ -38,13 +38,13 @@ async function main() {
         const registered = await request('/auth/register', 'POST', { email: `gpd10-${Date.now()}@example.invalid`, password: randomBytes(18).toString('hex'), name: 'GPD10 Demo' });
         evidence.registration = { userId: registered.user.id, wallet: registered.user.walletAddress, gasTopup: registered.gasTopup, onboarding: registered.onboarding };
         const account = await request(`/users/${registered.user.id}`, 'GET', undefined, registered.accessToken);
-        evidence.account = { panels: account.panels.length, connections: account.connections.length, readings: account.readings.length,
-            simulatedReadings: account.readings.filter((r: any) => r.simulated).length, certificates: account.certificates.filter((c: any) => c.simulated).length,
-            trades: account.recentTrades.filter((t: any) => t.simulated).length, nullTx: [...account.readings, ...account.certificates, ...account.recentTrades].filter((r: any) => r.simulated).every((r: any) => r.tx === null) };
+        evidence.account = { panels: account.panels.length, connections: account.connections.length, readings: account.readings.length + account.simulatedHistory.readings.length,
+            simulatedReadings: account.simulatedHistory.readings.length, certificates: account.simulatedHistory.certificates.length,
+            trades: account.simulatedHistory.recentTrades.length, dailySummaries: account.dailySummaries.length, noTx: [...account.simulatedHistory.readings, ...account.simulatedHistory.certificates, ...account.simulatedHistory.recentTrades].every((r: any) => !('tx' in r)) };
         console.log(JSON.stringify({ registration: evidence.registration, account: evidence.account }));
         assert.equal(registered.onboarding?.status, 'success', 'Onboarding must finish');
         assert.equal(evidence.account.panels, 1); assert.equal(evidence.account.connections, 1);
-        assert.equal(evidence.account.simulatedReadings, 5760); assert.equal(evidence.account.certificates, 30); assert(evidence.account.nullTx);
+        assert.equal(evidence.account.simulatedReadings, 192); assert.equal(evidence.account.certificates, 30); assert(evidence.account.noTx); assert.equal(evidence.account.dailySummaries, 30);
         const startBlock = await chain.getBlockNumber(); evidence.startBlock = String(startBlock);
         evidence.before = (await request('/markets/3')).market;
         await request('/admin/demo/start', 'POST'); console.log('Demo started; observing for 120 seconds.');

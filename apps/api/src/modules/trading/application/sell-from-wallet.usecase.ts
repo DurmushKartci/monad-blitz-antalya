@@ -1,6 +1,6 @@
 import type * as Api from '../../../../../../packages/shared/src/api';
-import type { MarketReaderPort as MarketReader } from '../../market/application/market.port';
-import type { UserSigner as SignAsUserService } from '../../wallet/application/wallet.port';
+import type { MarketReaderPort as MarketReader } from '../../../shared/kernel/market.port';
+import type { UserSigner as SignAsUserService } from '../../../shared/kernel/wallet.port';
 import type { BalanceReader as GetBalance, PoolShareReader as GetPoolShare } from './trading.port';
 export class SellFromWallet {
     constructor(private readonly markets: MarketReader, private readonly signer: SignAsUserService, private readonly balances: GetBalance, private readonly shares: GetPoolShare) {

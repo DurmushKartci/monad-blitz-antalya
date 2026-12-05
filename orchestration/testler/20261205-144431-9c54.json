@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144431-9c54",
+  "purpose": "GPD10 web tip geriye uyumu",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:44:31+03:00",
+  "durationSec": 1.18,
+  "exitCode": 127,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\nsh: tsc: command not found\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

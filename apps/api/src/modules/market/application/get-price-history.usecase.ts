@@ -3,7 +3,7 @@ import type * as Api from '../../../../../../packages/shared/src/api';
 import { Clock } from '../../../shared/kernel/clock';
 import { fail } from '../../../shared/kernel/errors';
 import { MarketRepository } from '../domain/market.repository.port';
-import type { MarketReaderPort as MarketReader } from './market.port';
+import type { MarketReaderPort as MarketReader } from '../../../shared/kernel/market.port';
 import { snapshotDto } from './views';
 export class GetPriceHistory {
     constructor(private readonly markets: MarketReader, private readonly repo: MarketRepository, private readonly clock: Clock, private readonly demo?: ClockPort) {

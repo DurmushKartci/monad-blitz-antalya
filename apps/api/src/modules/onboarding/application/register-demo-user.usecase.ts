@@ -3,7 +3,7 @@ import type { AssetReaderPort } from '../../asset/application/asset.port';
 import type { RegisterPanel } from '../../asset/application/register-panel.usecase';
 import type { RegisterConnection } from '../../asset/application/register-connection.usecase';
 import type { RegisterUser } from '../../identity/application/register-user.usecase';
-import type { MarketReaderPort } from '../../market/application/market.port';
+import type { MarketReaderPort } from '../../../shared/kernel/market.port';
 import type { BudgetDepositor } from '../../trading/application/trading.port';
 import { amount } from '../../../shared/kernel/units';
 import { Clock } from '../../../shared/kernel/clock';

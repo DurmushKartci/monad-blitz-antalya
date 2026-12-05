@@ -3,7 +3,7 @@ import { fail } from '../../../shared/kernel/errors';
 import type { AssetReaderPort as AssetReader } from '../../asset/application/asset.port';
 import type { User } from '../../identity/application/user-view';
 import { userDto } from '../../identity/application/user-view';
-import type { MarketReaderPort as MarketReader } from '../../market/application/market.port';
+import type { MarketReaderPort as MarketReader } from '../../../shared/kernel/market.port';
 import type { BalanceReader as GetBalance, PoolShareReader as GetPoolShare } from '../../trading/application/trading.port';
 import { tradeDto } from '../../trading/application/views';
 import { AccountRepository } from '../domain/account.repository.port';
@@ -22,13 +22,21 @@ export class GetUserAccount {
         const sourceIds = [...panels, ...connections].map(item => item.id);
         const readings = sourceIds.length ? await this.repo.readings(panels.map(p => p.id), connections.map(c => c.id)) : [];
         const recentTrades = await this.repo.trades(id), certificates = await this.repo.certificates(id);
+        const dailySummaries = await this.repo.dailySummaries(id, panels.map(p => p.id), connections.map(c => c.id));
+        const simulatedReadings = readings.filter(r => r.simulated).map(({ tx: _tx, blockNumber: _block, shortfallWh: _s, handled: _h, ...r }) => ({ ...r, simulated: true as const }));
+        const simulatedTrades = recentTrades.filter(r => r.simulated).map(({ tx: _tx, connectionId: _c, ...r }) => ({ ...r, simulated: true as const }));
+        const simulatedCertificates = certificates.filter(r => r.simulated).map(({ tx: _tx, ...r }) => ({ ...r, simulated: true as const }));
         const balances = await Promise.all(markets.map(market => this.balances.execute(user, market)));
         const poolShares = await Promise.all(markets.map(market => this.shares.execute(user.id, user.wallet as `0x${string}`, market.chainId)));
         const pending = (await this.pending?.list() || []).filter(r => r.userId === id);
         return {
             pendingProductionWh: pending.filter(r => r.kind === 'production').reduce((n, r) => n + r.wh, 0),
             pendingConsumptionWh: pending.filter(r => r.kind === 'consumption').reduce((n, r) => n + r.wh, 0),
-            user: userDto(user), panels, connections, balances, poolShares, recentTrades: recentTrades.map(tradeDto), readings: readings.map(({ shortfallWh: _s, handled: _h, ...reading }) => reading), certificates
+            dailySummaries, simulatedHistory: { readings: simulatedReadings, recentTrades: simulatedTrades, certificates: simulatedCertificates },
+            user: userDto(user), panels, connections, balances, poolShares,
+            recentTrades: recentTrades.filter(r => !r.simulated).map(tradeDto),
+            readings: readings.filter(r => !r.simulated && r.tx && r.blockNumber).map(({ shortfallWh: _s, handled: _h, ...r }) => ({ ...r, tx: r.tx!, blockNumber: r.blockNumber! })),
+            certificates: certificates.filter(r => !r.simulated && r.tx).map(r => ({ ...r, tx: r.tx! }))
         };
     }
 }

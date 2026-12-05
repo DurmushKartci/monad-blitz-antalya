@@ -9,3 +9,5 @@
 
 - [GPD10 onboarding ve fiyat](gpd10-testnet.json): kayıt ve 120 saniyelik demo kabul koşusu; gerçek sonuç ve harcama dosyanın status alanındadır.
 - [GPD10 sınırlı otomasyon turu](gpd10-autobuy.json): kalan görev bütçesiyle otomatik alım; ilk kabulün BLOCKED durumu korunur.
+
+- [GPD10 düzeltme kabulü](gpd10-revision.json): pazar 3 iki yönlü PriceChanged ve üç autoBuy; 0.4706948 MON. Dört tamamlanmış pencere sağlanmadı, SPEND_LIMIT; BLOCKED.

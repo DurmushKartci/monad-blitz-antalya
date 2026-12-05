@@ -1,0 +1,322 @@
+{
+  "status": "BLOCKED",
+  "recoveredReadOnly": true,
+  "reason": "SPEND_LIMIT before four completed settlement windows; stale pending readings increased metering volume and refilled the pool",
+  "outputFailure": "Initial run used a cwd-relative evidence path; app and scheduler were closed before the output error. Recovered from persistent ledger and receipts.",
+  "before": {
+    "supplyWh": 2000,
+    "priceWei": "3000000000000000",
+    "source": "Initial HTTP sample retained in terminal output"
+  },
+  "pendingBefore": [
+    {
+      "state": "batch",
+      "count": 3,
+      "wh": 124270
+    },
+    {
+      "state": "pending",
+      "count": 28,
+      "wh": 407595
+    }
+  ],
+  "settleSeconds": 60,
+  "finalSlot": 167,
+  "capWei": "500000000000000000",
+  "revisionWei": "470694800000000000",
+  "ledger": [
+    {
+      "at": "2026-12-05T11:43:57.938Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x1ff8f1f5d7dcc479508002e5619bff62f7489a45a4db2f64b0ad87139539a3f0"
+    },
+    {
+      "at": "2026-12-05T11:44:02.734Z",
+      "category": "recordConsumption",
+      "wei": "21237700000000000",
+      "hash": "0x25971ae0785add9935b5e27b2e9ad33639847a9895d2e59652a4d63f9852d463"
+    },
+    {
+      "at": "2026-12-05T11:44:07.545Z",
+      "category": "recordProduction",
+      "wei": "21731400000000000",
+      "hash": "0xe7f4a9b37a6ddcb7ff131ff48d588481bf44fc849d4295e4b65777742930a5b1"
+    },
+    {
+      "at": "2026-12-05T11:44:14.752Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0xbecc7e4356dc11dbaf6a0962434bff255fc395b1fb37c120991ec1c45971ef5f"
+    },
+    {
+      "at": "2026-12-05T11:44:20.736Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0x18c166e105bce96ddafde34492df5db03c4ab828c44904b466f72ea309ac7e1e"
+    },
+    {
+      "at": "2026-12-05T11:44:26.741Z",
+      "category": "recordProduction",
+      "wei": "20019100000000000",
+      "hash": "0x349af289be83b2063fbe881e414a007c00e85f2b1ffafabcc317e244a098b843"
+    },
+    {
+      "at": "2026-12-05T11:44:32.816Z",
+      "category": "recordProduction",
+      "wei": "21731400000000000",
+      "hash": "0x7ca5704ee0dc6acb0ef2eddf0fa7a7aa61cdf1a8e6c37f9646f720fb654c9d61"
+    },
+    {
+      "at": "2026-12-05T11:44:38.861Z",
+      "category": "recordProduction",
+      "wei": "21731400000000000",
+      "hash": "0x060181598f843610018df38b570422822f633598f8ab227ed1603dd830552529"
+    },
+    {
+      "at": "2026-12-05T11:44:44.833Z",
+      "category": "recordConsumption",
+      "wei": "19524200000000000",
+      "hash": "0xd5db3c11be1054aa123e9a1835cd152aebcef81da499b3ab1d432fcf4f5d72cf"
+    },
+    {
+      "at": "2026-12-05T11:44:50.843Z",
+      "category": "recordConsumption",
+      "wei": "19524200000000000",
+      "hash": "0xb1f79bc1ed31d8a80e7e06a672e5822165478c8c2431e7fcd047c3f04f9bff22"
+    },
+    {
+      "at": "2026-12-05T11:44:55.641Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x09b28be041ec64ae7c0763f2d609b923ea970fa512ab46df84ab3462bdf9b3c6"
+    },
+    {
+      "at": "2026-12-05T11:45:00.449Z",
+      "category": "recordConsumption",
+      "wei": "18144400000000000",
+      "hash": "0xfaf4ec0466f7e6b755b26deb35ffdbe82df4b4ea64fc53af437266f0080c0b8d"
+    },
+    {
+      "at": "2026-12-05T11:45:06.469Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x624f204cd10bacc23921a695d610e047f4a2a7a00bf8fe596a4f9df8f69bfebd"
+    },
+    {
+      "at": "2026-12-05T11:45:11.258Z",
+      "category": "recordConsumption",
+      "wei": "19524200000000000",
+      "hash": "0x434322b12c1fcea4784e17dfa8276bd5eef2e919b187238126983e2e0a962876"
+    },
+    {
+      "at": "2026-12-05T11:45:24.962Z",
+      "category": "autoBuy",
+      "wei": "22599200000000000",
+      "hash": "0x8060bf15c7a05e81f89e7e8c8b4faf26e795992ff269bc19344a6445ab8a4e54"
+    },
+    {
+      "at": "2026-12-05T11:45:32.137Z",
+      "category": "autoBuy",
+      "wei": "22599200000000000",
+      "hash": "0xce9de8edf219da813b337f7fb5a60b035e4f9699e3af1a81250c6a91f7fc8446"
+    },
+    {
+      "at": "2026-12-05T11:45:41.726Z",
+      "category": "autoBuy",
+      "wei": "19172200000000000",
+      "hash": "0x869c45528b8ccb2a1ef5cec7c6eaa3ee13906549610054e2e9f806761f86a4a0"
+    },
+    {
+      "at": "2026-12-05T11:45:46.528Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x993494c2e1a29dba4ccb72751c83d8261d23f137dc13d704f243358e4db974ee"
+    },
+    {
+      "at": "2026-12-05T11:45:52.587Z",
+      "category": "recordProduction",
+      "wei": "20017900000000000",
+      "hash": "0x3a6749faab241173d467b10633116f876079380461c3ca4d5f024b3d5244d1fe"
+    },
+    {
+      "at": "2026-12-05T11:45:58.532Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x5836f956ebeb2885dc1216e06a752f719e4c41a41cb3816261c4f4f95b857049"
+    },
+    {
+      "at": "2026-12-05T11:46:07.056Z",
+      "category": "recordProduction",
+      "wei": "18305600000000000",
+      "hash": "0x5bc87b11204d4e8d85a5e98db0de061b0eaf4060f5ceaffccdabdcaa1222476c"
+    },
+    {
+      "at": "2026-12-05T11:46:13.055Z",
+      "category": "recordProduction",
+      "wei": "18305600000000000",
+      "hash": "0x7d078d55f0d74a9989a57072a76697aa6d274f6b5fba2c74a91ca4ebb5b6ba6b"
+    },
+    {
+      "at": "2026-12-05T11:46:18.996Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0xca01729441eabf0bf674581491497eb19b43f3a938d027841ed0514fa5c78944"
+    },
+    {
+      "at": "2026-12-05T11:46:25.015Z",
+      "category": "recordProduction",
+      "wei": "18305600000000000",
+      "hash": "0x0fa9db4dfb6ec139053e66926e5af038be59376aaf8cb3d6e7bd369c8c4da399"
+    },
+    {
+      "at": "2026-12-05T11:46:31.041Z",
+      "category": "recordProduction",
+      "wei": "20017900000000000",
+      "hash": "0x2b481d1c465d4d4e7dd37d667ba6d112a5594ad5ed32720cae9047896670af2f"
+    },
+    {
+      "at": "2026-12-05T11:46:37.105Z",
+      "category": "recordProduction",
+      "wei": "20017900000000000",
+      "hash": "0xb0e199e22d690e9b4234b10d53f6559d977d075e299ff1027565a90170bce060"
+    }
+  ],
+  "prices": [
+    {
+      "wei": "1541511549674814",
+      "hash": "0xe7f4a9b37a6ddcb7ff131ff48d588481bf44fc849d4295e4b65777742930a5b1"
+    },
+    {
+      "wei": "838203014487098",
+      "hash": "0xbecc7e4356dc11dbaf6a0962434bff255fc395b1fb37c120991ec1c45971ef5f"
+    },
+    {
+      "wei": "642752945576959",
+      "hash": "0x18c166e105bce96ddafde34492df5db03c4ab828c44904b466f72ea309ac7e1e"
+    },
+    {
+      "wei": "318139741548487",
+      "hash": "0x349af289be83b2063fbe881e414a007c00e85f2b1ffafabcc317e244a098b843"
+    },
+    {
+      "wei": "310300929060917",
+      "hash": "0x7ca5704ee0dc6acb0ef2eddf0fa7a7aa61cdf1a8e6c37f9646f720fb654c9d61"
+    },
+    {
+      "wei": "302839116719242",
+      "hash": "0x060181598f843610018df38b570422822f633598f8ab227ed1603dd830552529"
+    },
+    {
+      "wei": "308318904807614",
+      "hash": "0x8060bf15c7a05e81f89e7e8c8b4faf26e795992ff269bc19344a6445ab8a4e54"
+    },
+    {
+      "wei": "555316776810095",
+      "hash": "0xce9de8edf219da813b337f7fb5a60b035e4f9699e3af1a81250c6a91f7fc8446"
+    },
+    {
+      "wei": "604814866957623",
+      "hash": "0x869c45528b8ccb2a1ef5cec7c6eaa3ee13906549610054e2e9f806761f86a4a0"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0x5bc87b11204d4e8d85a5e98db0de061b0eaf4060f5ceaffccdabdcaa1222476c"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0x7d078d55f0d74a9989a57072a76697aa6d274f6b5fba2c74a91ca4ebb5b6ba6b"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0xca01729441eabf0bf674581491497eb19b43f3a938d027841ed0514fa5c78944"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0x0fa9db4dfb6ec139053e66926e5af038be59376aaf8cb3d6e7bd369c8c4da399"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0x2b481d1c465d4d4e7dd37d667ba6d112a5594ad5ed32720cae9047896670af2f"
+    },
+    {
+      "wei": "300000000000000",
+      "hash": "0xb0e199e22d690e9b4234b10d53f6559d977d075e299ff1027565a90170bce060"
+    }
+  ],
+  "autoBuys": [
+    {
+      "marketId": "3",
+      "wh": "2017",
+      "hash": "0x8060bf15c7a05e81f89e7e8c8b4faf26e795992ff269bc19344a6445ab8a4e54"
+    },
+    {
+      "marketId": "3",
+      "wh": "49580",
+      "hash": "0xce9de8edf219da813b337f7fb5a60b035e4f9699e3af1a81250c6a91f7fc8446"
+    },
+    {
+      "marketId": "3",
+      "wh": "5065",
+      "hash": "0x869c45528b8ccb2a1ef5cec7c6eaa3ee13906549610054e2e9f806761f86a4a0"
+    }
+  ],
+  "rise": true,
+  "fall": true,
+  "completedWindows": [
+    {
+      "window": "29941183",
+      "count": 14
+    }
+  ],
+  "windows": [
+    {
+      "window": "29941183",
+      "state": "done",
+      "count": 14,
+      "wh": "407595"
+    },
+    {
+      "window": "29941186",
+      "state": "batch",
+      "count": 8,
+      "wh": "610943"
+    },
+    {
+      "window": "29941186",
+      "state": "done",
+      "count": 6,
+      "wh": "502307"
+    },
+    {
+      "window": "29941186",
+      "state": "pending",
+      "count": 14,
+      "wh": "383777"
+    }
+  ],
+  "after": [
+    {
+      "id": "3",
+      "supply_wh": 421172,
+      "current_price": {
+        "mon": 0.0003,
+        "wei": "300000000000000"
+      }
+    },
+    {
+      "id": "5",
+      "supply_wh": 20707,
+      "current_price": {
+        "mon": 0.000995895107934514,
+        "wei": "995895107934514"
+      }
+    }
+  ],
+  "clock": {
+    "running": false,
+    "source": "Original polling stopped at slot 167 after SPEND_LIMIT; recovery started with autostart false"
+  },
+  "serverClosed": true,
+  "endedAt": "2026-12-05T11:49:54.405Z"
+}

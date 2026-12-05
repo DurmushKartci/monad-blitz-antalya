@@ -34,12 +34,12 @@ export interface Connection {
 export interface Reading {
   simulated?: boolean;
   id: Id; kind: 'production' | 'consumption'; sourceId: Id; marketId: Id;
-  slot: ISODate; wh: Wh; tx: TxRef | null; blockNumber: string | null;
+  slot: ISODate; wh: Wh; tx: TxRef; blockNumber: string;
 }
 export interface Trade {
   simulated?: boolean;
   id: Id; marketId: Id; buyer: PublicUser; wh: Wh; unitPrice: UnitPrice;
-  total: MonAmount; isAuto: boolean; at: ISODate; tx: TxRef | null;
+  total: MonAmount; isAuto: boolean; at: ISODate; tx: TxRef;
 }
 export interface PoolSnapshot { demoTime?: ISODate | null; projected?: boolean; marketId: Id; at: ISODate; supplyWh: Wh; price: UnitPrice }
 export interface PoolShare {
@@ -49,6 +49,17 @@ export interface PoolShare {
 export interface Certificate {
   simulated?: boolean;
   no: string; owner: PublicUser; marketId: Id; connectionId: Id | null;
-  wh: Wh; issuedAt: ISODate; tx: TxRef | null; originReadings: Reading[];
+  wh: Wh; issuedAt: ISODate; tx: TxRef; originReadings: Reading[];
 }
 export interface MarketBalance { marketId: Id; wh: Wh }
+
+/** Simulated records have no explorer reference; legacy on-chain types stay unchanged. */
+export type SimulatedReading = Omit<Reading, 'tx' | 'blockNumber' | 'simulated'> & { simulated: true; tx?: TxRef; blockNumber?: string };
+export type SimulatedTrade = Omit<Trade, 'tx' | 'simulated'> & { simulated: true; tx?: TxRef };
+export type SimulatedCertificate = Omit<Certificate, 'tx' | 'simulated'> & { simulated: true; tx?: TxRef };
+export interface DailyEnergySummary {
+  /** True when any contributing record is simulated (including mixed days). */
+  simulated?: boolean;
+  date: string; productionKwh: number; consumptionKwh: number; boughtKwh: number;
+  averagePrice: UnitPrice; certificateCount: number;
+}

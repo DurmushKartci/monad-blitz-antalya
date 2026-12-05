@@ -1,4 +1,4 @@
-import type { BuyRule, Certificate, Connection, ConnectionKind, Id, Market, MarketBalance, MonAmount, Panel, PoolShare, PoolSnapshot, Reading, SellRule, Trade, TxRef, UnitPrice, User, Wh } from './types.ts';
+import type { DailyEnergySummary, SimulatedReading, SimulatedTrade, SimulatedCertificate, BuyRule, Certificate, Connection, ConnectionKind, Id, Market, MarketBalance, MonAmount, Panel, PoolShare, PoolSnapshot, Reading, SellRule, Trade, TxRef, UnitPrice, User, Wh } from './types.ts';
 import type { ServerEvent } from './events.ts';
 export interface ApiError { error: { code: string; message: string } }
 export type ApiResult<T> = T | ApiError;
@@ -23,6 +23,8 @@ export interface PriceHistoryResponse { marketId: Id; range: '24h' | 'demoDay'; 
 export type UserRequest = IdRequest;
 export interface ClockResponse { demoTime: string; slot: number; dayIndex: number; secondsPerSlot: number; running: boolean; nextSettlementInSec: number }
 export interface UserResponse {
+  dailySummaries?: DailyEnergySummary[];
+  simulatedHistory?: { readings: SimulatedReading[]; recentTrades: SimulatedTrade[]; certificates: SimulatedCertificate[] };
   pendingProductionWh?: Wh; pendingConsumptionWh?: Wh;
   user: User; panels: Panel[]; connections: Connection[]; balances: MarketBalance[];
   poolShares: PoolShare[]; recentTrades: Trade[]; readings: Reading[]; certificates: Certificate[];

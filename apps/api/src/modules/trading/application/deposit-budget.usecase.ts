@@ -1,7 +1,7 @@
 import type * as Api from '../../../../../../packages/shared/src/api';
 import { fail } from '../../../shared/kernel/errors';
 import type { AssetReaderPort as AssetReader } from '../../asset/application/asset.port';
-import type { UserSigner as SignAsUserService } from '../../wallet/application/wallet.port';
+import type { UserSigner as SignAsUserService } from '../../../shared/kernel/wallet.port';
 export class DepositBudget {
     constructor(private readonly assets: AssetReader, private readonly signer: SignAsUserService) {
     }

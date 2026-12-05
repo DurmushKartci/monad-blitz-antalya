@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261205-144547-641d",
+  "purpose": "GPD10 düzeltme",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:45:47+03:00",
+  "durationSec": 19.2,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 44,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "total": 45
+  },
+  "failures": [
+    "test/e2e/onboarding-history.spec.ts (5.538 s)",
+    "GPD10 history persistence (local test DB) › returns 96 slots, 30 daily totals, 50 trades and 30 certificates without simulated tx fields"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (6.492 s)\nPASS test/unit/architecture.spec.ts\nPASS test/unit/onboarding.spec.ts\nFAIL test/e2e/onboarding-history.spec.ts (5.538 s)\n  ● GPD10 history persistence (local test DB) › returns 96 slots, 30 daily totals, 50 trades and 30 certificates without simulated tx fields\n\n    TypeError: Cannot read properties of undefined (reading 'toISOString')\n\n      5 | });\n      6 | export const userDto = (user: User): UserDto => ({\n    > 7 |     ...publicUser(user), email: user.email, createdAt: user.createdAt.toISOString()\n        |                                                                       ^\n      8 | });\n      9 |\n\n      at userDto (src/modules/identity/domain/user-mapper.ts:7:71)\n      at GetUserAccount.execute (src/modules/account/application/get-user-account.usecase.ts:36:26)\n      at Object.<anonymous> (test/e2e/onboarding-history.spec.ts:56:26)\n\nPASS test/unit/demo.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 1 failed, 9 passed, 10 total\nTests:       1 failed, 44 passed, 45 total\nSnapshots:   0 total\nTime:        18.141 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

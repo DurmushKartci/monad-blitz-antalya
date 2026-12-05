@@ -4,7 +4,7 @@ import { DataSource } from 'typeorm';
 import { CHAIN_GATEWAY } from '../../shared/chain/chain-gateway.port.ts';
 import { EVENT_BUS } from '../realtime/application/event-bus.port.ts';
 import { POOL_SHARE_READER } from '../trading/application/trading.port';
-import { INDEXER } from './application/indexer.port.ts';
+import { INDEXER } from '../../shared/kernel/indexer.port';
 import { ProjectChainEvents } from './application/project-chain-events.usecase.ts';
 import { PROJECTION_STORE } from './domain/projection-store.port.ts';
 import { ChainLogPoller } from './infrastructure/chain-log-poller.ts';

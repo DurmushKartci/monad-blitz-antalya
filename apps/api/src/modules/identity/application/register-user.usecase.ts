@@ -1,6 +1,6 @@
 import { fail } from '../../../shared/kernel/errors';
-import { GasFunder } from '../../wallet/application/gas-funder.port';
-import type { WalletCreator as CreateWallet } from '../../wallet/application/wallet.port';
+import { GasFunder } from '../../../shared/kernel/gas-funder.port';
+import type { WalletCreator as CreateWallet } from '../../../shared/kernel/wallet.port';
 import { IdentityRepository } from '../domain/identity.repository.port';
 import { PasswordHasher } from '../domain/password-hasher.port';
 import { TokenIssuer } from '../domain/token-issuer.port';

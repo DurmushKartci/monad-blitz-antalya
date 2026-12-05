@@ -1,5 +1,5 @@
 import { ChainGateway } from '../../../shared/chain/chain-gateway.port';
-import { Indexer } from '../../indexer/application/indexer.port';
+import { Indexer } from '../../../shared/kernel/indexer.port';
 export class SystemWriter {
     sent = 0;
     gasWei = 0n;

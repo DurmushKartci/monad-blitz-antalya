@@ -2,8 +2,8 @@ import type * as Api from '../../../../../../packages/shared/src/api';
 import { fail } from '../../../shared/kernel/errors';
 import type { AssetReaderPort as AssetReader } from '../../asset/application/asset.port';
 import type { CertificateReader as GetCertificate } from '../../certificate/application/certificate.port';
-import type { MarketReaderPort as MarketReader } from '../../market/application/market.port';
-import type { UserSigner as SignAsUserService } from '../../wallet/application/wallet.port';
+import type { MarketReaderPort as MarketReader } from '../../../shared/kernel/market.port';
+import type { UserSigner as SignAsUserService } from '../../../shared/kernel/wallet.port';
 import type { BalanceReader as GetBalance } from './trading.port';
 export class RetireEnergy {
     constructor(private readonly markets: MarketReader, private readonly assets: AssetReader, private readonly signer: SignAsUserService, private readonly balances: GetBalance, private readonly certificates: GetCertificate) {

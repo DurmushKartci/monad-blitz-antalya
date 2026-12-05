@@ -1,7 +1,7 @@
 import { Global, Module } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { MARKET_READER } from '../market/application/market.port';
-import { USER_SIGNER } from '../wallet/application/wallet.port';
+import { MARKET_READER } from '../../shared/kernel/market.port';
+import { USER_SIGNER } from '../../shared/kernel/wallet.port';
 import { AssetReader } from './application/asset-reader.ts';
 import { ASSET_READER, BUY_RULE_SETTER, SELL_RULE_SETTER } from './application/asset.port';
 import { RegisterConnection } from './application/register-connection.usecase.ts';

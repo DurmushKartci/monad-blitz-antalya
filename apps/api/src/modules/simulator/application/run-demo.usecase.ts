@@ -3,7 +3,7 @@ import { amount } from '../../../shared/kernel/units';
 import { DomainError } from '../../../shared/kernel/errors';
 import { ClockPort } from '../../clock/application/clock.port';
 import { AssetReaderPort } from '../../asset/application/asset.port';
-import { MarketReaderPort } from '../../market/application/market.port';
+import { MarketReaderPort } from '../../../shared/kernel/market.port';
 import { EventBus } from '../../realtime/application/event-bus.port';
 import { productionWh } from '../domain/solar-curve';
 import { balancedConsumptionWh, dailyProductionWh, demandWeight } from '../domain/consumption-profile';

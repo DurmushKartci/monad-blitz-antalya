@@ -5,7 +5,7 @@ import { PendingReading } from '../../src/modules/simulator/domain/pending-readi
 import { AdminTokenGuard } from '../../src/modules/clock/presentation/admin-token.guard';
 import { SpendGuard } from '../../src/shared/chain/spend-guard';
 import { DomainError } from '../../src/shared/kernel/errors';
-import { AuthController } from '../../src/modules/identity/presentation/auth.controller';
+import { RegisterController } from '../../src/modules/onboarding/presentation/register.controller';
 
 describe('S-16 clock and settlement', () => {
     it('advances one 15-minute slot per second, crosses midnight and freezes while stopped', () => {
@@ -85,7 +85,7 @@ describe('S-16 clock and settlement', () => {
         if (previous === undefined) delete process.env.ADMIN_TOKEN; else process.env.ADMIN_TOKEN = previous;
     });
     it('allows at most five registrations per IP per minute before calling the use case', () => {
-        const register = { execute: jest.fn() }, controller = new AuthController(register as any, {} as any);
+        const register = { execute: jest.fn() }, controller = new RegisterController(register as any);
         const input = { email: 'synthetic@example.invalid', name: 'Test', password: 'synthetic' };
         const req = { ip: '127.0.0.10', socket: {} };
         for (let i = 0; i < 5; i++) controller.register(input, req);

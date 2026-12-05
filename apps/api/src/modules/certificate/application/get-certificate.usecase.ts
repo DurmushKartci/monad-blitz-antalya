@@ -6,10 +6,10 @@ export class GetCertificate {
     }
     async execute(no: string): Promise<Api.CertificateResponse> {
         const certificate = await this.repo.get(no);
-        if (!certificate)
+        if (!certificate || !certificate.tx || certificate.simulated)
             fail('CERTIFICATE_NOT_FOUND', 'Sertifika bulunamadı.', 404);
         return {
-            certificate
+            certificate: { ...certificate, tx: certificate.tx }
         };
     }
 }

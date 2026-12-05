@@ -3,8 +3,8 @@ import { CHAIN_GATEWAY } from '../../shared/chain/chain-gateway.port.ts';
 import { CLOCK } from '../../shared/kernel/clock.ts';
 import { ASSET_READER } from '../asset/application/asset.port';
 import { USER_DIRECTORY } from '../identity/application/user-directory.port.ts';
-import { MARKET_READER } from '../market/application/market.port';
-import { SYSTEM_WRITER } from '../simulator/application/simulator.port';
+import { MARKET_READER } from '../../shared/kernel/market.port';
+import { SYSTEM_WRITER } from '../../shared/kernel/system-writer.port';
 import { RunAutoBuy } from './application/run-auto-buy.usecase.ts';
 @Global()
 @Module({

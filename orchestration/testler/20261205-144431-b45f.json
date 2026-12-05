@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144431-b45f",
+  "purpose": "GPD10 MCP tip geriye uyumu",
+  "command": "npm --prefix apps/mcp run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:44:31+03:00",
+  "durationSec": 1.28,
+  "exitCode": 127,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 build\n> tsc --noEmit && esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.js\n\nsh: tsc: command not found\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

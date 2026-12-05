@@ -1,11 +1,11 @@
 import { Global, Module } from '@nestjs/common';
 import { CHAIN_GATEWAY } from '../../shared/chain/chain-gateway.port.ts';
 import { USER_DIRECTORY } from '../identity/application/user-directory.port.ts';
-import { INDEXER } from '../indexer/application/indexer.port.ts';
+import { INDEXER } from '../../shared/kernel/indexer.port';
 import { CreateWallet } from './application/create-wallet.usecase.ts';
 import { SignAsUserService } from './application/sign-as-user.service.ts';
-import { USER_SIGNER, WALLET_CREATOR } from './application/wallet.port';
-import { GAS_FUNDER } from './domain/gas-funder.port.ts';
+import { USER_SIGNER, WALLET_CREATOR } from '../../shared/kernel/wallet.port';
+import { GAS_FUNDER } from '../../shared/kernel/gas-funder.port';
 import { WALLET_VAULT } from './domain/wallet-vault.port.ts';
 import { AesGcmWalletVault } from './infrastructure/aes-gcm-wallet-vault.ts';
 import { ChainGasFunder } from './infrastructure/chain-gas-funder.ts';
