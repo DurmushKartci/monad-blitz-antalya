@@ -22,8 +22,6 @@ services:
     environment:
       NODE_ENV: production
       PORT: '4100'
-    ports:
-      - '172.17.0.1:4701:4100'
     depends_on:
       db:
         condition: service_healthy
@@ -38,12 +36,9 @@ services:
     build:
       context: ..
       dockerfile: apps/web/Dockerfile
-      args:
-        NEXT_PUBLIC_API_URL: /api
     environment:
       NODE_ENV: production
       API_URL: http://api:4100
-      NEXT_PUBLIC_API_URL: /api
       PORT: '3000'
       HOSTNAME: 0.0.0.0
     ports:
