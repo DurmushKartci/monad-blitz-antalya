@@ -3,58 +3,54 @@
 
 # Güneş Payı
 
-**Topluluğunun güneş üretimini paylaş. Alım kuralını belirle. Tüketimini tek kullanımlık sertifikaya dönüştür.**
+Güneş Payı: aynı çatıyı paylaşan komşuların güneş enerjisini adil ve hilesiz paylaştığı, Monad üzerinde çalışan topluluk enerji pazarı.
 
-![Monad Testnet](https://img.shields.io/badge/Monad-Testnet-0E1B4D?style=flat-square)
-![NestJS](https://img.shields.io/badge/API-NestJS-3D7BFF?style=flat-square)
-![Next.js](https://img.shields.io/badge/Web-Next.js-0E1B4D?style=flat-square)
-![Solidity](https://img.shields.io/badge/Kontrat-Solidity-FFC23D?style=flat-square)
-![MCP](https://img.shields.io/badge/Claude-MCP-22A06B?style=flat-square)
-
-[**Demoyu aç ↗**](https://gunespayi.zeynepsalan.com.tr) · [Zincirde incele ↗](https://testnet.monadvision.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb) · [Yerel kurulum](#yerel-kurulum)
+[**Canlı demoyu aç ↗**](https://gunespayi.zeynepsalan.com.tr) · [**Zincirde incele ↗**](https://testnet.monadvision.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb) · [**2 dakikada dene ↓**](#iki-dakikada-dene)
 
 </div>
 
-## Sorun
+## 60 saniyede Güneş Payı
 
-- Ortak çatının üretiminden kime ne düştüğünü takip etmek zor.
-- Aynı enerji için birden fazla yeşil tüketim iddiasında bulunulabilir.
-- Küçük üretici ve tüketici, paylaşımı ve alım kararlarını elle yönetmek zorunda kalır.
+- **Sorun:** Ortak çatı santralinde kimin ne ürettiği ve aldığı belirsiz kalabiliyor; aynı enerji için yeşil enerji belgesi iki kez satılabiliyor.
+- **Çözüm:** Üretilen enerji zincirde birimlerle temsil edilir. Ortak havuzda fiyat arz ve talebe göre kendiliğinden değişir; kullanıcı otomatik alım kuralı koyar. Tüketilen birimler yakılır ve aynı enerji için tekrar üretilemeyen yeşil sertifika oluşur.
+- **Neden blockchain?** Aynı enerji birimi iki yerde olamaz; yakılan birim yeniden satılamaz veya sertifikalaştırılamaz. Alım kuralını sunucu bile aşamaz.
+- **Neden Monad?** Her panelin üretimi düzenli olarak zincire yazılır; sık ve ucuz işlem gerekir. Monad'ın düşük ücretleri ve hızlı blokları bu paylaşımı mümkün kılar.
 
-**Çözüm:** Güneş Payı; site, apartman ve sanayi toplulukları için bir enerji payı pazarıdır. Aynı kişi hem üretir hem tüketir. Üretimin seçilen kısmı ortak havuza girer; arz arttıkça fiyat düşer, azaldıkça yükselir. Alımlar kullanıcının fiyat ve bütçe sınırları içinde gerçekleşir. Tüketilen birimler yakılır; tekrar kullanılamayan bir sertifika kaydı oluşur.
+## Ekranlar
+
+| Ana sayfa | Pazarlar | Pazar: canlı fiyat ve arz |
+|---|---|---|
+| ![Ana sayfa: Güneş Payı ve topluluk enerjisi](docs/readme/ekran-anasayfa.jpg) | ![Pazarlar: topluluğunun enerji pazarını seç](docs/readme/ekran-pazarlar.jpg) | ![Pazar: canlı fiyatı, arzı ve işlemleri izle](docs/readme/ekran-pazar.jpg) |
+
+<a id="iki-dakikada-dene"></a>
+
+## 2 dakikada dene
+
+1. **[Canlı siteye gir](https://gunespayi.zeynepsalan.com.tr) → Kayıt ol.** E-posta ve şifre yeterli; testnet cüzdanın kendiliğinden açılır. Gerçek para kullanılmaz.
+2. **Hesabını aç.** Otomatik olarak bir güneş paneli, bir tüketim noktası ve 30 günlük simüle geçmiş gelir.
+3. **Pazarlar'dan bir pazar aç.** Canlı fiyatı ve arzı izle; **Hemen al** ile enerji al. Demo pazarları: **Güneşli Konut Sitesi (3)** ve **Antalya OSB (5)**.
+4. **İşlemi doğrula.** İşlemindeki **Gezginde gör** bağlantısından zincir kaydını aç.
+5. **Sertifikalar'a bak.** Tüketilen enerjinin yeşil sertifikasını gör. Yeni alımın sertifikası, enerji tüketilip zincire kaydedilince oluşur.
+
+**Demo saati hızlıdır: 1 gerçek saniye = 15 demo dakikası.** Saniyelik akışla zincire toplu kayıt aynı anda gerçekleşmez. 30 günlük simüle geçmiş zincir işlemi değildir; gezgin bağlantısı taşımaz.
 
 ## Nasıl çalışır?
 
+**Panel üretir ve satar; tüketim noktası kullanır ve alır.** Aynı kişi hem üretici hem tüketici olabilir.
+
 ```mermaid
 flowchart LR
-    P[Panel] --> U[Üretim]
-    U --> H[Havuz]
-    H --> F[Fiyat]
-    F --> T[Tüketim noktası]
-    T --> A[Otomatik alım]
-    A --> S[Sertifika]
+    P[Panel üretir] --> H[Ortak satış havuzu]
+    H --> F[Arza göre fiyat]
+    F --> A[Elle veya kuralla alım]
+    A --> T[Tüketim noktası kullanır]
+    T --> Y[Enerji birimleri yakılır]
+    Y --> S[Yeşil sertifika]
 ```
 
-1. **Katıl:** E-posta ve şifreyle kaydol; testnet cüzdanın otomatik açılsın. Panelini ve ev, dükkân veya tesis bağlantını bir pazara bağla.
-2. **Üret:** Simüle sayaç üretimi ölçer. Satış kuralın üretimin ne kadarının havuza gireceğini belirler; kalan pay cüzdanında durur.
-3. **Paylaş:** Havuz fiyatı `referans fiyat × referans arz / mevcut arz` ile, taban ve tavan arasında oluşur. Satıcı geliri havuz payıyla orantılıdır.
-4. **Al:** Elle al veya tavan fiyatını, günlük bütçeni ve tüketim/hedef modunu seç. Kontrat kural dışı otomatik alımı reddeder.
-5. **Belgele:** Tüketimde mevcut enerji birimleri yakılır. Eksik miktar otomatik alımla karşılanabilir; alınan birimler sonraki tüketimde yakılır ve sertifikalaşır.
+## Teknik özet
 
-## Neden blockchain? Neden Monad?
-
-**Zinciri çıkarırsak**, enerji payının sahipliği, havuz geliri, alım sınırları ve yakma kaydı tek işletmecinin veritabanına emanet kalır. Kontrat bunları herkesin inceleyebildiği ortak kurallara bağlar: aynı panelin aynı kayıt dilimi tekrar yazılamaz; yakılan birim yeniden satılamaz; otomasyon fiyat ve bütçe sınırını aşamaz. Sayaç verisinin fiziksel doğruluğu ise hâlâ güvenilen sayaç servisine bağlıdır.
-
-**Monad**, EVM uyumu sayesinde Solidity ve Foundry ile bu küçük, sık işlemleri destekler. Saniyenin altında blok süresi ve düşük işlem ücreti, sık kayıtlar için elverişlidir. Sayaç yazımlarının toplam gaz maliyetini azaltmak için demo **hibrittir**:
-
-| Her saniye, zincir dışında | Toplu kayıt, zincirde |
-|---|---|
-| Simüle üretim ve tüketim; öngörülen arz ve fiyat; SSE canlı akışı | Üretim/tüketim toplamları; gerçek havuz fiyatı, paylar ve sertifikalar |
-| **1 gerçek saniye = 15 demo dakikası** | Kullanıcının elle yaptığı işlemler toplu kayıt penceresini beklemez |
-
-Zincirde **1 birim = 1 Wh**, ekranda kWh. Her sanal 15 dakikalık dilim ayrı zincir işlemi değildir. [S-16](decisions/S-16-hibrit-demo-saati.md) hibrit modeli kurar; [S-22](decisions/S-22-gaz-tasarrufu.md) uyarınca zincire toplu kayıt birkaç dakikada bir, sunum modunda dakikada bir yapılır.
-
-## Mimari
+**Solidity + Foundry · NestJS + PostgreSQL + TypeORM (onion mimari) · Next.js SSR + SSE · Claude MCP**
 
 ```mermaid
 flowchart LR
@@ -65,42 +61,28 @@ flowchart LR
     M -->|Salt okunur API araçları| N
 ```
 
-- **Kimlik ve cüzdan:** bcrypt, JWT, şifreli emanetli testnet anahtarları.
-- **Pazar, varlık ve ticaret:** panel/bağlantı kuralları, havuz, alım ve gelir.
-- **Sayaç, otomasyon ve indeksleyici:** simülasyon, toplu yazım, zincir olaylarının PostgreSQL'e aktarılması.
-- **Hesap, sertifika ve canlı akış:** SSR ilk veri, SSE güncellemeleri, sertifika sorguları.
-- **MCP → Claude:** pazar, hesap, saat ve sertifika okuma; alım/satım yetkisi yok.
-
-[API](apps/api/README.md) · [Web](apps/web/README.md) · [MCP](apps/mcp/README.md) · [Ortak veri sözleşmesi](packages/shared/README.md)
-
-## Zincirde
-
 **Monad Testnet · Chain ID `10143` · GunesPayi (ERC-1155)**
 
 ```text
 0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb
 ```
 
-[MonadVision ↗](https://testnet.monadvision.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb) · [Monadscan: kaynak kodu ↗](https://testnet.monadscan.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb#code)
+[Kontratı zincirde incele](https://testnet.monadvision.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb) · [Doğrulanmış kaynak kodu](https://testnet.monadscan.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb#code)
 
-Kaynak doğrulama yanıtları [depoda kayıtlıdır](contracts/verification.json): Monadscan “Pass - Verified”, MonadVision “Verified with perfect match”. Adres ve pazarların kaynağı: [deployment.json](packages/shared/abi/deployment.json).
+Adres ve demo pazarları: [deployment.json](packages/shared/abi/deployment.json). Kaynak doğrulama sonuçları: [verification.json](contracts/verification.json). Zincirde **1 birim = 1 Wh**, arayüzde **kWh** gösterilir.
 
-| Demo pazarı | Kimlik |
-|---|---|
-| Güneşli Konut Sitesi | **3** |
-| Antalya OSB | **5** |
+<details>
+<summary>Teknik ayrıntılar · modüller, yerel kurulum ve yayın</summary>
 
-İlk kurulumdaki pazar 1 ve 2 korunur; demo pazarları 3 ve 5'tir.
+### Modüller
 
-## Demoyu dene
+- **Kimlik ve cüzdan:** e-posta/şifre, JWT, şifreli emanetli testnet anahtarları.
+- **Pazar ve ticaret:** panel ve tüketim noktası kuralları, havuz, alım ve satıcı geliri.
+- **Sayaç ve otomasyon:** simülasyon, toplu zincir kaydı, zincir olaylarının PostgreSQL'e aktarılması.
+- **Hesap ve sertifika:** SSR ile ilk veri, SSE ile canlı güncellemeler ve sertifika sorguları.
+- **Claude MCP:** pazar, hesap, saat ve sertifika okuma araçları; işlem yapma yetkisi yoktur.
 
-**[gunespayi.zeynepsalan.com.tr ↗](https://gunespayi.zeynepsalan.com.tr)**
-
-Pazarı aç → fiyat ve arzı izle → hesap oluştur → panel ve bağlantını yönet → alım kuralını belirle → tüketimden doğan sertifikayı incele. Demo saati **1 gerçek saniye = 15 demo dakikası** hızında ilerler; bir gün **96 saniye** sürer. Zincire toplu kayıt birkaç dakikada bir, sunum modunda dakikada bir yapılır ([S-22](decisions/S-22-gaz-tasarrufu.md)). Zincir fiyatı ile saniyelik **öngörülen fiyat** ayrı gösterilir.
-
-[S-21 kayıt deneyimi](decisions/S-21-demo-hesap-zenginlestirme.md): otomatik panel ve tüketim noktası, son **30 günlük simüle üretim, tüketim, alım ve sertifika geçmişi**. Bu geçmiş zincir işlemi değildir; sahte hash veya gezgin bağlantısı taşımaz.
-
-## Yerel kurulum
+### Yerel kurulum
 
 Node.js 20+, PostgreSQL ve Foundry gerekir. Komutlar depo kökünden; API'nin zorunlu kimlik/şifreleme ve zincir ayarlarını [API rehberine](apps/api/README.md) göre yerel ortamında hazırla.
 
@@ -131,19 +113,30 @@ GUNES_PAYI_API_URL=http://localhost:4100 npm --prefix apps/mcp start
 
 Web: `http://localhost:4620` · API: `http://localhost:4100`. MCP için HTTP portu açılmaz. Seed ayrıca yerel `SEED_PASSWORD` ayarı ister. Ayrıntılar: [kontrat](contracts/README.md), [API](apps/api/README.md), [web](apps/web/README.md), [MCP / Claude bağlantısı](apps/mcp/README.md).
 
-## Yayın
+### Yayın ve alt rehberler
 
-PostgreSQL, API ve web **Docker Compose** ile çalışır; **Nginx Proxy Manager (NPM)** arkasında `gunespayi.zeynepsalan.com.tr` adresinden sunulur. Kurulum, TLS ve sunum modu adımları: [yayın rehberi](deploy/README.md).
+PostgreSQL, API ve web Docker Compose ile, Nginx Proxy Manager arkasında sunulur. Kurulum ve TLS adımları: [yayın rehberi](deploy/README.md).
 
-## Sınırlar
+[Kontrat](contracts/README.md) · [API](apps/api/README.md) · [Web](apps/web/README.md) · [MCP / Claude bağlantısı](apps/mcp/README.md) · [Ortak veri sözleşmesi](packages/shared/README.md)
 
-Bu testnet prototipinde sayaç ve 30 günlük geçmiş **simüledir**; geçmiş kayıtları zincir işlemi değildir. Cüzdanlar **emanetlidir**, ödemeler testnet MON, TL gösterimi temsilidir. Sistem fiziksel elektrik ticareti değil, pay ve sertifika muhasebesidir; sertifikalar resmî karbon kredisi değildir. Canlı yayının erişilebilirliği, kayıt zenginleştirmesi ve sunum modu bu README kontrolünde doğrulanmadı; belirtilen kayıt aralıkları S-22 ayarlarıdır. Üretim güvenliği denetimi yapılmadı.
+</details>
 
-Sonraki adımlar: imzalı akıllı sayaç, kullanıcının kendi cüzdanıyla imzalama, bağımsız güvenlik denetimi ve düzenleyici çerçeveye uygun kooperatif pilotları.
+## Dürüst sınırlar
+
+- Prototip **testnet'te** çalışır; sayaç ve **30 günlük geçmiş simüledir**. Geçmiş kayıtlar zincir işlemi değildir.
+- Cüzdanlar **emanetlidir**; ödemeler testnet MON ile yapılır, TL gösterimi temsilidir.
+- Sistem **pay ve sertifika muhasebesidir**; fiziksel elektrik ticareti yapmaz. Sertifikalar resmî karbon kredisi değildir.
+- Saniyelik akış zincir dışında hesaplanır; maliyeti azaltmak için zincire **birkaç dakikada bir toplu kayıt** yapılır. Fiziksel üretimin doğruluğu sayaç verisine bağlıdır.
+
+## Yol haritası
+
+- İmzalı akıllı sayaç verisi.
+- Kullanıcının kendi cüzdanıyla işlem imzalaması.
+- Enerji kooperatifleri ve organize sanayi bölgelerinde pilot uygulama.
 
 ## Ekip
 
-**[Durmuş Kartcı](https://github.com/DurmushKartci)** — teknik · **[Zeynep Salan](https://github.com/zeynepsalan)** — tasarım
+**[Durmuş Kartcı (@DurmushKartci)](https://github.com/DurmushKartci)** — teknik · **[Zeynep Salan (@zeynepsalan)](https://github.com/zeynepsalan)** — tasarım
 
 Monad Blitz Antalya · **5 Aralık 2026**
 

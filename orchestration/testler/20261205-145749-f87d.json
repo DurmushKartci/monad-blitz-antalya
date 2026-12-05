@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-145749-f87d",
+  "purpose": "README (jüri) bağlantıları geçerli",
+  "command": "python3 docs/readme/check_links.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:57:49+03:00",
+  "durationSec": 0.35,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "README: 45 göreli hedef mevcut; SVG XML ve gömülü kaynak kontrolü geçti.\n",
+  "role": "worker",
+  "lane": "lane-gpd15",
+  "task": "GPD15",
+  "contributor": "durmus",
+  "branch": "lane/gpd15",
+  "commit": "b891a46",
+  "dirty": true
+}
