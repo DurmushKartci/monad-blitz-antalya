@@ -244,6 +244,7 @@ body.app-page { background: var(--gok-3); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .market-link, .chip, .market-card, .btn, .sidebar__item { transition: none; transform: none; }
+  .isik, .hero__gunes { animation: none; }
 }
 .header--landing > nav { margin-inline: auto; }
 #r-pazar > .market-card { max-width: 520px; }
