@@ -5,7 +5,7 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | Kod | Görev | Boyut | Durum | Öncelik | Yöneten |
 |---|---|---|---|---|---|
 | GPD1 | [roku-vds mesaj tüneli ve push bildirimi (L0)](tasks/GPD1.md) | normal | BACKLOG | 90 | durmus |
-| GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](tasks/GPZ1.md) | normal | BACKLOG | 90 | zeynep |
+| GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](tasks/GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](tasks/GPZ2.md) | normal | IN_PROGRESS | 85 | zeynep |
 
 [Proje](README.md) · [Görevler](tasks/README.md) · [Contributor'lar](contributions/README.md)
