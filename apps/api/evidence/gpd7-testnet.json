@@ -1,0 +1,365 @@
+{
+  "startedAt": "2026-12-05T10:54:15.901Z",
+  "contract": "0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb",
+  "failure": {
+    "code": 35
+  },
+  "endedAt": "2026-12-05T10:55:45.952Z",
+  "serverClosed": true,
+  "recoveredReadOnly": true,
+  "priceEvents": [
+    {
+      "marketId": "3",
+      "price": "3000000000000000",
+      "hash": "0xd91814c1ea55afd38b5a28e08230488dd65997f0b64a7b8f3c6afb78c1462f05"
+    },
+    {
+      "marketId": "3",
+      "price": "3000000000000000",
+      "hash": "0xef2275bb1b9e196d2e748968c44bd00ec7622f2704716bf0d64223a4f50ad117"
+    },
+    {
+      "marketId": "5",
+      "price": "3000000000000000",
+      "hash": "0x66d025441080f7897e2ec77970c69cffb771c463a4c114a7e4fda61f2442a901"
+    },
+    {
+      "marketId": "5",
+      "price": "3000000000000000",
+      "hash": "0x2293fb53bf3fa1d118624d5b067930eaf3ad31c929406459265321bb4b27cf16"
+    },
+    {
+      "marketId": "3",
+      "price": "3000000000000000",
+      "hash": "0x41e13371ca23d3573c565ce8b021b1fed9154819ee4fed102d7fae25fc943e54"
+    }
+  ],
+  "buys": [
+    {
+      "marketId": "5",
+      "wh": "6463",
+      "hash": "0x2293fb53bf3fa1d118624d5b067930eaf3ad31c929406459265321bb4b27cf16"
+    },
+    {
+      "marketId": "3",
+      "wh": "5729",
+      "hash": "0x41e13371ca23d3573c565ce8b021b1fed9154819ee4fed102d7fae25fc943e54"
+    }
+  ],
+  "certificates": [],
+  "windows": [
+    {
+      "window": "59882269",
+      "readings": 7
+    }
+  ],
+  "spend": {
+    "lastHourWei": "1001603837940659027",
+    "totalWei": "1001603837940659027"
+  },
+  "taskLedger": [
+    {
+      "at": "2026-12-05T10:28:08.222Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0xe3e575a66edc7a39a284f567ea780554a593a214948d8c5a2a176d38baa97c84"
+    },
+    {
+      "at": "2026-12-05T10:28:10.404Z",
+      "category": "recordProduction",
+      "wei": "18303200000000000",
+      "hash": "0x0558cff07fdf5f71be1363f5fbeeb27dbff5f69c879b8ee412cc350630ff71db"
+    },
+    {
+      "at": "2026-12-05T10:28:11.969Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0x57ea93e78b7b13409aa857db6645995e888623d6466230a8a11e879ee6ffc4fe"
+    },
+    {
+      "at": "2026-12-05T10:28:13.644Z",
+      "category": "recordConsumption",
+      "wei": "10653300000000000",
+      "hash": "0xdeac056d90dcecfdc3cfde615e17354a5e77f037e93d843687679e07b9a2e691"
+    },
+    {
+      "at": "2026-12-05T10:28:14.941Z",
+      "category": "recordConsumption",
+      "wei": "18143200000000000",
+      "hash": "0xda122d9d9ffabe3db4aaf472ebf68248f33c88310f65ca9244287abaf17f2535"
+    },
+    {
+      "at": "2026-12-05T10:28:16.687Z",
+      "category": "recordConsumption",
+      "wei": "10653300000000000",
+      "hash": "0xa7106e924b6c42cebd1ef24ffadf2116c0f9cbfe5fd6cd3709380758c84edbd9"
+    },
+    {
+      "at": "2026-12-05T10:28:17.908Z",
+      "category": "recordConsumption",
+      "wei": "10653300000000000",
+      "hash": "0x523ab1ca66f5775504ad829c09498396f2591e7ec3ff8d66dcdc8199c8ca396a"
+    },
+    {
+      "at": "2026-12-05T10:28:31.286Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0xa257b3a419ce25a2b2629ec887416ebf87c476cb9ae6ad7d7849d2365b8a5239"
+    },
+    {
+      "at": "2026-12-05T10:28:33.168Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0x17f738a62eccafdba219db3c7225713cae53962e916fea70ad964d83a5341054"
+    },
+    {
+      "at": "2026-12-05T10:28:34.610Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0x66b99d76d28b5611b0643654d8aa99903ba0e6299d92fdcad22c205e6db81ec0"
+    },
+    {
+      "at": "2026-12-05T10:28:36.516Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0xb589498b628787da47304b11519650b0bc689ec0a57191b76609e9427b842e46"
+    },
+    {
+      "at": "2026-12-05T10:28:38.483Z",
+      "category": "recordConsumption",
+      "wei": "18144400000000000",
+      "hash": "0xccb9992eedeccc68bb7547f351a4ad5d73837bf83982934961cc8d7d63f19d3c"
+    },
+    {
+      "at": "2026-12-05T10:28:40.842Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0xfe2e216a4c6dfcf11bf91d06a4cbdf9ac2788ed560a36c637054f40a1edc3994"
+    },
+    {
+      "at": "2026-12-05T10:29:01.377Z",
+      "category": "reserved:recordConsumption",
+      "wei": "21735180000000000",
+      "hash": null
+    },
+    {
+      "at": "2026-12-05T10:29:03.258Z",
+      "category": "recordConsumption",
+      "wei": "10654500000000000",
+      "hash": "0x62f6398031c3e02c6f33a0d09c5b39afad1b6b0a368d96a553a0995d85818de3"
+    },
+    {
+      "at": "2026-12-05T10:45:27.145Z",
+      "category": "createMarket",
+      "wei": "16628000000000000",
+      "hash": "0x4358e99f523e1e64465c3d339a27f3ac804a62cbf719b9a383327c8c28c52d9d"
+    },
+    {
+      "at": "2026-12-05T10:45:28.200Z",
+      "category": "reserved:createMarket",
+      "wei": "33896436000000000",
+      "hash": null
+    },
+    {
+      "at": "2026-12-05T10:46:25.656Z",
+      "category": "createMarket",
+      "wei": "16615900000000000",
+      "hash": "0xba953ad858038802329b954a42ffab54e5a38c7ee47fcd33731a4a7b7f842001"
+    },
+    {
+      "at": "2026-12-05T10:46:47.243Z",
+      "category": "gasFunding",
+      "wei": "43535742000000000",
+      "hash": "0x42ee5be307c4d56c4e0382f2c54e32778f17b2f2d3f5fd39fd60309c2c8071ba"
+    },
+    {
+      "at": "2026-12-05T10:46:54.749Z",
+      "category": "registerPanel",
+      "wei": "9875900000000000",
+      "hash": "0x2c62eb147bf218b006bb7fe3ae3fb3ea0c6f34331318a20a253eef9e07435ce9"
+    },
+    {
+      "at": "2026-12-05T10:46:56.798Z",
+      "category": "setSellRule",
+      "wei": "9575500000000000",
+      "hash": "0x2ab5fd8ee485ac2d498986d0e76f9e9612e326b115f0cb93d6187c98c49443bf"
+    },
+    {
+      "at": "2026-12-05T10:46:59.244Z",
+      "category": "registerPanel",
+      "wei": "9875900000000000",
+      "hash": "0x3cee7b582bc16b68b6f602c6d7e632ebbbfda48ec91c2055b623c647c2204a00"
+    },
+    {
+      "at": "2026-12-05T10:47:52.060Z",
+      "category": "reserved:createMarket",
+      "wei": "33896436000000000",
+      "hash": null
+    },
+    {
+      "at": "2026-12-05T10:51:43.812Z",
+      "category": "createMarket",
+      "wei": "16615900000000000",
+      "hash": "0x98c76f9bf760ab5ed20eed8d1ea9e27b9ae29f10f5b7e2d56c73ca34117b142d"
+    },
+    {
+      "at": "2026-12-05T10:52:12.837Z",
+      "category": "setSellRule",
+      "wei": "9575500000000000",
+      "hash": "0xa3399d5b6996d0ef4fdd07742217614d3f91b41150aa79d1a7ae1762a7d3dabb"
+    },
+    {
+      "at": "2026-12-05T10:52:18.120Z",
+      "category": "gasFunding",
+      "wei": "70369988000000000",
+      "hash": "0x2405884f41ee3d574082b955d442f6cb97a735e1db7e8cf438ad56b1f6423ecb"
+    },
+    {
+      "at": "2026-12-05T10:52:22.795Z",
+      "category": "registerConnection",
+      "wei": "8204300000000000",
+      "hash": "0x63b580389d993d9c899f4e7ee153ad63eae2a4391e6ef0fd32dd041f128d78e1"
+    },
+    {
+      "at": "2026-12-05T10:52:27.252Z",
+      "category": "setBuyRule",
+      "wei": "9665700000000000",
+      "hash": "0xf431f501d818e2c0d70d602ac3dd4c8b8424bba7a0ff1bc01eaeab0ffafc4ad4"
+    },
+    {
+      "at": "2026-12-05T10:52:32.004Z",
+      "category": "deposit",
+      "wei": "21732214111904338",
+      "hash": "0xadacf9af12e5546d9cdacab3ba1a34c7471b7e0422dd46f21ec7a6c18fb22716"
+    },
+    {
+      "at": "2026-12-05T10:52:37.224Z",
+      "category": "gasFunding",
+      "wei": "88468358000000000",
+      "hash": "0xf57c54be2be74074322bb8bcfbac0dc6a7f2e403a7e6dbedb1f26eceb53bd988"
+    },
+    {
+      "at": "2026-12-05T10:52:40.884Z",
+      "category": "registerPanel",
+      "wei": "9875900000000000",
+      "hash": "0xb46ac638b9ab7cb3d856036ab1af32498ce6bf36c0334df13b3cbd989c40316a"
+    },
+    {
+      "at": "2026-12-05T10:52:45.496Z",
+      "category": "setSellRule",
+      "wei": "9575500000000000",
+      "hash": "0xa6142c63febe65ce74740103d16baa1abae9080e930eb00b7a0f5ea3e8f1d73e"
+    },
+    {
+      "at": "2026-12-05T10:52:49.794Z",
+      "category": "registerConnection",
+      "wei": "8204300000000000",
+      "hash": "0xb950b00d433e5855d096cbeb3809541a8c025e1916321443211cd6c146ecce97"
+    },
+    {
+      "at": "2026-12-05T10:52:54.194Z",
+      "category": "setBuyRule",
+      "wei": "9665700000000000",
+      "hash": "0xbd7a60dd52556ebeb786465742c11ece695007bb64328a97faa45bee2513c365"
+    },
+    {
+      "at": "2026-12-05T10:53:00.335Z",
+      "category": "deposit",
+      "wei": "19732500000000000",
+      "hash": "0x81c368cdac7c8c4fda63f18cb2f233ff98989aad41732a79057fb065eb0aef98"
+    },
+    {
+      "at": "2026-12-05T10:53:06.801Z",
+      "category": "gasFunding",
+      "wei": "86856554000000000",
+      "hash": "0x57e4f0cd25af68b7115409d6e863340431be349ae727b7b44d443b59a84879b1"
+    },
+    {
+      "at": "2026-12-05T10:53:10.358Z",
+      "category": "registerConnection",
+      "wei": "8204300000000000",
+      "hash": "0x13b59f0347dc5847743bfc06d9b9f0f58599ccde59edf992c85843e194589c69"
+    },
+    {
+      "at": "2026-12-05T10:53:14.807Z",
+      "category": "setBuyRule",
+      "wei": "9665700000000000",
+      "hash": "0x484e4a42e2efa1de366c0993cee792b589761771d19dfef68206c6b0618542e1"
+    },
+    {
+      "at": "2026-12-05T10:53:20.544Z",
+      "category": "registerConnection",
+      "wei": "8204300000000000",
+      "hash": "0xdea5e703ce48c45fd73a13a6fffde683ea58a643127c6cedc84aec8adad39344"
+    },
+    {
+      "at": "2026-12-05T10:53:25.266Z",
+      "category": "setBuyRule",
+      "wei": "9665700000000000",
+      "hash": "0x80241068a17cbd07aff090a3042a4a038a9a5f3260ee9ddd5ad9e3b5b47c6665"
+    },
+    {
+      "at": "2026-12-05T10:53:31.478Z",
+      "category": "deposit",
+      "wei": "21732129828754689",
+      "hash": "0x3cf4a0f70070e38fbbb570acb80b7a3d3ac2990f252d3283dc8516ec2d1fef5c"
+    },
+    {
+      "at": "2026-12-05T10:54:33.217Z",
+      "category": "recordProduction",
+      "wei": "26760600000000000",
+      "hash": "0xd91814c1ea55afd38b5a28e08230488dd65997f0b64a7b8f3c6afb78c1462f05"
+    },
+    {
+      "at": "2026-12-05T10:54:40.213Z",
+      "category": "recordProduction",
+      "wei": "18304400000000000",
+      "hash": "0xef2275bb1b9e196d2e748968c44bd00ec7622f2704716bf0d64223a4f50ad117"
+    },
+    {
+      "at": "2026-12-05T10:54:47.480Z",
+      "category": "recordProduction",
+      "wei": "26760600000000000",
+      "hash": "0x66d025441080f7897e2ec77970c69cffb771c463a4c114a7e4fda61f2442a901"
+    },
+    {
+      "at": "2026-12-05T10:54:55.123Z",
+      "category": "recordConsumption",
+      "wei": "12374800000000000",
+      "hash": "0x7a2b419c46c883c6937f52cde1958d963b1da200b1fa166c24d3f41fe16983ea"
+    },
+    {
+      "at": "2026-12-05T10:55:01.406Z",
+      "category": "recordConsumption",
+      "wei": "12374800000000000",
+      "hash": "0x0511faf43f866e240d2f2ef915aa70e94982590caefea40bb3116e5e1631e9a9"
+    },
+    {
+      "at": "2026-12-05T10:55:08.592Z",
+      "category": "recordConsumption",
+      "wei": "12374800000000000",
+      "hash": "0x8c3ff97e0c44153bfbd5cb1b2a3f4e4bf908ddccde6569a278ca052b1d0cd5a8"
+    },
+    {
+      "at": "2026-12-05T10:55:14.091Z",
+      "category": "recordConsumption",
+      "wei": "12374800000000000",
+      "hash": "0x6935a0543ad9aa9c9636dee66d09d90a898b191611637a48e4085aa102e7f454"
+    },
+    {
+      "at": "2026-12-05T10:55:24.572Z",
+      "category": "autoBuy",
+      "wei": "24280700000000000",
+      "hash": "0x2293fb53bf3fa1d118624d5b067930eaf3ad31c929406459265321bb4b27cf16"
+    },
+    {
+      "at": "2026-12-05T10:55:34.023Z",
+      "category": "autoBuy",
+      "wei": "24312600000000000",
+      "hash": "0x41e13371ca23d3573c565ce8b021b1fed9154819ee4fed102d7fae25fc943e54"
+    }
+  ],
+  "taskWei": "769832457940659027",
+  "status": "BLOCKED",
+  "reason": "SPEND_LIMIT stopped acceptance before four windows"
+}

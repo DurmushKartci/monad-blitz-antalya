@@ -1,7 +1,110 @@
 {
-  "at": "2026-12-05T10:05:46.394Z",
+  "at": "2026-12-05T10:53:33.922Z",
   "chainId": 10143,
   "contract": "0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb",
-  "totalWei": "0",
-  "transactions": []
+  "totalWei": "409398643940659027",
+  "transactions": [
+    {
+      "hash": "0xa3399d5b6996d0ef4fdd07742217614d3f91b41150aa79d1a7ae1762a7d3dabb",
+      "kind": "setSellRule",
+      "gasWei": "9575500000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x2405884f41ee3d574082b955d442f6cb97a735e1db7e8cf438ad56b1f6423ecb",
+      "kind": "gasFunding",
+      "gasWei": "2100000000000000",
+      "valueWei": "68269988000000000"
+    },
+    {
+      "hash": "0x63b580389d993d9c899f4e7ee153ad63eae2a4391e6ef0fd32dd041f128d78e1",
+      "kind": "registerConnection",
+      "gasWei": "8204300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xf431f501d818e2c0d70d602ac3dd4c8b8424bba7a0ff1bc01eaeab0ffafc4ad4",
+      "kind": "setBuyRule",
+      "gasWei": "9665700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xadacf9af12e5546d9cdacab3ba1a34c7471b7e0422dd46f21ec7a6c18fb22716",
+      "kind": "deposit",
+      "gasWei": "4732500000000000",
+      "valueWei": "16999714111904338"
+    },
+    {
+      "hash": "0xf57c54be2be74074322bb8bcfbac0dc6a7f2e403a7e6dbedb1f26eceb53bd988",
+      "kind": "gasFunding",
+      "gasWei": "2100000000000000",
+      "valueWei": "86368358000000000"
+    },
+    {
+      "hash": "0xb46ac638b9ab7cb3d856036ab1af32498ce6bf36c0334df13b3cbd989c40316a",
+      "kind": "registerPanel",
+      "gasWei": "9875900000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xa6142c63febe65ce74740103d16baa1abae9080e930eb00b7a0f5ea3e8f1d73e",
+      "kind": "setSellRule",
+      "gasWei": "9575500000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xb950b00d433e5855d096cbeb3809541a8c025e1916321443211cd6c146ecce97",
+      "kind": "registerConnection",
+      "gasWei": "8204300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xbd7a60dd52556ebeb786465742c11ece695007bb64328a97faa45bee2513c365",
+      "kind": "setBuyRule",
+      "gasWei": "9665700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x81c368cdac7c8c4fda63f18cb2f233ff98989aad41732a79057fb065eb0aef98",
+      "kind": "deposit",
+      "gasWei": "4732500000000000",
+      "valueWei": "15000000000000000"
+    },
+    {
+      "hash": "0x57e4f0cd25af68b7115409d6e863340431be349ae727b7b44d443b59a84879b1",
+      "kind": "gasFunding",
+      "gasWei": "2100000000000000",
+      "valueWei": "84756554000000000"
+    },
+    {
+      "hash": "0x13b59f0347dc5847743bfc06d9b9f0f58599ccde59edf992c85843e194589c69",
+      "kind": "registerConnection",
+      "gasWei": "8204300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x484e4a42e2efa1de366c0993cee792b589761771d19dfef68206c6b0618542e1",
+      "kind": "setBuyRule",
+      "gasWei": "9665700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0xdea5e703ce48c45fd73a13a6fffde683ea58a643127c6cedc84aec8adad39344",
+      "kind": "registerConnection",
+      "gasWei": "8204300000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x80241068a17cbd07aff090a3042a4a038a9a5f3260ee9ddd5ad9e3b5b47c6665",
+      "kind": "setBuyRule",
+      "gasWei": "9665700000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x3cf4a0f70070e38fbbb570acb80b7a3d3ac2990f252d3283dc8516ec2d1fef5c",
+      "kind": "deposit",
+      "gasWei": "4732500000000000",
+      "valueWei": "16999629828754689"
+    }
+  ]
 }

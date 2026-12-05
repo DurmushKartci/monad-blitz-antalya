@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-135657-d21b",
+  "purpose": "GPD7 bütçe duruşu sonrası salt okunur zincir kanıtı ve admin spend",
+  "command": "npm --prefix apps/api run verify:prices -- --collect",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:56:57+03:00",
+  "durationSec": 8.51,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:prices\n> ts-node src/cli/verify-price-dynamics.ts --collect\n\n{\"status\":\"BLOCKED\",\"windows\":[{\"window\":\"59882269\",\"readings\":7}],\"buys\":[{\"marketId\":\"5\",\"wh\":\"6463\",\"hash\":\"0x2293fb53bf3fa1d118624d5b067930eaf3ad31c929406459265321bb4b27cf16\"},{\"marketId\":\"3\",\"wh\":\"5729\",\"hash\":\"0x41e13371ca23d3573c565ce8b021b1fed9154819ee4fed102d7fae25fc943e54\"}],\"certificates\":[],\"priceEvents\":[{\"marketId\":\"3\",\"price\":\"3000000000000000\",\"hash\":\"0xd91814c1ea55afd38b5a28e08230488dd65997f0b64a7b8f3c6afb78c1462f05\"},{\"marketId\":\"3\",\"price\":\"3000000000000000\",\"hash\":\"0xef2275bb1b9e196d2e748968c44bd00ec7622f2704716bf0d64223a4f50ad117\"},{\"marketId\":\"5\",\"price\":\"3000000000000000\",\"hash\":\"0x66d025441080f7897e2ec77970c69cffb771c463a4c114a7e4fda61f2442a901\"},{\"marketId\":\"5\",\"price\":\"3000000000000000\",\"hash\":\"0x2293fb53bf3fa1d118624d5b067930eaf3ad31c929406459265321bb4b27cf16\"},{\"marketId\":\"3\",\"price\":\"3000000000000000\",\"hash\":\"0x41e13371ca23d3573c565ce8b021b1fed9154819ee4fed102d7fae25fc943e54\"}],\"spend\":{\"lastHourWei\":\"1001603837940659027\",\"totalWei\":\"1001603837940659027\"},\"taskWei\":\"769832457940659027\"}\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true,
+  "diagnostic": true
+}

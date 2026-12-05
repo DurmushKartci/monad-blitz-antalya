@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134523-b4c4",
+  "purpose": "GPD7 demo pazarlarını zincirde oluştur",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:45:23+03:00",
+  "durationSec": 8.16,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"id\":3,\"name\":\"Güneşli Konut Sitesi\",\"refSupplyWh\":34368,\"txHash\":\"0x4358e99f523e1e64465c3d339a27f3ac804a62cbf719b9a383327c8c28c52d9d\"}\nDemo market failed: CHAIN_REJECTED\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134639-8a7c",
+  "purpose": "GPD7 dört kullanıcıyı yeni pazarlara idempotent tohumla",
+  "command": "npm --prefix apps/api run seed",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:46:39+03:00",
+  "durationSec": 24.72,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 seed\n> ts-node src/cli/seed.ts\n\nAyşe: mevcut, atlandı\nAyşe: +0.041419242 MON gaz (0x42ee5be307c4d56c4e0382f2c54e32778f17b2f2d3f5fd39fd60309c2c8071ba)\nAyşe: panel 4 (0x2ab5fd8ee485ac2d498986d0e76f9e9612e326b115f0cb93d6187c98c49443bf)\nChain setSellRule: ContractFunctionExecutionError > CallExecutionError > HttpRequestError\nSeed tamamlanamadı (CHAIN_REJECTED: Zincir işlemi tamamlanamadı. Kural ve bakiyenizi kontrol edin.); zincir, gaz ve ortam ayarlarını kontrol edin.\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

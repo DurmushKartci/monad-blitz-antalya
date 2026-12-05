@@ -8,7 +8,9 @@
     "start:dev": "node --watch -r ts-node/register src/main.ts",
     "seed": "ts-node src/cli/seed.ts",
     "test": "jest",
-    "verify:testnet": "npm run build && node dist/apps/api/src/cli/verify-testnet.js"
+    "verify:testnet": "npm run build && node dist/apps/api/src/cli/verify-testnet.js",
+    "demo:markets": "ts-node src/cli/create-demo-markets.ts",
+    "verify:prices": "ts-node src/cli/verify-price-dynamics.ts"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.20",

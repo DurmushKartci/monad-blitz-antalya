@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-134450-25c8",
+  "purpose": "GPD7 autoBuy revert sınıflandırma",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/diagnose-autobuy.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:44:50+03:00",
+  "durationSec": 10.51,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"connection\":\"4\",\"market\":\"2\",\"mode\":1,\"price\":\"3000000000000000\",\"shortfall\":\"8722\",\"deposit\":\"3000370171245311\",\"budget\":\"2000000000000000\",\"spent\":\"0\",\"quantity\":\"0\",\"result\":\"InsufficientPool\"}\n{\"connection\":\"1\",\"market\":\"1\",\"mode\":1,\"price\":\"400000000000000\",\"shortfall\":\"9276\",\"deposit\":\"3000285888095662\",\"budget\":\"2000000000000000\",\"spent\":\"1999714111904338\",\"quantity\":\"0\",\"result\":\"BudgetLimit\"}\n{\"connection\":\"2\",\"market\":\"1\",\"mode\":1,\"price\":\"400000000000000\",\"shortfall\":\"0\",\"deposit\":\"5000000000000000\",\"budget\":\"2000000000000000\",\"spent\":\"0\",\"quantity\":\"0\",\"result\":\"ModeLimit\"}\n{\"connection\":\"3\",\"market\":\"1\",\"mode\":1,\"price\":\"400000000000000\",\"shortfall\":\"4716\",\"deposit\":\"3000370171245311\",\"budget\":\"2000000000000000\",\"spent\":\"1999629828754689\",\"quantity\":\"0\",\"result\":\"BudgetLimit\"}\n{\"automation\":\"0x844e2e2501fD8361Bea70f2C403D1920bb84E981\",\"configuredMeter\":\"0x844e2e2501fD8361Bea70f2C403D1920bb84E981\",\"balance\":\"2796378025994854210\"}\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true,
+  "diagnostic": true
+}

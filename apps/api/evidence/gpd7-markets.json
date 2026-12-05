@@ -1,0 +1,29 @@
+{
+  "transactions": [
+    {
+      "hash": "0x98c76f9bf760ab5ed20eed8d1ea9e27b9ae29f10f5b7e2d56c73ca34117b142d",
+      "kind": "createMarket",
+      "gasWei": "16615900000000000",
+      "valueWei": "0"
+    }
+  ],
+  "markets": [
+    {
+      "id": 3,
+      "name": "Güneşli Konut Sitesi",
+      "refSupplyWh": 34368,
+      "txHash": "0x4358e99f523e1e64465c3d339a27f3ac804a62cbf719b9a383327c8c28c52d9d"
+    },
+    {
+      "id": 5,
+      "name": "Antalya OSB",
+      "refSupplyWh": 20622,
+      "txHash": "0x98c76f9bf760ab5ed20eed8d1ea9e27b9ae29f10f5b7e2d56c73ca34117b142d"
+    }
+  ],
+  "excludedMarket": {
+    "id": 4,
+    "reason": "OSB enum ilk kurulumda yanlışlıkla apartman=1 verildi; doğru osb=3 ile pazar 5 oluşturuldu, 4 kullanılmaz",
+    "txHash": "0xba953ad858038802329b954a42ffab54e5a38c7ee47fcd33731a4a7b7f842001"
+  }
+}

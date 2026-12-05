@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134914-7fc3",
+  "purpose": "GPD7 derleme ve canlı kabul CLI tipleri",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:49:14+03:00",
+  "durationSec": 2.37,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

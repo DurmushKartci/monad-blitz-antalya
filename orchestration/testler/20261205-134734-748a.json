@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134734-748a",
+  "purpose": "GPD7 derleme",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:47:34+03:00",
+  "durationSec": 4.56,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\nsrc/shared/chain/viem-chain.gateway.ts(37,28): error TS2322: Type '(config: any) => { request: (request: any) => Promise<unknown>; config: TransportConfig<\"http\", EIP1193RequestFn>; value?: { fetchOptions?: HttpTransportConfig[\"fetchOptions\"] | undefined; url?: string | undefined; } | undefined; }' is not assignable to type 'Transport'.\n  Call signature return types '{ request: (request: any) => Promise<unknown>; config: TransportConfig<\"http\", EIP1193RequestFn>; value?: { fetchOptions?: Omit<RequestInit, \"body\"> | undefined; url?: string | undefined; } | undefined; }' and '{ config: TransportConfig<string, EIP1193RequestFn>; request: EIP1193RequestFn; value?: Record<string, any> | undefined; }' are incompatible.\n    The types returned by 'request(...)' are incompatible between these types.\n      Type 'Promise<unknown>' is not assignable to type 'Promise<_returnType>'.\n        Type 'unknown' is not assignable to type '_returnType'.\n          '_returnType' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.\nsrc/shared/chain/viem-chain.gateway.ts(101,49): error TS2322: Type '(config: any) => { request: (request: any) => Promise<unknown>; config: TransportConfig<\"http\", EIP1193RequestFn>; value?: { fetchOptions?: HttpTransportConfig[\"fetchOptions\"] | undefined; url?: string | undefined; } | undefined; }' is not assignable to type 'Transport'.\n  Call signature return types '{ request: (request: any) => Promise<unknown>; config: TransportConfig<\"http\", EIP1193RequestFn>; value?: { fetchOptions?: Omit<RequestInit, \"body\"> | undefined; url?: string | undefined; } | undefined; }' and '{ config: TransportConfig<string, EIP1193RequestFn>; request: EIP1193RequestFn; value?: Record<string, any> | undefined; }' are incompatible.\n    The types returned by 'request(...)' are incompatible between these types.\n      Type 'Promise<unknown>' is not assignable to type 'Promise<_returnType>'.\n        Type 'unknown' is not assignable to type '_returnType'.\n          '_returnType' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.\nsrc/shared/chain/viem-chain.gateway.ts(156,49): error TS2322: Type '(config: any) => { request: (request: any) => Promise<unknown>; config: TransportConfig<\"http\", EIP1193RequestFn>; value?: { fetchOptions?: HttpTransportConfig[\"fetchOptions\"] | undefined; url?: string | undefined; } | undefined; }' is not assignable to type 'Transport'.\n  Call signature return types '{ request: (request: any) => Promise<unknown>; config: TransportConfig<\"http\", EIP1193RequestFn>; value?: { fetchOptions?: Omit<RequestInit, \"body\"> | undefined; url?: string | undefined; } | undefined; }' and '{ config: TransportConfig<string, EIP1193RequestFn>; request: EIP1193RequestFn; value?: Record<string, any> | undefined; }' are incompatible.\n    The types returned by 'request(...)' are incompatible between these types.\n      Type 'Promise<unknown>' is not assignable to type 'Promise<_returnType>'.\n        Type 'unknown' is not assignable to type '_returnType'.\n          '_returnType' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

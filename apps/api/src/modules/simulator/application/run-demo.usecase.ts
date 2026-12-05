@@ -6,7 +6,7 @@ import { AssetReaderPort } from '../../asset/application/asset.port';
 import { MarketReaderPort } from '../../market/application/market.port';
 import { EventBus } from '../../realtime/application/event-bus.port';
 import { productionWh } from '../domain/solar-curve';
-import { consumptionWh } from '../domain/consumption-profile';
+import { balancedConsumptionWh, dailyProductionWh, demandWeight } from '../domain/consumption-profile';
 import { PendingReadings, PendingReading } from '../domain/pending-readings.port';
 import { SystemWriterPort } from './simulator.port';
 import { DemoRunner } from './pending.port';
@@ -23,7 +23,11 @@ export class RunDemo implements DemoRunner {
         if (!this.clock.running) return;
         const clock = this.clock.snapshot();
         if (clock.slot === this.lastSlot) return;
-        const [panels, connections] = await Promise.all([this.assets.panels({ approved: true }), this.assets.connections({ approved: true })]);
+        const visibleMarkets = await this.markets.list();
+        const marketIds = new Set(visibleMarkets.map(m => m.id));
+        const [allPanels, allConnections] = await Promise.all([this.assets.panels({ approved: true }), this.assets.connections({ approved: true })]);
+        const panels = allPanels.filter(p => marketIds.has(p.marketId));
+        const connections = allConnections.filter(c => marketIds.has(c.marketId));
         if (!this.clock.running) return;
         const window = Math.floor(this.now() / 1000 / this.settleSeconds);
         const hour = new Date(clock.demoTime).getUTCHours() + new Date(clock.demoTime).getUTCMinutes() / 60;
@@ -31,7 +35,7 @@ export class RunDemo implements DemoRunner {
             ({ id: `pending:${kind}:${source.id}:${window}`, kind, sourceId: source.id, marketId: source.marketId, userId: source.userId, window, wh, state: 'pending' });
         await this.pending.append([
             ...panels.map(panel => row('production', panel, productionWh(panel.capacityKwp, hour, 0.25, 0.9))),
-            ...connections.map(conn => row('consumption', conn, consumptionWh(conn.kind, hour, 0.25)))
+            ...connections.map(conn => row('consumption', conn, balancedConsumptionWh(conn.kind, hour, panels.filter(p => p.marketId === conn.marketId).reduce((sum, p) => sum + dailyProductionWh(p.capacityKwp), 0), connections.filter(c => c.marketId === conn.marketId).reduce((sum, c) => sum + demandWeight(c.kind), 0))))
         ].filter(r => r.wh > 0));
         this.lastSlot = clock.slot;
         const pending = await this.pending.list();
@@ -56,7 +60,8 @@ export class RunDemo implements DemoRunner {
         try {
             this.lastWindow = window;
             const batches = await this.pending.batches(window);
-            for (const batch of batches) {
+            const active = new Set((await this.markets.list()).map(m => m.id));
+            for (const batch of batches.filter(b => active.has(b.marketId))) {
                 if (!this.clock.running) break;
                 try {
                     await this.writer.send('METER', batch.kind === 'production' ? 'recordProduction' : 'recordConsumption', [BigInt(batch.sourceId), BigInt(batch.window), BigInt(batch.wh)]);

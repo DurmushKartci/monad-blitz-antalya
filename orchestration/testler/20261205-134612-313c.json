@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134612-313c",
+  "purpose": "GPD7 ikinci demo pazarı",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:46:12+03:00",
+  "durationSec": 18.11,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"id\":4,\"name\":\"Antalya OSB\",\"refSupplyWh\":20622,\"txHash\":\"0xba953ad858038802329b954a42ffab54e5a38c7ee47fcd33731a4a7b7f842001\"}\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}

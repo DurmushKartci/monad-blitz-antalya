@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-135004-6ef7",
+  "purpose": "GPD7 doğrulanmış 10143 dRPC üzerinden OSB oluştur",
+  "command": "apps/api/node_modules/.bin/ts-node --project apps/api/tsconfig.json apps/api/src/cli/create-demo-markets.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:50:04+03:00",
+  "durationSec": 14.59,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "Chain createMarket: ContractFunctionExecutionError > EstimateGasExecutionError > EstimateGasExecutionError > InvalidInputRpcError code_-32000 > RpcRequestError code_-32000 > Unknown code_-32000\nDemo market failed: CHAIN_REJECTED\n",
+  "role": "worker",
+  "lane": "lane-gpd7",
+  "task": "GPD7",
+  "contributor": "durmus",
+  "branch": "lane/gpd7",
+  "commit": "5fba1b5",
+  "dirty": true
+}
