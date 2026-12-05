@@ -1,9 +1,12 @@
 'use client';
+import { API_ROUTES } from '@gunes-payi/shared';
 import type { ServerEvent } from '@gunes-payi/shared';
 import sample from '@gunes-payi/shared/mocks/events.sample.json';
 import { API_URL, IS_MOCK } from './api';
 import { getToken } from './session';
 
+// GPD5 tick'i henüz shared sözleşmesinde yok; mevcut iş olaylarından ayrı tutulur.
+export interface TickEvent { id: string; type: 'tick'; at: string; marketId?: string; data: unknown }
 export type StreamStatus = 'live' | 'off';
 
 /**
@@ -14,6 +17,7 @@ export type StreamStatus = 'live' | 'off';
 export function subscribeEvents(opts: {
   marketId?: string;
   onEvent: (e: ServerEvent) => void;
+  onTick?: (e: TickEvent) => void;
   onStatus?: (s: StreamStatus) => void;
 }): () => void {
   return IS_MOCK ? playSample(opts) : streamReal(opts);
@@ -34,10 +38,12 @@ function playSample({ marketId, onEvent, onStatus }: Parameters<typeof subscribe
   return () => { stopped = true; clearInterval(timer); };
 }
 
-function streamReal({ marketId, onEvent, onStatus }: Parameters<typeof subscribeEvents>[0]) {
+function streamReal({ marketId, onEvent, onTick, onStatus }: Parameters<typeof subscribeEvents>[0]) {
   const ctrl = new AbortController();
   let lastId: string | undefined;
   let stopped = false;
+  let retryTimer: ReturnType<typeof setTimeout> | undefined;
+  let wake: (() => void) | undefined;
 
   async function connect() {
     while (!stopped) {
@@ -47,12 +53,12 @@ function streamReal({ marketId, onEvent, onStatus }: Parameters<typeof subscribe
         if (token) headers.Authorization = `Bearer ${token}`;
         if (lastId) headers['Last-Event-ID'] = lastId;
         const q = marketId ? `?marketId=${encodeURIComponent(marketId)}` : '';
-        const res = await fetch(`${API_URL}/events${q}`, { headers, signal: ctrl.signal });
+        const res = await fetch(`${API_URL}${API_ROUTES.events.path}${q}`, { headers, signal: ctrl.signal });
         if (!res.ok || !res.body) throw new Error('stream');
         onStatus?.('live');
         const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
         let buf = '';
-        for (;;) {
+        try { for (;;) {
           const { value, done } = await reader.read();
           if (done) break;
           buf += value;
@@ -60,22 +66,32 @@ function streamReal({ marketId, onEvent, onStatus }: Parameters<typeof subscribe
           while ((idx = buf.search(/\r?\n\r?\n/)) >= 0) {
             const frame = buf.slice(0, idx);
             buf = buf.slice(idx).replace(/^\r?\n\r?\n/, '');
-            let data = '', id: string | undefined;
+            const lines: string[] = [];
+            let id: string | undefined;
             for (const line of frame.split(/\r?\n/)) {
-              if (line.startsWith('data:')) data += line.slice(5).trimStart();
+              if (line.startsWith('data:')) lines.push(line.slice(5).replace(/^ /, ''));
               else if (line.startsWith('id:')) id = line.slice(3).trim();
             }
-            if (id) lastId = id;
-            if (data) { try { onEvent(JSON.parse(data) as ServerEvent); } catch { /* bozuk çerçeve atlanır */ } }
+            if (id !== undefined && !id.includes('\0')) lastId = id;
+            if (lines.length) {
+              let event: ServerEvent | TickEvent;
+              try { event = JSON.parse(lines.join('\n')) as ServerEvent | TickEvent; }
+              catch { continue; }
+              if (!event || typeof event.type !== 'string' || typeof event.id !== 'string') continue;
+              if (marketId && event.marketId && event.marketId !== marketId) continue;
+              if (event.type === 'tick') { onTick?.(event); continue; }
+              if (['production', 'consumption', 'poolDeposit', 'priceChanged', 'trade', 'certificate', 'claim'].includes(event.type)) onEvent(event);
+            }
           }
-        }
+        } } finally { reader.releaseLock(); }
       } catch {
         if (stopped) return;
       }
+      if (stopped) return;
       onStatus?.('off');
-      await new Promise((r) => setTimeout(r, 3000));
+      await new Promise<void>((resolve) => { wake = resolve; retryTimer = setTimeout(resolve, 3000); });
     }
   }
   void connect();
-  return () => { stopped = true; ctrl.abort(); };
+  return () => { stopped = true; ctrl.abort(); clearTimeout(retryTimer); wake?.(); };
 }

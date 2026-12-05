@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-134321-d50f",
+  "purpose": "Gerçek backend: auth, hesap ve pazar okumaları, Türkçe sınır hatası, SSE",
+  "command": "npm --prefix apps/web run test:integration",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:43:21+03:00",
+  "durationSec": 1.93,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 test:integration\n> tsx --tsconfig tsconfig.json tests/integration.mjs\n\n▶ gerçek web-backend akışı\n  ✔ gerçek /users/:id hesabı (347.14625ms)\n  ✔ gerçek SSE bağlantısı ve iptali (6.102ms)\nPASS gerçek backend: kayıt, giriş, /me doğrulama, pazarlar, pazar/1, fiyat geçmişi, Türkçe 401/409, zincir yazma hatası, 401 oturum temizliği; /users sonucu ayrı testtedir\n✔ gerçek web-backend akışı (1571.743333ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1573.176708\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "0cdf76d",
+  "dirty": true
+}

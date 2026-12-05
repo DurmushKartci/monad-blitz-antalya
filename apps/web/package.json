@@ -6,7 +6,10 @@
     "dev": "next dev -p 4620",
     "build": "next build",
     "start": "next start -p 4620",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:integration": "tsx --tsconfig tsconfig.json tests/integration.mjs",
+    "test:client": "tsx --tsconfig tsconfig.json tests/client.mjs",
+    "test:mock": "tsx --tsconfig tsconfig.json tests/mock.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",
@@ -17,6 +20,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.0"
   }
 }

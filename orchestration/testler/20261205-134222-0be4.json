@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-134222-0be4",
+  "purpose": "Gerçek auth, okuma, yazma hatası ve SSE; backend hesap ucu engeli",
+  "command": "npm --prefix apps/web run test:integration",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:42:22+03:00",
+  "durationSec": 5.16,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "node",
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 test:integration\n> tsx --tsconfig tsconfig.json tests/integration.mjs\n\n✔ gerçek /users/:id hesabı (374.807375ms)\nℹ Error: A resource generated asynchronous activity after the test ended. This activity created the error \"AssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n\nCaught error:\n\nError: Testnet denemesi için harcama sınırına ulaşıldı.\" which triggered an uncaughtException event, caught by the test runner.\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1446.651416\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "0cdf76d",
+  "dirty": true
+}

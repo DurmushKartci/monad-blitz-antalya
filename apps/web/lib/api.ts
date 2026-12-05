@@ -23,7 +23,7 @@ import depositMock from '@gunes-payi/shared/mocks/deposit.json';
 import withdrawMock from '@gunes-payi/shared/mocks/withdraw.json';
 import retireMock from '@gunes-payi/shared/mocks/retire.json';
 import certificateMock from '@gunes-payi/shared/mocks/certificate.json';
-import { getSession, getToken, setSession, type ExampleId, type Session } from './session';
+import { getSession, getToken, setSession, storeAuthSession, handleUnauthorized, type ExampleId, type Session } from './session';
 
 /** NEXT_PUBLIC_API_URL boşsa mock modu; doluysa gerçek backend. Sayfalar farkı bilmez. */
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
@@ -137,9 +137,14 @@ function buildPath(key: ApiKey, req: Record<string, unknown>): { url: string; bo
   if (path.includes(':id')) { path = path.replace(':id', encodeURIComponent(String(rest.id))); delete rest.id; }
   if (path.includes(':no')) { path = path.replace(':no', encodeURIComponent(String(rest.no))); delete rest.no; }
   delete rest.range; // range=24h path'te sabit
+  if (key === 'events') {
+    const query = new URLSearchParams();
+    for (const [k, v] of Object.entries(rest)) if (v !== undefined) query.set(k, String(v));
+    if (query.size) path += `?${query}`;
+  }
   if (route.method === 'GET') return { url: API_URL + path };
-  // PUT /…/rule: body yalnız rule; diğer POST'lar doğrudan request
-  return { url: API_URL + path, body: key === 'panelRule' || key === 'connectionRule' ? rest.rule : rest };
+  // Backend PUT uçları da { rule } zarfını bekler (PanelRuleDto / ConnectionRuleDto).
+  return { url: API_URL + path, body: rest };
 }
 
 async function realCall<K extends ApiKey>(key: K, req: Req<K>): Promise<Res<K>> {
@@ -159,7 +164,10 @@ async function realCall<K extends ApiKey>(key: K, req: Req<K>): Promise<Res<K>> 
   try { data = await res.json(); } catch { /* gövdesiz cevap */ }
   if (!res.ok) {
     const err = (data as ApiError | null)?.error;
-    throw new ApiException(res.status, err?.code ?? 'ERROR', err?.message ?? GENERIC_ERR);
+    if (res.status === 401 && key !== 'login' && key !== 'register') handleUnauthorized(token);
+    const fallback = res.status === 401 ? 'Oturumun sona erdi. Yeniden giriş yap.'
+      : res.status === 409 && key === 'register' ? 'Bu e-posta zaten kayıtlı.' : GENERIC_ERR;
+    throw new ApiException(res.status, err?.code ?? 'ERROR', err?.message || fallback);
   }
   return data as Res<K>;
 }
@@ -194,9 +202,7 @@ export const api = {
 
 /** Giriş/kayıt cevabını oturuma yazar. */
 export function startSession(res: Res<'login'>): Session {
-  const s: Session = { token: res.accessToken, user: res.user, expiresAt: Date.now() + res.expiresIn * 1000 };
-  setSession(s);
-  return s;
+  return storeAuthSession(res);
 }
 
 /** Yalnız mock modunda: örnek hesaplardan biriyle anında oturum aç ("örnek hesap" menüsü). */

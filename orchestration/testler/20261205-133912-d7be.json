@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-133912-d7be",
+  "purpose": "Web-backend bağlantısı: auth ve okuma uçları",
+  "command": "npm --prefix apps/web run test:integration",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:39:12+03:00",
+  "durationSec": 3.64,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 test:integration\n> tsx --tsconfig tsconfig.json tests/integration.mjs\n\n/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd6/apps/web/lib/api.ts:170\n    throw new ApiException(res.status, err?.code ?? 'ERROR', err?.message || fallback);\n          ^\n\nApiException [Error]: İşlem tamamlanamadı.\n    at realCall (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd6/apps/web/lib/api.ts:170:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async <anonymous> (/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd6/apps/web/tests/integration.mjs:24:15) {\n  status: 500,\n  code: 'INTERNAL_ERROR'\n}\n\nNode.js v24.20.0\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "0cdf76d",
+  "dirty": true
+}
