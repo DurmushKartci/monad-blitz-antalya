@@ -1,0 +1,9 @@
+<!-- roku-record type=brief id=GPD20 -->
+# Lane brief
+Görev: GPD20 (ACİL) — Yayında "Giriş yap"a basınca buton yükleniyor durumunda kalıyor, sayfa geçmiyor. Proje sahibi: "giriş yap butonuna basınca takılı kalıyor loading sürekli dönüyor".
+Yönetici ölçümü (yayında, 15:50): POST /api/oturum/login doğru şifre 200 / 0,8 sn, yanlış şifre 401 / 0,9 sn; kayıt 200 / 2 sn; /hesabim SSR 1–3 sn. Yani sunucu ucu çalışıyor, takılma tarayıcı tarafında.
+Model codex gpt-6.1-sol, medium. Workspace .worktrees/lane-gpd20. İzinli: apps/web/app/giris, apps/web/app/kayit, apps/web/lib (session, route-guard, api), apps/web/middleware.ts, apps/web/tests, test kayıtları. Görünüm değişmez.
+İncele: giriş formunun submit akışı (await sonrası router.push/replace + router.refresh; `next` parametresi; middleware yönlendirmesi; başarılı cevaptan sonra `setLoading(false)` hiç çağrılmıyor mu; yönlendirme hedefi /giris'e geri dönüp döngü mü yapıyor; çerez Secure/SameSite proxy arkasında yazılıyor mu — lib/same-origin.ts requestProtocol; aynı akış kayıt sayfasında da). Yerelde production build ile (npm --prefix apps/web run build && npx next start -p 4640, API_URL=https://gunespayi.zeynepsalan.com.tr değil — yerel API yoksa mock'u kullanma; yalnız kod okuması + birim testi yeterli olabilir) ya da kodu okuyarak kök sebebi bul.
+Düzelt: başarılı girişte tam sayfa yönlendirme (window.location.assign(next || '/hesabim')) ya da router.replace + finally'de loading kapatma; hata ve zaman aşımında (30 sn) buton tekrar etkin ve Türkçe hata. Kayıt sayfasında aynı.
+Test (kısa): typecheck + build; giriş akışı için kısa birim testi. Web tip denetimini test_kaydi.py ile koş (amaç: "Giriş akışı takılmaz"). Sunucu başlattıysan kapat.
+Teslim: commit "GPD20: giriş sonrası yönlendirme takılması" + Co-Authored-By; rapor orchestration/runs/GPD20.md (≤ 6 satır, kök sebep). Push yok. 8 dk. İzleme worker gpd20-giris.
