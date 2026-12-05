@@ -14,3 +14,4 @@ Worker her teslimde testleri, hataları ve doğrulanmayan katmanları burada kay
 | [GPD1](GPD1.md) | run | GPD1 |
 | [GPZ1](GPZ1.md) | run | GPZ1 |
 | [GPD2](GPD2.md) | run | GPD2 |
+| [GPZ2](GPZ2.md) | run | — |

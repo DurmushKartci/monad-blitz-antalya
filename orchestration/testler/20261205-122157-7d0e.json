@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-122157-7d0e",
+  "purpose": "HTML ayrışıyor, CSS ve sayfalarda DESIGN.md dışı hex renk yok",
+  "command": "python3 /private/tmp/claude-501/s/167331107059/scratchpad/gpz2/t.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:21:57+03:00",
+  "durationSec": 0.07,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ok\n",
+  "role": "worker",
+  "lane": "lane-gpz2",
+  "task": "GPZ2",
+  "contributor": "zeynep",
+  "branch": "lane/gpz2",
+  "commit": "3fa6b3e",
+  "dirty": false
+}

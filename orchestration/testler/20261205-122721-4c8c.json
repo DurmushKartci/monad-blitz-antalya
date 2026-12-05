@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-122721-4c8c",
+  "purpose": "HTML dengesi, DESIGN.md dışı hex yok, eski demo verisi ve kur kalmadı",
+  "command": "python3 -c '\nimport re,glob,sys\nfrom html.parser import HTMLParser\nok={h.upper() for h in re.findall(r'\"'\"'#[0-9A-Fa-f]{6}\\b'\"'\"',open('\"'\"'design/DESIGN.md'\"'\"').read())}\nV={'\"'\"'meta'\"'\"','\"'\"'link'\"'\"','\"'\"'img'\"'\"','\"'\"'input'\"'\"','\"'\"'br'\"'\"','\"'\"'hr'\"'\"','\"'\"'use'\"'\"','\"'\"'path'\"'\"','\"'\"'circle'\"'\"','\"'\"'line'\"'\"','\"'\"'rect'\"'\"'}\nbad=[]\nclass P(HTMLParser):\n    def __init__(s): super().__init__(); s.st=[]; s.e=[]\n    def handle_starttag(s,t,a):\n        if t not in V: s.st.append(t)\n    def handle_endtag(s,t):\n        if t in V: return\n        if s.st and s.st[-1]==t: s.st.pop()\n        e",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:27:21+03:00",
+  "durationSec": 0.08,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "ok\n",
+  "role": "worker",
+  "lane": "lane-gpz2",
+  "task": "GPZ2",
+  "contributor": "zeynep",
+  "branch": "lane/gpz2",
+  "commit": "bbb066f",
+  "dirty": true
+}
