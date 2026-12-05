@@ -19,3 +19,7 @@ Yöneticiye engel: `scripts/README.md` ve `tests/README.md` üst indekslerine ye
 RokuOS ilerleme/senkronu worker tarafından yazılmadı; protokole göre yöneticinin sorumluluğu.
 
 [İlgili görev](../../tasks/GPD1.md) · [Testler](../../tests/tunel/README.md)
+## Düzeltme turu
+- P1 `scripts/tunel/sunucu.py:91`: TLS el sıkışması işleyicide, 10 sn sınırla; başarısız bağlantı sessiz kapanır. `tests/tunel/test_tunel.py:220`: boş TCP açıkken sağlık <3 sn.
+- P2 `scripts/tunel/tunel.py:164`: başarısız push stderr'i URL kimlik bilgileri ve belirteç maskelenerek gösterilir; bildirim gönderilmez. P3 `scripts/tunel/sunucu.py:24`: yarım JSONL kuyruğu uyarıyla temizlenir, sonraki yazım/yeniden açılış korunur.
+- Kayıt `20261205-114533-04c8.json`: 14 geçti, 0 düştü, 0 atlandı (11.46 sn); istenen düzeltme test komutu çalıştırıldı. `validate` ve `git diff --check` temiz; canlı/iki makine doğrulanmadı, push yok; önceki indeks engeli yöneticiye ait.

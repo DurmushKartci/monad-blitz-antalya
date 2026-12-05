@@ -5,6 +5,7 @@ import getpass
 import json
 import math
 import os
+import re
 from pathlib import Path
 import ssl
 import subprocess
@@ -161,6 +162,11 @@ def push(argumanlar):
     sonuc = subprocess.run(["git", "push", "--porcelain", *argumanlar],
                            capture_output=True, text=True)
     if sonuc.returncode:
+        # Git hata ayrıntısını koru; URL kullanıcı bilgisi ve tünel belirteci gizli kalır.
+        hata = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^\s/]*@", r"\1[gizli]@",
+                      sonuc.stderr).replace(ayar["TUNEL_TOKEN"], "[gizli]")
+        if hata.strip():
+            print(hata.rstrip(), file=sys.stderr)
         print("Hata: git push başarısız; bildirim gönderilmedi.", file=sys.stderr)
         return sonuc.returncode
     # Porcelain çıktısı gerçek hedefin aralığını verir; upstream farklı olabilir.

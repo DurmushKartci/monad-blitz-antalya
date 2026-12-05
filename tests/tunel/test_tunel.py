@@ -1,10 +1,13 @@
 """Yalnız geçici dosyalar ve loopback üzerinde tünel sözleşmesi."""
 import concurrent.futures
+import contextlib
+import io
 import importlib.util
 import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import ssl
 import subprocess
 import sys
@@ -12,6 +15,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -21,6 +25,9 @@ CLIENT = ROOT / "scripts/tunel/tunel.py"
 spec = importlib.util.spec_from_file_location("tunel_sunucu", ROOT / "scripts/tunel/sunucu.py")
 sunucu = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sunucu)
+client_spec = importlib.util.spec_from_file_location("tunel_istemci", CLIENT)
+istemci = importlib.util.module_from_spec(client_spec)
+client_spec.loader.exec_module(istemci)
 TOKEN = "sentetik-test-belirteci"
 
 
@@ -173,9 +180,10 @@ class TunelTest(unittest.TestCase):
         repo = self.yol / "git"
         repo.mkdir()
         subprocess.run(["git", "init", "-q", str(repo)], check=True, capture_output=True)
-        git = subprocess.run(["git", "push"], cwd=repo, capture_output=True)
+        git = subprocess.run(["git", "push"], cwd=repo, capture_output=True, text=True)
         r = self.cli("push", cwd=repo)
         self.assertEqual(r.returncode, git.returncode)
+        self.assertIn(git.stderr.strip(), r.stderr)
         self.assertEqual(self.server.depo.kayitlar, [])
 
     def test_push_basarili_aralik(self):
@@ -198,17 +206,68 @@ class TunelTest(unittest.TestCase):
         self.assertNotIn("İlk sentetik commit", mesaj["metin"])
         self.assertEqual(mesaj["commit"], git("rev-parse", "HEAD").stdout.strip()[:12])
 
-    def test_tls_sabitleme(self):
+    def sertifika(self, ad):
         self.assertIsNotNone(shutil.which("openssl"), "TLS testi openssl gerektirir; atlanamaz")
-        def sertifika(ad):
-            crt, key = self.yol / (ad + ".crt"), self.yol / (ad + ".key")
-            r = subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
-                                "-days", "1", "-subj", "/CN=localhost", "-addext", "subjectAltName=IP:127.0.0.1",
-                                "-keyout", str(key), "-out", str(crt)], capture_output=True)
-            self.assertEqual(r.returncode, 0, "openssl IP SAN sertifikası üretemedi")
-            return crt, key
-        crt, key = sertifika("dogru")
-        baska, _ = sertifika("baska")
+        crt, key = self.yol / (ad + ".crt"), self.yol / (ad + ".key")
+        r = subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                            "-days", "1", "-subj", "/CN=localhost", "-addext", "subjectAltName=IP:127.0.0.1",
+                            "-keyout", str(key), "-out", str(crt)], capture_output=True)
+        self.assertEqual(r.returncode, 0, "openssl IP SAN sertifikası üretemedi")
+        return crt, key
+
+    def test_tls_bos_baglanti_kilitlemez(self):
+        crt, key = self.sertifika("bos")
+        server = sunucu.Sunucu(("127.0.0.1", 0), self.yol / "bos.jsonl", TOKEN, str(crt), str(key))
+        with mock.patch.object(sunucu.Isleyici, "timeout", 1), mock.patch.object(server, "handle_error") as hata:
+            self.baslat(server)
+            with socket.create_connection(server.server_address, timeout=3) as bos:
+                baglam = ssl.create_default_context(cafile=str(crt))
+                bas = time.monotonic()
+                with urlopen(f"https://127.0.0.1:{server.server_port}/v1/saglik",
+                             context=baglam, timeout=3) as cevap:
+                    self.assertEqual(json.load(cevap), {"ok": True})
+                self.assertLess(time.monotonic() - bas, 3)
+                self.assertEqual(bos.recv(1), b"")
+            hata.assert_not_called()
+
+    def test_push_hata_url_sirlarini_maskeler(self):
+        ham = "fatal: https://kullanici:parola@example.invalid/repo erişilemedi\n" + TOKEN
+        sonuc = subprocess.CompletedProcess([], 128, "", ham)
+        cikti = io.StringIO()
+        with mock.patch.object(istemci, "ayarlar", return_value={"TUNEL_TOKEN": TOKEN}), \
+                mock.patch.object(istemci, "git", return_value="abc"), \
+                mock.patch.object(istemci.subprocess, "run", return_value=sonuc), \
+                mock.patch.object(istemci, "gonder") as gonder, contextlib.redirect_stderr(cikti):
+            self.assertEqual(istemci.push([]), 128)
+        self.assertIn("https://[gizli]@example.invalid/repo erişilemedi", cikti.getvalue())
+        self.assertNotIn("kullanici", cikti.getvalue())
+        self.assertNotIn("parola", cikti.getvalue())
+        self.assertNotIn(TOKEN, cikti.getvalue())
+        gonder.assert_not_called()
+
+    def test_jsonl_yarim_son_satirdan_kurtarma(self):
+        kayit = self.gonder()
+        yol = self.yol / "mesaj.jsonl"
+        with yol.open("ab") as dosya:
+            dosya.write(b'{"metin":"yarim \xc3')
+        uyari = io.StringIO()
+        with contextlib.redirect_stderr(uyari):
+            depo = sunucu.Depo(yol)
+        self.assertIn("yarım son satırı", uyari.getvalue())
+        self.assertEqual(depo.kayitlar, [kayit])
+        self.assertEqual(depo.ekle(dict(kime="alici", metin="yeni"))["id"], 2)
+        self.assertEqual(sunucu.Depo(yol).son, 2)
+        yol.write_text('{bozuk}\n' + json.dumps(kayit) + '\n')
+        with self.assertRaises(ValueError):
+            sunucu.Depo(yol)
+        yol.write_text(json.dumps(kayit))
+        depo = sunucu.Depo(yol)
+        depo.ekle(dict(kime="alici", metin="yeni"))
+        self.assertEqual(sunucu.Depo(yol).son, 2)
+
+    def test_tls_sabitleme(self):
+        crt, key = self.sertifika("dogru")
+        baska, _ = self.sertifika("baska")
         server = sunucu.Sunucu(("127.0.0.1", 0), self.yol / "tls.jsonl", TOKEN, str(crt), str(key))
         self.baslat(server)
         env = dict(self.env, TUNEL_URL=f"https://127.0.0.1:{server.server_port}", TUNEL_CA=str(crt))

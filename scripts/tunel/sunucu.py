@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import ssl
+import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -20,12 +21,25 @@ class Depo:
         self.kosul = threading.Condition()
         self.kayitlar = []
         if self.yol.exists():
-            with self.yol.open(encoding="utf-8") as dosya:
-                for satir in dosya:
-                    kayit = json.loads(satir)
+            with self.yol.open("rb+") as dosya:
+                while True:
+                    bas = dosya.tell()
+                    satir = dosya.readline()
+                    if not satir:
+                        break
+                    try:
+                        kayit = json.loads(satir)
+                    except (ValueError, UnicodeError):
+                        if satir.endswith(b"\n"):
+                            raise
+                        dosya.truncate(bas)
+                        print("Uyarı: mesaj günlüğünün yarım son satırı atlandı.", file=sys.stderr)
+                        break
                     if type(kayit.get("id")) is not int or kayit["id"] <= self.son:
                         raise ValueError("Geçersiz mesaj günlüğü")
                     self.kayitlar.append(kayit)
+                    if not satir.endswith(b"\n"):
+                        dosya.write(b"\n")
 
     @property
     def son(self):
@@ -74,13 +88,30 @@ class Sunucu(ThreadingHTTPServer):
                 baglam = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
                 baglam.minimum_version = ssl.TLSVersion.TLSv1_2
                 baglam.load_cert_chain(sertifika, anahtar)
-                self.socket = baglam.wrap_socket(self.socket, server_side=True)
+                self.socket = baglam.wrap_socket(
+                    self.socket, server_side=True, do_handshake_on_connect=False)
         except Exception:
             self.server_close()
             raise
 
 
 class Isleyici(BaseHTTPRequestHandler):
+    timeout = 10
+
+    def setup(self):
+        super().setup()  # Soket zaman sınırı el sıkışmasından önce uygulanır.
+        self.tls_hatasi = False
+        if isinstance(self.connection, ssl.SSLSocket):
+            try:
+                self.connection.do_handshake()
+            except OSError:
+                self.tls_hatasi = True
+                self.connection.close()
+
+    def handle(self):
+        if not self.tls_hatasi:
+            super().handle()
+
     # Her cevap bağlantıyı kapatır; reddedilen gövde sonraki isteğe taşınmaz.
     def log_message(self, *args):
         pass

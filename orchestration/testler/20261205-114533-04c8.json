@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-114533-04c8",
+  "purpose": "Tünel boş bağlantıda kilitlenmiyor ve push hatası görünür",
+  "command": "python3 -m unittest discover -s tests/tunel -v",
+  "cwd": ".",
+  "startedAt": "2026-12-05T11:45:33+03:00",
+  "durationSec": 11.46,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "test_boyut_yol_yontem_json (test_tunel.TunelTest.test_boyut_yol_yontem_json) ... ok\ntest_dinle_mesajla_cikar_son_degistirmez (test_tunel.TunelTest.test_dinle_mesajla_cikar_son_degistirmez) ... ok\ntest_dinle_sure_mesajsiz (test_tunel.TunelTest.test_dinle_sure_mesajsiz) ... ok\ntest_eszamanli_yazma (test_tunel.TunelTest.test_eszamanli_yazma) ... ok\ntest_gonder_al_sonra_herkes (test_tunel.TunelTest.test_gonder_al_sonra_herkes) ... ok\ntest_jsonl_yarim_son_satirdan_kurtarma (test_tunel.TunelTest.test_jsonl_yarim_son_satirdan_kurtarma) ... ok\ntest_kur_izin_ve_sir (test_tunel.TunelTest.test_kur_izin_ve_sir) ... ok\ntest_long_poll_erken_doner (test_tunel.TunelTest.test_long_poll_erken_doner) ... ok\ntest_push_basarili_aralik (test_tunel.TunelTest.test_push_basarili_aralik) ... ok\ntest_push_basarisiz_mesaj_yok (test_tunel.TunelTest.test_push_basarisiz_mesaj_yok) ... ok\ntest_push_hata_url_sirlarini_maskeler (test_tunel.TunelTest.test_push_hata_url_sirlarini_maskeler) ... ok\ntest_tls_bos_baglanti_kilitlemez (test_tunel.TunelTest.test_tls_bos_baglanti_kilitlemez) ... ok\ntest_tls_sabitleme (test_tunel.TunelTest.test_tls_sabitleme) ... ok\ntest_yetki_ve_saglik (test_tunel.TunelTest.test_yetki_ve_saglik) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 11.148s\n\nOK\n",
+  "role": "worker",
+  "lane": "lane-gpd1",
+  "task": "GPD1",
+  "contributor": "durmus",
+  "branch": "lane/gpd1",
+  "commit": "2d6a4b5",
+  "dirty": true
+}
