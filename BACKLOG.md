@@ -11,5 +11,6 @@ Ortak proje görevlerinin görünümü. Canlı senkron yalnız seçili contribut
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](tasks/GPZ1.md) | normal | COMPLETED | 90 | zeynep |
 | GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](tasks/GPZ2.md) | normal | COMPLETED | 85 | zeynep |
 | GPZ3 | [GPZ3 Mockup sayfaları: landing, giriş/kayıt, dashboard, pazar, arama](tasks/GPZ3.md) | normal | COMPLETED | 84 | zeynep |
+| GPZ4 | [GPZ4 Mockup'ları veri sözleşmesi ve S-13 girişle hizala; tasarım dizini belgeleri](tasks/GPZ4.md) | normal | BACKLOG | 88 | zeynep |
 
 [Proje](README.md) · [Görevler](tasks/README.md) · [Contributor'lar](contributions/README.md)
