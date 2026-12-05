@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-150415-b329",
+  "purpose": "Web üretim derlemesi (GPD16 demoTime null tip uyumu)",
+  "command": "npm --prefix apps/web run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:04:15+03:00",
+  "durationSec": 64.46,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "   Generating static pages (8/17) \r\n   Generating static pages (12/17) \r\n ✓ Generating static pages (17/17)\n   Finalizing page optimization ...\n   Collecting build traces ...\n\nRoute (app)                                 Size  First Load JS\n┌ ƒ /                                    8.25 kB         116 kB\n├ ƒ /_not-found                            992 B         104 kB\n├ ƒ /api/olaylar                           129 B         103 kB\n├ ƒ /api/oturum/[action]                   129 B         103 kB\n├ ƒ /api/veri/[key]                        129 B         103 kB\n├ ƒ /baglanti/[id]                         175 B         118 kB\n├ ƒ /baglanti/yeni                       5.56 kB         116 kB\n├ ƒ /giris                               4.65 kB         111 kB\n├ ƒ /hesabim                             3.19 kB         121 kB\n├ ƒ /hesabim/ayarlar                       134 B         121 kB\n├ ƒ /hesabim/baglantilar                   134 B         121 kB\n├ ƒ /hesabim/otomasyon                     134 B         121 kB\n├ ƒ /hesabim/paneller                      134 B         121 kB\n├ ƒ /hesabim/pazar                         134 B         121 kB\n├ ƒ /hesabim/sertifikalar                  134 B         121 kB\n├ ○ /icon.svg                                0 B            0 B\n├ ƒ /kayit                               6.46 kB         113 kB\n├ ƒ /panel/[id]                            188 B         118 kB\n├ ƒ /panel/yeni                          5.51 kB         116 kB\n├ ƒ /pazar/[id]                          8.56 kB         122 kB\n├ ƒ /pazarlar                            6.84 kB         116 kB\n└ ƒ /sertifika/[no]                        963 B         104 kB\n+ First Load JS shared by all             103 kB\n  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB\n  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB\n  └ other shared chunks (total)          1.95 kB\n\n\nƒ Middleware                               34 kB\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n",
+  "role": "worker",
+  "lane": "lane-gpd16",
+  "task": "GPD16",
+  "contributor": "durmus",
+  "branch": "lane/gpd16",
+  "commit": "fc499fb",
+  "dirty": true
+}

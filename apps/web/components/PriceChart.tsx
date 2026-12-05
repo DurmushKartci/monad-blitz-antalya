@@ -7,7 +7,7 @@ const axisNum = (v: number) => new Intl.NumberFormat('tr-TR', { minimumFractionD
 
 // Optional history metadata stays local until the shared contract exposes it.
 export type ChartPoint = PoolSnapshot & {
-  demoTime?: string; blockNumber?: string | number; windowId?: string | number;
+  demoTime?: string | null; blockNumber?: string | number; windowId?: string | number;
 };
 
 export function priceAxisFormatter(ticks: number[]) {
