@@ -10,12 +10,12 @@ export class TypeOrmMarketRepository implements MarketRepository {
             order: {
                 id: 'ASC'
             }
-        });
+        }).then(rows => rows.map(m => ({ ...m, chainPrice: m.currentPrice })));
     }
     get(id: string) {
         return this.db.getRepository(MarketEntity).findOneBy({
             id
-        });
+        }).then(m => m ? ({ ...m, chainPrice: m.currentPrice }) : null);
     }
     history(marketId: string, since: string) {
         return this.db.getRepository(SnapshotEntity).find({

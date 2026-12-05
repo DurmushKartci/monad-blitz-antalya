@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-132804-d0ef",
+  "purpose": "GPD5 iki mutabakat penceresi, gerçek testnet ve en fazla 0.5 MON",
+  "command": "npm --prefix apps/api run verify:testnet",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:28:04+03:00",
+  "durationSec": 60.51,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:testnet\n> npm run build && node dist/apps/api/src/cli/verify-testnet.js\n\n\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\n[Nest] 24342  - 12/05/2026, 1:28:09 PM    WARN [Indexer] İndeksleme tamamlanamadı; kayıtlı bloktan tekrar denenecek.\n[Nest] 24342  - 12/05/2026, 1:28:40 PM    WARN [Settlement] consumption reddedildi; kayıt bekliyor.\n[Nest] 24342  - 12/05/2026, 1:28:43 PM    WARN [Settlement] autoBuy reddedildi; kayıt bekliyor.\n[Nest] 24342  - 12/05/2026, 1:28:44 PM    WARN [Settlement] autoBuy reddedildi; kayıt bekliyor.\n[Nest] 24342  - 12/05/2026, 1:29:01 PM    WARN [Settlement] consumption reddedildi; kayıt bekliyor.\n[Nest] 24342  - 12/05/2026, 1:29:01 PM    WARN [Settlement] production reddedildi; kayıt bekliyor.\n[Nest] 24342  - 12/05/2026, 1:29:02 PM    WARN [Settlement] production reddedildi; kayıt bekliyor.\n[Nest] 24342  - 12/05/2026, 1:29:02 PM    WARN [Settlement] production reddedildi; kayıt bekliyor.\nDoğrulama hata türü: ERR_ASSERTION\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}

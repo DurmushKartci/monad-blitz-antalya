@@ -139,6 +139,25 @@ describe('PostgreSQL auth e2e (only gunes_payi_test)', () => {
             email: 'short@example.invalid', name: 'Test', password: '123'
         }).expect(400);
     });
+    it('serves the stopped clock and protects real admin HTTP routes with an exact token', async () => {
+        const previous = process.env.ADMIN_TOKEN;
+        try {
+            delete process.env.ADMIN_TOKEN;
+            const clock = await request(app.getHttpServer()).get('/clock').expect(200);
+            expect(clock.body).toMatchObject({ running: false, secondsPerSlot: 1 });
+            await request(app.getHttpServer()).post('/admin/demo/start').expect(401);
+            process.env.ADMIN_TOKEN = 'synthetic-admin-token';
+            await request(app.getHttpServer()).post('/admin/demo/start').set('x-admin-token', 'wrong').expect(401);
+            const started = await request(app.getHttpServer()).post('/admin/demo/start').set('x-admin-token', 'synthetic-admin-token').expect(201);
+            expect(started.body.running).toBe(true);
+            const stopped = await request(app.getHttpServer()).post('/admin/demo/stop').set('x-admin-token', 'synthetic-admin-token').expect(201);
+            expect(stopped.body.running).toBe(false);
+            const spend = await request(app.getHttpServer()).get('/admin/spend').set('x-admin-token', 'synthetic-admin-token').expect(200);
+            expect(spend.body).toMatchObject({ lastHourWei: expect.stringMatching(/^\d+$/), totalWei: expect.stringMatching(/^\d+$/) });
+        } finally {
+            if (previous === undefined) delete process.env.ADMIN_TOKEN; else process.env.ADMIN_TOKEN = previous;
+        }
+    });
     it('refuses production or non-local databases in test mode', () => {
         const saved = process.env.DATABASE_URL;
         process.env.DATABASE_URL = 'postgresql://remote.invalid/gunes_payi_test';

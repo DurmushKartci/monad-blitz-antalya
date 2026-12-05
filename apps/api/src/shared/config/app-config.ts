@@ -21,7 +21,7 @@ export function validateConfig() {
         throw new Error('JWT_SECRET en az 32 karakter olmalı.');
     if (!/^[a-f\d]{64}$/i.test(required('WALLET_ENC_KEY')))
         throw new Error('WALLET_ENC_KEY 32 bayt hex olmalı.');
-    for (const name of ['PORT', 'SLOT_SECONDS', 'DEMO_DAY_MINUTES']) {
+    for (const name of ['PORT', 'SLOT_SECONDS', 'DEMO_DAY_MINUTES', 'SECONDS_PER_SLOT', 'SETTLE_SECONDS']) {
         if (process.env[name] && (!Number.isFinite(Number(process.env[name])) || Number(process.env[name]) <= 0))
             throw new Error(`${name} pozitif olmalı.`);
     }

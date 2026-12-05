@@ -1,0 +1,299 @@
+{
+  "startedAt": "2026-12-05T10:07:36.467Z",
+  "chainId": 10143,
+  "contract": "0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb",
+  "startBlock": "85494277",
+  "completedSlots": 3,
+  "counts": {
+    "consumption": 8,
+    "certificate": 3,
+    "poolDeposit": 5,
+    "production": 5,
+    "priceChanged": 5
+  },
+  "automaticTrades": 0,
+  "before": {
+    "id": "1",
+    "chainId": "1",
+    "name": "Güneşli Konut Sitesi",
+    "kind": "site",
+    "manager": {
+      "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+      "name": "Zincir kullanıcısı",
+      "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+    },
+    "refPrice": {
+      "mon": 0.001,
+      "wei": "1000000000000000"
+    },
+    "refSupplyWh": 20000,
+    "floor": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "cap": {
+      "mon": 0.003,
+      "wei": "3000000000000000"
+    },
+    "supplyWh": 98372,
+    "currentPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "updatedAt": "2026-12-05T10:01:09.000Z"
+  },
+  "after": {
+    "id": "1",
+    "chainId": "1",
+    "name": "Güneşli Konut Sitesi",
+    "kind": "site",
+    "manager": {
+      "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+      "name": "Zincir kullanıcısı",
+      "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+    },
+    "refPrice": {
+      "mon": 0.001,
+      "wei": "1000000000000000"
+    },
+    "refSupplyWh": 20000,
+    "floor": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "cap": {
+      "mon": 0.003,
+      "wei": "3000000000000000"
+    },
+    "supplyWh": 100500,
+    "currentPrice": {
+      "mon": 0.0004,
+      "wei": "400000000000000"
+    },
+    "updatedAt": "2026-12-05T10:08:25.000Z"
+  },
+  "samples": [
+    {
+      "id": "1",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+        "name": "Zincir kullanıcısı",
+        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+      },
+      "refPrice": {
+        "mon": 0.001,
+        "wei": "1000000000000000"
+      },
+      "refSupplyWh": 20000,
+      "floor": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "cap": {
+        "mon": 0.003,
+        "wei": "3000000000000000"
+      },
+      "supplyWh": 98372,
+      "currentPrice": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "updatedAt": "2026-12-05T10:01:09.000Z"
+    },
+    {
+      "id": "1",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+        "name": "Zincir kullanıcısı",
+        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+      },
+      "refPrice": {
+        "mon": 0.001,
+        "wei": "1000000000000000"
+      },
+      "refSupplyWh": 20000,
+      "floor": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "cap": {
+        "mon": 0.003,
+        "wei": "3000000000000000"
+      },
+      "supplyWh": 98495,
+      "currentPrice": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "updatedAt": "2026-12-05T10:07:52.000Z"
+    },
+    {
+      "id": "1",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+        "name": "Zincir kullanıcısı",
+        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+      },
+      "refPrice": {
+        "mon": 0.001,
+        "wei": "1000000000000000"
+      },
+      "refSupplyWh": 20000,
+      "floor": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "cap": {
+        "mon": 0.003,
+        "wei": "3000000000000000"
+      },
+      "supplyWh": 98751,
+      "currentPrice": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "updatedAt": "2026-12-05T10:08:06.000Z"
+    },
+    {
+      "id": "1",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+        "name": "Zincir kullanıcısı",
+        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+      },
+      "refPrice": {
+        "mon": 0.001,
+        "wei": "1000000000000000"
+      },
+      "refSupplyWh": 20000,
+      "floor": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "cap": {
+        "mon": 0.003,
+        "wei": "3000000000000000"
+      },
+      "supplyWh": 99331,
+      "currentPrice": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "updatedAt": "2026-12-05T10:08:21.000Z"
+    },
+    {
+      "id": "1",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+        "name": "Zincir kullanıcısı",
+        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+      },
+      "refPrice": {
+        "mon": 0.001,
+        "wei": "1000000000000000"
+      },
+      "refSupplyWh": 20000,
+      "floor": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "cap": {
+        "mon": 0.003,
+        "wei": "3000000000000000"
+      },
+      "supplyWh": 100060,
+      "currentPrice": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "updatedAt": "2026-12-05T10:08:23.000Z"
+    },
+    {
+      "id": "1",
+      "chainId": "1",
+      "name": "Güneşli Konut Sitesi",
+      "kind": "site",
+      "manager": {
+        "id": "0x844e2e2501fd8361bea70f2c403d1920bb84e981",
+        "name": "Zincir kullanıcısı",
+        "walletAddress": "0x844e2e2501fD8361Bea70f2C403D1920bb84E981"
+      },
+      "refPrice": {
+        "mon": 0.001,
+        "wei": "1000000000000000"
+      },
+      "refSupplyWh": 20000,
+      "floor": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "cap": {
+        "mon": 0.003,
+        "wei": "3000000000000000"
+      },
+      "supplyWh": 100500,
+      "currentPrice": {
+        "mon": 0.0004,
+        "wei": "400000000000000"
+      },
+      "updatedAt": "2026-12-05T10:08:25.000Z"
+    }
+  ],
+  "gasWei": "83702500000000000",
+  "transactions": [
+    {
+      "hash": "0xf54a598fbcaeb56c57db9900c48a1d55e0507e11da134ebc45de9281ee535148",
+      "kind": "recordProduction",
+      "gasWei": "18302000000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x71f869e0baff05d3c2580658fee127fead38a64be4385f3420c95fcd69a5acd7",
+      "kind": "recordConsumption",
+      "gasWei": "18142000000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x9404c7bc9793c40641610e6fc8655ff15c0cbdda232e75d8bd0b5eb18851ec45",
+      "kind": "recordConsumption",
+      "gasWei": "10652100000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x4153bc6e51babf89a8c5219895d326cd0a83c630341e5b6e3dddebd08c37e542",
+      "kind": "recordProduction",
+      "gasWei": "18303200000000000",
+      "valueWei": "0"
+    },
+    {
+      "hash": "0x5cdcd05e3c836ed366c2823b7496de86ffdd6930c721b8a75d7827c9200058a8",
+      "kind": "recordProduction",
+      "gasWei": "18303200000000000",
+      "valueWei": "0"
+    }
+  ],
+  "endedAt": "2026-12-05T10:08:31.573Z",
+  "serverClosed": true,
+  "status": "FAIL",
+  "limitations": [
+    "Pre-existing API PID 92627 also sent transactions and projected into the same database during this window. Event counts cannot be attributed solely to this verification process.",
+    "No new automatic purchase was projected; the market price remained at its floor."
+  ],
+  "confirmedTransactionGasMon": 0.0837025,
+  "sampleCount": 55
+}

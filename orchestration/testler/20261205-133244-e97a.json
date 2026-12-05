@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-133244-e97a",
+  "purpose": "GPD5 teslim: saat, fake ChainGateway, kalıcılık, admin HTTP, mimari",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:32:44+03:00",
+  "durationSec": 4.58,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 30,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 30
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 7 passed, 7 total\nTests:       30 passed, 30 total\nSnapshots:   0 total\nTime:        4.119 s, estimated 5 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}

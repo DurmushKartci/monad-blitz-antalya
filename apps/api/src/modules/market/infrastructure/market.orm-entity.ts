@@ -34,6 +34,10 @@ export class MarketEntity {
         name: 'current_price'
     })
     currentPrice!: UnitPrice;
+    @Column('jsonb', { nullable: true })
+    projectedPrice?: UnitPrice;
+    @Column('double precision', { nullable: true })
+    projectedSupplyWh?: number;
     @Column('text', {
         name: 'updated_at'
     })

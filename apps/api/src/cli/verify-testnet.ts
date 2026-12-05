@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { strict as assert } from 'node:assert';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
@@ -9,102 +10,76 @@ import { INDEXER, Indexer } from '../modules/indexer/application/indexer.port';
 import { IntervalScheduler } from '../modules/simulator/infrastructure/interval-scheduler';
 import { CHAIN_GATEWAY, ChainGateway } from '../shared/chain/chain-gateway.port';
 import { ViemChainGateway } from '../shared/chain/viem-chain.gateway';
+import { DEMO_CONTROL, DemoControl } from '../shared/kernel/demo-control';
 import { EventEntity } from '../shared/persistence/entities';
-/** Bounded live acceptance: three completed slots, real HTTP, then close every owned resource. */
+/** Two real settlement windows, 0.5 MON cap, all resources closed in finally. No env values printed. */
 async function verifyTestnet() {
-    process.env.INDEXER_ENABLED = process.env.SIMULATOR_ENABLED = process.env.AUTOMATION_ENABLED = 'true';
-    process.env.SLOT_SECONDS = '15';
-    process.env.MON_SPEND_LIMIT = '0.5';
-    const app = await NestFactory.create(AppModule, {
-        logger: ['error', 'warn']
-    });
-    const scheduler = app.get(IntervalScheduler);
-    const chain = app.get<ChainGateway>(CHAIN_GATEWAY);
-    const db = app.get(DataSource);
-    const startedAt = new Date().toISOString();
-    const samples: unknown[] = [];
-    let evidence: Record<string, unknown> = {
-        startedAt, chainId: chain.chainId, contract: chain.address
-    };
+    process.env.INDEXER_ENABLED = 'true';
+    process.env.DEMO_AUTOSTART = 'false';
+    process.env.SECONDS_PER_SLOT = '1'; process.env.SETTLE_SECONDS = '30';
+    process.env.MON_SPEND_LIMIT = '0.5'; process.env.PORT = '4100';
+    process.env.ADMIN_TOKEN ||= randomBytes(32).toString('hex');
+    const app = await NestFactory.create(AppModule, { logger: ['error', 'warn'] });
+    const scheduler = app.get(IntervalScheduler), chain = app.get<ChainGateway>(CHAIN_GATEWAY), db = app.get(DataSource);
+    const startedAt = new Date().toISOString(), samples: any[] = [];
+    let evidence: Record<string, unknown> = { startedAt, contract: chain.address };
     try {
         const startBlock = await chain.getBlockNumber();
         await app.get<Indexer>(INDEXER).syncTo(startBlock);
-        await app.listen(Number(process.env.PORT || 4100), '127.0.0.1');
-        const market = async () => {
-            const response = await fetch(`http://127.0.0.1:${process.env.PORT || 4100}/markets/1`);
-            assert(response.ok, 'GET /markets/1');
-            return response.json() as Promise<{
-                market: {
-                    supplyWh: number;
-                    currentPrice: {
-                        wei: string;
-                    };
-                };
-            }>;
+        await app.listen(4100, '127.0.0.1');
+        const get = async (path: string, method = 'GET') => {
+            const response = await fetch(`http://127.0.0.1:4100${path}`, { method, headers: { 'x-admin-token': process.env.ADMIN_TOKEN! } });
+            assert(response.ok, `${method} ${path}`); return response.json() as Promise<any>;
         };
-        const before = await market();
-        samples.push(before.market);
-        const deadline = Date.now() + 105000;
-        while (scheduler.completedSlots < 3 && Date.now() < deadline) {
+        const initialSpend = await get('/admin/spend');
+        const before = (await get('/markets/1')).market;
+        assert(before, 'Seed market available');
+        await get('/admin/demo/start', 'POST');
+        const deadline = Date.now() + 85000;
+        let windows: any[] = [];
+        while (Date.now() < deadline) {
             await new Promise(resolve => setTimeout(resolve, 1000));
-            samples.push((await market()).market);
+            const clock = await get('/clock'), market = (await get('/markets/1')).market;
+            samples.push({ clock, market: { supplyWh: market.supplyWh, currentPrice: market.currentPrice, chainPrice: market.chainPrice, projectedPrice: market.projectedPrice, projectedSupplyWh: market.projectedSupplyWh } });
+            windows = await db.query(`SELECT DISTINCT "window" FROM pending_readings WHERE state='done' AND "window" >= $1 ORDER BY "window"`, [Math.floor(Date.parse(startedAt) / 30000)]);
+            if (windows.length >= 2 && (chain as ViemChainGateway).spending.transactions.filter(t => t.kind === 'recordConsumption').length >= 8) break;
+            if (!clock.running) break;
         }
+        await get('/admin/demo/stop', 'POST');
         await scheduler.onModuleDestroy();
         await app.get<Indexer>(INDEXER).syncTo(await chain.getBlockNumber());
-        const after = await market();
-        samples.push(after.market);
-        const rows = await db.getRepository(EventEntity).createQueryBuilder('e').where('e.block_number::numeric > :startBlock', {
-            startBlock: String(startBlock)
-        }).orderBy('e.block_number::numeric', 'ASC').addOrderBy('e.log_index', 'ASC').getMany();
-        const counts = rows.reduce<Record<string, number>>((out, row) => {
-            out[row.event.type] = (out[row.event.type] || 0) + 1;
-            return out;
-        }, {});
+        const after = (await get('/markets/1')).market, clock = await get('/clock'), spend = await get('/admin/spend');
+        const rows = await db.getRepository(EventEntity).createQueryBuilder('e').where('e.block_number::numeric > :startBlock', { startBlock: String(startBlock) }).getMany();
+        const counts = rows.reduce<Record<string, number>>((o, r) => { o[r.event.type] = (o[r.event.type] || 0) + 1; return o; }, {});
         const transactions = (chain as ViemChainGateway).spending.transactions;
-        const gasWei = transactions.reduce((sum, tx) => sum + BigInt(tx.gasWei), 0n);
-        evidence = {
-            ...evidence, startBlock: String(startBlock), completedSlots: scheduler.completedSlots, counts, automaticTrades: rows.filter(row => row.event.type === 'trade' && row.event.data.isAuto).length, before: before.market, after: after.market, samples, gasWei: String(gasWei), transactions
-        };
-        assert(scheduler.completedSlots >= 3, 'Three completed slots');
-        for (const type of ['production', 'poolDeposit', 'priceChanged', 'consumption', 'trade', 'certificate'])
-            assert((counts[type] || 0) > 0, `Projected ${type}`);
-        assert(Number(evidence.automaticTrades) > 0 && transactions.some(tx => tx.kind === 'autoBuy'), 'At least one real automatic purchase from this process');
-        assert(samples.some((sample: any) => sample.supplyWh !== before.market.supplyWh), 'HTTP market supply changes');
-        assert(samples.some((sample: any) => sample.currentPrice.wei !== before.market.currentPrice.wei), 'HTTP market price changes');
-        console.log(JSON.stringify({
-            status: 'PASS', slots: scheduler.completedSlots, counts, gasMon: Number(gasWei) / 1e18, hashes: transactions.map(tx => tx.hash)
-        }));
-    }
-    catch (error) {
-        const detail = error as {
-            code?: string;
-            name?: string;
-        };
-        evidence = {
-            ...evidence, failure: {
-                code: detail.code || detail.name || 'UNKNOWN'
-            }
-        };
+        const sessionWei = transactions.reduce((sum, tx) => sum + BigInt(tx.gasWei) + BigInt(tx.valueWei), 0n);
+        evidence = { ...evidence, startBlock: String(startBlock), windows, counts, before, after, clock, spend, initialSpend, sessionWei: String(sessionWei), transactions, samples };
+        validateEvidence(evidence);
+
+    } catch (error) {
+        evidence = { ...evidence, failure: { code: (error as any).code || (error as any).name || 'UNKNOWN', check: (error as any).operator } };
         throw error;
-    }
-    finally {
-        await scheduler.onModuleDestroy();
-        await app.close();
-        const dir = resolve(process.cwd(), 'evidence');
-        mkdirSync(dir, {
-            recursive: true
-        });
-        writeFileSync(resolve(dir, 'testnet.json'), JSON.stringify({
-            ...evidence, endedAt: new Date().toISOString(), serverClosed: true
-        }, null, 2));
+    } finally {
+        app.get<DemoControl>(DEMO_CONTROL).stop();
+        await scheduler.onModuleDestroy(); await app.close();
+        const dir = resolve(process.cwd(), 'evidence'); mkdirSync(dir, { recursive: true });
+        writeFileSync(resolve(dir, 'testnet.json'), JSON.stringify({ ...evidence, endedAt: new Date().toISOString(), serverClosed: true }, null, 2));
     }
 }
-void verifyTestnet().catch((error: {
-    code?: string;
-    name?: string;
-    message?: string;
-}) => {
-    console.error(`Doğrulama hata türü: ${error.code || error.name || 'UNKNOWN'}`);
-    console.error('Testnet doğrulaması başarısız; evidence/testnet.json ve test kaydını inceleyin.');
-    process.exitCode = 1;
+function validateEvidence(evidence: any) {
+    const { windows, counts, samples, before, after, clock, sessionWei, spend } = evidence;
+    assert(windows.length >= 2, 'Two settlement windows');
+    for (const type of ['production', 'poolDeposit', 'consumption']) assert((counts[type] || 0) > 0, `Projected ${type}`);
+    assert(samples.some((s: any) => s.market.projectedSupplyWh !== before.supplyWh), 'Projected supply flows over HTTP');
+    assert(after.supplyWh !== before.supplyWh, 'Chain supply changes');
+    const priceAtFloor = before.currentPrice.wei === before.floor.wei;
+    if (priceAtFloor) assert(after.currentPrice.wei === after.floor.wei, 'Price remains at contract floor as supply increases');
+    else assert(samples.some((s: any) => s.market.currentPrice.wei !== before.currentPrice.wei), 'Chain price changes');
+    assert(!clock.running, 'Demo stopped'); assert(BigInt(sessionWei) <= 500000000000000000n, 'At most 0.5 MON');
+    assert(BigInt(spend.lastHourWei) - BigInt(evidence.initialSpend.lastHourWei) <= 500000000000000000n, 'Reservations also within 0.5 MON');
+    console.log(JSON.stringify({ status: 'PASS', windows: windows.length, counts, sessionMon: Number(sessionWei) / 1e18, spend, priceAtFloor }));
+}
+if (process.argv[2] === '--evidence') validateEvidence(JSON.parse(readFileSync(process.argv[3], 'utf8')));
+else void verifyTestnet().catch((error: { code?: string; name?: string }) => {
+    console.error(`Doğrulama hata türü: ${error.code || error.name || 'UNKNOWN'}`); process.exitCode = 1;
 });

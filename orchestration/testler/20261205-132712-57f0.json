@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-132712-57f0",
+  "purpose": "GPD5 iki mutabakat penceresi, gerçek testnet ve en fazla 0.5 MON",
+  "command": "npm --prefix apps/api run verify:testnet",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:27:12+03:00",
+  "durationSec": 9.3,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:testnet\n> npm run build && node dist/apps/api/src/cli/verify-testnet.js\n\n\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\nDoğrulama hata türü: 42601\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}

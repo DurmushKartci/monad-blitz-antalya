@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-132805-f523",
+  "purpose": "GPD5 shared sözleşme geriye uyumluluğu",
+  "command": "npm --prefix packages/shared test",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:28:05+03:00",
+  "durationSec": 0.3,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "npm",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/shared@0.1.0 test\n> node test/check.mjs\n\nPASS: 19 uç, 25 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n",
+  "role": "worker",
+  "lane": "lane-gpd5",
+  "task": "GPD5",
+  "contributor": "durmus",
+  "branch": "lane/gpd5",
+  "commit": "f8db8b9",
+  "dirty": true
+}
