@@ -20,3 +20,4 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-06-public-repo](S-06-public-repo.md) | decision | — |
 | [S-07-konsept-gunes-payi](S-07-konsept-gunes-payi.md) | decision | — |
 | [S-08-once-kurulum](S-08-once-kurulum.md) | decision | — |
+| [S-09-isim-gunes-payi](S-09-isim-gunes-payi.md) | decision | — |
