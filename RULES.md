@@ -19,6 +19,7 @@ Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak
 - 5 Aralık 2026, Durmuş: Karar kayıtlarını (`decisions/`), `PROJECT.md`, `STATUS.md` ve planları yalnız Durmuş'un oturumu yazar. Zeynep'in tasarım kararları `design/DESIGN.md` dosyasına; proje kararı gerektiren konular tünelden Durmuş'a gider.
 - 5 Aralık 2026, Durmuş: Push öncesi `git pull --rebase origin main` yapılır; push sonrası tünelden karşı tarafa kısa "pushladım" mesajı gider (commit ve ne değiştiği). Karşı taraf mesajı alınca pull eder.
 - 5 Aralık 2026, Durmuş: `main` üzerinde doğrudan çalışılmaz; ürün işi lane dallarında yapılır ve yerel `main`'e birleşir. Uzaktaki `main`'e yalnız Zeynep'e bir şey gönderileceğinde push edilir. Her gönderimde ne yapıldığı üç yerde yazar: commit mesajı, görev durumları (BACKLOG) ve tünelden giden "pushladım" mesajı.
+- 5 Aralık 2026, Durmuş: Karşı makinede kapıdan geçmiş (kabul kaydında bağımsız MERGE-OK bulunan) iş, iki makine düzeninin gereği olarak `ROKU_BIRLESIM=sahip-istedi git pull --rebase origin main` ile çekilir; kabul kaydı olmayan ürün değişikliği çekilmez, tünelden sorulur.
 - 5 Aralık 2026, Durmuş: Push eden taraf roku-vds mesaj tüneliyle karşı tarafa "pushladım" bildirimi gönderir.
 
 ## Modeller
