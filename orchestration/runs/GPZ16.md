@@ -1,0 +1,9 @@
+<!-- roku-record type=run id=GPZ16 -->
+# Worker raporu GPZ16 (film cila)
+
+Görev / lane / brief: GPZ16 / lane-gpz16 / orchestration/briefs/GPZ16.md
+İstenen model ve effort / gerçekte bildirilen model: claude-sonnet-5-5 high / claude-sonnet-5-5 (oturum bilgisi)
+Sonuç: READY_FOR_REVIEW; yönetici kabulü ayrı. Süre 88 sn, yapı ve seslendirme değişmedi.
+Ne değişti: (1) Bölüm 4 alt yazısı telefondan kaçtı (sahne başına altx/altw: orta 520, en çok 780 px), toast’a binmiyor; fiyat kartı biraz yukarı. (2) Bölüm 7: Ken Burns kapalı (kırpma yok, “Pazarlar/Ara” tam), alt yazı altındaki etiketler temiz bir geçişle örtülü, sohbet kutusu kısaldı (395 px) ve doldu; örnek soru “Sertifika nedir?”, cevap kısa ve iddiasız (“Yakılan her kilovatsaat için bir kez kullanılabilen bir yeşil sertifika verilir…”). (3) Durağanlık: Bölüm 3 ikinci yarıda Monad merkezi nabız atıyor, pay çubuklarında kWh sayaçları (0,12/0,11/0,08) ve ikinci foton dalgası; Bölüm 6 sonunda kartlar sırayla vurgulanıyor (11,6–13,4 sn); kapanışta logo hafif nefes alıyor ve ışık topları yükseliyor. (4) Reduced-motion: sohbet paneli ve imleç geçişleri AZALT + CSS ile kapalı; pay/çubuk/ybar geçişleri CSS ile kapalı; nabız, ışık topu ve nefes animasyonları durur. (5) kurgu.html: “hedef” dili film metniyle uyumlu (seslendirme rakamı doğrudan söyler, ekran kartında “(hedef)” notu, kaynak dipnotu kalır); Bölüm 7 örnek soru güncellendi.
+Test kaydı: orchestration/testler/20261205-145827-4e9f.json (GEÇTİ: ayrışma, yollar, künye, süre toplamı 88, AZALT/CSS işaretleri). 1× oynatma kareleri 24, 45, 68, 79, 82, 86 sn: /private/tmp/claude-501/s/167331107059/scratchpad/gpz16/f_*.png; konsol hatası yok. 4614 kapatıldı.
+Doğrulanmayanlar: 45. sn karesini fiyat kartı yukarı alınmadan önce gördüm (son küçük kayma ayrıca izlenmedi); 80. sn karesi alındı ama ayrıca bakılmadı; reduced-motion tarayıcıda denenmedi (kod ve CSS); 88 sn kesintisiz tek izleme yapılmadı.
