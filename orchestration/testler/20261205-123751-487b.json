@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-123751-487b",
+  "purpose": "Backend TypeScript tip denetimi teşhisi",
+  "command": "npm --prefix apps/api run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:37:51+03:00",
+  "durationSec": 2.96,
+  "exitCode": 2,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 build\n> tsc -p tsconfig.build.json\n\nsrc/chain/chain.service.ts(50,16): error TS2322: Type 'undefined' is not assignable to type 'string'.\n",
+  "role": "worker",
+  "lane": "lane-gpd4",
+  "task": "GPD4",
+  "contributor": "durmus",
+  "branch": "lane/gpd4",
+  "commit": "1fe3da9",
+  "dirty": true,
+  "diagnostic": true
+}

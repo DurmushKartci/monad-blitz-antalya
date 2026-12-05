@@ -9,6 +9,6 @@ Kod ayrı bir depodaysa klasör açılmaz; tabloya deponun yolu, dalı ve komutl
 | Uygulama | Yer | Çalıştırma | Kontrol komutu |
 |---|---|---|---|
 
-Henüz uygulama yok.
+| Güneş Payı API | [api](api/README.md) | `npm --prefix apps/api run start:dev` (4100) | `npm --prefix apps/api run build` · `npm --prefix apps/api test -- --runInBand` (`gunes_payi_test`) |
 
 [Proje haritası](../README.md) · [Ne nereye gider](../orchestration/protocols/filing.md)
