@@ -6,5 +6,6 @@ Her görev kendi Markdown dosyasındadır. Kod ve UUID repo içinde ortaktır; R
 |---|---|---|---|---|---|
 | GPD1 | [roku-vds mesaj tüneli ve push bildirimi (L0)](GPD1.md) | normal | BACKLOG | 90 | durmus |
 | GPZ1 | [GPZ1 Marka temeli: tasarım sözleşmesi, maskot ve logo](GPZ1.md) | normal | BACKLOG | 90 | zeynep |
+| GPZ2 | [GPZ2 Tasarım dili sayfası, ortak CSS ve bileşen galerisi (mockup)](GPZ2.md) | normal | BACKLOG | 85 | zeynep |
 
 [Katılım](../CONTRIBUTING.md) · [Senkron](../orchestration/protocols/rokuos-sync.md) · [Backlog](../BACKLOG.md)
