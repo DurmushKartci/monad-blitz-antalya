@@ -42,9 +42,13 @@
 @keyframes gir { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---- Panel ---- */
-.panel { resize: both; min-width: min(320px, 90vw); min-height: min(360px, calc(100dvh - 120px)); max-width: 90vw; max-height: min(90dvh, calc(100dvh - 120px)); width: 340px; height: min(460px, calc(100vh - 140px)); display: flex; flex-direction: column; background: var(--bulut); color: var(--gece); border: 1.5px solid var(--gok-2); border-radius: var(--r-lg); box-shadow: var(--golge-kart); overflow: hidden; }
+.panel { position: relative; min-width: min(320px, 90vw); min-height: min(360px, calc(100dvh - 120px)); max-width: 90vw; max-height: min(90dvh, calc(100dvh - 120px)); width: 340px; height: min(460px, calc(100vh - 140px)); display: flex; flex-direction: column; background: var(--bulut); color: var(--gece); border: 1.5px solid var(--gok-2); border-radius: var(--r-lg); box-shadow: var(--golge-kart); overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { .panel { transform-origin: bottom right; animation: ac 220ms cubic-bezier(.2, .9, .3, 1.1); } }
 @keyframes ac { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+.boyutTutamac { position: absolute; top: 3px; left: 3px; z-index: 1; width: 18px; height: 18px; padding: 0; border: 1px solid var(--gok-2); border-radius: 4px; background: repeating-linear-gradient(135deg, var(--gece) 0 1px, var(--gok-3) 1px 4px); cursor: nwse-resize; touch-action: none; }
+.boyutTutamac:focus-visible, .boyutDugme:focus-visible { outline: 2px solid var(--gok); outline-offset: 2px; }
+.boyutDugme { flex: none; padding: 6px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--gece); font: 600 12px/20px var(--font-metin); cursor: pointer; }
+.boyutDugme:hover { background: var(--gok-2); }
 .baslik { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); background: var(--gok-3); border-bottom: 1.5px solid var(--gok-2); }
 .avatar { flex: none; width: 36px; height: 36px; }
 .baslikMetin { flex: 1; min-width: 0; display: grid; }
@@ -85,6 +89,7 @@
 
 /* ---- Mobil: alt sayfa ---- */
 @media (max-width: 560px) {
+  .boyutTutamac { display: none; }
   .kok { right: 16px; bottom: 16px; }
   .kok.acik { right: 5vw; left: auto; bottom: 16px; }
   .acik .maskot, .acik .selam { display: none; }
