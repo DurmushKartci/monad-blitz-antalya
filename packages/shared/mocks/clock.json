@@ -1,0 +1,9 @@
+{
+  "_ornek": true,
+  "demoTime": "2026-12-05T12:15:00.000Z",
+  "slot": 21,
+  "dayIndex": 0,
+  "secondsPerSlot": 1,
+  "running": true,
+  "nextSettlementInSec": 12
+}

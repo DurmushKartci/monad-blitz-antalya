@@ -52,6 +52,7 @@ const event = value => {
   if (['production','consumption'].includes(value.type)) assert.equal(value.type, value.data.kind);
 };
 const checks = {
+  clock: shape({ demoTime: date, slot: wh, dayIndex: wh, secondsPerSlot: v => { number(v); assert.ok(v > 0); }, running: bool, nextSettlementInSec: v => { number(v); assert.ok(v >= 0); } }),
   register: shape({ ...authFields, tx, gasFunding: amount }), login: shape(authFields),
   me: shape({ user }), markets: shape({ markets: array(market) }),
   market: marketDetail, priceHistory: history, user: account,

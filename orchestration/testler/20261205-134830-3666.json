@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-134830-3666",
+  "purpose": "Web TypeScript tip kontrolü",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T13:48:30+03:00",
+  "durationSec": 3.67,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd6",
+  "task": "GPD6",
+  "contributor": "durmus",
+  "branch": "lane/gpd6",
+  "commit": "6728eba",
+  "dirty": true
+}
