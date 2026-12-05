@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-141130-a21e",
+  "purpose": "GPD9 MCP testleri (kapı)",
+  "command": "npm --prefix apps/mcp test",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:11:30+03:00",
+  "durationSec": 8.1,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 pretest\n> npm run build\n\n\n> @gunes-payi/mcp@0.1.0 build\n> tsc --noEmit && esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.js\n\n\n  dist/index.js  13.9kb\n\n⚡ Done in 18ms\n\n> @gunes-payi/mcp@0.1.0 test\n> tsx --test test.ts\n\n▶ HTTP sahtesiyle yedi araç, yetki, birimler, hatalar ve sır koruması\n  ✔ pazarlari_listele fiyatları ayırır ve Wh yerine kWh verir (56.369708ms)\n  ✔ pazar_ozeti gerçek geçmişi, extrema ve gezgin bağlantısını gösterir (45.052625ms)\n  ✔ demo_saati çalışıyor ve durmuş durumunu korur (49.161166ms)\n  ✔ hesabim tek login kullanır, eksik pending sıfır diye uydurulmaz (139.595167ms)\n  ✔ kurallari_acikla panel, bağlantı ve bulunamayan sahipliği kontrol eder (139.505791ms)\n  ✔ sertifika_dogrula mevcut ve 404 sertifikaları ayırır (12.432541ms)\n  ✔ ne_zaman_alayim öngörüleri zincirden ayırır ve saat uydurmaz (15.753ms)\n  ✔ girişsiz özel araç reddedilir, açık araç çalışır (7.026709ms)\n  ✔ süresi dolan oturum temizlenir, login hatası sır yansıtmaz (9.652666ms)\n✔ HTTP sahtesiyle yedi araç, yetki, birimler, hatalar ve sır koruması (793.881583ms)\n✔ stdio build başlar, protokol üzerinden araçları listeler ve kapanır (382.412916ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2450.424167\n",
+  "role": "yönetici",
+  "lane": "lane-gpd9",
+  "task": "GPD9",
+  "contributor": "durmus",
+  "branch": "lane/gpd9",
+  "commit": "27e6bd9",
+  "dirty": false,
+  "gate": true,
+  "productTree": "f9e243eb62ada5d6a07f"
+}
