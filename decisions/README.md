@@ -26,3 +26,4 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-12-urun-tasarim-kararlari](S-12-urun-tasarim-kararlari.md) | decision | — |
 | [S-13-kendi-giris-sistemi](S-13-kendi-giris-sistemi.md) | decision | — |
 | [S-14-backend-onion-mimari](S-14-backend-onion-mimari.md) | decision | — |
+| [S-15-tunelden-vazgecildi](S-15-tunelden-vazgecildi.md) | decision | — |

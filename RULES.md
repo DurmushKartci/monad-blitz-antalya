@@ -12,15 +12,14 @@ Buraya **nasıl çalışılacağı** yazılır (dil, model, araç, üslup, yasak
 - 5 Aralık 2026, Durmuş: Blitz modu, 4 saat var: uzun testler yapılmaz. Her lane yalnız kısa, hedefli testlerle (birkaç saniye) kanıtlanır; ağır uçtan uca takım, yük testi ve uzun tarayıcı turları yok. İnceleme kısa ve tek turdur. Güvenlik kuralları gevşemez.
 - 5 Aralık 2026, Durmuş: Ürün ve 90 saniyelik tanıtım filmi 16:00'da bitmiş ve push edilmiş olur; 16:00–16:30 yalnız demo provası ve teslim içindir.
 - 5 Aralık 2026, Durmuş: Dosya sahipliği tektir. Zeynep yalnız `design/` ve `apps/web/` altına yazar; Durmuş `contracts/`, `apps/api/`, `apps/mcp/`, `packages/shared/` ve `scripts/tunel/` altına yazar. `marketing/film/` ortak işidir ama her dosyanın tek yazarı olur.
-- 5 Aralık 2026, Durmuş: Ekranlarla sunucu arasındaki veri sözleşmesi `packages/shared/` içindedir; yalnız Durmuş değiştirir ve her değişikliği tünelden Zeynep'e bildirir.
-- 5 Aralık 2026, Durmuş: Cüzdan özel anahtarları, faucet ve deploy anahtarları ile tünel belirteci repoya yazılmaz; yalnız makinede `~/.config/gunes-payi/` altında ve sunucunun ortam dosyasında durur.
-- 5 Aralık 2026, Durmuş: İki makine düzeni: her makinedeki ana Claude oturumu kendi makinesinin yöneticisidir (Durmuş: L0–L3, L6; Zeynep: L4). Her yönetici kendi lane'lerini ve worker'larını açar, kendi lane'ini kapıdan geçirip birleştirir. Panolar makineye özeldir; ortak yüzey GitHub `main` ve roku-vds tünelidir ([kullanım](scripts/tunel/README.md)).
+- 5 Aralık 2026, Durmuş: Ekranlarla sunucu arasındaki veri sözleşmesi `packages/shared/` içindedir; yalnız Durmuş değiştirir ve değişikliği Zeynep'e yüz yüze bildirir.
+- 5 Aralık 2026, Durmuş: Cüzdan özel anahtarları, faucet ve deploy anahtarları repoya yazılmaz; yalnız makinede `~/.config/gunes-payi/` altında ve sunucunun ortam dosyasında durur.
+- 5 Aralık 2026, Durmuş: İki makine düzeni: her makinedeki ana Claude oturumu kendi makinesinin yöneticisidir (Durmuş: L0–L3, L6; Zeynep: L4). Her yönetici kendi lane'lerini ve worker'larını açar, kendi lane'ini kapıdan geçirip birleştirir. Panolar makineye özeldir; ortak yüzey GitHub `main`'dir (tünelden vazgeçildi, S-15).
 - 5 Aralık 2026, Durmuş: Görev kodları çakışmasın diye Durmuş'un görevleri `GPD`, Zeynep'in görevleri `GPZ` önekiyle açılır.
-- 5 Aralık 2026, Durmuş: Karar kayıtlarını (`decisions/`), `PROJECT.md`, `STATUS.md` ve planları yalnız Durmuş'un oturumu yazar. Zeynep'in tasarım kararları `design/DESIGN.md` dosyasına; proje kararı gerektiren konular tünelden Durmuş'a gider.
-- 5 Aralık 2026, Durmuş: Push öncesi `git pull --rebase origin main` yapılır; push sonrası tünelden karşı tarafa kısa "pushladım" mesajı gider (commit ve ne değiştiği). Karşı taraf mesajı alınca pull eder.
-- 5 Aralık 2026, Durmuş: `main` üzerinde doğrudan çalışılmaz; ürün işi lane dallarında yapılır ve yerel `main`'e birleşir. Uzaktaki `main`'e yalnız Zeynep'e bir şey gönderileceğinde push edilir. Her gönderimde ne yapıldığı üç yerde yazar: commit mesajı, görev durumları (BACKLOG) ve tünelden giden "pushladım" mesajı.
+- 5 Aralık 2026, Durmuş: Karar kayıtlarını (`decisions/`), `PROJECT.md`, `STATUS.md` ve planları yalnız Durmuş'un oturumu yazar. Zeynep'in tasarım kararları `design/DESIGN.md` dosyasına; proje kararı gerektiren konular yüz yüze Durmuş'a sorulur.
+- 5 Aralık 2026, Durmuş: Push öncesi `git pull --rebase origin main` yapılır, sonra düz `git push`; commit mesajı ne değiştiğini söyler.
+- 5 Aralık 2026, Durmuş: `main` üzerinde doğrudan çalışılmaz; ürün işi lane dallarında yapılır ve yerel `main`'e birleşir. Uzaktaki `main`'e yalnız Zeynep'e bir şey gönderileceğinde push edilir. Her gönderimde ne yapıldığı commit mesajında ve görev durumlarında (BACKLOG) yazar.
 - 5 Aralık 2026, Durmuş: Karşı makinede kapıdan geçmiş (kabul kaydında bağımsız MERGE-OK bulunan) iş, iki makine düzeninin gereği olarak `ROKU_BIRLESIM=sahip-istedi git pull --rebase origin main` ile çekilir; kabul kaydı olmayan ürün değişikliği çekilmez, tünelden sorulur.
-- 5 Aralık 2026, Durmuş: Push eden taraf roku-vds mesaj tüneliyle karşı tarafa "pushladım" bildirimi gönderir.
 
 ## Modeller
 
