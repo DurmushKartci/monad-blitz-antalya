@@ -15,3 +15,6 @@ node_modules/
 .playwright-mcp/
 meetings/gelen/*
 !meetings/gelen/README.md
+
+# Tünel sertifikası sunucu IP adresini içerir; herkese açık repoya girmez (S-10)
+scripts/tunel/roku-vds.crt
