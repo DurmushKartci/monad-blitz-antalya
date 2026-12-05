@@ -10,6 +10,7 @@ Sonuç / gerekçe / etkilenen kayıtlar:
 - Sıra: (1) GPD5 (backend demo saati) biter; (2) Zeynep apps/web'in son hâlini push eder ve aşağıdaki dosyalara yazmayı bırakır; (3) Durmuş tarafı GPD6 lane'inde API istemcisi, giriş/kayıt/oturum (JWT), SSE ve uç bağlantılarını kurar, gerçek backend'e karşı kısa testlerle doğrular ve birleştirir; (4) arayüzler (sayfa bileşenleri) gerçek veriye bağlanır.
 - GPD6 süresince Durmuş tarafının yazdığı yollar: apps/web/lib/ (api.ts, events.ts, session.ts ve yeni istemci dosyaları), apps/web/middleware veya auth koruması, apps/web/.env.example, apps/web için test dosyaları. Zeynep bu sürede sayfa bileşenlerine ve görsel dosyalara yazmaya devam eder; lib/ ve auth dosyalarına yazmaz.
 - GPD6 birleşince apps/web/lib yeniden ortak kullanıma açılır; sözleşme değişiklikleri yine Durmuş'ta.
+- Güncelleme (13:40): Durmuş'un sözü aynen: “nextjsi bana da aç backendle bağladıkça bana haber ver direkt arayüzle bağlantılarını gerçekleştirebilirsin!” GPD6 kapsamı sayfaların gerçek veriye bağlanmasını da içerir (apps/web/app sayfalarındaki veri çağrıları ve durumları); görsel tasarım ve bileşenlerin görünümü Zeynep'te kalır. Zeynep'e yüz yüze bildirilir.
 Yerine geçtiği karar: RULES'taki "Zeynep yalnız design/ ve apps/web/" kuralına GPD6 süresince istisna
 Yerine geçen karar: yok
 
