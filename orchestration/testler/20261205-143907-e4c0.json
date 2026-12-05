@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-143907-e4c0",
+  "purpose": "GPD8 shared sözleşme (kapı)",
+  "command": "node --test packages/shared/test/check.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:39:07+03:00",
+  "durationSec": 0.64,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "node",
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "PASS: 20 uç, 26 JSON; fiyat sınırları, 192 fiyat noktası, 4 kullanıcı, 7 SSE türü.\n✔ packages/shared/test/check.mjs (207.649416ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 220.524541\n",
+  "role": "yönetici",
+  "lane": "lane-gpd8",
+  "task": "GPD8",
+  "contributor": "durmus",
+  "branch": "lane/gpd8",
+  "commit": "2d84e6e",
+  "dirty": false,
+  "gate": true,
+  "productTree": "1c06c8aa02dc709b4613"
+}
