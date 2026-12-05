@@ -29,3 +29,4 @@ Yönetici iş başlamadan kapsam, kabul ve güvenlik sınırlarını burada yaza
 | [GPZ9](GPZ9.md) | brief | GPZ9 |
 | [GPD8](GPD8.md) | brief | GPD8 |
 | [GPD9](GPD9.md) | brief | GPD9 |
+| [GPZ12](GPZ12.md) | brief | GPZ12 |
