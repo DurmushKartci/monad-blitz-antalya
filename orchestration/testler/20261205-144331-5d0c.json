@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "20261205-144331-5d0c",
+  "purpose": "GPD11 kapı: proje araç testleri",
+  "command": "python3 -m unittest discover -s tests/tunel",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:43:31+03:00",
+  "durationSec": 11.71,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "unittest",
+  "counts": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [],
+  "tail": "..............\n----------------------------------------------------------------------\nRan 14 tests in 11.044s\n\nOK\n",
+  "role": "yönetici",
+  "lane": "lane-gpd11",
+  "task": "GPD11",
+  "contributor": "durmus",
+  "branch": "lane/gpd11",
+  "commit": "177dd03",
+  "dirty": false,
+  "gate": true,
+  "productTree": "6528484bbf2dfececbfa"
+}
