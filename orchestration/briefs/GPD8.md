@@ -20,6 +20,15 @@ Testler (blitz): `npm --prefix apps/web run typecheck` ve `build` geçer; gerçe
 ZORUNLU temizlik: başlattığın backend ve next süreçlerini kapat; 4103 ve 4622 boş; raporda yaz.
 Teslim: commit'ler "GPD8: ..." + Co-Authored-By; rapor orchestration/runs/GPD8.md (≤ 20 satır, hangi sayfalar bağlandı, kalan mockup). Push yapma. Süre hedefi 40 dk.
 İzleme: worker `gpd8-arayuz`; teslimde `python3 scripts/izleme/izleme.py calisan --worker gpd8-arayuz --task GPD8 --model "gpt-6.1-sol" --effort high --step 3 --durum bekliyor --olay "teslim edildi"`.
+
+EK (14:12, karar S-20 — ZORUNLU, önceki maddelerin önüne geçer):
+- Lane'de yarım iş var: commit 74d58b5 (GPD8 WIP). Onun üzerinden devam et, gereksizse geri al.
+- SSR: /hesabim ve alt sayfaları, /panel/[id], /baglanti/[id], /pazar/[id], /pazarlar, /sertifika/[no] ilk veriyi sunucu bileşeninde (async server component) çeker; yenilemede "panelin yok" gibi yanlış boş durum görünmez. Sayfa gövdesi sunucuda, etkileşimli parçalar (formlar, grafik canlı güncellemesi, al/sat) istemci bileşeni.
+- Oturum: JWT httpOnly çerezde (`gp_session`; Secure yalnız https'te; SameSite=Lax; Path=/). Giriş/kayıt/çıkış Next.js route handler'ları (app/api/oturum/* ya da server action) üzerinden: backend'e istek atar, çerezi yazar/siler. Sunucu bileşenleri ve route handler'lar backend'i `Authorization: Bearer <çerezdeki jwt>` ile çağırır. İstemciden yazma işlemleri (al, sat, kural, bütçe, panel/bağlantı ekle) Next.js route handler'ı üzerinden backend'e vekâlet eder (belirteç tarayıcı JS'ine hiç verilmez). localStorage'da belirteç tutulmaz; GPD6'nın lib/session.ts'i buna uyarlanır. Korumalı sayfa koruması middleware ile (çerez yoksa /giris?next=).
+- Backend adresi sunucu tarafında env `API_URL` (yoksa NEXT_PUBLIC_API_URL). SSE tarayıcıdan doğrudan backend'e (herkese açık olay akışı) ya da route handler vekâletiyle — hangisi basitse; yayında aynı alan adı altında `/api` yolu backend'e yönlenecek (S-19), bu yüzden göreli yollarla çalışmaya hazır ol.
+- Canlı veri: istemci bileşenleri SSE ile gelen tick/üretim/alım/fiyat olaylarını sunucudan gelen ilk verinin üzerine işler; 'CANLI' göstergesi bağlantıya göre.
+- Test: kısa gerçek backend betiği ek olarak çerezle oturum: giriş → /hesabim/paneller SSR HTML'inde kullanıcının paneli görünür (fetch ile sayfa HTML'i).
+
 Sabit kurallar oturumun başındaki `[Roku Project]` notundadır.
 
 [Worker](../roles/worker.md) · [İş akışı](../protocols/workflow.md) · [Güvenlik](../protocols/safety.md)

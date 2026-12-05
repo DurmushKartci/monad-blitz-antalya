@@ -30,3 +30,5 @@ Yeni karar: `python3 scripts/core/roku_project.py new-record --type decision --i
 | [S-16-hibrit-demo-saati](S-16-hibrit-demo-saati.md) | decision | — |
 | [S-17-web-api-entegrasyonu-sirasi](S-17-web-api-entegrasyonu-sirasi.md) | decision | — |
 | [S-18-fiyat-dinamigi-hizli-yol](S-18-fiyat-dinamigi-hizli-yol.md) | decision | — |
+| [S-19-yayin-adresi](S-19-yayin-adresi.md) | decision | — |
+| [S-20-ssr-ve-sse](S-20-ssr-ve-sse.md) | decision | — |
