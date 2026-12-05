@@ -12,3 +12,4 @@ Yönetici iş başlamadan kapsam, kabul ve güvenlik sınırlarını burada yaza
 | Kimlik | Tür | Görev |
 |---|---|---|
 | [GPD1](GPD1.md) | brief | GPD1 |
+| [GPZ1](GPZ1.md) | brief | GPZ1 |
