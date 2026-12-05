@@ -8,6 +8,7 @@ import { LiveDot } from '../Badge';
 import { Card } from '../Card';
 import { Icon } from '../Icon';
 import { PriceChart } from '../PriceChart';
+import { Reveal } from '../Reveal';
 
 /** Landing için tek seferlik pazar verisi. Yüklenemezse markets=null → canlı bölümler gizlenir. */
 function useLandingData() {
@@ -65,19 +66,19 @@ export function IstatistikSeridi() {
   return (
     <section className="section section--tight" aria-label="Rakamlarla Güneş Payı">
       <div className="container">
-        <div className="stats-strip stats-strip--4">
+        <Reveal className="stats-strip stats-strip--4">
           <div><div className="stats-strip__num">{markets.length}<span>pazar</span></div><p className="small muted">{markets.map((m) => m.name).join(' ve ')}</p></div>
           <div><div className="stats-strip__num">{panels}<span>panel</span></div><p className="small muted">Üretimi zincire yazılan</p></div>
           <div><div className="stats-strip__num">{kwhNum(supply)}<span>kWh</span></div><p className="small muted">Havuzlardaki toplam arz</p></div>
           <div><div className="stats-strip__num">15<span>dk</span></div><p className="small muted">Sayaç okuma aralığı</p></div>
-        </div>
+        </Reveal>
         <p className="small muted note-temsili">Tüm rakamlar örnek demo verisidir.</p>
       </div>
     </section>
   );
 }
 
-/** İki sütun: "Payını hesapla" kaydırıcı kartı + lacivert canlı fiyat grafiği. */
+/** İki sütun: "Payını hesapla" kaydırıcı kartı + açık temalı canlı fiyat grafiği. */
 export function HesapVeCanli() {
   const { markets, points } = useLandingData();
   const [kwp, setKwp] = useState(6);
@@ -93,7 +94,7 @@ export function HesapVeCanli() {
   return (
     <section className="section section--tight" aria-labelledby="hesap-b">
       <div className="container live-grid">
-        <Card className="calc-card">
+        <Reveal className="calc-wrap"><Card className="calc-card">
           <div className="card__head"><div><h2 className="h3" id="hesap-b">Payını hesapla</h2><p className="small muted">Kaydırıcıları çatına göre ayarla.</p></div><span className="badge badge--uretim">Tahmini {f(net)} MON/ay</span></div>
           <div className="calc-sliders">
             <div><label className="row row--between small" htmlFor="kwp"><span>Panel gücü</span><b>{kwp} kWp</b></label>
@@ -109,14 +110,14 @@ export function HesapVeCanli() {
             <div><span className="label-mono">Alımdan tasarruf</span><div className="balance balance--sm" style={{ color: 'var(--gok-koyu)' }}>{f(tasarruf)}<span className="unit">MON</span></div></div>
           </div>
           <p className="small muted">Temsili hesap: üretimin %70'i havuza satılır, %30'u kendi tüketimine gider; fiyat {priceNum(fiyat)} MON/kWh. Gerçek elektrik ticareti değildir.</p>
-        </Card>
+        </Card></Reveal>
         {first && (
-          <Card variant="data" className="live-roof">
+          <Reveal className="calc-wrap" delay={90}><Card className="live-roof">
             <div className="card__head"><div><h2 className="h3">Pazar canlı</h2><p className="small">{first.name} · son 24 saat</p></div><LiveDot /></div>
             <div className="balance">{priceNum(first.currentPrice.mon)}<span className="unit">MON/kWh</span></div>
             {points.length > 1 && <PriceChart points={points} />}
             <div className="card__foot"><Link className="link link--cta" href={`/pazar/${encodeURIComponent(first.id)}`}>Pazarı gör</Link></div>
-          </Card>
+          </Card></Reveal>
         )}
       </div>
     </section>

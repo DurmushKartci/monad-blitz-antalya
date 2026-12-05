@@ -4,6 +4,7 @@ import { Badge } from '@/components/Badge';
 import { buttonClass } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Header } from '@/components/Header';
+import { Reveal } from '@/components/Reveal';
 import { HesapVeCanli, HeroKartlari, IstatistikSeridi } from '@/components/vitrin/LandingCanli';
 import '@/styles/vitrin.css';
 
@@ -31,9 +32,9 @@ const SSS = [
 export default function Home() {
   return (
     <div className="landing">
-      <div className="container hero-wrap">
+      <Header />
+      <div className="hero-wrap">
         <section className="hero" aria-labelledby="baslik">
-          <Header />
           <div className="hero__inner">
             <Badge tone="uretim">Ortak çatı güneş santrali</Badge>
             <h1 className="display hero__title" id="baslik">Çatının güneşi, herkesin payı.</h1>
@@ -66,30 +67,30 @@ export default function Home() {
 
       <section className="section section--tight" aria-labelledby="neden-b">
         <div className="container">
-          <div className="section__head"><span className="badge">Neden Güneş Payı</span><h2 className="h1" id="neden-b">Ortak çatıda herkesin payı kanıtlı.</h2></div>
+          <Reveal className="section__head"><span className="badge">Neden Güneş Payı</span><h2 className="h1" id="neden-b">Ortak çatıda herkesin payı kanıtlı.</h2></Reveal>
           <div className="feat-grid">
-            <article className="card feat-card">
+            <Reveal as="article" className="card feat-card">
               <div className="feat-top"><span className="icon-tile icon-tile--gece"><Icon name="copy" /></span><Icon name="arrow" size="sm" /></div>
               <h3 className="h3">Çift sayım yok</h3><p className="small muted">Her kWh tek bir kayıttır; yakıldığında bir daha sayılamaz.</p>
               <div className="feat-vis"><div className="row row--between"><span>Üretilen</span><b>12,0 kWh</b></div><div className="meter"><span style={{ ['--p' as string]: '100%' }} /></div><div className="row row--between"><span>Yakılan</span><b>4,5 kWh</b></div><div className="meter meter--yaprak"><span style={{ ['--p' as string]: '38%' }} /></div></div>
-            </article>
-            <article className="card feat-card">
+            </Reveal>
+            <Reveal as="article" className="card feat-card" delay={80}>
               <div className="feat-top"><span className="icon-tile icon-tile--gunes"><Icon name="shield" /></span><Icon name="arrow" size="sm" /></div>
               <h3 className="h3">Kural kontratta</h3><p className="small muted">Satış ve alım kuralların zincire yazılır; yönetici değiştiremez.</p>
               <div className="feat-vis"><div className="chips"><span className="badge badge--uretim">Sat %70</span><span className="badge">En az 0,40 MON</span><span className="badge badge--basari">Onaylı</span></div><span className="small muted">Kuralı sen değiştirirsin, işlem zincirde görünür.</span></div>
-            </article>
-            <article className="card feat-card">
+            </Reveal>
+            <Reveal as="article" className="card feat-card" delay={160}>
               <div className="feat-top"><span className="icon-tile icon-tile--yaprak"><Icon name="leaf" /></span><Icon name="arrow" size="sm" /></div>
               <h3 className="h3">Yeşil sertifika</h3><p className="small muted">Yaktığın her kWh herkesin doğrulayabildiği bir sertifikaya dönüşür.</p>
               <div className="feat-vis"><div className="row row--between"><span className="badge badge--sertifika">Yeşil sertifika</span><span className="mono">GP-2026-0001</span></div><span className="small muted">Köken pazar, paneller ve yakma kaydı zincirden okunur.</span></div>
-            </article>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section className="section section--tight" id="nasil" aria-labelledby="nasil-b">
         <div className="container">
-          <div className="how-big">
+          <Reveal className="how-big">
             <div className="how-big__top">
               <div style={{ display: 'grid', gap: 'var(--s-3)', justifyItems: 'start' }}>
                 <span className="badge badge--uretim">Nasıl çalışır</span>
@@ -105,25 +106,25 @@ export default function Home() {
             <ol className="how-steps how-list">
               {ADIMLAR.map(([b, m, t], i) => <li key={b} className="how__step"><div className="row row--between"><span className="how__no">{i + 1}</span><span className="label-mono" style={{ color: 'var(--gok-2)' }}>{t}</span></div><h3 className="h3">{b}</h3><p>{m}</p></li>)}
             </ol>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section section--tight" id="sinirlar" aria-label="Sınırlar">
         <div className="container">
-          <Banner tone="uyari" title="Sınırlar açıkça burada">İlk sürüm pay ve sertifika muhasebesidir; fiziksel elektrik ticareti değildir. Faturanı ya da şebeke ilişkini değiştirmez. Fiyatlar MON cinsindendir, TL karşılığı yalnız bilgi içindir.</Banner>
+          <Reveal><Banner tone="uyari" title="Sınırlar açıkça burada">İlk sürüm pay ve sertifika muhasebesidir; fiziksel elektrik ticareti değildir. Faturanı ya da şebeke ilişkini değiştirmez. Fiyatlar MON cinsindendir, TL karşılığı yalnız bilgi içindir.</Banner></Reveal>
         </div>
       </section>
 
       <section className="section section--tight" id="pazarlar" aria-labelledby="pazarlar-b">
         <div className="container">
-          <div className="section__head"><span className="label-mono">Pazar türleri</span><h2 className="h1" id="pazarlar-b">Her ortak çatıya bir pazar.</h2></div>
+          <Reveal className="section__head"><span className="label-mono">Pazar türleri</span><h2 className="h1" id="pazarlar-b">Her ortak çatıya bir pazar.</h2></Reveal>
           <div className="grid grid--4">
-            {TURLER.map((t) => {
+            {TURLER.map((t, i) => {
               const inner = (<><span className={`icon-tile${'gunes' in t ? ' icon-tile--gunes' : ''}`}><Icon name={t.ikon} /></span><h3 className="h3">{t.ad}</h3><p className="small muted">{t.metin}</p><span className="badge">{t.rozet}</span></>);
               return 'href' in t
-                ? <Link key={t.ad} className="card market-card market-link" href={t.href}>{inner}</Link>
-                : <article key={t.ad} className="card market-card">{inner}</article>;
+                ? <Reveal key={t.ad} delay={i * 80}><Link className="card market-card market-link" href={t.href}>{inner}</Link></Reveal>
+                : <Reveal key={t.ad} delay={i * 80}><article className="card market-card">{inner}</article></Reveal>;
             })}
           </div>
         </div>
@@ -131,19 +132,19 @@ export default function Home() {
 
       <section className="section section--soft" id="sss" aria-labelledby="sss-b">
         <div className="container">
-          <h2 className="h1" id="sss-b" style={{ marginBottom: 'var(--s-4)' }}>Sık sorulanlar</h2>
-          <div className="faq">
+          <Reveal><h2 className="h1" id="sss-b" style={{ marginBottom: 'var(--s-4)' }}>Sık sorulanlar</h2></Reveal>
+          <Reveal className="faq">
             {SSS.map(([s, c], i) => <details key={s} open={i === 0}><summary>{s}</summary><p>{c}</p></details>)}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section" aria-label="Demoyu aç">
         <div className="container">
-          <div className="cta">
+          <Reveal className="cta">
             <div><h2 className="h1">Payını üç saniyede gör.</h2><p>E-postanla kaydol, cüzdanın kendiliğinden açılsın.</p></div>
             <Link className={buttonClass({ size: 'lg' })} href="/kayit">Payımı gör</Link>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
