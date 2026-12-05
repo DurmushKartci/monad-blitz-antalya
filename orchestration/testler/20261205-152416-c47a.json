@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "20261205-152416-c47a",
+  "purpose": "GPD19 grafik ve paylaşım testleri (kapı)",
+  "command": "node --test apps/web/tests/price-chart.mjs apps/web/tests/pool-share.mjs apps/web/tests/same-origin.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:24:16+03:00",
+  "durationSec": 1.07,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "node",
+  "counts": {
+    "total": 3,
+    "passed": 0,
+    "failed": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [
+    "apps/web/tests/pool-share.mjs",
+    "apps/web/tests/price-chart.mjs",
+    "apps/web/tests/same-origin.mjs",
+    "failing tests:"
+  ],
+  "tail": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/next/server' imported from /Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/tests/same-origin.mjs\nDid you mean to import \"next/server.js\"?\n    at finalizeResolution (node:internal/modules/esm/resolve:272:11)\n    at moduleResolve (node:internal/modules/esm/resolve:879:10)\n    at defaultResolve (node:internal/modules/esm/resolve:1006:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)\n    at #resolve (node:internal/modules/esm/loader:687:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)\n    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/next/server'\n}\n\nNode.js v24.20.0\n✖ apps/web/tests/same-origin.mjs (132.112333ms)\nℹ tests 3\nℹ suites 0\nℹ pass 0\nℹ fail 3\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 228.086042\n\n✖ failing tests:\n\ntest at apps/web/tests/pool-share.mjs:1:1\n✖ apps/web/tests/pool-share.mjs (206.888708ms)\n  'test failed'\n\ntest at apps/web/tests/price-chart.mjs:1:1\n✖ apps/web/tests/price-chart.mjs (130.645ms)\n  'test failed'\n\ntest at apps/web/tests/same-origin.mjs:1:1\n✖ apps/web/tests/same-origin.mjs (132.112333ms)\n  'test failed'\n",
+  "role": "yönetici",
+  "lane": "lane-gpd19",
+  "task": "GPD19",
+  "contributor": "durmus",
+  "branch": "lane/gpd19",
+  "commit": "5a66f94",
+  "dirty": false,
+  "gate": true,
+  "productTree": "fdd1cdc50f93947c229a"
+}

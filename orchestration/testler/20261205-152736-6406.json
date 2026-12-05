@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "20261205-152736-6406",
+  "purpose": "GPD17 API testleri (kapı)",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:27:36+03:00",
+  "durationSec": 24.94,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 50,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 50
+  },
+  "failures": [
+    "Console"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (14.389 s)\n  ● Console\n\n    console.warn\n      Onboarding failed for user fdb91734-f774-45cb-bc37-c4d66b26f8eb\n\n      30 |             void this.provision(user, market).catch(() => {\n      31 |                 this.states.set(user.id, 'failed');\n    > 32 |                 console.warn(`Onboarding failed for user ${user.id}`);\n         |                         ^\n      33 |             });\n      34 |         } catch (error) {\n      35 |             this.states.set(user.id, 'failed');\n\n      at src/modules/onboarding/application/register-demo-user.usecase.ts:32:25\n\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/pending-retention.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/usecases.spec.ts\n\nTest Suites: 11 passed, 11 total\nTests:       50 passed, 50 total\nSnapshots:   0 total\nTime:        21.551 s, estimated 23 s\nRan all test suites.\n",
+  "role": "yönetici",
+  "lane": "lane-gpd17",
+  "task": "GPD17",
+  "contributor": "durmus",
+  "branch": "lane/gpd17",
+  "commit": "8b13203",
+  "dirty": false,
+  "gate": true,
+  "productTree": "33ca44819aaeaab290b0"
+}

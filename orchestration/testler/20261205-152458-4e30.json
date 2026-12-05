@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "20261205-152458-4e30",
+  "purpose": "GPD19 web birim testleri (kapı, tsx yükleyici)",
+  "command": "node --test apps/web/tests/price-chart.mjs apps/web/tests/pool-share.mjs apps/web/tests/same-origin.mjs",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:24:58+03:00",
+  "durationSec": 0.94,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "node",
+  "counts": {
+    "total": 3,
+    "passed": 1,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failures": [
+    "apps/web/tests/pool-share.mjs",
+    "apps/web/tests/price-chart.mjs",
+    "failing tests:"
+  ],
+  "tail": "Require stack:\n- /Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/components/PriceChart.tsx\n    at node:internal/modules/cjs/loader:1564:15\n    at j._resolveFilename (file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:18825)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\n    at defaultResolve (node:internal/modules/cjs/loader:1199:20)\n    at nextStep (node:internal/modules/customization_hooks:189:26)\n    at resolveBaseSync (file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)\n    at resolveDirectorySync (file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)\n    at resolveTsPathsSync (file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)\n    at resolve (file:///Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd19/apps/web/components/PriceChart.tsx'\n  ]\n}\n\nNode.js v24.20.0\n✖ apps/web/tests/price-chart.mjs (223.865167ms)\nPASS GPD16: forwarded origin/protocol, forbidden origin/cross-site, APP_ORIGIN and direct fallback\n✔ apps/web/tests/same-origin.mjs (347.292125ms)\nℹ tests 3\nℹ suites 0\nℹ pass 1\nℹ fail 2\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 358.3125\n\n✖ failing tests:\n\ntest at apps/web/tests/pool-share.mjs:1:1\n✖ apps/web/tests/pool-share.mjs (262.442125ms)\n  'test failed'\n\ntest at apps/web/tests/price-chart.mjs:1:1\n✖ apps/web/tests/price-chart.mjs (223.865167ms)\n  'test failed'\n",
+  "role": "yönetici",
+  "lane": "lane-gpd19",
+  "task": "GPD19",
+  "contributor": "durmus",
+  "branch": "lane/gpd19",
+  "commit": "5a66f94",
+  "dirty": false,
+  "gate": true,
+  "productTree": "fdd1cdc50f93947c229a"
+}
