@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-123627-8c00",
+  "purpose": "Monad testnet deploy, iki pazar, roller ve ABI zincirden doğrulanıyor",
+  "command": "python3 contracts/script/check-deployment.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:36:27+03:00",
+  "durationSec": 2.52,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "PASS: chain 10143, deploy receipt/block, bytecode, two named markets, prices, admin, meter, automation, ABI (94 entries)\nhttps://testnet.monadvision.com/address/0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb\n",
+  "role": "worker",
+  "lane": "lane-gpd3",
+  "task": "GPD3",
+  "contributor": "durmus",
+  "branch": "lane/gpd3",
+  "commit": "1fe3da9",
+  "dirty": true
+}

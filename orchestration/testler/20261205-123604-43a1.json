@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-123604-43a1",
+  "purpose": "Monad testnet deploy, iki pazar, roller ve ABI zincirden doğrulanıyor",
+  "command": "python3 contracts/script/check-deployment.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T12:36:04+03:00",
+  "durationSec": 0.45,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "Traceback (most recent call last):\n  File \"/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd3/contracts/script/check-deployment.py\", line 37, in <module>\n    assert int(rpc('eth_chainId', []), 16) == DEPLOYMENT['chainId'] == 10143\n               ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/durmuskartci/Desktop/monad-blitz-zeynep/.worktrees/lane-gpd3/contracts/script/check-deployment.py\", line 20, in rpc\n    with urllib.request.urlopen(request, timeout=15) as response:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/urllib/request.py\", line 216, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/urllib/request.py\", line 525, in open\n    response = meth(req, response)\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/urllib/request.py\", line 634, in http_response\n    response = self.parent.error(\n               ^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/urllib/request.py\", line 563, in error\n    return self._call_chain(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/urllib/request.py\", line 496, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.16/Frameworks/Python.framework/Versions/3.11/lib/python3.11/urllib/request.py\", line 643, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n",
+  "role": "worker",
+  "lane": "lane-gpd3",
+  "task": "GPD3",
+  "contributor": "durmus",
+  "branch": "lane/gpd3",
+  "commit": "1fe3da9",
+  "dirty": true
+}

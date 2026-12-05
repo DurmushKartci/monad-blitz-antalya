@@ -1,0 +1,16 @@
+{
+  "chainId": 10143,
+  "address": "0x3a36892fa4c8814294e4b4a7d3d00785639ed0fb",
+  "deployBlock": 85487787,
+  "markets": [
+    {
+      "id": 1,
+      "name": "Güneşli Konut Sitesi"
+    },
+    {
+      "id": 2,
+      "name": "Antalya OSB"
+    }
+  ],
+  "txHash": "0xba3be482473dd5bf32fae49925d55fb59a159bfab7a88a12eb87cdbf1b175725"
+}
