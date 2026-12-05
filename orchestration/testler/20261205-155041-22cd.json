@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-155041-22cd",
+  "purpose": "Giriş akışı takılmaz",
+  "command": "npm --prefix apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T15:50:41+03:00",
+  "durationSec": 4.46,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd20",
+  "task": "GPD20",
+  "contributor": "durmus",
+  "branch": "lane/gpd20",
+  "commit": "3bcd5c3",
+  "dirty": true
+}

@@ -10,16 +10,32 @@ export function configureMode(mock: boolean) { IS_MOCK = mock; }
 export type PublicAuth<T> = Omit<T, 'accessToken' | 'tokenType'>;
 export async function call<K extends ApiKey>(key: K, req: Req<K>): Promise<Res<K>> {
   const url = key === 'login' || key === 'register' ? `/api/oturum/${key}` : `/api/veri/${key}`;
-  let res: Response;
-  try { res = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req), cache: 'no-store' }); }
-  catch { throw new ApiException(0, 'NETWORK', 'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene.'); }
-  let data;
-  try { data = await res.json(); } catch { throw new ApiException(res.status || 502, 'INVALID_RESPONSE', 'Sunucudan geçerli yanıt alınamadı. Tekrar dene.'); }
-  if (!res.ok) {
-    if (res.status === 401 && key !== 'login' && key !== 'register') handleUnauthorized();
-    throw new ApiException(res.status, data.error?.code ?? 'ERROR', data.error?.message ?? 'İşlem tamamlanamadı. Tekrar dene.');
+  const auth = key === 'login' || key === 'register';
+  const controller = new AbortController();
+  const timeout = auth ? setTimeout(() => controller.abort(), 30_000) : undefined;
+  try {
+    let res: Response;
+    try { res = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(req), cache: 'no-store', ...(auth ? { signal: controller.signal } : {}) }); }
+    catch (err) {
+      if (controller.signal.aborted) throw err;
+      throw new ApiException(0, 'NETWORK', 'Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene.');
+    }
+    let data;
+    try { data = await res.json(); } catch (err) {
+      if (controller.signal.aborted) throw err;
+      throw new ApiException(res.status || 502, 'INVALID_RESPONSE', 'Sunucudan geçerli yanıt alınamadı. Tekrar dene.');
+    }
+    if (!res.ok) {
+      if (res.status === 401 && !auth) handleUnauthorized();
+      throw new ApiException(res.status, data.error?.code ?? 'ERROR', data.error?.message ?? 'İşlem tamamlanamadı. Tekrar dene.');
+    }
+    return data as Res<K>;
+  } catch (err) {
+    if (controller.signal.aborted) throw new ApiException(0, 'TIMEOUT', 'İşlem zaman aşımına uğradı. Lütfen tekrar dene.');
+    throw err;
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
   }
-  return data as Res<K>;
 }
 /* ------------------------------- adlı uçlar ------------------------------- */
 
