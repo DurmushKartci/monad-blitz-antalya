@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-141953-bc80",
+  "purpose": "GPD10 tam ay geçmişi atomik, idempotent ve iki saniyeden hızlı",
+  "command": "npm --prefix apps/api test -- --runInBand test/e2e/onboarding-history.spec.ts",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:19:53+03:00",
+  "durationSec": 8.44,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 2
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand test/e2e/onboarding-history.spec.ts\n\nPASS test/e2e/onboarding-history.spec.ts (6.176 s)\n  GPD10 history persistence (local test DB)\n    ✓ inserts a full month atomically under 2 seconds and keeps reruns idempotent (1392 ms)\n    ✓ rolls back readings when a later bulk insert fails (252 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       2 passed, 2 total\nSnapshots:   0 total\nTime:        6.493 s\nRan all test suites matching /test\\/e2e\\/onboarding-history.spec.ts/i.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

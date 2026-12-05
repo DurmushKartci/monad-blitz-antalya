@@ -5,7 +5,7 @@ import { PendingReading } from '../../src/modules/simulator/domain/pending-readi
 import { AdminTokenGuard } from '../../src/modules/clock/presentation/admin-token.guard';
 import { SpendGuard } from '../../src/shared/chain/spend-guard';
 import { DomainError } from '../../src/shared/kernel/errors';
-import { AuthController } from '../../src/modules/identity/presentation/auth.controller';
+import { RegisterController } from '../../src/modules/onboarding/presentation/register.controller';
 
 describe('S-16 clock and settlement', () => {
     it('advances one 15-minute slot per second, crosses midnight and freezes while stopped', () => {
@@ -24,7 +24,7 @@ describe('S-16 clock and settlement', () => {
         let now = 300000;
         const clock = new DemoClock(1, 30, () => now); clock.start();
         let rows: PendingReading[] = [ { id: 'batch:production:1:10', kind: 'production', sourceId: '1', marketId: '1', userId: 'new-user', window: 10, wh: 100, state: 'batch' } ];
-        const pending = { append: jest.fn(async (added: PendingReading[]) => { rows.push(...added); }), list: async () => rows.filter(r => r.state !== 'done'),
+        const pending = { expireBefore: jest.fn(async () => {}), append: jest.fn(async (added: PendingReading[]) => { rows.push(...added); }), list: async () => rows.filter(r => r.state !== 'done'),
             batches: jest.fn(async () => rows.filter(r => r.state === 'batch')), complete: jest.fn(async (id: string) => { rows.find(r => r.id === id)!.state = 'done'; }), project: jest.fn(async () => {}) };
         const writer = writerOverride || { sent: 0, gasWei: 0n, send: jest.fn(async () => ({} as any)) };
         const automation = { execute: jest.fn(async () => {}) };
@@ -85,7 +85,7 @@ describe('S-16 clock and settlement', () => {
         if (previous === undefined) delete process.env.ADMIN_TOKEN; else process.env.ADMIN_TOKEN = previous;
     });
     it('allows at most five registrations per IP per minute before calling the use case', () => {
-        const register = { execute: jest.fn() }, controller = new AuthController(register as any, {} as any);
+        const register = { execute: jest.fn() }, controller = new RegisterController(register as any);
         const input = { email: 'synthetic@example.invalid', name: 'Test', password: 'synthetic' };
         const req = { ip: '127.0.0.10', socket: {} };
         for (let i = 0; i < 5; i++) controller.register(input, req);

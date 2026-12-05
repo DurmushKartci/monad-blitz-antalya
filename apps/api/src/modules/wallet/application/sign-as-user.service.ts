@@ -1,7 +1,7 @@
 import { ChainGateway } from '../../../shared/chain/chain-gateway.port';
 import { fail } from '../../../shared/kernel/errors';
 import { UserDirectory } from '../../identity/application/user-directory.port';
-import { Indexer } from '../../indexer/application/indexer.port';
+import { Indexer } from '../../../shared/kernel/indexer.port';
 import { WalletVault } from '../domain/wallet-vault.port';
 export class SignAsUserService {
     constructor(private readonly users: UserDirectory, private readonly vault: WalletVault, private readonly chain: ChainGateway, private readonly indexer: Indexer) {

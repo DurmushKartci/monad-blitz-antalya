@@ -2,7 +2,7 @@ import { PENDING_READINGS } from '../simulator/application/pending.port';
 import { Global, Module } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { ASSET_READER } from '../asset/application/asset.port';
-import { MARKET_READER } from '../market/application/market.port';
+import { MARKET_READER } from '../../shared/kernel/market.port';
 import { BALANCE_READER, POOL_SHARE_READER } from '../trading/application/trading.port';
 import { GetUserAccount } from './application/get-user-account.usecase.ts';
 import { ACCOUNT_REPOSITORY } from './domain/account.repository.port.ts';

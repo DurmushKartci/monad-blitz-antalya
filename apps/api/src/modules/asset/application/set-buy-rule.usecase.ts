@@ -1,6 +1,6 @@
 import type * as Api from '../../../../../../packages/shared/src/api';
 import type { BuyRule } from '../../../../../../packages/shared/src/types';
-import type { UserSigner as SignAsUserService } from '../../wallet/application/wallet.port';
+import type { UserSigner as SignAsUserService } from '../../../shared/kernel/wallet.port';
 import { normalizeBuy as buyRule } from '../domain/buy-rule';
 import type { AssetReaderPort as AssetReader } from './asset.port';
 export class SetBuyRule {

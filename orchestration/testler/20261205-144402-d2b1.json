@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-144402-d2b1",
+  "purpose": "GPD10 düzeltme",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:44:02+03:00",
+  "durationSec": 9.35,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 44,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 44
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/unit/architecture.spec.ts\nPASS test/e2e/auth.spec.ts\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\nPASS test/unit/demo.spec.ts\n\nTest Suites: 10 passed, 10 total\nTests:       44 passed, 44 total\nSnapshots:   0 total\nTime:        8.568 s, estimated 9 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

@@ -1,3 +1,4 @@
+import { OnboardingModule } from './modules/onboarding/onboarding.module';
 import { ClockModule } from './modules/clock/clock.module';
 import { Module } from '@nestjs/common';
 import 'reflect-metadata';
@@ -17,7 +18,7 @@ import { ConfigModule } from './shared/config/config.module';
 import { HttpModule } from './shared/http/http.module';
 import { DatabaseModule } from './shared/persistence/database.module';
 @Module({
-    imports: [ClockModule, ConfigModule, DatabaseModule, ChainModule, HttpModule, IdentityModule, WalletModule, MarketModule, AssetModule, CertificateModule, AccountModule, TradingModule, IndexerModule, RealtimeModule, SimulatorModule, AutomationModule]
+    imports: [OnboardingModule, ClockModule, ConfigModule, DatabaseModule, ChainModule, HttpModule, IdentityModule, WalletModule, MarketModule, AssetModule, CertificateModule, AccountModule, TradingModule, IndexerModule, RealtimeModule, SimulatorModule, AutomationModule]
 })
 export class AppModule {
 }

@@ -7,7 +7,7 @@ export class TypeOrmTradingRepository implements TradingRepository {
     recent(marketId: string) {
         return this.db.getRepository(TradeEntity).find({
             where: {
-                marketId
+                marketId, simulated: false
             }, order: {
                 at: 'DESC'
             }, take: 30

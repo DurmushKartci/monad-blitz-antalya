@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "20261205-142616-67e2",
+  "purpose": "GPD10 son kod: onboarding gizlilik, ölçekleme ve mimari",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:26:16+03:00",
+  "durationSec": 9.07,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "jest",
+  "counts": {
+    "passed": 42,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 42
+  },
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/unit/onboarding.spec.ts\nPASS test/e2e/auth.spec.ts\nPASS test/e2e/onboarding-history.spec.ts\nPASS test/e2e/projection.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 10 passed, 10 total\nTests:       42 passed, 42 total\nSnapshots:   0 total\nTime:        8.255 s, estimated 21 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

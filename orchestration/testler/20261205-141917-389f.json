@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "20261205-141917-389f",
+  "purpose": "GPD10 onboarding ve fiyat dinamiği",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:19:17+03:00",
+  "durationSec": 17.96,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 38,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "total": 39
+  },
+  "failures": [
+    "test/unit/onboarding.spec.ts",
+    "GPD10 demo clock history and load › automatically increases consumption when a panel is added and persists demo time"
+  ],
+  "tail": "\n> @gunes-payi/api@0.1.0 test\n> jest --runInBand\n\nPASS test/e2e/auth.spec.ts (9.143 s)\nPASS test/e2e/projection.spec.ts\nPASS test/unit/demo.spec.ts\nPASS test/e2e/demo-persistence.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/architecture.spec.ts\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/chain-safety.spec.ts\nFAIL test/unit/onboarding.spec.ts\n  ● GPD10 demo clock history and load › automatically increases consumption when a panel is added and persists demo time\n\n    TypeError: Cannot read properties of undefined (reading 'wei')\n\n      47 |             let projectedSupplyWh = market.supplyWh;\n      48 |             for (const panel of panels.filter(p => p.marketId === market.id && p.rule.mode === 'auto')) {\n    > 49 |                 if (BigInt(Math.round(priceAt(projectedSupplyWh, market) * 1e18)) < BigInt(panel.rule.minPrice.wei)) continue;\n         |                                                                                                                ^\n      50 |                 const wh = pending.filter(r => r.kind === 'production' && r.sourceId === panel.id).reduce((sum, r) => sum + r.wh, 0);\n      51 |                 projectedSupplyWh += Math.floor(wh * panel.rule.sellPercent / 100);\n      52 |             }\n\n      at src/modules/simulator/application/run-demo.usecase.ts:49:112\n          at Array.map (<anonymous>)\n      at RunDemo.tick (src/modules/simulator/application/run-demo.usecase.ts:46:53)\n      at Object.<anonymous> (test/unit/onboarding.spec.ts:76:9)\n\nTest Suites: 1 failed, 8 passed, 9 total\nTests:       1 failed, 38 passed, 39 total\nSnapshots:   0 total\nTime:        15.4 s, estimated 17 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true
+}

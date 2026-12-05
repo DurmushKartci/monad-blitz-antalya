@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "20261205-142221-85ed",
+  "purpose": "GPD10 canlı kabul (ilk indeksleme hızlandırıldı, 0,4 MON)",
+  "command": "npm --prefix apps/api run verify:onboarding",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:22:21+03:00",
+  "durationSec": 470.37,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/api@0.1.0 verify:onboarding\n> ts-node src/cli/verify-onboarding.ts\n\nIndexing existing testnet state (read only).\n{\"registration\":{\"userId\":\"887e5277-8448-42e3-8b4e-b35a9a5eeff0\",\"wallet\":\"0x1661bee741c822dcbf47c51038c42d138d69373a\",\"gasTopup\":{\"status\":\"success\"},\"onboarding\":{\"status\":\"success\",\"panelId\":\"10\",\"connectionId\":\"11\"}},\"account\":{\"panels\":1,\"connections\":1,\"readings\":5760,\"simulatedReadings\":5760,\"certificates\":30,\"trades\":1641,\"nullTx\":true}}\nDemo started; observing for 120 seconds.\n{\"status\":\"BLOCKED\",\"failure\":\"ERR_ASSERTION\",\"rise\":false,\"fall\":false,\"autoBuys\":0,\"totalWei\":\"353228500000000000\",\"serverClosed\":true}\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "4a4a248",
+  "dirty": true,
+  "diagnostic": true
+}

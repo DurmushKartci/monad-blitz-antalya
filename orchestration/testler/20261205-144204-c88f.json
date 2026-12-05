@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "20261205-144204-c88f",
+  "purpose": "GPD10 düzeltme",
+  "command": "npm --prefix apps/api test -- --runInBand",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:42:04+03:00",
+  "durationSec": 9.89,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "jest",
+  "counts": {
+    "passed": 35,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "total": 36
+  },
+  "failures": [
+    "test/unit/demo.spec.ts",
+    "Test suite failed to run",
+    "test/unit/architecture.spec.ts",
+    "Onion dependency boundaries › has no dependency cycles between modules (including type-only imports)"
+  ],
+  "tail": "                                                      ~~~~~~~~\n    test/unit/demo.spec.ts:92:33 - error TS2339: Property 'register' does not exist on type 'AuthController'.\n\n    92         expect(() => controller.register(input, req)).toThrow();\n                                       ~~~~~~~~\n    test/unit/demo.spec.ts:94:20 - error TS2339: Property 'register' does not exist on type 'AuthController'.\n\n    94         controller.register(input, { ip: '127.0.0.11', socket: {} }); expect(register.execute).toHaveBeenCalledTimes(6);\n                          ~~~~~~~~\n\nPASS test/e2e/demo-persistence.spec.ts\nFAIL test/unit/architecture.spec.ts\n  ● Onion dependency boundaries › has no dependency cycles between modules (including type-only imports)\n\n    Module cycle: account -> simulator -> asset -> market -> asset\n\n      22 |         const visited = new Set<string>(), active: string[] = [];\n      23 |         function visit(name: string) {\n    > 24 |             if (active.includes(name)) throw new Error(`Module cycle: ${[...active, name].join(' -> ')}`);\n         |                                              ^\n      25 |             if (visited.has(name)) return;\n      26 |             active.push(name);\n      27 |             for (const next of graph.get(name) || []) visit(next);\n\n      at visit (test/unit/architecture.spec.ts:24:46)\n      at visit (test/unit/architecture.spec.ts:27:55)\n      at visit (test/unit/architecture.spec.ts:27:55)\n      at visit (test/unit/architecture.spec.ts:27:55)\n      at visit (test/unit/architecture.spec.ts:27:55)\n      at Object.<anonymous> (test/unit/architecture.spec.ts:30:42)\n\nPASS test/unit/price-dynamics.spec.ts\nPASS test/unit/usecases.spec.ts\nPASS test/unit/chain-safety.spec.ts\n\nTest Suites: 2 failed, 8 passed, 10 total\nTests:       1 failed, 35 passed, 36 total\nSnapshots:   0 total\nTime:        9.278 s, estimated 11 s\nRan all test suites.\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

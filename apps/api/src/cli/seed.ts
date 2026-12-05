@@ -23,6 +23,7 @@ import { required } from '../shared/config/app-config';
 import { DomainError } from '../shared/kernel/errors';
 import { amount } from '../shared/kernel/units';
 export async function seed() {
+    process.env.DEMO_AUTOSTART = 'false';
     process.env.INDEXER_ENABLED = process.env.SIMULATOR_ENABLED = process.env.AUTOMATION_ENABLED = 'false';
     // Never start background senders while seeding.
     process.env.INDEXER_ENABLED = process.env.SIMULATOR_ENABLED = process.env.AUTOMATION_ENABLED = 'false';
@@ -47,8 +48,8 @@ export async function seed() {
         const log = (line: string) => process.stdout.write(`${line}\n`);
         const gasPrice = await chain.getGasPrice();
         // Monad charges the gas limit: ~150k gas per user tx with 20% margin.
-        const ensureGas = async (user: UserEntity, txCount: number) => {
-            const need = BigInt(txCount) * 150000n * gasPrice * 12n / 10n;
+        const ensureGas = async (user: UserEntity, txCount: number, value = 0n) => {
+            const need = BigInt(txCount) * 150000n * gasPrice * 12n / 10n + value;
             const balance = await chain.getBalance(user.wallet as Address);
             if (balance >= need)
                 return;
@@ -77,16 +78,17 @@ export async function seed() {
             const connections = (await db.getRepository(ConnectionEntity).findBy({ userId: user.id })).filter(c => markets.some(m => m.id === c.marketId));
             const missingPanels = Math.max(0, config.panels - panels.length);
             const missingConnections = config.connections.filter(index => !connections.some(c => c.marketId === markets[index].id)).length;
-            const unruled = panels.filter(p => p.rule.mode !== 'auto').length + connections.filter(c => c.rule.mode !== 'consumption' || c.rule.maxPrice.wei !== markets.find(m => m.id === c.marketId)!.cap.wei || c.rule.dailyBudget.wei !== '20000000000000000').length;
-            const needsDeposit = config.connections.length > 0 && BigInt(await chain.read('deposits', [user.wallet])) < 20000000000000000n;
+            const unruled = panels.filter(p => (p.rule.mode !== 'auto' || p.rule.sellPercent !== 40)).length + connections.filter(c => c.rule.mode !== 'consumption' || c.rule.maxPrice.wei !== markets.find(m => m.id === c.marketId)!.cap.wei || c.rule.dailyBudget.wei !== '50000000000000000').length;
+            const currentDeposit = BigInt(await chain.read('deposits', [user.wallet]));
+            const needsDeposit = config.connections.length > 0 && currentDeposit < 50000000000000000n;
             const txCount = missingPanels * 2 + missingConnections * 2 + unruled + (needsDeposit ? 1 : 0);
             if (txCount === 0)
                 continue;
-            await ensureGas(user, txCount + (needsDeposit ? 2 : 0));
+            await ensureGas(user, txCount, needsDeposit ? 50000000000000000n - currentDeposit : 0n);
             const sell = {
-                ...defaultSell(), mode: 'auto' as const, sellPercent: 80, minPrice: panelMarket.floor
+                ...defaultSell(), mode: 'auto' as const, sellPercent: 40, minPrice: panelMarket.floor
             };
-            for (const panel of panels.filter(p => p.rule.mode !== 'auto'))
+            for (const panel of panels.filter(p => (p.rule.mode !== 'auto' || p.rule.sellPercent !== 40)))
                 await api.panelRule(user, panel.id, sell);
             for (let index = panels.length; index < config.panels; index++) {
                 const created = await api.createPanel(user, {
@@ -97,7 +99,7 @@ export async function seed() {
             for (const marketIndex of config.connections) {
                 const market = markets[marketIndex];
                 const buy = {
-                    ...defaultBuy(), mode: 'consumption' as const, maxPrice: market.cap, dailyBudget: amount(20000000000000000n)
+                    ...defaultBuy(), mode: 'consumption' as const, maxPrice: market.cap, dailyBudget: amount(50000000000000000n)
                 };
                 const connection = await db.getRepository(ConnectionEntity).findOneBy({
                     userId: user.id, marketId: market.id
@@ -116,9 +118,9 @@ export async function seed() {
                     userId: user.id, marketId: markets[config.connections[0]].id
                 });
                 const deposit = await api.funds(user, {
-                    connectionId: first.id, amount: amount(20000000000000000n - BigInt(await chain.read('deposits', [user.wallet])))
+                    connectionId: first.id, amount: amount(50000000000000000n - BigInt(await chain.read('deposits', [user.wallet])))
                 });
-                log(`${config.name}: deposit topped up to 0.02 MON (${deposit.tx.hash})`);
+                log(`${config.name}: deposit topped up to 0.05 MON (${deposit.tx.hash})`);
             }
         }
         const transactions = (chain as ViemChainGateway).spending.transactions;

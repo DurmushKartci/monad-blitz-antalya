@@ -5,6 +5,8 @@ import type { TxRef } from '../../../../../../packages/shared/src/types';
     unique: true
 })
 export class ReadingEntity {
+    @Column('boolean', { name: 'simulated_history', default: false })
+    simulated?: boolean;
     @PrimaryColumn('text')
     id!: string;
     @Column('text')
@@ -23,12 +25,12 @@ export class ReadingEntity {
     slot!: string;
     @Column('double precision')
     wh!: number;
-    @Column('jsonb')
-    tx!: TxRef;
+    @Column('jsonb', { nullable: true })
+    tx!: TxRef | null;
     @Column('text', {
-        name: 'block'
+        name: 'block', nullable: true
     })
-    blockNumber!: string;
+    blockNumber!: string | null;
     @Column('double precision', {
         name: 'shortfall_wh', default: 0
     })

@@ -1,8 +1,8 @@
 import type * as Api from '../../../../../../packages/shared/src/api';
 import { ChainGateway } from '../../../shared/chain/chain-gateway.port';
 import { fail } from '../../../shared/kernel/errors';
-import type { MarketReaderPort as MarketReader } from '../../market/application/market.port';
-import type { UserSigner as SignAsUserService } from '../../wallet/application/wallet.port';
+import type { MarketReaderPort as MarketReader } from '../../../shared/kernel/market.port';
+import type { UserSigner as SignAsUserService } from '../../../shared/kernel/wallet.port';
 import { TradingRepository } from '../domain/trading.repository.port';
 import type { BalanceReader as GetBalance } from './trading.port';
 import { tradeDto } from './views';

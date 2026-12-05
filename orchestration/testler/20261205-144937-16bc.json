@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144937-16bc",
+  "purpose": "GPD10 canlı receipt kanıtını salt okunur geri toplama; dört pencere kabulü BLOCKED",
+  "command": "npx --prefix apps/api ts-node apps/api/src/cli/verify-gpd10-revision.ts --collect",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:49:37+03:00",
+  "durationSec": 17.33,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "{\"status\":\"BLOCKED\",\"revisionWei\":\"470694800000000000\",\"rise\":true,\"fall\":true,\"autoBuys\":3,\"windows\":[{\"window\":\"29941183\",\"state\":\"done\",\"count\":14,\"wh\":\"407595\"},{\"window\":\"29941186\",\"state\":\"batch\",\"count\":8,\"wh\":\"610943\"},{\"window\":\"29941186\",\"state\":\"done\",\"count\":6,\"wh\":\"502307\"},{\"window\":\"29941186\",\"state\":\"pending\",\"count\":14,\"wh\":\"383777\"}]}\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

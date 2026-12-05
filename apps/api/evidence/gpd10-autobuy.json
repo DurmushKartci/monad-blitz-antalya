@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-05T11:32:44.014Z",
+  "purpose": "One bounded autoBuy follow-up; does not pass the failed two-minute acceptance",
+  "status": "AUTO_BUY_CONFIRMED",
+  "beforeWei": "353228500000000000",
+  "failures": [
+    {
+      "name": "autoBuy",
+      "code": "SPEND_LIMIT"
+    },
+    {
+      "name": "autoBuy",
+      "code": "UNKNOWN"
+    },
+    {
+      "name": "autoBuy",
+      "code": "UNKNOWN"
+    }
+  ],
+  "transactions": [
+    {
+      "hash": "0x5aa4358731200a2759be206bc150792668e3615d5bc08898b1ea18f53cada61d",
+      "kind": "autoBuy",
+      "gasWei": "22600400000000000",
+      "valueWei": "0"
+    }
+  ],
+  "clock": {
+    "demoTime": "2026-12-05T12:00:00.000Z",
+    "slot": 20,
+    "dayIndex": 0,
+    "secondsPerSlot": 1,
+    "running": false,
+    "nextSettlementInSec": 0
+  },
+  "totalWei": "375828900000000000",
+  "endedAt": "2026-12-05T11:33:09.015Z",
+  "serverClosed": true,
+  "receiptEvents": [
+    {
+      "type": "Bought",
+      "args": {
+        "marketId": "3",
+        "buyer": "0xceE5C31ace5C694E504A7E6a40bb245DAEF91250",
+        "connId": "6",
+        "wh": "66666",
+        "unitPrice": "300000000000000",
+        "cost": "19999800000000000",
+        "isAuto": true
+      },
+      "hash": "0x5aa4358731200a2759be206bc150792668e3615d5bc08898b1ea18f53cada61d"
+    },
+    {
+      "type": "PriceChanged",
+      "args": {
+        "marketId": "3",
+        "supplyWh": "412299",
+        "pricePerKwh": "300000000000000"
+      },
+      "hash": "0x5aa4358731200a2759be206bc150792668e3615d5bc08898b1ea18f53cada61d"
+    }
+  ]
+}

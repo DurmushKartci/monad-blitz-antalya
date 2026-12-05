@@ -2,6 +2,8 @@ import { Column, Entity, Index, PrimaryColumn } from 'typeorm';
 import type { PublicUser, Reading, TxRef } from '../../../../../../packages/shared/src/types';
 @Entity('certificates')
 export class CertificateEntity {
+    @Column('boolean', { name: 'simulated_history', default: false })
+    simulated?: boolean;
     @PrimaryColumn('text')
     no!: string;
     @Column('jsonb')
@@ -21,8 +23,8 @@ export class CertificateEntity {
         name: 'issued_at'
     })
     issuedAt!: string;
-    @Column('jsonb')
-    tx!: TxRef;
+    @Column('jsonb', { nullable: true })
+    tx!: TxRef | null;
     @Column('jsonb', {
         name: 'origin_readings', default: []
     })

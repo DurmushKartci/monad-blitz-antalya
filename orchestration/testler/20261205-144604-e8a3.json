@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144604-e8a3",
+  "purpose": "GPD10 web typecheck; kaynaklara yazmadan izole kopya",
+  "command": "npm --prefix /tmp/gpd10-compat.yo33uJ/apps/web run typecheck",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:46:04+03:00",
+  "durationSec": 12.56,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> gunes-payi-web@0.1.0 typecheck\n> tsc --noEmit\n\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

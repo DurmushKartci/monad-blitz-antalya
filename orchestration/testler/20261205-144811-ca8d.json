@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-144811-ca8d",
+  "purpose": "GPD10 MCP build; kaynaklara yazmadan izole kopya",
+  "command": "npm --prefix /tmp/gpd10-compat.yo33uJ/apps/mcp run build",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:48:11+03:00",
+  "durationSec": 2.85,
+  "exitCode": 0,
+  "result": "passed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "\n> @gunes-payi/mcp@0.1.0 build\n> tsc --noEmit && esbuild index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/index.js\n\n\n  dist/index.js  14.1kb\n\n⚡ Done in 9ms\n",
+  "role": "worker",
+  "lane": "lane-gpd10",
+  "task": "GPD10",
+  "contributor": "durmus",
+  "branch": "lane/gpd10",
+  "commit": "0726871",
+  "dirty": true
+}

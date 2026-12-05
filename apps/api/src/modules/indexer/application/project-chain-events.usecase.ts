@@ -1,3 +1,4 @@
+import type { ClockPort } from '../../clock/application/clock.port';
 import type { ServerEvent } from '../../../../../../packages/shared/src/events';
 import type { PublicUser } from '../../../../../../packages/shared/src/types';
 import { ChainEvent, ChainGateway } from '../../../shared/chain/chain-gateway.port';
@@ -12,7 +13,7 @@ const connectionKinds = ['home', 'shop', 'facility'] as const;
 export class ProjectChainEvents {
     private serial: Promise<unknown> = Promise.resolve();
     private stopping = false;
-    constructor(private readonly store: ProjectionStore, private readonly chain: ChainGateway, private readonly bus: EventBus, private readonly shares: GetPoolShare) {
+    constructor(private readonly store: ProjectionStore, private readonly chain: ChainGateway, private readonly bus: EventBus, private readonly shares: GetPoolShare, private readonly demo?: ClockPort) {
     }
     async stop() {
         this.stopping = true;
@@ -27,8 +28,10 @@ export class ProjectChainEvents {
         const cursorId = `chain:${this.chain.chainId}:${this.chain.address.toLowerCase()}`;
         const state = await this.store.cursor(cursorId);
         let from = state ? BigInt(state) + 1n : this.chain.deployBlock;
+        // Start wider on authenticated RPCs; retain the server-supported range after a rejection.
+        let chunk = 1000n;
         while (from <= target && !this.stopping) {
-            let to = from + 99n < target ? from + 99n : target;
+            let to = from + chunk - 1n < target ? from + chunk - 1n : target;
             let logs: ChainEvent[];
             for (;;) {
                 try {
@@ -39,6 +42,7 @@ export class ProjectChainEvents {
                     if (to === from)
                         throw error;
                     to = from + (to - from) / 2n;
+                    chunk = to - from + 1n;
                 }
             }
             const events = logs!
@@ -206,7 +210,7 @@ export class ProjectChainEvents {
             }
             case 'PriceChanged': {
                 const snapshot = {
-                    marketId, at, supplyWh: safeNumber(a.supplyWh), price: amount(a.pricePerKwh)
+                    marketId, at, demoTime: this.demo?.running ? this.demo.snapshot().demoTime : null, supplyWh: safeNumber(a.supplyWh), price: amount(a.pricePerKwh)
                 };
                 await db.save('Snapshot', {
                     id, ...snapshot

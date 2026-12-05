@@ -10,7 +10,9 @@
     "test": "jest",
     "verify:testnet": "npm run build && node dist/apps/api/src/cli/verify-testnet.js",
     "demo:markets": "ts-node src/cli/create-demo-markets.ts",
-    "verify:prices": "ts-node src/cli/verify-price-dynamics.ts"
+    "verify:prices": "ts-node src/cli/verify-price-dynamics.ts",
+    "backfill-demo": "ts-node src/cli/backfill-demo.ts",
+    "verify:onboarding": "ts-node src/cli/verify-onboarding.ts"
   },
   "dependencies": {
     "@nestjs/common": "^10.4.20",
