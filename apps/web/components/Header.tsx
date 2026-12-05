@@ -18,17 +18,37 @@ const NAV = [
 ];
 
 /**
- * Galerideki Header, landing hâli: gökyüzü üstünde cam efektli hap çubuk (logo, hap menü, Giriş yap + Payımı gör).
+ * Galerideki Header, landing hâli: gökyüzü üstünde cam efektli geniş hap çubuk (landing'de sabit, kaydırmaya göre gizlenir/gelir) (logo, hap menü, Giriş yap + Payımı gör).
  * Girişliyken sağ düğme "Hesabım". Mobilde tek satır: logo + hamburger + CTA.
  */
 export function Header() {
   const { user, ready } = useSession();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  const landing = pathname === '/';
+  const openRef = useRef(open);
+  openRef.current = open;
+  // Landing'de header sabittir: aşağı kaydırınca gizlenir, yukarı kaydırınca (ya da en üstte) görünür.
+  useEffect(() => {
+    if (!landing) return;
+    let last = window.scrollY, acc = 0;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY), d = y - last;
+      last = y;
+      if (y <= 8 || openRef.current) { acc = 0; setHidden(false); return; }
+      if (d === 0) return;
+      acc = Math.sign(acc) === Math.sign(d) ? acc + d : d; // yön değişince eşik sıfırlanır
+      if (acc > 8) setHidden(true);
+      else if (acc < -8) setHidden(false);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [landing]);
   const cur = (h: string) => (h === '/' ? pathname === '/' : h === '/pazarlar' ? pathname.startsWith('/pazar') : false);
   return (
-    <header className={`header header--landing${open ? ' is-open' : ''}`}>
+    <header className={`header header--landing${landing ? ' header--fixed' : ''}${open ? ' is-open' : ''}${landing && hidden && !open ? ' is-hidden' : ''}`} onFocusCapture={() => setHidden(false)}>
       <Link className="header__logo" href="/" aria-label="Güneş Payı, ana sayfa">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/logo/gunes-payi-logo.svg" alt="Güneş Payı" width={137} height={36} />

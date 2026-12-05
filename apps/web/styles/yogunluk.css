@@ -232,3 +232,43 @@
 .app .rule-list--kompakt { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
 .app .rule-list--kompakt li + li { border-top: 0; padding-top: 0; border-left: 1px solid var(--gok-2); padding-left: var(--s-4); }
 @media (max-width: 640px) { .app .rule-list--kompakt { grid-template-columns: minmax(0, 1fr); } .app .rule-list--kompakt li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--gok-2); padding-top: var(--s-2); } }
+
+/* ---------- GPZ9: tam ekran hero, sabit header, açık Pazar canlı, kaydırma animasyonları ---------- */
+/* Hero kenardan kenara; gök degradesi aynı, ilk ekranı doldurur, içerik ortalı. */
+.landing .hero-wrap { padding: 0; }
+.landing .hero { margin: 0; border-radius: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 96px var(--s-5) var(--s-5); }
+.landing .hero__inner { margin-top: 0; }
+.landing .hero__sahne { width: clamp(240px, 38svh, 460px); }
+.landing .hero__float--l { left: max(var(--s-5), calc((100% - 1180px) / 2)); }
+.landing .hero__float--r { right: max(var(--s-5), calc((100% - 1180px) / 2)); }
+.landing .hero__float--l, .landing .hero__float--r { bottom: var(--s-6); }
+
+/* Header: kenarlara uzanan geniş cam hap; sabit, kaydırmaya göre gizlenir. */
+.header--fixed { position: fixed; top: var(--s-3); left: var(--s-3); right: var(--s-3); z-index: 50; padding-inline: var(--s-6) var(--s-5); transition: transform 240ms cubic-bezier(.4, 0, .2, 1); will-change: transform; }
+.header--fixed.is-hidden { transform: translateY(calc(-100% - var(--s-5))); }
+@media (max-width: 860px) {
+  .header--fixed { top: var(--s-2); left: var(--s-2); right: var(--s-2); padding: var(--s-2) var(--s-3); }
+  .landing .hero { padding: 88px var(--s-3) var(--s-5); }
+  .landing .hero__sahne { width: clamp(220px, 30svh, 370px); }
+}
+@media (max-width: 640px) { .header--fixed { border-radius: var(--r-lg); } }
+
+/* Pazar canlı: açık tema (beyaz kart). */
+.calc-wrap { display: grid; min-width: 0; }
+.landing .grid--4 > div { display: grid; }
+.live-roof .small, .live-roof .chart-readout { color: var(--soluk); }
+.live-roof h2 { color: var(--gece); }
+.live-roof .balance { color: var(--gece); }
+.live-roof .live { color: var(--gece); }
+.live-roof .chart__line { stroke: var(--gok-koyu); }
+.live-roof .chart__area--gunes { fill: var(--gok-2); opacity: .55; }
+.live-roof .chart__grid { stroke: var(--gok-2); }
+.live-roof .chart__dot { fill: var(--gok-koyu); stroke: var(--bulut); }
+.live-roof .legend i:not(.k-gok) { background: var(--gok-2); }
+.live-roof .card__foot { border-color: var(--cizgi); }
+.live-roof .link--cta { color: var(--gok-koyu); font-weight: 600; }
+.live-roof .link--cta::after { content: " →"; }
+
+/* Kaydırmayla gelen bileşenler (Reveal): yalnız JS hazır ve hareket serbestken gizli başlar. */
+.rv--wait { opacity: 0; transform: translateY(20px); transition: opacity 500ms cubic-bezier(.4, 0, .2, 1) var(--rv-delay, 0ms), transform 500ms cubic-bezier(.4, 0, .2, 1) var(--rv-delay, 0ms); }
+.rv--wait.rv--in { opacity: 1; transform: none; }
