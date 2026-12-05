@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "20261205-141829-aa98",
+  "purpose": "GPZ11 tur 2: Bölüm 3 explainer, Bölüm 6 kural ayrıntısı, ortalı kapanış, künye satırı",
+  "command": "python3 /private/tmp/claude-501/s/167331107059/scratchpad/gpz11/dogrula.py",
+  "cwd": ".",
+  "startedAt": "2026-12-05T14:18:29+03:00",
+  "durationSec": 0.19,
+  "exitCode": 1,
+  "result": "failed",
+  "runner": "other",
+  "counts": null,
+  "failures": [],
+  "tail": "palet dışı ['#157A4E', '#1F4FC4', '#CFEFDF', '#D6E4FF', '#E3E8F2', '#FBE7E6', '#FFE7A8']\nTraceback (most recent call last):\n  File \"/private/tmp/claude-501/s/167331107059/scratchpad/gpz11/dogrula.py\", line 16, in <module>\n    assert kx.replace('\\\\','') in h or kx.replace('\\\\','') in open('marketing/film/maskot-sahneleri.html').read(),kx\nAssertionError: id=\"pbk0\"\n",
+  "role": "worker",
+  "lane": "lane-gpz11",
+  "task": "GPZ11",
+  "contributor": "zeynep",
+  "branch": "lane/gpz11",
+  "commit": "3a09d54",
+  "dirty": true
+}
