@@ -34,9 +34,9 @@
       "effort": "medium"
     },
     "implementer": {
-      "provider": "claude",
-      "model": "claude-opus-5-5",
-      "effort": "high",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
       "highWhen": [
         "security",
         "difficult-diagnosis"
