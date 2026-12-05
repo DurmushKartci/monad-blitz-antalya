@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gunes-payi": {
+      "command": "node",
+      "args": ["apps/mcp/dist/index.js"],
+      "env": { "GUNES_PAYI_API_URL": "http://localhost:4102" }
+    }
+  }
+}

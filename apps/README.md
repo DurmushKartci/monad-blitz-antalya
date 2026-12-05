@@ -11,5 +11,6 @@ Kod ayrı bir depodaysa klasör açılmaz; tabloya deponun yolu, dalı ve komutl
 
 | Güneş Payı API (modüler onion) | [api](api/README.md) | `npm --prefix apps/api run start:dev` (4100) | `npm --prefix apps/api run build` · `npm --prefix apps/api test -- --runInBand` (`gunes_payi_test`) |
 | [Güneş Payı web](web/README.md) | `apps/web/` | `cd apps/web && npm install && npm run dev` (port 4620) | `npm --prefix apps/web run build` |
+| Güneş Payı MCP | [mcp](mcp/README.md) | `npm --prefix apps/mcp start` (stdio; API 4102) | `npm --prefix apps/mcp run build` · `npm --prefix apps/mcp test` · `npm --prefix apps/mcp run test:live` |
 
 [Proje haritası](../README.md) · [Ne nereye gider](../orchestration/protocols/filing.md)
